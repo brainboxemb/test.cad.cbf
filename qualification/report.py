@@ -10,6 +10,7 @@ from pathlib import Path
 from cases import all_cases
 from cases.hierarchy import hierarchy
 from qualification.register import capabilities, classify, findings
+from qualification.equivalence import evaluate
 
 CADS = ("solidcraft", "mitcad")
 INVENTORY_REVISION = "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc"
@@ -46,6 +47,8 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         path = results / cad / 'session.json'
         if path.is_file():
             sessions[cad] = json.loads(path.read_text(encoding='utf-8'))
+    equivalent = evaluate(results)
+    write_equivalence(output, equivalent)
     groups = {}
     totals = {cad: Counter() for cad in CADS}
     raw_totals = {cad: Counter() for cad in CADS}
@@ -131,7 +134,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
               f"Suite revision: `{suite_revision or 'local'}`",
               f"CAD container tag: `{image_version or 'local'}`", "",
               f"[Actions run and STEP files]({run})" if run else "Local run.", "",
-              "[HTML results](index.html) · [Failed and missing cases](failures.md) · [Findings and decisions](findings.md) · [Capability inventory](capabilities.md) · [Native history review](native_history_review.md)", "",
+              "[HTML results](index.html) · [Failed and missing cases](failures.md) · [Findings and decisions](findings.md) · [Capability inventory](capabilities.md) · [Native history review](native_history_review.md) · [Whole-shape comparisons](equivalence.md)", "",
               "| Backend | Pass | Unexpected fail/error | Documented open | Accepted limitation | Unexpected pass | Not run/other |",
               "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for cad, count in totals.items():
@@ -141,7 +144,10 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         changed = count["unexpected_pass"]
         remaining = len(cases)-count["passed"]-bad-documented-accepted-changed
         header.append(f"| {cad} | {count['passed']} | {bad} | {documented} | {accepted} | {changed} | {remaining} |")
-    header += ["", "CAD sessions (one per backend unless recovery is needed):", ""]
+    comparison_counts = Counter(row["status"] for row in equivalent)
+    header += ["", "Whole-shape comparisons (separate from scenario counts): "
+               + ", ".join(f"{count} {status}" for status, count in sorted(comparison_counts.items())) + ".",
+               "", "CAD sessions (one per backend unless recovery is needed):", ""]
     for cad, session in sessions.items():
         header.append(f"- {cad}: {session['session_starts']} starts, {session['recovery_attempts']} recovery attempts, {session['seconds']} s.")
     design_count = sum(len(f["models"]) for category in design_index for f in category["families"])
@@ -192,6 +198,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         "raw_status": {cad: dict(raw_totals[cad]) for cad in CADS},
         "observations": observations,
         "native_history": histories,
+        "equivalence": equivalent,
         "sessions": sessions,
         "capabilities": inventory,
     }, indent=2)+"\n")
@@ -235,6 +242,27 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                         + ''.join(f'<td class="{html.escape(status[cad])}">{cell(status[cad])}</td>' for cad in CADS) + '</tr>')
     document.append('</tbody></table></html>')
     write(output / "index.html", "\n".join(document))
+
+
+def write_equivalence(output, rows):
+    """Link both exported states, and distinguish wrong geometry from blocked checks."""
+    page = ["# Whole-shape comparisons", "",
+            "Independent OpenCascade boolean differences in both directions. Equal means "
+            "the sum of material present in only one export is at most 0.02 mm³. "
+            "This does not replace the analytic expectations or prove identical CAD history.", "",
+            "Blocked means a STEP export is missing; error means the independent comparison failed. "
+            "Neither counts as a pass. Raw CAD scenario results are unchanged.", "",
+            "| Comparison | Left | Right | Result | Left only (mm³) | Right only (mm³) |",
+            "| --- | --- | --- | --- | ---: | ---: |"]
+    for row in rows:
+        def link(info):
+            return f"[{info['backend']}: {info['file']}]({info['case']}/README.md)"
+        values = [f"{row[key]:.6g}" if key in row else "-" for key in ("left_only_mm3", "right_only_mm3")]
+        page.append(f"| {row['id']} | {link(row['left'])} | {link(row['right'])} | {row['status']} | {' | '.join(values)} |")
+        if row.get("problem"):
+            print(f"Comparison {row['id']} {row['left']['backend']}: {row['status']}: {row['problem']}")
+    write(output / "equivalence.md", "\n".join(page)+"\n")
+    write(output / "equivalence.json", json.dumps(rows, indent=2)+"\n")
 
 
 def priority(status):

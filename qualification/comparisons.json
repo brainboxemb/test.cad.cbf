@@ -1,0 +1,146 @@
+[
+  {
+    "id": "finished-row-pattern-vs-explicit",
+    "left": {
+      "case": "feature_chains/nested-tooling-row-before",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "feature_chains/nested-tooling-row-explicit",
+      "file": "model.step"
+    },
+    "scope": "each_backend"
+  },
+  {
+    "id": "cut-row-pattern-vs-explicit",
+    "left": {
+      "case": "feature_chains/nested-tooling-row-after",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "feature_chains/nested-tooling-row-explicit",
+      "file": "model.step"
+    },
+    "scope": "each_backend"
+  },
+  {
+    "id": "nested-pattern-vs-explicit",
+    "left": {
+      "case": "feature_chains/nested-tooling-plate",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "feature_chains/nested-tooling-explicit",
+      "file": "model.step"
+    },
+    "scope": "each_backend"
+  },
+  {
+    "id": "mirrored-rows-vs-explicit",
+    "left": {
+      "case": "through_patterns/mirrored-rows",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "through_patterns/mirrored-rows-explicit",
+      "file": "model.step"
+    },
+    "scope": "each_backend"
+  },
+  {
+    "id": "mirrored-finite-vs-explicit",
+    "left": {
+      "case": "through_patterns/mirrored-rows-finite",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "through_patterns/mirrored-rows-explicit",
+      "file": "model.step"
+    },
+    "scope": "each_backend"
+  },
+  {
+    "id": "asymmetric-mirror-vs-explicit",
+    "left": {
+      "case": "through_patterns/asymmetric-mirror",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "through_patterns/asymmetric-explicit",
+      "file": "model.step"
+    },
+    "scope": "each_backend"
+  },
+  {
+    "id": "edited-six-bolt-flange-vs-fresh",
+    "left": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "edit-01.step"
+    },
+    "right": {
+      "case": "feature_chains/counterbored-flange-fresh-six",
+      "file": "model.step"
+    },
+    "scope": "each_backend"
+  },
+  {
+    "id": "flange-return-to-start",
+    "left": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "edit-04.step"
+    },
+    "right": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "model.step"
+    },
+    "scope": "each_backend"
+  },
+  {
+    "id": "edited-four-row-heatsink-vs-fresh",
+    "left": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "edit-01.step"
+    },
+    "right": {
+      "case": "feature_chains/pin-fin-heatsink-fresh-four",
+      "file": "model.step"
+    },
+    "scope": "each_backend"
+  },
+  {
+    "id": "heatsink-return-to-start",
+    "left": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "edit-03.step"
+    },
+    "right": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "model.step"
+    },
+    "scope": "each_backend"
+  },
+  {
+    "id": "flange-cross-backend",
+    "left": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "edit-01.step"
+    },
+    "right": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "edit-01.step"
+    },
+    "scope": "cross_backend"
+  },
+  {
+    "id": "heatsink-cross-backend",
+    "left": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "edit-01.step"
+    },
+    "right": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "edit-01.step"
+    },
+    "scope": "cross_backend"
+  }
+]

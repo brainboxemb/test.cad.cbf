@@ -82,6 +82,8 @@ jobs:
     needs: [check, resolve, measure]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    outputs:
+      comparison_ok: ${{ steps.comparisons.outputs.ok }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -90,16 +92,41 @@ jobs:
           pattern: measured-*
           path: build/results
           merge-multiple: true
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install independent STEP comparator
+        run: |
+          uv venv --python 3.12
+          uv pip install -r requirements-validation.txt
       - name: Generate compact report
         env:
           REVISION: ${{ needs.resolve.outputs.revision }}
         run: |
-          python -m qualification.report --revision "${REVISION:-unresolved}" --suite-revision "$(git rev-parse HEAD)" --image-version v0.3.20 --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          .venv/bin/python -m qualification.report --revision "${REVISION:-unresolved}" --suite-revision "$(git rev-parse HEAD)" --image-version v0.3.20 --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           cat build/output/README.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Record comparison status
+        id: comparisons
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          rows = json.loads(Path("build/output/equivalence.json").read_text())
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("ok=" + str(bool(rows) and all(row["status"] == "equal" for row in rows)).lower(), file=out)
+          PY
       - uses: actions/upload-artifact@v7
         with:
           name: output
           path: build/output/
+  compare:
+    # Keep publishing evidence even if this independent comparison gate fails.
+    needs: report
+    if: ${{ !cancelled() && needs.report.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all whole-shape comparisons to pass
+        env:
+          COMPARISON_OK: ${{ needs.report.outputs.comparison_ok }}
+        run: test "$COMPARISON_OK" = true
   publish:
     needs: report
     # Publish successful reports even when a CAD qualification failed.
