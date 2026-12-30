@@ -8,6 +8,8 @@ Independent qualification of [CBF](https://github.com/brainboxemb/lib.py.cad.cbf
 - [Design](docs/design.md)
 - [Migration from CBPF](docs/migration.md)
 - [Qualification findings](docs/findings.md)
+- [Qualification policy](docs/qualification_policy.md)
+- [Capability inventory](qualification/capabilities.json)
 - [Adding tests](docs/agent_manual.md)
 
 The library retains its own unit and integration tests. This suite focuses on combinations, topology and the actual location of selected edges.

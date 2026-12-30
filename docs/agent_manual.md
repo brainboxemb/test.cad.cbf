@@ -13,3 +13,6 @@ Do not mask an incorrect model by accepting different expected geometry for each
 backend. A documented difference in native body grouping is not a geometry difference.
 Do not add xfail merely because the implementation fails. Keep the report readable,
 and put detailed evidence in the individual case page.
+
+For a failure or missing capability, follow [qualification_policy.md](qualification_policy.md).
+Do not record an owner acceptance without an explicit decision reference.

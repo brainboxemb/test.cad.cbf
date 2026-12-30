@@ -2,7 +2,7 @@
 
 ## QF-001 — Partially clipped merged pocket floor loses its edge reference
 
-**Status:** Reproduced in SolidCraft; MitCAD passes. No CBF fix or relaxed expectation has been applied.
+**Status:** DOCUMENTED / OPEN. Provisional classification: design limitation of the CBF SolidCraft adapter. Reproduced in SolidCraft; MitCAD passes. The repository owner has not accepted this limitation or decided against a fix. No CBF fix or relaxed expectation has been applied.
 
 | Item | Value |
 | --- | --- |

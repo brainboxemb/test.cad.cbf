@@ -36,7 +36,7 @@ def test_models_are_valid_python_and_expectations_are_complete():
 def test_report_marks_missing_results(tmp_path):
     generate(tmp_path / "results", tmp_path / "output", "test", "")
     report = (tmp_path / "output" / "README.md").read_text()
-    assert f"| solidcraft | 0 | 0 | {len(all_cases())} |" in report
+    assert f"| solidcraft | 0 | 0 | 0 | 0 | 0 | {len(all_cases())} |" in report
     assert (tmp_path / "output" / "index.html").is_file()
 
 
