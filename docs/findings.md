@@ -62,3 +62,21 @@ incorrect rotation-origin expectations, and a MitCAD installation problem
 caused by the missing git executable in its container. The corrected 178-case
 suite passed both programs. The expanded 250-case suite also passed both
 programs in [run 52784761177](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52784761177).
+
+## Upstream issues independently observed in the first native-edit run
+
+[Run 52798186546](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52798186546),
+CBF cb2b15fa, suite edc34617: 330/339 SolidCraft, 336/339 MitCAD. Both used one
+CAD session and no recovery attempts. QF-001 remains open.
+
+| Upstream issue | Observation | Attribution / decision |
+| --- | --- | --- |
+| [#57](https://github.com/brainboxemb/lib.py.cad.cbf/issues/57) | SolidCraft radius 10 to 5: native and STEP volume 27115.835 instead of 31785.398; bounds and material also wrong. Reproduced on aligned rectangle, rotated rectangle and outline. MitCAD passed. | Upstream attributes to CBF adapter point fixing; not independently isolated. Not accepted. |
+| [#60](https://github.com/brainboxemb/lib.py.cad.cbf/issues/60) | Both refuse a parameter-driven solid pattern count before building. | Documented missing CBF functionality, QF-002-SC/MC; not accepted as a design limitation. |
+| [#80](https://github.com/brainboxemb/lib.py.cad.cbf/issues/80) | SolidCraft radius 20 to 35: 6 / 8 wrong local probes for the six / eight hole cases; volumes match. MitCAD passed. | Wrong geometry after native edit; exact cause not established here. |
+| [#81](https://github.com/brainboxemb/lib.py.cad.cbf/issues/81) | MitCAD: axis 40 to 10 produces 392.699 instead of 785.398 mm³; minor axis 20 to 60 produces 6283.185 instead of 9424.778. SolidCraft failed earlier on the initial STEP check (3169.358 vs 3141.593 mm³, native volume passed). | Separate initial STEP discrepancy from native edit failure; subsequent run continues edits after initial mismatch. |
+
+The first run also passed all seven geometry cases for native-history review on
+both programs. That does not prove a feature pattern is present. The review
+reports command choices separately. No upstream fix, workaround or acceptance
+was applied. The #58 and #59 reproductions and controls were added afterwards.

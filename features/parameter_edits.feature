@@ -11,9 +11,7 @@ Feature: Native parameter changes
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
-    And successful geometry must match the independent volume and bounds
-    And every specified local material probe must match
-    Then every native parameter edit must preserve the expected geometry
+    And the initial geometry and every native edit must match the independent expectations
 
     Examples:
       | case | intent |

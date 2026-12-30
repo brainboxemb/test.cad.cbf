@@ -83,7 +83,9 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                     histories.append({"case": case.id, "backend": cad, **history})
                     details += ["Native command plan (proposal, not accepted):", "```json", json.dumps(history, indent=2), "```", ""]
                 if "edits" in data:
-                    details += ["### Native parameter changes", "", "| Change | Volume | Result |", "| --- | ---: | --- |"]
+                    details += ["### Native parameter changes", "", "| Change | Native / expected volume (mm³) | Result |", "| --- | ---: | --- |"]
+                    initial = "; ".join(data.get("initial_errors", [])).replace("|", "/") or "PASS"
+                    details.append(f"| As built | {data.get('measured', {}).get('volume', '-')} / {case.volume:.3f} | {initial} |")
                     for number, edit in enumerate(data["edits"], 1):
                         expected = edit["expected"]
                         actual = edit.get("measured", {}).get("volume")
@@ -146,6 +148,8 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     for item in histories:
         history_page.append(f"| [{item['case']}]({item['case']}/README.md) | {item['backend']} | {item['target']} | {item['status']} |")
     write(output / "native_history_review.md", "\n".join(history_page)+"\n")
+    if histories:
+        print("\n".join(history_page))
     write(output / "snapshot.json", json.dumps({
         "cbf_revision": revision,
         "suite_revision": suite_revision,
@@ -244,10 +248,13 @@ def write_register_pages(output, registered, inventory, observations, revision):
                  f"Attribution: {item['owner']}.", "",
                  f"[Architecture source]({item['source']}) · [Reproduction run]({item['evidence']})"]
     page += ["", "## Unclassified observations", "",
-             "| Case | Backend | Result |", "| --- | --- | --- |"]
+             "| Case | Backend | Result | Source |", "| --- | --- | --- | --- |"]
+    origins = {case.id: case.origin for case in all_cases()}
     for obs in sorted(observations, key=lambda o: (priority(o["status"]), o["case"], o["backend"])):
         if obs["status"] in ("failed", "error", "missing", "skipped"):
-            page.append(f"| [{obs['case']}]({obs['case']}/README.md) | {obs['backend']} | {cell(obs['status'])} |")
+            origin = origins[obs["case"]]
+            source = f"[Upstream]({origin})" if origin.startswith("https://") else origin
+            page.append(f"| [{obs['case']}]({obs['case']}/README.md) | {obs['backend']} | {cell(obs['status'])} | {source} |")
     write(output / "findings.md", "\n".join(page)+"\n")
     page = ["# Capability inventory", "",
             "Source-linked snapshot, not an execution result or an acceptance decision. "

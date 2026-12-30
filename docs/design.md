@@ -92,3 +92,15 @@ clears the design before sending a new model. A failed operation is recorded;
 only a failed design reset permits reopening the CAD session. The report records
 session starts, recovery attempts and elapsed time. The structure tests check
 that every model has a scenario and that verification is independent.
+
+## Live edits and native command plan
+
+The parameter_edits family keeps the same model open while changing its native
+parameters or configurations. Every state is measured and exported separately.
+A baseline STEP mismatch is reported but does not suppress later edits. The
+common measurement helper checks native volume, STEP volume, bounds, solid count
+and local material without deriving any expected values from CBF.
+
+The native_history family additionally records the translated commands against
+upstream proposals. A geometry pass remains a geometry pass; the proposed native
+history is a separate review observation. No program is restarted for an edit.
