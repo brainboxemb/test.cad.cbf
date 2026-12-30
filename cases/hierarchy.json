@@ -457,6 +457,34 @@
             "match": "^fixture-assembly$",
             "summary": "Nested components and four linked spacers.",
             "representative": "fixture-assembly"
+          },
+          {
+            "id": "mft-straight-coupler",
+            "title": "MFT straight coupler",
+            "match": "^mft-straight-coupler$",
+            "summary": "Arc-and-roof holes, beveled cross section and native wall edits.",
+            "representative": "mft-straight-coupler"
+          },
+          {
+            "id": "mft-corner-support",
+            "title": "MFT corner support",
+            "match": "^mft-corner-support$",
+            "summary": "Open frame, rail seats, orthogonal holes and selected rim chamfers.",
+            "representative": "mft-corner-support"
+          },
+          {
+            "id": "cross-drilled-manifold",
+            "title": "Cross-drilled manifold",
+            "match": "^cross-drilled-manifold$",
+            "summary": "Intersecting passages, stepped mounting bores and sequential chamfers.",
+            "representative": "cross-drilled-manifold"
+          },
+          {
+            "id": "mft-frame-assembly",
+            "title": "MFT frame assembly",
+            "match": "^mft-frame-assembly$",
+            "summary": "Asymmetric linked rails, rotated occurrences, supports and drilled worktop.",
+            "representative": "mft-frame-assembly"
           }
         ]
       }

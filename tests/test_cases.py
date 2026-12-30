@@ -102,5 +102,5 @@ def test_design_index_covers_all_cases_once():
     families = {f["id"]: f for c in categories for f in c["families"]}
     pockets = families["clipped_faces"]["models"]
     assert len(pockets) == 1 and len(pockets[0]["cases"]) == 16
-    assert len(families["composite_models"]["models"]) == 7
+    assert len(families["composite_models"]["models"]) == 11
     assert sum(len(m["cases"]) for f in families.values() for m in f["models"]) == len(all_cases())

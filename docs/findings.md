@@ -132,3 +132,13 @@ both backends. MitCAD refuses through_patterns/mirrored-rows with the message
 passes the same model. All twelve locations are distinct and inside the stock;
 inspect the actual commands and compare a separately placed pattern before
 assigning the cause. The finding is unclassified and open, not accepted.
+
+## Catalog-inspired models and grouped reporting
+
+[Run 52805571593](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52805571593):
+SolidCraft 367/379, MitCAD 375/379. All seven practical composite models passed
+both backends. Fifteen infrastructure tests and report generation passed.
+One CAD session each, no recovery attempts (130.966 s / 47.388 s).
+The 379-case suite was merged for publication without accepting any defects.
+The next practical models include a parameterized rail seam support, a
+windowed corner frame, intersecting fluid passages and a handed rail assembly.
