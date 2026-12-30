@@ -239,3 +239,25 @@ separate whole-shape check uses both directional STEP material differences,
 not just volumes or a finite set of points. It does not prove equal history.
 The next run pins ce65d555, which adds the upstream list-files feature without
 changes to CAD lowering since cf8a06c2. The comparison results are pending.
+
+## 403-case diagnostic run
+
+[Run 52833040887](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52833040887),
+CBF ce65d555: SolidCraft 396/403, MitCAD 393/403, 21 infrastructure tests
+passed. Single-row finish-before repetition reproduces QF-005 without nested
+patterns; separate cuts and finishing after repetition pass. The asymmetric
+L mirror fails on MitCAD while its explicit control passes. Both programs
+start once. Four whole-shape comparisons are blocked by missing exports;
+the other 18 comparisons completed within tolerance. The diagnostic suite was
+merged in PR #10. No unresolved limitation was accepted.
+
+## Actual CBPF Corner Bracket
+
+The user-selected catalog part is now a separate test family, with the original
+three variant targets, four revolved seats, broad-face bevels, print relief,
+and original cumulative parameter expectations. CBF's lack of direct
+selection of a specific finishing operation's new faces (#78) is a material
+porting difference. Naming the bevels in the profile is an attempted alternate
+route, not a verified replacement for the original native history. The native
+profile and seat stages are diagnostic only. Both full R4 routes must meet
+the original volume and compare against the production STEP; results pending.

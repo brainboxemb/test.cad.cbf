@@ -250,19 +250,21 @@ def write_equivalence(output, rows):
     """Link both exported states, and distinguish wrong geometry from blocked checks."""
     page = ["# Whole-shape comparisons", "",
             "Independent OpenCascade boolean differences in both directions. Equal means "
-            "the sum of material present in only one export is at most 0.02 mm³. "
+            "the sum of material present in only one export is within its stated tolerance. "
             "This does not replace the analytic expectations or prove identical CAD history.", "",
             "Blocked means a STEP export is missing; error means the independent comparison failed. "
             "Neither counts as a pass. Raw CAD scenario results are unchanged.", "",
-            "| Comparison | Left | Right | Result | Left only (mm³) | Right only (mm³) |",
-            "| --- | --- | --- | --- | ---: | ---: |"]
+            "| Comparison | Left | Right | Result | Left only (mm³) | Right only (mm³) | Tolerance (mm³) |",
+            "| --- | --- | --- | --- | ---: | ---: | ---: |"]
     for row in rows:
         def link(info):
+            if "reference" in info:
+                return f"[Retained production STEP]({info['source']})"
             return f"[{info['backend']}: {info['file']}]({info['case']}/README.md)"
         values = [f"{row[key]:.6g}" if key in row else "-" for key in ("left_only_mm3", "right_only_mm3")]
-        page.append(f"| {row['id']} | {link(row['left'])} | {link(row['right'])} | {row['status']} | {' | '.join(values)} |")
-        if row.get("problem"):
-            print(f"Comparison {row['id']} {row['left']['backend']}: {row['status']}: {row['problem']}")
+        page.append(f"| {row['id']} | {link(row['left'])} | {link(row['right'])} | {row['status']} | {' | '.join(values)} | {row['tolerance_mm3']} |")
+        print(f"Comparison {row['id']} {row['left']['backend']}: {row['status']}; "
+              f"left only {values[0]}, right only {values[1]}; {row.get('problem', '')}")
     write(output / "equivalence.md", "\n".join(page)+"\n")
     write(output / "equivalence.json", json.dumps(rows, indent=2)+"\n")
 

@@ -44,6 +44,10 @@ def test_pairs_reference_existing_exports():
         assert pair["scope"] in {"each_backend", "cross_backend"}
         for side in ("left", "right"):
             endpoint = pair[side]
+            if "reference" in endpoint:
+                assert Path(endpoint["reference"]).is_file()
+                assert endpoint["source"].startswith("https://")
+                continue
             case = cases[endpoint["case"]]
             assert case.solids == 1
             assert endpoint["file"] in {"model.step", *(
@@ -54,5 +58,20 @@ def test_pairs_reference_existing_exports():
 def test_missing_exports_are_blocked(tmp_path):
     """An absent export is neither an equal shape nor a skipped success."""
     results = evaluate(tmp_path)
-    assert len(results) == 22
+    assert len(results) == 26
     assert all(row["status"] == "blocked" for row in results)
+
+
+def test_catalog_reference_is_unchanged():
+    """The original 2026 production STEP must retain its exact Git blob identity."""
+    import hashlib
+
+    from qualification.equivalence import compare
+
+    path = Path("cases/corner_bracket/reference/production-reference.step")
+    data = path.read_bytes()
+    blob = hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+    assert blob == "cb81b2c38c4b41e1f157286b97285809602c8407"
+    result = compare(path, path, 0.05)
+    assert result["status"] == "equal"
+    assert result["tolerance_mm3"] == 0.05

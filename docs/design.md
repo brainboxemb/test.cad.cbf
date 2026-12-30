@@ -161,3 +161,12 @@ Only single solids are compared here. Missing exports are blocked; invalid
 solids or boolean failures are comparison errors, not attributed CBF defects.
 The report and its publication remain available when the independent compare
 job fails. Raw CAD scenario counts do not include the comparison gate.
+
+## Original catalog reference geometry
+
+The Corner Bracket family uses an immutable historical production STEP copied
+from the CBPF catalog. Its original Git blob is checked by a test. Reference
+comparisons retain the original catalog's 0.05 mm³ total difference tolerance;
+ordinary equivalent-construction comparisons still use 0.02 mm³. Reference
+and variant volume expectations are independent of the CBF-generated result.
+The report exposes blocked or different results without adjusting the target.

@@ -120,3 +120,23 @@ def test_seam_support_upper_wall_and_manifold_step():
     probes = dict(points)
     assert probes[(-30, 15, 9.5)] is True
     assert probes[(-30, 15, 10.5)] is False
+
+
+def test_corner_bracket_preserves_catalog_volumes():
+    """Verify unchanged historical values and the original analytic seat formula."""
+    import math
+    from cases.corner_bracket.verify import NOMINAL, VOLUMES, expectations, seat_volume
+
+    assert VOLUMES == {
+        "fillet": 35136.38448349045,
+        "sharp": 35053.328422281185,
+        "chamfer": 35246.196661245405,
+    }
+    for variant, volume in VOLUMES.items():
+        expected, bounds, points = expectations(NOMINAL, variant)
+        assert math.isclose(expected, volume, rel_tol=0, abs_tol=1e-8)
+        assert bounds == ((-12, -12, -60), (60, 12, 12))
+        assert len(points) > 60
+    profile = expectations(NOMINAL, stage="profile")[0]
+    seats = expectations(NOMINAL, stage="seats")[0]
+    assert math.isclose(profile - seats, seat_volume(NOMINAL), abs_tol=1e-8)
