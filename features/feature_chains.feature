@@ -21,6 +21,13 @@ Feature: Practical native feature chains
       | feature_chains/mounting-posts-body-tool | mounting posts body tool |
       | feature_chains/mounting-posts-explicit-tool | mounting posts explicit tool |
       | feature_chains/mounting-posts-steps | mounting posts steps |
+      | feature_chains/nested-tooling-row-before | nested tooling row before |
+      | feature_chains/nested-tooling-row-after | nested tooling row after |
+      | feature_chains/nested-tooling-row-explicit | nested tooling row explicit |
+      | feature_chains/nested-tooling-unfinished | nested tooling unfinished |
+      | feature_chains/nested-tooling-explicit | nested tooling explicit |
+      | feature_chains/counterbored-flange-fresh-six | counterbored flange fresh six |
+      | feature_chains/pin-fin-heatsink-fresh-four | pin fin heatsink fresh four |
 
   @cad
   Scenario Outline: <intent>

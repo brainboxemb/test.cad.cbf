@@ -64,19 +64,20 @@ def heatsink(rows):
     return volume, ((-40,-30,-3),(40,30,21)), sample(points,contains)
 
 
-def tooling_plate():
+def tooling_plate(single_row=False, bottom_finish=True):
     """Both finished rims on retained holes; all suppressed locations remain solid."""
     positions = [(x,y) for x in (-35,-15,5,25) for y in (-25,0,25)]
-    retained = [p for p in positions if p[0]!=-15 and p[1]!=0]
+    retained = [p for p in positions if p[0]!=-15 and p[1]!=0
+                and (not single_row or p[1]==-25)]
     points = [(x+dx,y,z) for x,y in positions
               for dx,z in ((0,0),(4.4,5.8),(5.2,5.8),(4.15,-5.8),
                            (4.4,-5.8),(4.4,0))]
     points += [(0,36,0),(51,0,0)]
     def contains(x,y,z):
-        radius = 4+max(0,z-5,-z-5.5)
+        radius = 4+max(0,z-5,-z-5.5 if bottom_finish else 0)
         return (abs(x)<50 and abs(y)<40 and abs(z)<6 and
                 all(hypot(x-cx,y-cy)>radius for cx,cy in retained))
-    cut = pi*(16*12+4+1/3+4*0.5**2+0.5**3/3)
+    cut = pi*(16*12+4+1/3+(4*0.5**2+0.5**3/3 if bottom_finish else 0))
     return 100*80*12-len(retained)*cut, ((-50,-40,-6),(50,40,6)), sample(points,contains)
 
 
@@ -134,3 +135,27 @@ def cases():
                "Radius changes must preserve the native rounded rectangle and selected upper rim.",
                *rounded_rim(10),origin=SOURCE,solids=1,
                edits=tuple(Edit("radius",f"{r} mm",*rounded_rim(r)) for r in (5,15,10)))
+
+
+    # Diagnostic variants of the same tooling plate, not additional designs.
+    for name, description, single_row, bottom_finish, steps in (
+        ("nested-tooling-row-before", "Repeat the first top chamfer, then select bottom rims.",
+         True, True, (2,)),
+        ("nested-tooling-row-after", "Repeat only the cut; select both rims afterwards.",
+         True, True, (1,)),
+        ("nested-tooling-row-explicit", "Three separate holes and finishes, no pattern.",
+         True, True, ()),
+        ("nested-tooling-unfinished", "Stop before selecting bottom rims of the nested pattern.",
+         False, False, (2, None)),
+        ("nested-tooling-explicit", "Six separate holes and finishes, no pattern.",
+         False, True, ()),
+    ):
+        yield Case("feature_chains/"+name, description,
+                   *tooling_plate(single_row,bottom_finish), origin=SOURCE,
+                   solids=1, feature_steps=steps)
+    yield Case("feature_chains/counterbored-flange-fresh-six",
+               "Fresh six-hole flange, built with separate cuts and chamfers.",
+               *flange(6), origin=SOURCE, solids=1)
+    yield Case("feature_chains/pin-fin-heatsink-fresh-four",
+               "Fresh four-row heatsink, with every pin joined and finished independently.",
+               *heatsink(4), origin=SOURCE, solids=1)

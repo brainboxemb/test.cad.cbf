@@ -382,6 +382,13 @@
             "match": "thickness-.*",
             "summary": "Fixed cutter compared with through-all.",
             "representative": "thickness-through"
+          },
+          {
+            "id": "asymmetric",
+            "title": "Asymmetric mirrored through-cut",
+            "match": "asymmetric-.*",
+            "summary": "Reflect an L-shaped opening and compare with its independently drawn world coordinates.",
+            "representative": "asymmetric-explicit"
           }
         ]
       }
@@ -496,22 +503,22 @@
           {
             "id": "counterbored-flange",
             "title": "Counterbored flange",
-            "match": "counterbored-flange",
-            "summary": "Three-step circular bolt pattern and editable bolt count.",
+            "match": "counterbored-flange(-fresh-six)?",
+            "summary": "Three-step circular bolt pattern, editable count and separately rebuilt six-hole reference.",
             "representative": "counterbored-flange"
           },
           {
             "id": "pin-fin-heatsink",
             "title": "Pin-fin heatsink",
-            "match": "pin-fin-heatsink",
-            "summary": "Joined pins and root fillets in an editable grid.",
+            "match": "pin-fin-heatsink(-fresh-four)?",
+            "summary": "Joined pins and root fillets in an editable grid; separately joined four-row reference.",
             "representative": "pin-fin-heatsink"
           },
           {
             "id": "nested-tooling-plate",
             "title": "Nested tooling plate",
-            "match": "nested-tooling-plate",
-            "summary": "Repeated rows with suppressed holes and selected bottom rims.",
+            "match": "nested-tooling-.*",
+            "summary": "Nested and single-row feature patterns, explicit-cut controls, and selection before or after finishing.",
             "representative": "nested-tooling-plate"
           },
           {

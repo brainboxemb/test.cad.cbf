@@ -21,10 +21,10 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Native parameters in primitive and finishing operations](parameter_primitives.feature) | 12 | Change primitive sizes, finishing dimensions and placement in the native design, then return to the start. |
 
-| [Nested and redirected through cuts](through_patterns.feature) | 18 | Native grid, expanded patterns, mirrored holes, separate plates, off-plane cuts and thickness edits. |
+| [Nested and redirected through cuts](through_patterns.feature) | 20 | Native grid, expanded patterns, mirrored holes, separate plates, off-plane cuts and thickness edits. |
 
 | [Practical composite models](composite_models.feature) | 11 | Catalog-inspired parts and a nested linked assembly. |
 
-| [Native feature chains](feature_chains.feature) | 7 | Multi-step patterns, compound tool controls, editable grid and finished rounded rectangle. |
+| [Native feature chains](feature_chains.feature) | 14 | Multi-step patterns, compound tool controls, editable grid and finished rounded rectangle. |
 
-**Total: 394 scenarios per CAD backend.** A passing volume alone is not sufficient.
+**Total: 403 scenarios per CAD backend.** A passing volume alone is not sufficient.

@@ -104,3 +104,22 @@ def cases():
     ):
         yield Case("through_patterns/"+name, description,
                    *grid(mirrored,selected),origin=SOURCE,solids=1)
+
+
+    for name in ("asymmetric-mirror", "asymmetric-explicit"):
+        yield Case("through_patterns/"+name,
+                   "The reflected L-shaped opening preserves its Y coordinates and handedness.",
+                   *asymmetric(), origin=SOURCE, solids=1)
+
+
+def asymmetric():
+    """Two L-shaped openings occupy the same Y interval, not opposite sides."""
+    points = []
+    for x in (-31,-27,-25,-23,-21,-17,-15,-13,13,15,17,21,23,25,27,31):
+        for y in (-21,-19,-16,-14,-9,-5,5,9,14,16,19,21):
+            # Interior and exterior of each of the two rectangles of the L.
+            if abs(x)==22 or y==-15:
+                continue
+            cut = (14<abs(x)<28 and -20<y<-15) or (22<abs(x)<28 and -15<y<-6)
+            points.append(((x,y,0),not cut))
+    return 48000-2*(14*5+6*9)*10, ((-40,-30,-5),(40,30,5)), tuple(points)
