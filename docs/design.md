@@ -41,3 +41,13 @@ not the world origin. The test expectations have been corrected to the documente
 contract, retaining all cases and local checks. MitCAD did not start because its
 container has no git executable; the workflow now checks out the pinned CBF
 source separately. No CBF bug is claimed from those eight failures.
+
+## Three-dimensional boolean and split coverage
+
+The new combining_3d family partitions space at every input box boundary. Its
+oracle uses set operations on rectangular cells, exact cell volumes and outer
+bounds. The center of every cell is tested in the exported STEP. This catches
+local differences even when volume and bounds match. Empty intermediate operands
+are excluded from the positive cases; dedicated negative cases remain in combining.
+The split family verifies two disconnected legs, cut order, both split directions,
+three offsets and selected chamfers.

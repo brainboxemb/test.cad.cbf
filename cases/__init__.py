@@ -1,13 +1,13 @@
 """Collect the test families without importing CBF or a CAD program."""
 
-from cases import combining, edges, topology, patterns, regression
+from cases import combining, combining_3d, edges, topology, patterns, regression, split
 
 
 def all_cases():
     """Return all cases in stable order; duplicate IDs are a suite error."""
     result = [
         case
-        for family in (combining, edges, topology, patterns, regression)
+        for family in (combining, combining_3d, edges, topology, patterns, regression, split)
         for case in family.cases()
     ]
     assert len({case.id for case in result}) == len(result), "Duplicate case ID"
