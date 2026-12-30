@@ -30,6 +30,7 @@ def render(source: Path, destination: Path) -> None:
     if not (source / "snapshot.json").is_file() or not (source / "index.html").is_file():
         raise ValueError("The published report is incomplete")
     shutil.copytree(source, destination, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git"))
+    (destination / ".nojekyll").touch()
     # Keep the existing detailed HTML case table. The compact README is the home page.
     detailed = destination / "index.html"
     detailed.rename(destination / "cases.html")
