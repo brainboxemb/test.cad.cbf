@@ -64,3 +64,9 @@ actual open design and check volume, bounds and local material at each new value
 including a return to the initial value. Wrong geometry remains a raw failure.
 The issue reproductions are linked in the capability inventory; do not mark a
 reported upstream defect independently reproduced until the run is inspected.
+
+A finding independently verified repaired on a named revision retains its
+original signature and evidence, plus the resolving revision and verification
+run. It is not a permanent expected failure: its current raw result determines
+its classification. A recurrence is a regression. Verified repair is distinct
+from accepting an unresolved design or CAD limitation.

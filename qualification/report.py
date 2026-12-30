@@ -78,6 +78,8 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                             f"[Measurements and probes]({cad}/result.json) · [Commands]({cad}/commands.txt)", ""]
                 if finding:
                     details += [f"Finding: [{finding['id']}](../../findings.md) · {finding['decision']} · raw result: {raw}", ""]
+                    if finding.get("resolved_revision"):
+                        details += [f"Previously verified repaired at {finding['resolved_revision']}; current result is checked normally.", ""]
                 if (dest / "picture.png").exists():
                     details += [f"![{cad}]({cad}/picture.png)", ""]
                 details += ["```json", json.dumps({
@@ -307,6 +309,8 @@ def write_register_pages(output, registered, inventory, observations, revision):
         page += ["", f"## {item['id']}", "", item["decision_note"], "",
                  f"Attribution: {item['owner']}.", "",
                  f"[Architecture source]({item['source']}) · [Reproduction run]({item['evidence']})"]
+        if item.get("resolved_revision"):
+            page += ["", f"Verified repaired at `{item['resolved_revision']}` · [Verification run]({item['resolution_evidence']}). Any recurrence remains a failure."]
     page += ["", "## Unclassified observations", "",
              "| Case | Backend | Result | Source |", "| --- | --- | --- | --- |"]
     origins = {case.id: case.origin for case in all_cases()}

@@ -62,3 +62,11 @@ def test_report_preserves_raw_failures_and_separates_inventory(tmp_path):
     assert "Review required" in (output / "capabilities.md").read_text()
     assert "DOCUMENTED / OPEN" in (output / "index.html").read_text()
     assert "Not implemented according to the pinned documentation" in (output / "index.html").read_text()
+
+
+def test_verified_repair_does_not_hide_a_recurrence():
+    """A fixed finding remains a regression test rather than a permanent exception."""
+    record = next(item for item in findings() if item.get("resolved_revision"))
+    assert record["resolution_evidence"].startswith("https://")
+    assert classify({"status":"passed"},record) == "passed"
+    assert classify({**record["match"],"status":"failed"},record) == "failed"
