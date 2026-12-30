@@ -28,7 +28,9 @@ report to HTML and keeps the model sources, pictures and measurement files.
 It does not run either CAD program again. The home page is the compact overview;
 all cases, findings and capabilities have separate pages.
 
-For initial setup, enable GitHub Pages in repository Settings > Pages, choose
-GitHub Actions as the source, then run Publish manually. It also runs when
-Qualification completes on main, including when a CAD test fails. A run that did
-not publish the current build/main report does not deploy an older report.
+Publish writes the rendered website to the gh-pages branch and requests a Pages
+build. For initial setup, run Publish to create the branch, then choose Deploy
+from a branch in Settings > Pages, select gh-pages and / (root), and save.
+Publish also runs when Qualification completes on main, including when a CAD
+test fails. A run that did not publish the current build/main report does not
+deploy an older report. No Jekyll processing is required.
