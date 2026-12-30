@@ -104,3 +104,19 @@ def test_design_index_covers_all_cases_once():
     assert len(pockets) == 1 and len(pockets[0]["cases"]) == 16
     assert len(families["composite_models"]["models"]) == 11
     assert sum(len(m["cases"]) for f in families.values() for m in f["models"]) == len(all_cases())
+
+
+def test_seam_support_upper_wall_and_manifold_step():
+    """The foot bevel is local and counterbore probes are not on the step face."""
+    from cases.composite_models.verify import manifold, straight_coupler
+
+    for wall in (3, 5, 7):
+        _, _, points = straight_coupler(wall)
+        probes = dict(points)
+        assert probes[(wall/2, -47, 19.5+1.5*4.25)] is True
+        assert probes[(wall/2, 47, 19.5+1.5*4.25)] is True
+        assert probes[(-17.8, 0, 0.2)] is False
+    _, _, points = manifold()
+    probes = dict(points)
+    assert probes[(-30, 15, 9.5)] is True
+    assert probes[(-30, 15, 10.5)] is False

@@ -80,6 +80,9 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                 details += ["```json", json.dumps({
                     key: data.get(key) for key in ("expected","measured","step_volume","step_fixed_volume","step_integration_error","problem","assertions")
                 }, indent=2), "```", ""]
+                if data.get("traceback"):
+                    details += ["Python exception traceback:", "```text", data["traceback"], "```", ""]
+                    print(f"{cad} {case.id}: {data['traceback']}")
                 if "native_commands" in data:
                     commands = data["native_commands"]
                     bad_commands = [cmd for cmd in commands if cmd["error"]

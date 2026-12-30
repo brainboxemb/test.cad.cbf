@@ -142,3 +142,58 @@ One CAD session each, no recovery attempts (130.966 s / 47.388 s).
 The 379-case suite was merged for publication without accepting any defects.
 The next practical models include a parameterized rail seam support, a
 windowed corner frame, intersecting fluid passages and a handed rail assembly.
+
+## Native evidence for the mirrored cut and workshop models
+
+[Run 52827352581](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52827352581), old CBF cb2b15fa:
+SolidCraft 373/387, MitCAD 379/387. Both used one CAD session. The new corner
+support and asymmetric linked rail assembly passed both engines. The original
+mirrored through-cut, single row and free-plane controls were refused in MitCAD;
+the independently placed cuts and finite-body mirror controls passed.
+
+### QF-004: wrong reflected sketch frame and through direction
+
+The actual commands from the [published main run](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52826595479)
+are in [the MitCAD log](https://github.com/brainboxemb/test.cad.cbf/blob/5b512d4a277605d25b99d8c3643c72f334364a96/through_patterns/mirrored-rows/mitcad/commands.txt).
+The first six cuts succeed. F14 is the first reflected sketch. The table shows
+its world frame and the requested direction of its cut, F15.
+
+| | First cut | First reflected cut |
+| --- | --- | --- |
+| Sketch origin | (0,0,5) | (0,0,5) |
+| Native X axis | (+1,0,0) | (-1,0,0) |
+| Native Y axis | (0,+1,0) | (0,-1,0) |
+| Cross product | +Z | +Z |
+| flip | true | false |
+| Cut direction | -Z, into plate | +Z, away from plate |
+
+MitCAD returns "there are no bodies in the extrude direction". The local point
+(-28,-14) also maps to (28,14) instead of (28,-14). The symmetric two-row test
+cannot distinguish that second error by final hole positions alone; the
+single-row control removes that symmetry. SolidCraft sends (-X,+Y) and positive
+extrusion along the resulting -Z normal, which cuts correctly. In the pinned
+CBF source, mitcad/following.py constructs Y as cross(Z,X) without preserving
+the reflected drawing's Y direction, but sketches.py chooses the extent sign
+from the original reflected frame. The outgoing arguments establish a CBF
+MitCAD-adapter inconsistency; a native CAD bug is not established.
+
+### QF-005 and independent-verifier corrections
+
+The manifold was refused in MitCAD with Python AttributeError: 'Grid' object
+has no attribute 'shape'. No traceback was retained by the old harness. Capture
+it for unexpected Python exceptions in subsequent runs. SolidCraft built the
+manifold and matched volume and bounds, but two probes were exactly on the
+counterbore floor (z=10); they are now independently tested on both sides of
+that floor. The seam-support verifier extended the foot's left-top bevel half
+plane into the upper wall; this incorrectly classified two probes as outside.
+That half-plane is restricted to the foot. The models and acceptance tolerances
+are unchanged; these are verifier corrections, not CBF findings.
+
+### Next upstream revision
+
+CBF cf8a06c2 (PR #61) changes the native pattern strategy and rounded rectangles.
+The suite now pins that exact revision. Earlier raw results remain available at
+their original revision. The upstream PR closes #57–60 but explicitly leaves
+#58 and #59 as limitations; that does not count as acceptance by the test owner.
+Rerun the same models rather than assuming the reported fixes work. The original
+capability inventory remains revision-marked until it is reviewed.

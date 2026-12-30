@@ -200,7 +200,7 @@ def straight_coupler(wall):
     def contains(x,y,z):
         stock = (abs(y)<55 and -18<x<wall and 0<z<33
                  and (x>0 or z<6)
-                 and x+z>-17 and x-z>-23 and x-z<wall-1
+                 and x+z>-17 and (x>=0 or x-z>-23) and x-z<wall-1
                  and x+z<wall+32)
         for station,radius in holes:
             u,v = y-station,z-19.5
@@ -239,7 +239,7 @@ def corner_support():
 def manifold():
     """Independent inclusion/exclusion of perpendicular bores and counterbores."""
     points = [(x,y,z) for x in (-30,-22,-9,0,9,22,30)
-              for y,z in ((0,0),(0,8),(0,13),(7,0),(7,8),(15,0),(15,10))]
+              for y,z in ((0,0),(0,8),(0,13),(7,0),(7,8),(15,0),(15,9.5),(15,10.5))]
     points += [(x,y,z) for cx in (-28,28) for y in (-18,18)
                for z in (-12,5,12) for x in (cx,cx+3.5,cx+5.5)]
     points += [(x,y,0) for x in (-34.8,-33,33,34.8) for y in (5,6.5,7.5)]

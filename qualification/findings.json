@@ -78,9 +78,9 @@
   {
     "id": "QF-004",
     "title": "Mirrored nested through-cut pattern is refused in MitCAD",
-    "category": "unclassified",
-    "decision": "unreviewed",
-    "owner": "Unassigned; compare CBF-generated frames with the native cut operation",
+    "category": "cbf_backend",
+    "decision": "documented",
+    "owner": "CBF MitCAD sketch-frame lowering",
     "case": "through_patterns/mirrored-rows",
     "backend": "mitcad",
     "match": {
@@ -91,7 +91,26 @@
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/through.md",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52805571593",
     "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
-    "decision_note": "Independently reproduced twice. Diagnostic controls isolate the mirror, sketch plane and through-all extent; neither the cause nor an acceptable limitation has been established.",
+    "decision_note": "Actual commands in published 379-case run show the reflected sketch at z=5 with x_axis=(-1,0,0), y_axis=(0,-1,0), so its normal is +Z. CBF then sends flip=False for a one-sided through cut, away from stock. The correct reflection across YZ retains the world Y direction. The native refusal is consistent with the transmitted geometry; no upstream CAD bug or accepted limitation is established.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-005",
+    "title": "Grid object has no shape attribute after successive patterned cuts",
+    "category": "unclassified",
+    "decision": "unreviewed",
+    "owner": "CBF Python exception; exact source location pending traceback",
+    "case": "composite_models/cross-drilled-manifold",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "AttributeError",
+      "problem": "'Grid' object has no attribute 'shape'"
+    },
+    "source": "https://github.com/brainboxemb/test.cad.cbf/blob/d91322ea5fe8019ec12cdfacbba0b2dbc8e26e5b/cases/composite_models/cross-drilled-manifold/model.py",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52827352581",
+    "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
+    "decision_note": "Unexpected Python exception during build. SolidCraft completed the model and matched independent volume and bounds; its initial material probe was on a counterbore boundary and has been corrected independently. Rerun on the latest CBF revision with traceback capture.",
     "priority": "review"
   }
 ]
