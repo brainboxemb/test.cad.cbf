@@ -118,6 +118,11 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                         image = f" · [picture]({cad}/edit-{number:02}.png)" if (dest / f"edit-{number:02}.png").exists() else ""
                         details.append(f"| {expected['name']} = {expected['value']}{image} | {actual if actual is not None else '-'} / {expected['volume']:.3f} | {errors} |")
                     details += ["", "All local probe coordinates and expected values are in result.json.", ""]
+                if "persistence" in data:
+                    details += ["### Native save and reopen", "",
+                                "```json", json.dumps(data["persistence"], indent=2), "```", ""]
+                    for state in data["persistence"]:
+                        print(f"{cad} {case.id} {state['state']}: {state['errors'] or 'PASS'}")
                 wrong = [p for p in data.get("points", []) if p["actual"] != p["expected"]]
                 if wrong:
                     details += ["Wrong material probes:", "```json", json.dumps(wrong, indent=2), "```", ""]

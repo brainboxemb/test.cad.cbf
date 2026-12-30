@@ -9,3 +9,30 @@ Both revolved seats retain the full stepped axial section, using local revolve a
 The original independent volumes and dimensions are unchanged (0.01 mm³ and 0.0001 mm). The fillet port also follows nine cumulative native parameter changes using the original catalog volume-delta formula. Both R4 candidates are compared against the immutable historical production STEP with the catalog's 0.05 mm³ reference tolerance. Reference STEP origin and license are recorded in reference/README.md. The stage controls isolate the original native corner machining and the screw seats without broad-face finishing; they are not substitutes for the full model.
 
 [Behave specification](../../features/corner_bracket.feature) · [Verification](verify.py)
+
+## First independent qualification
+
+[Run 52838336808](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52838336808)
+built both complete R4 routes on both CAD engines, passed their geometry
+checks, and measured zero material difference in both directions against the
+unchanged production STEP. The native R4 route also passed nine cumulative
+edits on both backends. Both feature-pattern commands target the actual revolved
+cut features. The two diagnostic stages pass both engines.
+
+The sharp and chamfer alternatives build but exceed the original volume
+by 4.068/4.608 mm³ (sharp, SC/MC) and 5.768/6.253 mm³ (chamfer).
+The first sharp SC difference is 4.068 to three decimals. The print-relief
+selection uses the whole mounting-face perimeter and may include unwanted
+inner junctions. This is a port-selection hypothesis, not a confirmed engine
+defect. Explicit-face-pair diagnostic variants retain the exact volume target;
+they may omit the junctions against the generated structural bevels, which
+CBF currently cannot select individually (#78).
+
+The original 41 parameter edits are now specified across the three product
+variants, plus twelve for the alternate R4 route. The three direct-diameter
+scenarios share the original checked-in model files and start fresh. The
+native save/reopen adapter uses the existing process and the engine workspace,
+because Forge exposes save but not reopen. Native persistence, parameter table
+identity and the expanded edits must not be claimed qualified before evidence;
+this implementation checks geometry and editability, not the exact parameter
+table or a further change after the final reopened state.

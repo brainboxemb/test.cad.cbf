@@ -261,3 +261,17 @@ porting difference. Naming the bevels in the profile is an attempted alternate
 route, not a verified replacement for the original native history. The native
 profile and seat stages are diagnostic only. Both full R4 routes must meet
 the original volume and compare against the production STEP; results pending.
+
+## Original catalog Corner Bracket
+
+[Run 52838336808](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52838336808),
+CBF ce65d555: SolidCraft 400/409; MitCAD 397/409. Both complete R4 routes passed
+and had zero directional material differences against the unchanged CBPF
+production reference, on both backends. Nine cumulative edits of the native
+R4 route passed, as did the separate native profile and revolved-seat stages.
+The sharp and chamfer alternatives were built but their volumes differed from
+the original accepted values; do not mark these variants qualified. See the
+family README for exact discrepancies and the print-relief selection hypothesis.
+The next run expands the three variants to all original 41 edits, tests native
+reopen of direct-diameter states, and compares a more selective relief route.
+No source changes to CBF or acceptance of any limitation.

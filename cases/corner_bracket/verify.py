@@ -151,20 +151,26 @@ def expectations(p, variant="fillet", stage="full"):
     return volume, ((-w,-half,-v),(h,half,w)), tuple(probes.items())
 
 
-def cases():
-    """Keep the original design acceptance targets separate from stage controls."""
-    edits = []
+def parameter_sequence(variant, direct=False):
+    """Use the original independent catalog sequences and expected volumes."""
     p = NOMINAL.copy()
-    # Cumulative native edits are a subset of the original catalog sequence.
-    for name,value in (
+    changes = (("bolt_diameter_mm",5.5), ("head_diameter_mm",10.5)) if direct else (
         ("bolt_spacing_mm",19), ("bolt_y_offset_mm",1),
-        ("bolt_offset_mm",13), ("bolt_clearance_mm",0.5),
-        ("head_recess_mm",1.2), ("inner_corner_size_mm",5),
-        ("horizontal_arm_length_mm",62), ("vertical_arm_length_mm",63),
-        ("arm_width_mm",26),
-    ):
+        ("bolt_offset_mm",13), ("material_thickness_mm",13),
+        ("bolt_clearance_mm",0.5), ("head_clearance_mm",0.5),
+        ("head_recess_mm",1.2), ("bolt_hole_edge_relief_mm",0.25),
+        ("inner_corner_size_mm",5), ("horizontal_arm_length_mm",62),
+        ("vertical_arm_length_mm",63), ("arm_width_mm",26),
+    )
+    for name,value in changes:
+        if variant == "sharp" and name == "inner_corner_size_mm":
+            continue
         p[name] = value
-        edits.append(Edit(name,f"{value} mm",*expectations(p),tolerance=0.01))
+        yield Edit(name,f"{value} mm",*expectations(p,variant),tolerance=0.01)
+
+
+def cases():
+    """Qualify the original variants and separate fresh-document diameter edits."""
     for name,variant,description in (
         ("fillet","fillet","Complete R4 bracket, native inner fillet, structural and print relief bevels, four stepped seats."),
         ("fillet-outline","fillet","Same complete bracket with a named R4 sketch arc for selective finishing."),
@@ -173,7 +179,13 @@ def cases():
     ):
         yield Case("corner_bracket/"+name, description, *expectations(NOMINAL,variant),
                    origin=SOURCE, solids=1, tolerance=0.01,feature_steps=(1,1),
-                   edits=tuple(edits) if name=="fillet" else ())
+                   edits=tuple(parameter_sequence(variant)))
+    for variant in ("fillet","sharp","chamfer"):
+        yield Case("corner_bracket/"+variant+"-diameters",
+                   "Independent fresh nominal design: change bolt and head diameters, save and reopen the edited native document.",
+                   *expectations(NOMINAL,variant),origin=SOURCE,solids=1,tolerance=0.01,
+                   feature_steps=(1,1),edits=tuple(parameter_sequence(variant,direct=True)),
+                   model_source="corner_bracket/"+variant)
     for name,stage,description in (
         ("native-profile-stage","profile","Original extrusion, inner fillet and three native long-edge chamfers; no seats or broad-face bevels."),
         ("seats-only","seats","Isolate both revolved seat cuts and native feature patterns before broad-face finishing."),
@@ -181,3 +193,8 @@ def cases():
         yield Case("corner_bracket/"+name,description,*expectations(NOMINAL,stage=stage),
                    origin=SOURCE,solids=1,tolerance=0.01,
                    feature_steps=(1,1) if stage=="seats" else ())
+    for variant in ("sharp","chamfer"):
+        yield Case("corner_bracket/"+variant+"-selective-relief",
+                   "Diagnostic alternative: choose only original face pairs for print relief, not the entire mounting-face perimeter. Full catalog target remains unchanged.",
+                   *expectations(NOMINAL,variant),origin=SOURCE,solids=1,tolerance=0.01,
+                   feature_steps=(1,1))

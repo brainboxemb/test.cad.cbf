@@ -36,11 +36,12 @@ class Case:
     edits: tuple[Edit, ...] = ()
     history: str | None = None
     feature_steps: tuple[int | None, ...] = ()
+    model_source: str | None = None
 
     @property
     def model_path(self) -> Path:
         """Return the checked-in model file, independent of the working directory."""
-        return Path(__file__).resolve().parent / self.id / "model.py"
+        return Path(__file__).resolve().parent / (self.model_source or self.id) / "model.py"
 
     @property
     def source(self) -> str:

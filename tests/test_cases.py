@@ -140,3 +140,22 @@ def test_corner_bracket_preserves_catalog_volumes():
     profile = expectations(NOMINAL, stage="profile")[0]
     seats = expectations(NOMINAL, stage="seats")[0]
     assert math.isclose(profile - seats, seat_volume(NOMINAL), abs_tol=1e-8)
+
+
+def test_catalog_edit_sequences_match_original_contract():
+    """Check all 41 original edits, and the original final volume checkpoints."""
+    from cases.corner_bracket.verify import parameter_sequence
+
+    final = {"sharp":39601.56626290626, "fillet":39741.86092597416,
+             "chamfer":39927.64538498802}
+    diameters = {"sharp":34804.48286819033, "fillet":34887.53892939960,
+                 "chamfer":34997.35110715455}
+    total = 0
+    for variant in final:
+        changes = list(parameter_sequence(variant))
+        direct = list(parameter_sequence(variant,direct=True))
+        total += len(changes)+len(direct)
+        assert abs(changes[-1].volume-final[variant]) < 1e-8
+        assert abs(direct[-1].volume-diameters[variant]) < 1e-8
+        assert changes[-1].bounds == ((-12,-13,-63),(62,13,12))
+    assert total == 41
