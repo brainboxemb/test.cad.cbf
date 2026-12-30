@@ -1,0 +1,94 @@
+# Design
+
+The library is the software under test, not the source of expected geometry.
+The same Behave scenarios run in SolidCraft and MitCAD with the same model
+source and independent expectations. Each case has a checked-in model.py; the family verify.py calculates independent expectations and requires no CBF import.
+
+Each scenario builds a new design with the public Forge API, measures it, exports
+STEP and checks the exported solids with OpenCascade (OCP). The validator checks
+validity, volume and local material at specified coordinates. Native volume and
+bounds are also checked. Native solid count is specified only where both programs
+promise the same grouping. A wrong equal-volume edge selection must fail local probes.
+
+A case has a stable ID and a written intent, a separate model file, expected volume, bounds, material
+probes and a provenance reference. Negative tests require a CBF error during build
+with the specified reason; an export or validator crash is not a valid refusal.
+
+## Output
+
+Main contains hand-written sources only. Actions retain native logs, STEP, pictures
+and JSON results. The output artifact contains a compact README, one README per family,
+a case page, and a simple HTML index. The latest main run replaces build/main without
+history; PR reports remain artifacts. Missing results are never marked passed.
+The workflow resolves CBF once, pins the resulting SHA for both jobs and records it
+in the report. CAD container version v0.3.20 matches the current library workflow.
+
+## Limits
+
+Local point checks are not a proof of complete geometric equivalence. The first
+suite covers axis-aligned booleans, selected rims, merged faces, mirrored patterns
+and several earlier regressions. Independent STEP checks do not yet test native
+history editability or every possible topology. Extend with named sketch faces,
+lofts, shells, splits, parameter edits and three-dimensional boolean layouts.
+
+## First qualification review
+
+Run 52783832692 (CBF cb2b15fa) built 178 SolidCraft cases: 170 passed,
+8 failed. Review of the eight showed two invalid expectations for a subsequent
+operation with an empty operand and six incorrect rotation expectations in the
+suite. CBF rotates around the first operand's origin, (-20, 0, 0) in these cases,
+not the world origin. The test expectations have been corrected to the documented
+contract, retaining all cases and local checks. MitCAD did not start because its
+container has no git executable; the workflow now checks out the pinned CBF
+source separately. No CBF bug is claimed from those eight failures.
+
+## Three-dimensional boolean and split coverage
+
+The new combining_3d family partitions space at every input box boundary. Its
+oracle uses set operations on rectangular cells, exact cell volumes and outer
+bounds. The center of every cell is tested in the exported STEP. This catches
+local differences even when volume and bounds match. Empty intermediate operands
+are excluded from the positive cases; dedicated negative cases remain in combining.
+The split family verifies two disconnected legs, cut order, both split directions,
+three offsets and selected chamfers.
+
+## Named sketch faces, shell and worktop
+
+The sketch_faces family adds a hole and a raised post to an extruded rectangle,
+then selects a single corner through its two named outline segments. All other
+corners must stay sharp. The shell family combines three coplanar faces, shells
+through each of the three references and cuts two or three floor holes. The
+worktop family ports the geometric intent of an earlier CBPF consumer regression,
+with independent formulas for the circular and stadium-shaped chamfers.
+
+## Clipped-face stress cases
+
+The second pocket extends beyond the stock and overlaps the first. Its bottom
+face remains partially present and merges into the first pocket floor. For x > 30
+its center is outside the stock, targeting the limitation documented in CBF's
+SolidCraft merged-face tracker. Either source floor must identify the same concave
+edge. Test both operand orders; the native face name must not affect the result.
+This is a candidate qualification requirement, not an assertion that the current
+CBF implementation already supports it.
+
+## Qualification infrastructure checks
+
+The check job tests the report and scenario registration before starting both
+CAD jobs. The independent validator itself is tested using two STEP models made
+directly with OpenCascade: equal volume but a pocket at the wrong location.
+A point on the boundary must not be accepted as material. The output includes a
+separate failure index and a machine-readable snapshot containing the exact CBF
+revision, suite revision and CAD image tag.
+
+## Model files and session lifetime
+
+Each family contains a README, one independent verify.py and ordinary model.py
+files in its case folders. Behave refers to stable case IDs. The runner loads
+those files directly and copies them unchanged to the result artifact. The
+verifier contains only expectations, not CBF code or model-source templates.
+
+Each backend job starts one Forge session before all scenarios. Forge.build
+clears the design before sending a new model. A failed operation is recorded;
+only a failed design reset permits reopening the CAD session. The report records
+session starts, recovery attempts and elapsed time. The structure tests check
+that every model has a scenario and that verification is independent.

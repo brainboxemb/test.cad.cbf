@@ -1,0 +1,21 @@
+[
+  {
+    "id": "QF-001",
+    "title": "Partially clipped merged pocket floor loses its edge reference",
+    "category": "design_limitation",
+    "decision": "documented",
+    "owner": "CBF SolidCraft adapter / CAD capability boundary; attribution provisional",
+    "case": "clipped_faces/x37-a-first-b",
+    "backend": "solidcraft",
+    "match": {
+      "stage": "build",
+      "exception": "InvalidModelError",
+      "problem": "No edge found for Edges.between(Box.bottom, Box.left)."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52785800710",
+    "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
+    "decision_note": "Described by the developer and independently reproduced. Owner has not accepted the limitation; investigation or decision still open.",
+    "priority": "review"
+  }
+]

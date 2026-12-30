@@ -1,0 +1,262 @@
+"""Write a compact README, one family page, case details and a simple HTML index."""
+
+import argparse
+import html
+import json
+import shutil
+from collections import Counter
+from pathlib import Path
+
+from cases import all_cases
+from qualification.register import capabilities, classify, findings
+
+CADS = ("solidcraft", "mitcad")
+INVENTORY_REVISION = "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc"
+
+
+def write(path, content):
+    """Create parent directories and write a UTF-8 report."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+
+
+def cell(status):
+    """Keep absent runs distinct from failures and passes."""
+    return {
+        "passed": "PASS", "failed": "FAIL", "error": "ERROR", "missing": "NOT RUN",
+        "documented_failure": "DOCUMENTED / OPEN",
+        "accepted_limitation": "ACCEPTED LIMITATION",
+        "unexpected_pass": "UNEXPECTED PASS",
+    }.get(status, status.upper())
+
+
+def generate(results, output, revision, run, suite_revision='', image_version=''):
+    """Join results by case ID, keeping missing backend results visible."""
+    output.mkdir(parents=True, exist_ok=True)
+    cases = all_cases()
+    registered = findings()
+    known = {(item['case'], item['backend']): item for item in registered}
+    inventory = capabilities()
+    observations = []
+    sessions = {}
+    for cad in CADS:
+        path = results / cad / 'session.json'
+        if path.is_file():
+            sessions[cad] = json.loads(path.read_text(encoding='utf-8'))
+    groups = {}
+    totals = {cad: Counter() for cad in CADS}
+    raw_totals = {cad: Counter() for cad in CADS}
+    rows = []
+    for case in cases:
+        family, name = case.id.split("/")
+        statuses = {}
+        details = [f"# {name}", "", case.description, "", f"Source: {case.origin}", "",
+                   "```python", case.source.rstrip(), "```", ""]
+        for cad in CADS:
+            source = results / cad / case.id
+            dest = output / case.id / cad
+            status = "missing"
+            finding = known.get((case.id, cad))
+            raw = "missing"
+            if (source / "result.json").is_file():
+                data = json.loads((source / "result.json").read_text())
+                raw = data["status"]
+                status = classify(data, finding)
+                # Keep small diagnostics on the output branch. STEP files remain
+                # in Actions artifacts, so the branch stays small.
+                dest.mkdir(parents=True, exist_ok=True)
+                for file in ("result.json", "model.py", "commands.txt", "picture.png"):
+                    if (source / file).is_file():
+                        shutil.copyfile(source / file, dest / file)
+                details += [f"## {cad}: {cell(status)}", "",
+                            f"[Measurements and probes]({cad}/result.json) · [Commands]({cad}/commands.txt)", ""]
+                if finding:
+                    details += [f"Finding: [{finding['id']}](../../findings.md) · {finding['decision']} · raw result: {raw}", ""]
+                if (dest / "picture.png").exists():
+                    details += [f"![{cad}]({cad}/picture.png)", ""]
+                details += ["```json", json.dumps({
+                    key: data.get(key) for key in ("expected","measured","step_volume","problem","assertions")
+                }, indent=2), "```", ""]
+                wrong = [p for p in data.get("points", []) if p["actual"] != p["expected"]]
+                if wrong:
+                    details += ["Wrong material probes:", "```json", json.dumps(wrong, indent=2), "```", ""]
+            else:
+                details += [f"## {cad}: MISSING", ""]
+            if status != "passed" or finding:
+                observations.append({"case": case.id, "backend": cad, "status": status,
+                                     "raw": raw, "finding": finding["id"] if finding else None})
+            statuses[cad] = status
+            totals[cad][status] += 1
+            raw_totals[cad][raw] += 1
+        write(output / case.id / "README.md", "\n".join(details))
+        groups.setdefault(family, []).append((name, statuses))
+        rows.append((case.id, statuses))
+    header = ["# CBF qualification results", "", f"CBF revision: `{revision}`",
+              f"Suite revision: `{suite_revision or 'local'}`",
+              f"CAD container tag: `{image_version or 'local'}`", "",
+              f"[Actions run and STEP files]({run})" if run else "Local run.", "",
+              "[HTML results](index.html) · [Failed and missing cases](failures.md) · [Findings and decisions](findings.md) · [Capability inventory](capabilities.md)", "",
+              "| Backend | Pass | Unexpected fail/error | Documented open | Accepted limitation | Unexpected pass | Not run/other |",
+              "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for cad, count in totals.items():
+        bad = count["failed"] + count["error"]
+        documented = count["documented_failure"]
+        accepted = count["accepted_limitation"]
+        changed = count["unexpected_pass"]
+        remaining = len(cases)-count["passed"]-bad-documented-accepted-changed
+        header.append(f"| {cad} | {count['passed']} | {bad} | {documented} | {accepted} | {changed} | {remaining} |")
+    header += ["", "CAD sessions (one per backend unless recovery is needed):", ""]
+    for cad, session in sessions.items():
+        header.append(f"- {cad}: {session['session_starts']} starts, {session['recovery_attempts']} recovery attempts, {session['seconds']} s.")
+    header += ["", "Documented/open and accepted limitations are not counted as passes. Raw Behave failures remain failures.",
+               "", "| Family | Cases | SolidCraft pass | MitCAD pass |", "| --- | ---: | ---: | ---: |"]
+    for family, members in groups.items():
+        counts = [sum(s[cad] == "passed" for _,s in members) for cad in CADS]
+        header.append(f"| [{family}]({family}/README.md) | {len(members)} | {counts[0]} | {counts[1]} |")
+        page = [f"# {family}", "", "| Case | SolidCraft | MitCAD |", "| --- | --- | --- |"]
+        for name, status in members:
+            page.append(f"| [{name}]({name}/README.md) | {cell(status['solidcraft'])} | {cell(status['mitcad'])} |")
+        write(output / family / "README.md", "\n".join(page)+"\n")
+    write(output / "README.md", "\n".join(header)+"\n")
+    failures = ["# Failed and missing cases", "",
+                "| Case | SolidCraft | MitCAD |", "| --- | --- | --- |"]
+    for case_id, status in sorted(rows, key=lambda row: (min(priority(row[1][cad]) for cad in CADS), row[0])):
+        if any(status[cad] != "passed" for cad in CADS):
+            failures.append(f"| [{case_id}]({case_id}/README.md) | {cell(status['solidcraft'])} | {cell(status['mitcad'])} |")
+    if len(failures) == 4:
+        failures = ["# Failed and missing cases", "", "Every case passed on both backends."]
+    write(output / "failures.md", "\n".join(failures)+"\n")
+    inventory = attach_coverage(inventory, rows)
+    write_register_pages(output, registered, inventory, observations, revision)
+    write(output / "snapshot.json", json.dumps({
+        "cbf_revision": revision,
+        "suite_revision": suite_revision,
+        "cad_image_version": image_version,
+        "run": run,
+        "cases_per_backend": len(cases),
+        "status": {cad: dict(totals[cad]) for cad in CADS},
+        "raw_status": {cad: dict(raw_totals[cad]) for cad in CADS},
+        "observations": observations,
+        "sessions": sessions,
+        "capabilities": inventory,
+    }, indent=2)+"\n")
+    document = [
+        '<!doctype html><html lang="en"><meta charset="utf-8"><title>CBF results</title>',
+        '<style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%}td,th{padding:.35rem;border-bottom:1px solid #ccc;text-align:left}.passed{color:#176b36}.failed,.error,.missing{color:#b00020}.documented_failure,.accepted_limitation,.unexpected_pass{color:#9a5500}</style>',
+        '<h1>CBF qualification results</h1>',
+        f'<p>CBF revision: {html.escape(revision)}</p>',
+        f'<p>Suite revision: {html.escape(suite_revision or "local")} · CAD image: {html.escape(image_version or "local")}</p>',
+        '<p><a href="failures.md">Failed and missing cases</a> · <a href="findings.md">Findings and decisions</a> · <a href="capabilities.md">Capability inventory</a></p>',
+        '<table><thead><tr><th>Backend</th><th>Passed</th><th>Unexpected failure</th><th>Documented open</th><th>Accepted limitation</th><th>Unexpected pass</th><th>Not run / other</th></tr></thead><tbody>',
+    ]
+    for cad in CADS:
+        count = totals[cad]
+        values = [count["passed"], count["failed"]+count["error"], count["documented_failure"],
+                  count["accepted_limitation"], count["unexpected_pass"]]
+        values.append(len(cases)-sum(values))
+        document.append(f"<tr><td>{cad}</td>"+"".join(f"<td>{value}</td>" for value in values)+"</tr>")
+    document += ['</tbody></table><p>Documented does not mean accepted. These labels preserve raw Behave failures.</p>',
+                 '<h2>Findings and decisions</h2><table><thead><tr><th>Finding</th><th>Classification</th><th>Decision</th><th>Observation</th></tr></thead><tbody>']
+    for finding in registered:
+        obs = next((o for o in observations if o["finding"] == finding["id"]), {})
+        document.append("<tr><td>"+html.escape(finding["id"]+" — "+finding["title"])+"</td>"
+                        + "".join(f"<td>{html.escape(value)}</td>" for value in (
+                            finding["category"],finding["decision"],cell(obs.get("status","missing"))))
+                        + "</tr>")
+    document += ['</tbody></table><h2>Capabilities</h2>',
+                 '<p>Documented inventory, not additional test passes or failures. Open requests are not verified missing features.</p>']
+    if revision != INVENTORY_REVISION:
+        document.append("<p>Inventory source revision differs from this build; review it before drawing conclusions.</p>")
+    for title, select in capability_groups():
+        document.append(f"<h3>{html.escape(title)}</h3><table><thead><tr><th>Capability</th><th>SolidCraft</th><th>MitCAD</th><th>External coverage</th></tr></thead><tbody>")
+        for item in inventory:
+            if select(item):
+                values = (item["title"],item["solidcraft"],item["mitcad"],item["coverage"])
+                document.append("<tr>"+"".join(f"<td>{html.escape(v)}</td>" for v in values)+"</tr>")
+        document.append("</tbody></table>")
+    document += ['<h2>Cases</h2><table><thead><tr><th>Case</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>']
+    for case_id, status in sorted(rows, key=lambda row: (min(priority(row[1][cad]) for cad in CADS), row[0])):
+        document.append(f'<tr><td><a href="{html.escape(case_id)}/README.md">{html.escape(case_id)}</a></td>'
+                        + ''.join(f'<td class="{html.escape(status[cad])}">{cell(status[cad])}</td>' for cad in CADS) + '</tr>')
+    document.append('</tbody></table></html>')
+    write(output / "index.html", "\n".join(document))
+
+
+def priority(status):
+    """Put unexpected problems first, then open decisions, then passing results."""
+    order = {"failed": 0, "error": 0, "missing": 1, "unexpected_pass": 2,
+             "documented_failure": 3, "accepted_limitation": 4, "passed": 6}
+    return order.get(status, 1)
+
+
+def attach_coverage(inventory, rows):
+    """Report execution counts for linked cases without claiming complete feature coverage."""
+    result = []
+    for item in inventory:
+        key = item["coverage"]
+        matched = [status for case, status in rows if case == key or
+                   (key.endswith("/") and case.startswith(key))]
+        counts = {cad: dict(Counter(status[cad] for status in matched)) for cad in CADS}
+        result.append({**item, "linked_results": counts, "linked_cases": len(matched)})
+    return result
+
+
+def capability_groups():
+    """Order explicit missing features, known differences, requests and coverage gaps."""
+    return (
+        ("Not implemented according to the pinned documentation", lambda i: "not_implemented" in (i["solidcraft"],i["mitcad"])),
+        ("Documented backend differences, refusals and limitations", lambda i: i["solidcraft"].startswith("documented_") or i["mitcad"].startswith("documented_") or "cad_limitation" in (i["solidcraft"],i["mitcad"])),
+        ("Open upstream requests (implementation not independently established)", lambda i: "open_request" in (i["solidcraft"],i["mitcad"])),
+        ("External test coverage gaps (not a missing-feature claim)", lambda i: i["solidcraft"] == i["mitcad"] == "not_assessed"),
+    )
+
+
+def write_register_pages(output, registered, inventory, observations, revision):
+    """Separate measured findings, documented capabilities and test coverage gaps."""
+    page = ["# Findings and decisions", "",
+            "Documented does not mean accepted. These labels do not change the raw CAD test result.", "",
+            "| ID | Finding | Classification | Decision | Current observation |",
+            "| --- | --- | --- | --- | --- |"]
+    for item in sorted(registered, key=lambda row: (row["decision"] == "accepted", row["id"])):
+        observation = next((o for o in observations if o["finding"] == item["id"]), {})
+        page.append(f"| {item['id']} | [{item['title']}]({item['case']}/README.md) | {item['category']} | {item['decision']} | {cell(observation.get('status', 'missing'))} |")
+    for item in registered:
+        page += ["", f"## {item['id']}", "", item["decision_note"], "",
+                 f"Attribution: {item['owner']}.", "",
+                 f"[Architecture source]({item['source']}) · [Reproduction run]({item['evidence']})"]
+    page += ["", "## Unclassified observations", "",
+             "| Case | Backend | Result |", "| --- | --- | --- |"]
+    for obs in sorted(observations, key=lambda o: (priority(o["status"]), o["case"], o["backend"])):
+        if obs["status"] in ("failed", "error", "missing", "skipped"):
+            page.append(f"| [{obs['case']}]({obs['case']}/README.md) | {obs['backend']} | {cell(obs['status'])} |")
+    write(output / "findings.md", "\n".join(page)+"\n")
+    page = ["# Capability inventory", "",
+            "Source-linked snapshot, not an execution result or an acceptance decision. "
+            "Open requests may already be implemented in later revisions. Not assessed means unknown, not unsupported.", ""]
+    page += [f"Inventory source revision: `{INVENTORY_REVISION}`.", ""]
+    if revision != INVENTORY_REVISION:
+        page += ["**Review required:** inventory source revision differs from this build.", ""]
+    for title, select in capability_groups():
+        page += [f"## {title}", "", "| ID | Capability | SolidCraft | MitCAD | External coverage | Source / note |", "| --- | --- | --- | --- | --- | --- |"]
+        for item in inventory:
+            if select(item):
+                coverage = item["coverage"]
+                if coverage != "not_tested":
+                    coverage = f"[{coverage}]({coverage.rstrip('/')}/README.md)"
+                    counts = item["linked_results"]
+                    coverage += f" — linked passes SC {counts['solidcraft'].get('passed', 0)}/{item['linked_cases']}, MC {counts['mitcad'].get('passed', 0)}/{item['linked_cases']}"
+                page.append(f"| {item['id']} | {item['title']} | {item['solidcraft']} | {item['mitcad']} | {coverage} | [Source]({item['source']}) — {item['note']} |")
+        page.append("")
+    write(output / "capabilities.md", "\n".join(page))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path, default=Path("build/results"))
+    parser.add_argument("--output", type=Path, default=Path("build/output"))
+    parser.add_argument("--revision", default=Path("cbf-ref.txt").read_text().strip())
+    parser.add_argument("--run", default="")
+    parser.add_argument("--suite-revision", default="")
+    parser.add_argument("--image-version", default="")
+    args = parser.parse_args()
+    generate(args.results, args.output, args.revision, args.run, args.suite_revision, args.image_version)

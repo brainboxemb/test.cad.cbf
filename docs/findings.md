@@ -1,0 +1,64 @@
+# Qualification findings
+
+## QF-001 — Partially clipped merged pocket floor loses its edge reference
+
+**Status:** DOCUMENTED / OPEN. Provisional classification: design limitation of the CBF SolidCraft adapter. Reproduced in SolidCraft; MitCAD passes. The repository owner has not accepted this limitation or decided against a fix. No CBF fix or relaxed expectation has been applied.
+
+| Item | Value |
+| --- | --- |
+| CBF commit | `cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc` |
+| Suite commit | `d5f849da5d5b9fccd8b3d147dd69f5bcf433f49a` |
+| CAD image | v0.3.20 |
+| Case | `clipped_faces/x37-a-first-b` |
+| Evidence | [Qualification run 52785800710](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52785800710) |
+| SolidCraft | 321 passed, 1 failed |
+| MitCAD | 322 passed, 0 failed |
+
+### Reproduction
+
+```python
+from cbf import Box, Edges
+
+plate = Box(60,40,10)
+a = Box(20,20,4).move(x=20,z=4)
+b = Box(20,20,4).move(x=37,y=15,z=4)
+part = plate - a - b
+model = part.chamfer(1,Edges.between(b.bottom,a.left))
+```
+
+The two pocket floors at z=2 merge. The second pocket is partly outside the stock,
+but a strip of its floor (x=27..30, y=10..20) survives and is connected to the
+first floor. Both source floor references should identify the same concave edge
+along a.left (CBF EDGE-05 / ARCH-EDGE-01).
+
+Expected volume: 22,720 mm³ (24,000 - 3 × (400 + 30) + 10).
+Expected bounds: (-30,-20,-5)..(30,20,5).
+The chamfer adds material at (10.1,0,2.1), but not at (10.8,0,2.8).
+
+### Actual
+
+SolidCraft refuses the selected edge:
+
+```text
+InvalidModelError: No edge found for Edges.between(Box.bottom, Box.left).
+```
+
+MitCAD passes the same case, including independent STEP volume and material
+checks. The other 15 cases in this family pass in both programs, including
+the equivalent selection via a.bottom and the reverse operand order.
+
+The result is consistent with the documented single-point tracking limitation in
+SolidCraft's merged-face tracker; the exact internal cause has not been proven.
+The failure remains a normal qualification failure. No skip or xfail is used.
+
+Creating a CBF issue through the connected GitHub integration returned HTTP 403.
+This page preserves the reproduction and evidence until an upstream issue can
+be filed.
+
+### Initial suite corrections (not CBF defects)
+
+Run 52783832692 identified two incorrect empty-operand expectations, six
+incorrect rotation-origin expectations, and a MitCAD installation problem
+caused by the missing git executable in its container. The corrected 178-case
+suite passed both programs. The expanded 250-case suite also passed both
+programs in [run 52784761177](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52784761177).

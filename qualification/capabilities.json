@@ -1,0 +1,282 @@
+[
+  {
+    "id": "CAP-001",
+    "title": "Edges produced by a fillet/chamfer, and all edges at once",
+    "solidcraft": "not_implemented",
+    "mitcad": "not_implemented",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md",
+    "note": "Explicitly listed as not possible yet; issue #78 tracks the feature.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-002",
+    "title": "Selective fillet without tangent-chain propagation",
+    "solidcraft": "documented_supported",
+    "mitcad": "cad_limitation",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md",
+    "note": "MitCAD always follows tangent chains; CBF refuses a choice that would change additional edges.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-003",
+    "title": "Merged face reference after its sample is removed",
+    "solidcraft": "documented_limitation",
+    "mitcad": "documented_supported",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md",
+    "note": "QF-001 demonstrates a SolidCraft adapter limitation; no acceptance decision.",
+    "coverage": "clipped_faces/",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-004",
+    "title": "Face attribution for a tool touching stock without cutting",
+    "solidcraft": "documented_difference",
+    "mitcad": "documented_difference",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md",
+    "note": "SolidCraft attributes the touching face to the tool; MitCAD does not.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-005",
+    "title": "Shell where only part of the stock can fit the wall",
+    "solidcraft": "documented_difference",
+    "mitcad": "documented_difference",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/shell.md",
+    "note": "SolidCraft refuses; MitCAD may leave that portion solid.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-006",
+    "title": "Continue after a completely empty operand",
+    "solidcraft": "documented_refusal",
+    "mitcad": "documented_refusal",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/combining.md",
+    "note": "CBF intentionally refuses continued use; tested as a negative outcome, not a missing feature.",
+    "coverage": "combining/layout-4-sequence-05",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-007",
+    "title": "Same native body count after a final disjoint cut or intersection",
+    "solidcraft": "documented_difference",
+    "mitcad": "documented_difference",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/combining.md",
+    "note": "Material is compared; native body grouping can differ.",
+    "coverage": "combining_3d/",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-008",
+    "title": "Applied-feature pattern, rather than repeating the cutter",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/60",
+    "note": "Open upstream request; support at the tested SHA has not independently been established.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-009",
+    "title": "Inside-face selection on a combined hollow solid",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/65",
+    "note": "Open upstream request; distinct from shelling through a named outer face.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-010",
+    "title": "Outside shell or individual wall thickness",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/66",
+    "note": "Open upstream request.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-011",
+    "title": "Scale about a point other than the solid origin",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/68",
+    "note": "Open upstream request.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-012",
+    "title": "Curved slot along an arc",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/69",
+    "note": "Open upstream request.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-013",
+    "title": "Draft relative to an intermediate plane",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/70",
+    "note": "Open upstream request.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-014",
+    "title": "Loft to a point or through more than two sketches",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/71",
+    "note": "Open upstream request.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-015",
+    "title": "Cut, repeat or mirror a component as a tool",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/72",
+    "note": "Open upstream request.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-016",
+    "title": "Thread shorter than hole, left-hand or imperial thread",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/75",
+    "note": "Open upstream request.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-017",
+    "title": "Sketch patterns with skipped positions or nested patterns",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/76",
+    "note": "Open upstream request; distinct from solid patterns.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-018",
+    "title": "Parameter-driven rotation, per-axis scale and polygon side count",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/77",
+    "note": "Open upstream request.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-019",
+    "title": "Gloss, transparency, face color and material strength",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/73",
+    "note": "Open upstream request.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-020",
+    "title": "Screw head selection by standard name",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/74",
+    "note": "Open upstream request.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-021",
+    "title": "Text mirror, character spacing and text along a curve",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/64",
+    "note": "Open upstream request.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-022",
+    "title": "Identical text geometry between CAD programs",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/63",
+    "note": "Open upstream concern about differing text without a message.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-023",
+    "title": "Parameterized sketch corner adjacent to an arc",
+    "solidcraft": "open_request",
+    "mitcad": "not_assessed",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/59",
+    "note": "SolidCraft-specific upstream limitation report; MitCAD not assessed here.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-024",
+    "title": "Sketch corner flips when switching sizes",
+    "solidcraft": "open_request",
+    "mitcad": "not_assessed",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/58",
+    "note": "SolidCraft-specific upstream report; not independently reproduced.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-025",
+    "title": "Sketch corner geometry when radius changes",
+    "solidcraft": "open_request",
+    "mitcad": "not_assessed",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/57",
+    "note": "SolidCraft-specific upstream report; not independently reproduced.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-026",
+    "title": "Saved native model parameter edits and reopen",
+    "solidcraft": "not_assessed",
+    "mitcad": "not_assessed",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/parameters.md",
+    "note": "Coverage gap in this external suite, not a claim that CBF lacks parameter support.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-027",
+    "title": "Loft named faces after booleans",
+    "solidcraft": "not_assessed",
+    "mitcad": "not_assessed",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md",
+    "note": "Coverage gap in this external suite.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-028",
+    "title": "Linked component placements and native editability",
+    "solidcraft": "not_assessed",
+    "mitcad": "not_assessed",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/components.md",
+    "note": "Coverage gap in the migrated CBPF consumer scenarios.",
+    "coverage": "not_tested",
+    "decision": "not_reviewed"
+  }
+]
