@@ -14,5 +14,6 @@ Each feature describes the behavior and lists concrete cases. The Python case de
 | [Named sketch faces after booleans](sketch_faces.feature) | 32 | Only the corner between the chosen segment faces is modified. |
 | [Shell and cut merged faces](shell.feature) | 12 | All three source faces refer to the same opening, and the floor has exactly the requested holes. |
 | [Combined worktop geometry](worktop.feature) | 12 | Revolved bores, diagonal through slots and both types of chamfer retain their locations and dimensions. |
+| [Follow a partially clipped merged face](clipped_faces.feature) | 16 | Either surviving pocket floor must find the same edge, even when its sampling point is outside the stock. |
 
-**Total: 306 scenarios per CAD backend.** A passing volume alone is not sufficient.
+**Total: 322 scenarios per CAD backend.** A passing volume alone is not sufficient.

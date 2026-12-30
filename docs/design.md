@@ -60,3 +60,13 @@ corners must stay sharp. The shell family combines three coplanar faces, shells
 through each of the three references and cuts two or three floor holes. The
 worktop family ports the geometric intent of an earlier CBPF consumer regression,
 with independent formulas for the circular and stadium-shaped chamfers.
+
+## Clipped-face stress cases
+
+The second pocket extends beyond the stock and overlaps the first. Its bottom
+face remains partially present and merges into the first pocket floor. For x > 30
+its center is outside the stock, targeting the limitation documented in CBF's
+SolidCraft merged-face tracker. Either source floor must identify the same concave
+edge. Test both operand orders; the native face name must not affect the result.
+This is a candidate qualification requirement, not an assertion that the current
+CBF implementation already supports it.
