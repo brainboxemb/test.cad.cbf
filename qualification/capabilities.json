@@ -75,8 +75,8 @@
     "solidcraft": "open_request",
     "mitcad": "open_request",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/60",
-    "note": "Open upstream request; support at the tested SHA has not independently been established.",
-    "coverage": "not_tested",
+    "note": "Issue #60: shape-pattern count cannot follow a parameter; the proposed Feature API is not implemented. Native command plan audited separately in native_history/.",
+    "coverage": "parameter_edits/solid-pattern-count",
     "decision": "not_reviewed"
   },
   {
@@ -225,8 +225,8 @@
     "solidcraft": "open_request",
     "mitcad": "not_assessed",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/59",
-    "note": "SolidCraft-specific upstream limitation report; MitCAD not assessed here.",
-    "coverage": "not_tested",
+    "note": "Issue #59: parameterized line/arc corner, with literal and solid-fillet controls in the same family. Attribution and decision pending.",
+    "coverage": "parameter_edits/arc-rounded-parameter",
     "decision": "not_reviewed"
   },
   {
@@ -235,8 +235,8 @@
     "solidcraft": "open_request",
     "mitcad": "not_assessed",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/58",
-    "note": "SolidCraft-specific upstream report; not independently reproduced.",
-    "coverage": "not_tested",
+    "note": "Issue #58: repeat Medium/Small configurations, with a solid-fillet control. The documented developer decision is not owner approval.",
+    "coverage": "parameter_edits/configuration-rounded-corner",
     "decision": "not_reviewed"
   },
   {
@@ -245,8 +245,8 @@
     "solidcraft": "open_request",
     "mitcad": "not_assessed",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/57",
-    "note": "SolidCraft-specific upstream report; not independently reproduced.",
-    "coverage": "not_tested",
+    "note": "Issue #57 reproductions include native radius edits in both backends; exact cause and decision remain open.",
+    "coverage": "parameter_edits/rectangle-radius",
     "decision": "not_reviewed"
   },
   {
@@ -255,7 +255,7 @@
     "solidcraft": "not_assessed",
     "mitcad": "not_assessed",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/parameters.md",
-    "note": "Coverage gap in this external suite, not a claim that CBF lacks parameter support.",
+    "note": "Native edit sequences now tested in the live design; save/reopen is still a separate coverage gap.",
     "coverage": "not_tested",
     "decision": "not_reviewed"
   },
@@ -277,6 +277,56 @@
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/components.md",
     "note": "Coverage gap in the migrated CBPF consumer scenarios.",
     "coverage": "not_tested",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-029",
+    "title": "Native rounded rectangle command instead of loose lines and fillets",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/57",
+    "note": "SolidCraft proposal applies to axis-aligned rounded rectangles; MitCAD native rounded command has its own parameter issue.",
+    "coverage": "native_history/rounded-rectangle",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-030",
+    "title": "Circular sketch pattern placement after radius edit",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/80",
+    "note": "Reported SolidCraft wrong geometry with unchanged volume; test every hole center.",
+    "coverage": "parameter_edits/circular-sketch-six",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-031",
+    "title": "Ellipse axes cross during parameter edits",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/81",
+    "note": "Reported wrong geometry in both CAD programs; test both axes.",
+    "coverage": "parameter_edits/ellipse-major-crosses",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-032",
+    "title": "Native feature mirror and direct sequential cuts",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/82",
+    "note": "History proposal, not a geometric defect or an accepted design decision.",
+    "coverage": "native_history/mirrored-cut",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-033",
+    "title": "Native parameter change and return coverage",
+    "solidcraft": "open_request",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/83",
+    "note": "17 issue reproductions/controls plus 12 primitive, finish and placement scenarios. Save/reopen, text, further sketches and other combinations remain gaps.",
+    "coverage": "parameter_edits/",
     "decision": "not_reviewed"
   }
 ]

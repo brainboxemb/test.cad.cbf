@@ -20,6 +20,11 @@ img{max-width:100%;height:auto} h2{margin-top:2rem}
 .family-overview td:first-child{width:44%}
 .family-overview td:not(:first-child){width:28%}
 .family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
 .family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
 .family-overview small{display:block;color:#57606a}
 .result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
@@ -74,22 +79,9 @@ def preview(folder: Path, relative: str, backend: str, status: str) -> str:
             + f"<small>{html.escape(caption)}</small>")
 
 
-def family_overview(path: Path, content: str) -> str | None:
-    """Render a compact visual comparison from the published case table and evidence.
-
-    Return None for other Markdown pages. No CAD commands are run and no image
-    from another case or backend is used when a picture is missing.
-    """
-    rows = [match.groups() for line in content.splitlines()
-            if (match := FAMILY_ROW.fullmatch(line))]
-    if not rows or any(not (path.parent / row[1]).is_file() for row in rows):
-        return None
-    title = content.splitlines()[0].removeprefix("# ").replace("_", " ")
-    counts = [sum(row[column].strip() == "PASS" for row in rows) for column in (2, 3)]
-    result = [f"<h1>{html.escape(title.capitalize())}</h1>",
-              f"<p>{len(rows)} cases · SolidCraft: {counts[0]} passed · MitCAD: {counts[1]} passed.</p>",
-              "<p>Open a case or its picture for the full model, measurements and commands.</p>",
-              '<table class="family-overview"><thead><tr><th>Case and expected result</th>'
+def comparison_rows(path, rows):
+    """Render a case list with the actual evidence for each backend."""
+    result = ['<table class="family-overview"><thead><tr><th>Case and expected result</th>'
               '<th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>']
     for name, link, solidcraft, mitcad in rows:
         case_path = path.parent / link
@@ -104,10 +96,56 @@ def family_overview(path: Path, content: str) -> str | None:
     return "\n".join(result)
 
 
+def family_overview(path: Path, content: str, family=None) -> str | None:
+    """Show one representative per design and keep every variant accessible.
+
+    Old published snapshots lack the design index; render those as before.
+    The index belongs to the report revision, not the current source checkout.
+    """
+    rows = [match.groups() for line in content.splitlines()
+            if (match := FAMILY_ROW.fullmatch(line))]
+    if not rows or any(not (path.parent / row[1]).is_file() for row in rows):
+        return None
+    title = content.splitlines()[0].removeprefix("# ").replace("_", " ")
+    counts = [sum(row[column].strip() == "PASS" for row in rows) for column in (2, 3)]
+    result = [f"<h1>{html.escape(title.capitalize())}</h1>",
+              f"<p>{len(rows)} cases · SolidCraft: {counts[0]} passed · MitCAD: {counts[1]} passed.</p>"]
+    if family is None:
+        return "\n".join(result+[comparison_rows(path, rows)])
+    result.append(f"<p>{html.escape(family['summary'])}</p>")
+    result.append(f"<p>{len(family['models'])} design groups. Expand variants to see all individual results.</p>")
+    by_name = {row[0]: row for row in rows}
+    for model in family["models"]:
+        members = [by_name[name] for name in model["cases"]]
+        representative = by_name[model["representative"]]
+        counts = [sum(row[column].strip() == "PASS" for row in members) for column in (2,3)]
+        result += ['<section class="design-group">',f"<h2>{html.escape(model['title'])}</h2>",
+                   f"<p>{html.escape(model['summary'])}</p>",
+                   f"<p>{len(members)} scenarios · SolidCraft {counts[0]}/{len(members)} passed · "
+                   f"MitCAD {counts[1]}/{len(members)} passed.</p>"]
+        problems = [row for row in members if any(value.strip() != "PASS" for value in row[2:])]
+        if problems:
+            result.append('<p class="open-cases">Non-passing scenarios: '+", ".join(
+                f'<a href="{html.escape(row[1].removesuffix(".md")+".html", quote=True)}">'
+                f'{html.escape(row[0])} ({html.escape(row[2].strip())} / {html.escape(row[3].strip())})</a>'
+                for row in problems)+"</p>")
+        result.append(comparison_rows(path,[representative]))
+        variants = [row for row in members if row != representative]
+        if variants:
+            result.append(f"<details><summary>Show {len(variants)} other scenarios and pictures</summary>")
+            result.append(comparison_rows(path,variants))
+            result.append("</details>")
+        result.append("</section>")
+    return "\n".join(result)
+
+
 def render(source: Path, destination: Path) -> None:
     """Copy the published report and convert its Markdown pages, keeping evidence files."""
     if not (source / "snapshot.json").is_file() or not (source / "index.html").is_file():
         raise ValueError("The published report is incomplete")
+    snapshot = json.loads((source / "snapshot.json").read_text(encoding="utf-8"))
+    families = {family["id"]: family for category in snapshot.get("design_index", [])
+                for family in category["families"]}
     shutil.copytree(source, destination, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git"))
     (destination / ".nojekyll").touch()
     # Keep the existing detailed HTML case table. The compact README is the home page.
@@ -122,7 +160,7 @@ def render(source: Path, destination: Path) -> None:
         if home:
             content = content.replace("[HTML results](index.html)", "[All cases](cases.html)")
         # Only first-level family README files contain the case comparison table.
-        overview = (family_overview(path, content)
+        overview = (family_overview(path, content, families.get(path.parent.name))
                     if path.name == "README.md" and path.parent.parent == destination else None)
         body = overview or links(markdown.markdown(content, extensions=["tables", "fenced_code"]))
         root = Path(os.path.relpath(destination, target.parent)).as_posix()

@@ -90,3 +90,17 @@ def test_verifiers_do_not_build_models():
                 assert all(not alias.name.startswith("cbf") for alias in node.names), path
             elif isinstance(node, ast.Constant) and isinstance(node.value, str):
                 assert "from cbf import" not in node.value, path
+
+
+
+def test_design_index_covers_all_cases_once():
+    """Group variants without removing any qualification scenario."""
+    from cases.hierarchy import hierarchy
+
+    categories = hierarchy(all_cases())
+    assert len(categories) == 3
+    families = {f["id"]: f for c in categories for f in c["families"]}
+    pockets = families["clipped_faces"]["models"]
+    assert len(pockets) == 1 and len(pockets[0]["cases"]) == 16
+    assert len(families["composite_models"]["models"]) == 7
+    assert sum(len(m["cases"]) for f in families.values() for m in f["models"]) == len(all_cases())

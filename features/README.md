@@ -16,4 +16,13 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 | [Combined worktop geometry](worktop.feature) | 12 | Revolved bores, diagonal through slots and both types of chamfer retain their locations and dimensions. |
 | [Follow a partially clipped merged face](clipped_faces.feature) | 16 | Either surviving pocket floor must find the same edge, even when its sampling point is outside the stock. |
 
-**Total: 322 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Native parameter changes](parameter_edits.feature) | 17 | Edit parameters in the live design and measure every state, including return to the start. |
+| [Native CAD command history](native_history.feature) | 7 | Separate geometry from native operation selection. |
+
+| [Native parameters in primitive and finishing operations](parameter_primitives.feature) | 12 | Change primitive sizes, finishing dimensions and placement in the native design, then return to the start. |
+
+| [Nested and redirected through cuts](through_patterns.feature) | 14 | Native grid, expanded patterns, mirrored holes, separate plates, off-plane cuts and thickness edits. |
+
+| [Practical composite models](composite_models.feature) | 7 | Catalog-inspired parts and a nested linked assembly. |
+
+**Total: 379 scenarios per CAD backend.** A passing volume alone is not sufficient.

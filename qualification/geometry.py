@@ -32,12 +32,21 @@ def inspect(path: Path, probes):
     if not solids:
         raise ValueError("STEP contains no solids")
     volume = 0.0
+    fixed_volume = 0.0
+    integration_error = 0.0
     for solid in solids:
         if not BRepCheck_Analyzer(solid).IsValid():
             raise ValueError("STEP contains an invalid solid")
         props = GProp_GProps()
+        # Fixed-order integration can mismeasure rational spline surfaces,
+        # including a geometrically exact ellipse converted to NURBS.
+        # Use the adaptive overload; retain the old measurement as evidence.
         BRepGProp.VolumeProperties_s(solid, props)
-        volume += props.Mass()
+        fixed_volume += props.Mass()
+        adaptive = GProp_GProps()
+        error = BRepGProp.VolumeProperties_s(solid, adaptive, 1e-10, True, False)
+        integration_error = max(integration_error, abs(error))
+        volume += adaptive.Mass()
     classifiers = [BRepClass3d_SolidClassifier(solid) for solid in solids]
     points = []
     for xyz, expected in probes:
@@ -47,4 +56,10 @@ def inspect(path: Path, probes):
             states.append(classifier.State())
         actual = True if TopAbs_IN in states else None if TopAbs_ON in states else False
         points.append({"point": xyz, "expected": expected, "actual": actual})
-    return {"step_volume": volume, "step_solids": len(solids), "points": points}
+    return {
+        "step_volume": volume,
+        "step_fixed_volume": fixed_volume,
+        "step_integration_error": integration_error,
+        "step_solids": len(solids),
+        "points": points,
+    }

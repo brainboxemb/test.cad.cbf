@@ -51,3 +51,27 @@ def test_family_overview(tmp_path):
     assert 'src="case-b/' not in page
     assert (destination / "clipped_faces/case-a/solidcraft/edit-01.png").read_bytes() == b"failed state"
     assert "family-overview" not in (destination / "clipped_faces/case-a/README.html").read_text().split("<main>")[1]
+
+
+
+def test_family_design_groups(tmp_path):
+    """A representative is visible; repeated variants are collapsed, not lost."""
+    from qualification.pages import family_overview
+
+    family = tmp_path / "clipped_faces"
+    for name in ("one", "two"):
+        folder = family / name
+        folder.mkdir(parents=True)
+        (folder / "README.md").write_text("# Case\n\nCheck the same pocket.")
+    content = "# Clipped faces\n\n| [one](one/README.md) | PASS | PASS |\n| [two](two/README.md) | FAIL | PASS |\n"
+    metadata = {"summary": "Pocket tests", "models": [{
+        "title": "Overlapping pockets", "summary": "Change the source face",
+        "cases": ["one","two"], "representative": "one",
+    }]}
+    page = family_overview(family / "README.md", content, metadata)
+    visible, collapsed = page.split("<details>", 1)
+    assert "Overlapping pockets" in visible
+    assert "SolidCraft 1/2 passed" in visible
+    assert "two (FAIL / PASS)" in visible
+    assert "Show 1 other scenarios" in collapsed
+    assert 'href="two/README.html"' in collapsed

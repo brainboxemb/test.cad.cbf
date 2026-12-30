@@ -40,3 +40,8 @@ pictures side by side. For failed native parameter edits, the first available
 picture of the failing state is shown and labeled with its changed value.
 Select the case or image to inspect the full result. Missing pictures are
 reported explicitly; the website never substitutes a different model's image.
+
+The report groups cases under basic operations, native CAD behavior and
+regressions, and practical parts/assemblies. A design group is not an individual
+scenario. Family pages show a representative with both CAD pictures and links
+to all non-passing scenarios. Expand the variants to see all other pictures.

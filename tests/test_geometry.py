@@ -47,3 +47,37 @@ def test_boundary_is_not_interior(tmp_path):
     make_pocket(path,-3)
     result = inspect(path,(((10,0,0),True),))
     assert result["points"][0]["actual"] is None
+
+
+
+def test_rational_spline_ellipse_volume(tmp_path):
+    """Measure an exact 40 x 20 mm ellipse extruded 5 mm after NURBS conversion.
+
+    ---
+    given: an independently constructed elliptical solid exported as STEP.
+    expect: adaptive integration agrees with pi * 20 * 10 * 5.
+    The fixed-order reading remains available for diagnosis.
+    """
+    from math import pi
+
+    from OCP.BRepBuilderAPI import (
+        BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeFace,
+        BRepBuilderAPI_MakeWire, BRepBuilderAPI_NurbsConvert,
+    )
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism
+    from OCP.gp import gp_Ax2, gp_Dir, gp_Elips, gp_Vec
+
+    ellipse = gp_Elips(gp_Ax2(gp_Pnt(0, 0, 0), gp_Dir(0, 0, 1)), 20, 10)
+    edge = BRepBuilderAPI_MakeEdge(ellipse).Edge()
+    face = BRepBuilderAPI_MakeFace(BRepBuilderAPI_MakeWire(edge).Wire()).Face()
+    solid = BRepPrimAPI_MakePrism(face, gp_Vec(0, 0, 5)).Shape()
+    nurbs = BRepBuilderAPI_NurbsConvert(solid).Shape()
+    path = tmp_path / "ellipse.step"
+    writer = STEPControl_Writer()
+    assert writer.Transfer(nurbs, STEPControl_AsIs) == IFSelect_RetDone
+    assert writer.Write(str(path)) == IFSelect_RetDone
+
+    result = inspect(path, (((0, 0, 2.5), True), ((0, 11, 2.5), False)))
+    assert result["step_volume"] == pytest.approx(1000*pi, abs=0.005, rel=0)
+    assert "step_fixed_volume" in result
+    assert all(p["actual"] == p["expected"] for p in result["points"])

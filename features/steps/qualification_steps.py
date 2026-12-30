@@ -1,13 +1,16 @@
 """Run a public CBF model and check both global and local geometry."""
 
-import math
 import time
+from dataclasses import asdict
 from shutil import copyfile
 
 from behave import given, then, when
 from cbf.errors import CbfError
 
 from qualification.geometry import inspect
+from qualification.measure import geometry_errors, native_measure, wrong_points
+from qualification.native_edits import change
+from qualification.history import native_history
 
 
 @given('qualification case "{case_id}"')
@@ -28,15 +31,7 @@ def build(context):
     try:
         context.forge.build(context.forge.load_model(context.model_file))
         stage = "measure"
-        solids = context.forge.measure()
-        context.result["measured"] = {
-            "solids": len(solids),
-            "volume": sum(s.volume for s in solids),
-            "bounds": [
-                [min(s.minimum[i] for s in solids) for i in range(3)],
-                [max(s.maximum[i] for s in solids) for i in range(3)],
-            ] if solids else None,
-        }
+        context.result["measured"] = native_measure(context.forge)
         stage = "export"
         path = context.folder / "model.step"
         context.forge.save(path)
@@ -85,21 +80,8 @@ def geometry(context):
     case, result = context.case, context.result
     if case.error:
         return
-    measured = result["measured"]
-    checks = [
-        ("native volume", measured["volume"], case.volume),
-        ("STEP volume", result["step_volume"], case.volume),
-    ]
-    for name, actual, expected in checks:
-        assert math.isclose(actual, expected, rel_tol=0, abs_tol=case.tolerance), (
-            f"{name}: {actual}, expected {expected}"
-        )
-    for actual, expected in zip(measured["bounds"], case.bounds, strict=True):
-        assert all(abs(a-e) < 1e-4 for a,e in zip(actual, expected, strict=True)), (
-            f"bounds {measured['bounds']}, expected {case.bounds}"
-        )
-    if case.solids is not None:
-        assert measured["solids"] == case.solids, measured
+    errors = geometry_errors(case, result)
+    assert not errors, "\n".join(errors)
 
 
 @then("every specified local material probe must match")
@@ -107,5 +89,52 @@ def points(context):
     """Distinguish correct edge selection from equal-volume wrong selections."""
     if context.case.error:
         return
-    bad = [p for p in context.result["points"] if p["actual"] != p["expected"]]
+    bad = wrong_points(context.result)
     assert not bad, f"Wrong material at {bad}"
+
+
+@then("the initial geometry and every native edit must match the independent expectations")
+def native_edits(context):
+    """Measure and export each state in the original CAD design, even after a mismatch."""
+    results = []
+    context.result["edits"] = results
+    initial = geometry_errors(context.case, context.result)
+    wrong = wrong_points(context.result)
+    if wrong:
+        initial.append(f"{len(wrong)} incorrect local material probes")
+    context.result["initial_errors"] = initial
+    failures = ["as built: "+"; ".join(initial)] if initial else []
+    for number, edit in enumerate(context.case.edits, 1):
+        row = {"expected": asdict(edit)}
+        results.append(row)
+        try:
+            change(context.backend, context.cad, edit.name, edit.value, edit.operation)
+            row["measured"] = native_measure(context.forge)
+            path = context.folder / f"edit-{number:02}.step"
+            context.forge.save(path)
+            row.update(inspect(path, edit.probes))
+            errors = geometry_errors(edit, row)
+            wrong = wrong_points(row)
+            if wrong:
+                errors.append(f"{len(wrong)} incorrect local material probes")
+            row["errors"] = errors
+            try:
+                (context.folder / f"edit-{number:02}.png").write_bytes(context.forge.picture())
+            except Exception as error:
+                row["picture_problem"] = str(error)
+        except Exception as error:
+            row["errors"] = [f"{type(error).__name__}: {error}"]
+        if row["errors"]:
+            failures.append(f"{edit.name}={edit.value}: {'; '.join(row['errors'])}")
+    if failures:
+        context.result.update(stage="native_edit_validation", exception="GeometryMismatch",
+                              problem="\n".join(failures))
+    assert not failures, "\n".join(failures)
+
+
+@then("inspect the proposed native CAD history")
+def inspect_history(context):
+    """Record the native command-plan choice without making an unapproved proposal a test failure."""
+    model = context.forge.load_model(context.model_file)
+    commands = context.backend.translate(model)
+    context.result["history"] = native_history(commands, context.cad, context.case.history)

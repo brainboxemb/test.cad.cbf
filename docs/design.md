@@ -92,3 +92,40 @@ clears the design before sending a new model. A failed operation is recorded;
 only a failed design reset permits reopening the CAD session. The report records
 session starts, recovery attempts and elapsed time. The structure tests check
 that every model has a scenario and that verification is independent.
+
+## Live edits and native command plan
+
+The parameter_edits family keeps the same model open while changing its native
+parameters or configurations. Every state is measured and exported separately.
+A baseline STEP mismatch is reported but does not suppress later edits. The
+common measurement helper checks native volume, STEP volume, bounds, solid count
+and local material without deriving any expected values from CBF.
+
+The native_history family additionally records the translated commands against
+upstream proposals. A geometry pass remains a geometry pass; the proposed native
+history is a separate review observation. No program is restarted for an edit.
+
+The STEP volume check uses adaptive OpenCascade integration at 1e-10 and retains
+the fixed-order volume in result.json for diagnosis. A synthetic NURBS ellipse
+STEP regression tests the validator independently. Geometric acceptance
+tolerances are unchanged; the integration method is not selected based on the
+expected volume or CAD backend.
+
+## Parameter operation coverage
+
+The parameter_primitives family follows issue #83 with separate model files
+for cones, spheres, tori, tapered boxes, extrusions, holes, fillets, chamfers,
+draft, sketch placement, mirror planes and circular solid patterns. The verifier
+calculates the expected cross sections and placements without using CBF.
+This is not a full mutation test of every native command.
+
+## Qualification hierarchy
+
+The design index in cases/hierarchy.json groups stable case IDs by purpose,
+family and test-design concept. The runner is unchanged; every scenario still
+runs. The report counts design groups and individual scenarios separately.
+Pages displays one representative per design and expandable variant details,
+with all non-passing variants linked outside the collapsed section. The index
+is included in snapshot.json so a Publish-only run uses the matching revision.
+The practical parts and assemblies category is the focus for new complex
+models; repeated elementary variants remain useful regressions.

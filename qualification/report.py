@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from cases import all_cases
+from cases.hierarchy import hierarchy
 from qualification.register import capabilities, classify, findings
 
 CADS = ("solidcraft", "mitcad")
@@ -34,10 +35,12 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     """Join results by case ID, keeping missing backend results visible."""
     output.mkdir(parents=True, exist_ok=True)
     cases = all_cases()
+    design_index = hierarchy(cases)
     registered = findings()
     known = {(item['case'], item['backend']): item for item in registered}
     inventory = capabilities()
     observations = []
+    histories = []
     sessions = {}
     for cad in CADS:
         path = results / cad / 'session.json'
@@ -65,7 +68,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                 # Keep small diagnostics on the output branch. STEP files remain
                 # in Actions artifacts, so the branch stays small.
                 dest.mkdir(parents=True, exist_ok=True)
-                for file in ("result.json", "model.py", "commands.txt", "picture.png"):
+                for file in ("result.json", "model.py", "commands.txt", "picture.png", *[p.name for p in source.glob("edit-*.png")]):
                     if (source / file).is_file():
                         shutil.copyfile(source / file, dest / file)
                 details += [f"## {cad}: {cell(status)}", "",
@@ -75,8 +78,23 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                 if (dest / "picture.png").exists():
                     details += [f"![{cad}]({cad}/picture.png)", ""]
                 details += ["```json", json.dumps({
-                    key: data.get(key) for key in ("expected","measured","step_volume","problem","assertions")
+                    key: data.get(key) for key in ("expected","measured","step_volume","step_fixed_volume","step_integration_error","problem","assertions")
                 }, indent=2), "```", ""]
+                if "history" in data:
+                    history = data["history"]
+                    histories.append({"case": case.id, "backend": cad, **history})
+                    details += ["Native command plan (proposal, not accepted):", "```json", json.dumps(history, indent=2), "```", ""]
+                if "edits" in data:
+                    details += ["### Native parameter changes", "", "| Change | Native / expected volume (mm³) | Result |", "| --- | ---: | --- |"]
+                    initial = "; ".join(data.get("initial_errors", [])).replace("|", "/") or "PASS"
+                    details.append(f"| As built | {data.get('measured', {}).get('volume', '-')} / {case.volume:.3f} | {initial} |")
+                    for number, edit in enumerate(data["edits"], 1):
+                        expected = edit["expected"]
+                        actual = edit.get("measured", {}).get("volume")
+                        errors = "; ".join(edit["errors"]).replace("|", "/") or "PASS"
+                        image = f" · [picture]({cad}/edit-{number:02}.png)" if (dest / f"edit-{number:02}.png").exists() else ""
+                        details.append(f"| {expected['name']} = {expected['value']}{image} | {actual if actual is not None else '-'} / {expected['volume']:.3f} | {errors} |")
+                    details += ["", "All local probe coordinates and expected values are in result.json.", ""]
                 wrong = [p for p in data.get("points", []) if p["actual"] != p["expected"]]
                 if wrong:
                     details += ["Wrong material probes:", "```json", json.dumps(wrong, indent=2), "```", ""]
@@ -95,7 +113,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
               f"Suite revision: `{suite_revision or 'local'}`",
               f"CAD container tag: `{image_version or 'local'}`", "",
               f"[Actions run and STEP files]({run})" if run else "Local run.", "",
-              "[HTML results](index.html) · [Failed and missing cases](failures.md) · [Findings and decisions](findings.md) · [Capability inventory](capabilities.md)", "",
+              "[HTML results](index.html) · [Failed and missing cases](failures.md) · [Findings and decisions](findings.md) · [Capability inventory](capabilities.md) · [Native history review](native_history_review.md)", "",
               "| Backend | Pass | Unexpected fail/error | Documented open | Accepted limitation | Unexpected pass | Not run/other |",
               "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for cad, count in totals.items():
@@ -108,15 +126,25 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     header += ["", "CAD sessions (one per backend unless recovery is needed):", ""]
     for cad, session in sessions.items():
         header.append(f"- {cad}: {session['session_starts']} starts, {session['recovery_attempts']} recovery attempts, {session['seconds']} s.")
+    design_count = sum(len(f["models"]) for category in design_index for f in category["families"])
     header += ["", "Documented/open and accepted limitations are not counted as passes. Raw Behave failures remain failures.",
-               "", "| Family | Cases | SolidCraft pass | MitCAD pass |", "| --- | ---: | ---: | ---: |"]
-    for family, members in groups.items():
-        counts = [sum(s[cad] == "passed" for _,s in members) for cad in CADS]
-        header.append(f"| [{family}]({family}/README.md) | {len(members)} | {counts[0]} | {counts[1]} |")
-        page = [f"# {family}", "", "| Case | SolidCraft | MitCAD |", "| --- | --- | --- |"]
-        for name, status in members:
-            page.append(f"| [{name}]({name}/README.md) | {cell(status['solidcraft'])} | {cell(status['mitcad'])} |")
-        write(output / family / "README.md", "\n".join(page)+"\n")
+               "", f"**{design_count} design groups · {len(cases)} scenarios per backend.**",
+               "A design group is a shared test concept; the scenario count includes its variants.", ""]
+    for category in design_index:
+        header += [f"## {category['title']}", "",
+                   "| Family | Design groups | Scenarios | SolidCraft pass | MitCAD pass |",
+                   "| --- | ---: | ---: | ---: | ---: |"]
+        for family in category["families"]:
+            key = family["id"]
+            members = groups[key]
+            counts = [sum(s[cad] == "passed" for _,s in members) for cad in CADS]
+            header.append(f"| [{family['title']}]({key}/README.md) | {len(family['models'])} | {len(members)} | {counts[0]} | {counts[1]} |")
+            page = [f"# {family['title']}", "", family["summary"], "",
+                    "| Case | SolidCraft | MitCAD |", "| --- | --- | --- |"]
+            for name, status in members:
+                page.append(f"| [{name}]({name}/README.md) | {cell(status['solidcraft'])} | {cell(status['mitcad'])} |")
+            write(output / key / "README.md", "\n".join(page)+"\n")
+        header.append("")
     write(output / "README.md", "\n".join(header)+"\n")
     failures = ["# Failed and missing cases", "",
                 "| Case | SolidCraft | MitCAD |", "| --- | --- | --- |"]
@@ -128,15 +156,24 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     write(output / "failures.md", "\n".join(failures)+"\n")
     inventory = attach_coverage(inventory, rows)
     write_register_pages(output, registered, inventory, observations, revision)
+    history_page = ["# Native CAD command history review", "", "Proposed native operation choices, separate from geometry and acceptance decisions.", "", "| Case | Backend | Target | Observation |", "| --- | --- | --- | --- |"]
+    for item in histories:
+        history_page.append(f"| [{item['case']}]({item['case']}/README.md) | {item['backend']} | {item['target']} | {item['status']} |")
+    write(output / "native_history_review.md", "\n".join(history_page)+"\n")
+    if histories:
+        print("\n".join(history_page))
     write(output / "snapshot.json", json.dumps({
         "cbf_revision": revision,
         "suite_revision": suite_revision,
         "cad_image_version": image_version,
         "run": run,
         "cases_per_backend": len(cases),
+        "design_groups": design_count,
+        "design_index": design_index,
         "status": {cad: dict(totals[cad]) for cad in CADS},
         "raw_status": {cad: dict(raw_totals[cad]) for cad in CADS},
         "observations": observations,
+        "native_history": histories,
         "sessions": sessions,
         "capabilities": inventory,
     }, indent=2)+"\n")
@@ -225,10 +262,13 @@ def write_register_pages(output, registered, inventory, observations, revision):
                  f"Attribution: {item['owner']}.", "",
                  f"[Architecture source]({item['source']}) · [Reproduction run]({item['evidence']})"]
     page += ["", "## Unclassified observations", "",
-             "| Case | Backend | Result |", "| --- | --- | --- |"]
+             "| Case | Backend | Result | Source |", "| --- | --- | --- | --- |"]
+    origins = {case.id: case.origin for case in all_cases()}
     for obs in sorted(observations, key=lambda o: (priority(o["status"]), o["case"], o["backend"])):
         if obs["status"] in ("failed", "error", "missing", "skipped"):
-            page.append(f"| [{obs['case']}]({obs['case']}/README.md) | {obs['backend']} | {cell(obs['status'])} |")
+            origin = origins[obs["case"]]
+            source = f"[Upstream]({origin})" if origin.startswith("https://") else origin
+            page.append(f"| [{obs['case']}]({obs['case']}/README.md) | {obs['backend']} | {cell(obs['status'])} | {source} |")
     write(output / "findings.md", "\n".join(page)+"\n")
     page = ["# Capability inventory", "",
             "Source-linked snapshot, not an execution result or an acceptance decision. "

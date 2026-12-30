@@ -17,5 +17,62 @@
     "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
     "decision_note": "Described by the developer and independently reproduced. Owner has not accepted the limitation; investigation or decision still open.",
     "priority": "review"
+  },
+  {
+    "id": "QF-002-SC",
+    "title": "A solid pattern count cannot follow a parameter",
+    "category": "not_implemented",
+    "decision": "documented",
+    "owner": "CBF feature-pattern design, issue #60",
+    "case": "parameter_edits/solid-pattern-count",
+    "backend": "solidcraft",
+    "match": {
+      "stage": "build",
+      "exception": "NotSupportedError",
+      "problem": "The number of copies of a solid cannot follow a parameter. Use cadmath.value(...) for the number that it has now, or repeat a drawing on a sketch and cut that away."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/60",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52798186546",
+    "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
+    "decision_note": "Independently reproduced documented refusal in both programs; feature-pattern proposal remains open, not accepted as a limitation.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-002-MC",
+    "title": "A solid pattern count cannot follow a parameter",
+    "category": "not_implemented",
+    "decision": "documented",
+    "owner": "CBF feature-pattern design, issue #60",
+    "case": "parameter_edits/solid-pattern-count",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "NotSupportedError",
+      "problem": "The number of copies of a solid cannot follow a parameter. Use cadmath.value(...) for the number that it has now, or repeat a drawing on a sketch and cut that away."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/60",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52798186546",
+    "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
+    "decision_note": "Independently reproduced documented refusal in both programs; feature-pattern proposal remains open, not accepted as a limitation.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-003",
+    "title": "Parameterized line-to-arc corner is refused",
+    "category": "design_limitation",
+    "decision": "documented",
+    "owner": "CBF SolidCraft adapter; upstream #59, attribution provisional",
+    "case": "parameter_edits/arc-rounded-parameter",
+    "backend": "solidcraft",
+    "match": {
+      "stage": "build",
+      "exception": "BackendError",
+      "problem": "SolidCraft sketch.fillet: call_command: invalid parameters for `sketch.fillet`: the curves must share a corner point"
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/59",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52799131761",
+    "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
+    "decision_note": "Independent reproduction; the literal and solid-fillet controls passed. No owner decision to accept the limitation.",
+    "priority": "review"
   }
 ]
