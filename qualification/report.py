@@ -38,6 +38,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     known = {(item['case'], item['backend']): item for item in registered}
     inventory = capabilities()
     observations = []
+    histories = []
     sessions = {}
     for cad in CADS:
         path = results / cad / 'session.json'
@@ -65,7 +66,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                 # Keep small diagnostics on the output branch. STEP files remain
                 # in Actions artifacts, so the branch stays small.
                 dest.mkdir(parents=True, exist_ok=True)
-                for file in ("result.json", "model.py", "commands.txt", "picture.png"):
+                for file in ("result.json", "model.py", "commands.txt", "picture.png", *[p.name for p in source.glob("edit-*.png")]):
                     if (source / file).is_file():
                         shutil.copyfile(source / file, dest / file)
                 details += [f"## {cad}: {cell(status)}", "",
@@ -77,6 +78,19 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                 details += ["```json", json.dumps({
                     key: data.get(key) for key in ("expected","measured","step_volume","problem","assertions")
                 }, indent=2), "```", ""]
+                if "history" in data:
+                    history = data["history"]
+                    histories.append({"case": case.id, "backend": cad, **history})
+                    details += ["Native command plan (proposal, not accepted):", "```json", json.dumps(history, indent=2), "```", ""]
+                if "edits" in data:
+                    details += ["### Native parameter changes", "", "| Change | Volume | Result |", "| --- | ---: | --- |"]
+                    for number, edit in enumerate(data["edits"], 1):
+                        expected = edit["expected"]
+                        actual = edit.get("measured", {}).get("volume")
+                        errors = "; ".join(edit["errors"]).replace("|", "/") or "PASS"
+                        image = f" · [picture]({cad}/edit-{number:02}.png)" if (dest / f"edit-{number:02}.png").exists() else ""
+                        details.append(f"| {expected['name']} = {expected['value']}{image} | {actual if actual is not None else '-'} / {expected['volume']:.3f} | {errors} |")
+                    details += ["", "All local probe coordinates and expected values are in result.json.", ""]
                 wrong = [p for p in data.get("points", []) if p["actual"] != p["expected"]]
                 if wrong:
                     details += ["Wrong material probes:", "```json", json.dumps(wrong, indent=2), "```", ""]
@@ -95,7 +109,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
               f"Suite revision: `{suite_revision or 'local'}`",
               f"CAD container tag: `{image_version or 'local'}`", "",
               f"[Actions run and STEP files]({run})" if run else "Local run.", "",
-              "[HTML results](index.html) · [Failed and missing cases](failures.md) · [Findings and decisions](findings.md) · [Capability inventory](capabilities.md)", "",
+              "[HTML results](index.html) · [Failed and missing cases](failures.md) · [Findings and decisions](findings.md) · [Capability inventory](capabilities.md) · [Native history review](native_history_review.md)", "",
               "| Backend | Pass | Unexpected fail/error | Documented open | Accepted limitation | Unexpected pass | Not run/other |",
               "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for cad, count in totals.items():
@@ -128,6 +142,10 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     write(output / "failures.md", "\n".join(failures)+"\n")
     inventory = attach_coverage(inventory, rows)
     write_register_pages(output, registered, inventory, observations, revision)
+    history_page = ["# Native CAD command history review", "", "Proposed native operation choices, separate from geometry and acceptance decisions.", "", "| Case | Backend | Target | Observation |", "| --- | --- | --- | --- |"]
+    for item in histories:
+        history_page.append(f"| [{item['case']}]({item['case']}/README.md) | {item['backend']} | {item['target']} | {item['status']} |")
+    write(output / "native_history_review.md", "\n".join(history_page)+"\n")
     write(output / "snapshot.json", json.dumps({
         "cbf_revision": revision,
         "suite_revision": suite_revision,
@@ -137,6 +155,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         "status": {cad: dict(totals[cad]) for cad in CADS},
         "raw_status": {cad: dict(raw_totals[cad]) for cad in CADS},
         "observations": observations,
+        "native_history": histories,
         "sessions": sessions,
         "capabilities": inventory,
     }, indent=2)+"\n")

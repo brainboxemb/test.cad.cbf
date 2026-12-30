@@ -53,3 +53,14 @@ case counts show only the explicitly linked external tests, not coverage of ever
 variant of that capability. The HTML report contains the same ordered categories
 and review decisions. The inventory flags a different tested CBF revision for
 review rather than presenting historical limitations as verified current facts.
+
+## Native design history and parameter changes
+
+A correct STEP does not prove a correct editable CAD history. The native history
+review records the translated commands against proposed choices (#57, #60, #82),
+without marking a geometric pass as a failure or accepting a proposal. It is not
+a native timeline inspection. Parameter edit scenarios, by contrast, modify the
+actual open design and check volume, bounds and local material at each new value,
+including a return to the initial value. Wrong geometry remains a raw failure.
+The issue reproductions are linked in the capability inventory; do not mark a
+reported upstream defect independently reproduced until the run is inspected.

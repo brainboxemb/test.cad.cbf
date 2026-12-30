@@ -2,12 +2,15 @@
 
 import math
 import time
+from dataclasses import asdict
 from shutil import copyfile
 
 from behave import given, then, when
 from cbf.errors import CbfError
 
 from qualification.geometry import inspect
+from qualification.native_edits import change
+from qualification.history import native_history
 
 
 @given('qualification case "{case_id}"')
@@ -109,3 +112,61 @@ def points(context):
         return
     bad = [p for p in context.result["points"] if p["actual"] != p["expected"]]
     assert not bad, f"Wrong material at {bad}"
+
+
+@then("every native parameter edit must preserve the expected geometry")
+def native_edits(context):
+    """Measure and export each state in the original CAD design, even after a mismatch."""
+    results = []
+    context.result["edits"] = results
+    failures = []
+    for number, edit in enumerate(context.case.edits, 1):
+        row = {"expected": asdict(edit)}
+        results.append(row)
+        try:
+            change(context.backend, context.cad, edit.name, edit.value)
+            solids = context.forge.measure()
+            measured = {
+                "solids": len(solids),
+                "volume": sum(s.volume for s in solids),
+                "bounds": [
+                    [min(s.minimum[i] for s in solids) for i in range(3)],
+                    [max(s.maximum[i] for s in solids) for i in range(3)],
+                ] if solids else None,
+            }
+            row["measured"] = measured
+            path = context.folder / f"edit-{number:02}.step"
+            context.forge.save(path)
+            row.update(inspect(path, edit.probes))
+            errors = []
+            for name, value in (("native volume", measured["volume"]), ("STEP volume", row["step_volume"])):
+                if not math.isclose(value, edit.volume, rel_tol=0, abs_tol=edit.tolerance):
+                    errors.append(f"{name}: {value:.6f}, expected {edit.volume:.6f}")
+            if measured["solids"] != edit.solids:
+                errors.append(f"solid count: {measured['solids']}, expected {edit.solids}")
+            if measured["bounds"] is None or any(
+                abs(a-e)>1e-4 for actual, expected in zip(measured["bounds"],edit.bounds,strict=True)
+                for a,e in zip(actual,expected,strict=True)
+            ):
+                errors.append(f"bounds: {measured['bounds']}, expected {edit.bounds}")
+            wrong = [p for p in row["points"] if p["actual"] != p["expected"]]
+            if wrong:
+                errors.append(f"{len(wrong)} incorrect local material probes")
+            row["errors"] = errors
+            try:
+                (context.folder / f"edit-{number:02}.png").write_bytes(context.forge.picture())
+            except Exception as error:
+                row["picture_problem"] = str(error)
+        except Exception as error:
+            row["errors"] = [f"{type(error).__name__}: {error}"]
+        if row["errors"]:
+            failures.append(f"{edit.name}={edit.value}: {'; '.join(row['errors'])}")
+    assert not failures, "\n".join(failures)
+
+
+@then("inspect the proposed native CAD history")
+def inspect_history(context):
+    """Record the native command-plan choice without making an unapproved proposal a test failure."""
+    model = context.forge.load_model(context.model_file)
+    commands = context.backend.translate(model)
+    context.result["history"] = native_history(commands, context.cad, context.case.history)
