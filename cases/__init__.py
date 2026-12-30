@@ -21,9 +21,11 @@ from cases.through_patterns import verify as through_patterns
 
 from cases.composite_models import verify as composite_models
 
+from cases.feature_chains import verify as feature_chains
+
 FAMILIES = (
     combining, combining_3d, edges, topology, patterns, regression,
-    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models,
+    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains,
 )
 
 

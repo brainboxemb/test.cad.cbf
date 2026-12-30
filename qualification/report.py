@@ -94,6 +94,10 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                     print(f"{cad} {case.id}: {raw}")
                     for command in bad_commands:
                         print(json.dumps(command, default=str)[:8000])
+                if "feature_plan" in data:
+                    details += ["### Actual native feature pattern targets", "",
+                                "```json", json.dumps(data["feature_plan"], indent=2), "```", ""]
+                    print(f"{cad} {case.id} feature plan: {json.dumps(data['feature_plan'])}")
                 if "history" in data:
                     history = data["history"]
                     histories.append({"case": case.id, "backend": cad, **history})

@@ -197,3 +197,17 @@ their original revision. The upstream PR closes #57–60 but explicitly leaves
 #58 and #59 as limitations; that does not count as acceptance by the test owner.
 Rerun the same models rather than assuming the reported fixes work. The original
 capability inventory remains revision-marked until it is reviewed.
+
+### QF-005 confirmed on cf8a06c2
+
+[Run 52828257301](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52828257301)
+retains the Python traceback. The call chain is MitCAD builder -> choose_edges
+-> _look_at -> sides_of -> faces_of -> _face. At mitcad/names.py:89, CBF calls
+made.shape on a Grid. The resolver's dictionary explicitly contains both Made
+objects and Layout objects; a layout entry reached the branch expecting a
+shape. This confirms a CBF adapter defect rather than an engine refusal.
+The exact native face-name sequence still needs a smaller reproduction.
+The corrected seam-support oracle passed on MitCAD in this run. The old
+solid-pattern-count case also passed (QF-002-MC needs review as a resolved
+finding). The six MitCAD failures are the manifold exception, both ellipse
+edits, and three mirrored through-cut controls.

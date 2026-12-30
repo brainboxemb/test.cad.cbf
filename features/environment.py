@@ -52,6 +52,16 @@ def after_scenario(context, scenario):
                              if key in answer},
             })
         context.result["native_commands"] = records
+    # Retain native pattern evidence even if geometry or a parameter edit failed.
+    if context.case.id.startswith("feature_chains/") and "feature_plan" not in context.result:
+        from qualification.feature_plan import feature_errors, pattern_targets
+
+        patterns = pattern_targets(context.messages)
+        context.result["feature_plan"] = {
+            "expected": context.case.feature_steps,
+            "patterns": patterns,
+            "errors": feature_errors(patterns, context.case.feature_steps),
+        }
     context.result["status"] = scenario.status.name
     context.result["case"] = context.case.id
     context.result["description"] = context.case.description
