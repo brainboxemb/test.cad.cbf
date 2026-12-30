@@ -1,7 +1,14 @@
 Feature: Nested boolean combinations
   The occupied x intervals, gaps, volume and outer bounds must match set arithmetic.
 
+  @cad
   Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   One-dimensional intervals form an independent reference. Check every
+    #   occupied interval and gap; two cases require refusal of an empty operand.
+    # rules: [JOIN, CUT-01, CUT-02, CUT-03, CUT-04, INTER]
+    # ---
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome

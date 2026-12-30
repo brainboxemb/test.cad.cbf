@@ -1,7 +1,14 @@
 Feature: Select the correct edge of equal holes
   Only the named rim changes; all other rims and hole centers retain the specified material.
 
+  @cad
   Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   Four equal bores make wrong edge selections invisible to volume alone. Check
+    #   both ends of all holes, including rotated cases.
+    # rules: [EDGE-04]
+    # ---
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome

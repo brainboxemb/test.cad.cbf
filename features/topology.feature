@@ -1,7 +1,14 @@
 Feature: Track faces through topology changes
   All surviving portions of the merged top are chamfered, including after a slot and rotation.
 
+  @cad
   Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   Three tops merge; a slot may then split the top. Check the full perimeter of
+    #   every surviving piece and unchanged material.
+    # rules: [EDGE-02, EDGE-05]
+    # ---
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome

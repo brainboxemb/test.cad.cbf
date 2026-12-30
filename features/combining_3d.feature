@@ -1,7 +1,14 @@
 Feature: 3D boolean combinations
   Every independently partitioned rectangular cell must have the expected material.
 
+  @cad
   Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   Partition all three axes at box boundaries. Check the center of every
+    #   rectangular cell, not just total volume.
+    # rules: [JOIN, CUT-01, CUT-02, CUT-03, CUT-04, INTER]
+    # ---
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome

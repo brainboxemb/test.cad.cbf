@@ -1,7 +1,14 @@
 Feature: Pattern, mirror and selective chamfer
   Only the selected row and end are chamfered, including after rotation.
 
+  @cad
   Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   Two identical rows are mirrored. The named row and rim alone receive a
+    #   chamfer; the other row must stay sharp.
+    # rules: [PATTERN-03, MIRROR-02]
+    # ---
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome

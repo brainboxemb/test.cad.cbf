@@ -1,7 +1,14 @@
 Feature: Split and cut disconnected pieces
   Both retained legs must receive the holes and, when requested, the correct top chamfers.
 
+  @cad
   Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   Cut a plate into two disconnected legs and split it again. The same holes
+    #   and optional chamfers must survive either operation order.
+    # rules: [SPLIT-01, SPLIT-02, CUT-04]
+    # ---
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
