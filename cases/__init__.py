@@ -12,9 +12,12 @@ from cases.shell import verify as shell
 from cases.worktop import verify as worktop
 from cases.clipped_faces import verify as clipped_faces
 
+from cases.parameter_edits import verify as parameter_edits
+from cases.native_history import verify as native_history
+
 FAMILIES = (
     combining, combining_3d, edges, topology, patterns, regression,
-    split, sketch_faces, shell, worktop, clipped_faces,
+    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history,
 )
 
 

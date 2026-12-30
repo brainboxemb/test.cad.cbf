@@ -7,6 +7,19 @@ Point = tuple[float, float, float]
 
 
 @dataclass(frozen=True)
+class Edit:
+    """One native parameter change and the geometry expected afterwards."""
+
+    name: str
+    value: str
+    volume: float
+    bounds: tuple[Point, Point]
+    probes: tuple[tuple[Point, bool], ...]
+    solids: int = 1
+    tolerance: float = 0.02
+
+
+@dataclass(frozen=True)
 class Case:
     """A model that must build, or be refused for a specified reason."""
 
@@ -19,6 +32,8 @@ class Case:
     error: str | None = None
     solids: int | None = None
     tolerance: float = 0.02
+    edits: tuple[Edit, ...] = ()
+    history: str | None = None
 
     @property
     def model_path(self) -> Path:
