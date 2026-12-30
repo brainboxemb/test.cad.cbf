@@ -1,0 +1,107 @@
+name: Qualification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '15 2 * * *'
+  workflow_dispatch:
+    inputs:
+      cbf_ref:
+        description: CBF commit, tag or branch (empty uses cbf-ref.txt)
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qualification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: |
+          uv venv --python 3.12
+          uv pip install pytest behave
+          .venv/bin/python -m pytest -q
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.ref.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Resolve CBF to one immutable commit
+        id: ref
+        env:
+          REQUESTED: ${{ inputs.cbf_ref }}
+        run: |
+          ref="${REQUESTED:-$(cat cbf-ref.txt)}"
+          git init -q /tmp/cbf-ref
+          git -C /tmp/cbf-ref fetch -q --depth=1 https://github.com/brainboxemb/lib.py.cad.cbf.git "$ref"
+          echo "revision=$(git -C /tmp/cbf-ref rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+  measure:
+    needs: resolve
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cad: [solidcraft, mitcad]
+    container: ghcr.io/brainboxemb/cad-${{ matrix.cad }}:v0.3.20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install pinned CBF and independent STEP validator
+        env:
+          REVISION: ${{ needs.resolve.outputs.revision }}
+        run: |
+          uv venv --python 3.12
+          uv pip install -r requirements-validation.txt "cbf[solidcraft] @ git+https://github.com/brainboxemb/lib.py.cad.cbf.git@$REVISION"
+      - name: Run every scenario in real CAD
+        run: |
+          mkdir -p build/results
+          .venv/bin/python -m behave -D cad=${{ matrix.cad }} --no-capture --format plain
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: measured-${{ matrix.cad }}
+          path: build/results/
+  report:
+    needs: [check, resolve, measure]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: measured-*
+          path: build/results
+          merge-multiple: true
+      - name: Generate compact report
+        env:
+          REVISION: ${{ needs.resolve.outputs.revision }}
+        run: |
+          python -m qualification.report --revision "${REVISION:-unresolved}" --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          cat build/output/README.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: output
+          path: build/output/
+  publish:
+    needs: report
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: output
+          path: build/output
+      - run: python -m qualification.publish
