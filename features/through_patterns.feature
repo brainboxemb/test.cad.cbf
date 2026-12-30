@@ -29,6 +29,10 @@ Feature: Nested and redirected through cuts
       | through_patterns/stack-plane | stack plane |
       | through_patterns/cross-circle | cross circle |
       | through_patterns/cross-square | cross square |
+      | through_patterns/mirrored-rows-single | mirrored rows single |
+      | through_patterns/mirrored-rows-plane | mirrored rows plane |
+      | through_patterns/mirrored-rows-explicit | mirrored rows explicit |
+      | through_patterns/mirrored-rows-finite | mirrored rows finite |
 
   @cad
   Scenario Outline: <intent>

@@ -129,3 +129,9 @@ with all non-passing variants linked outside the collapsed section. The index
 is included in snapshot.json so a Publish-only run uses the matching revision.
 The practical parts and assemblies category is the focus for new complex
 models; repeated elementary variants remain useful regressions.
+
+The mirrored through-cut controls retain the original expectation and record
+actual native command arguments and refusal details. A diagnostic control is
+a variant within the existing design group. Session counters are held in a
+mutable mapping at the run level so recovery increments survive Behave's
+scenario context cleanup. No additional engine starts are needed.

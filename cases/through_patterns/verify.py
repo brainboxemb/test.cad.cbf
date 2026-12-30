@@ -94,3 +94,13 @@ def cases():
                    "Change the plate thickness in CAD; compare a through cut with a fixed 10 mm cutter.",
                    *thickness(10,through),origin=SOURCE,solids=1,
                    edits=tuple(Edit("thickness",f"{v} mm",*thickness(v,through)) for v in (18,6,10)))
+
+    for name,description,selected in (
+        ("mirrored-rows-single", "Does a single through-cut row mirror correctly?",
+         [p for p in mirrored if p[1]==-14]),
+        ("mirrored-rows-plane", "Does a free two-sided sketch plane avoid the mirrored face direction problem?",mirrored),
+        ("mirrored-rows-explicit", "Independent right-hand cuts, same hole locations, without a mirror.",mirrored),
+        ("mirrored-rows-finite", "Repeat the same mirror and nested pattern using finite cutter bodies.",mirrored),
+    ):
+        yield Case("through_patterns/"+name, description,
+                   *grid(mirrored,selected),origin=SOURCE,solids=1)

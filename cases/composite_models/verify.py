@@ -5,7 +5,7 @@ rules: [REVOLVE-01, LOFT-01, SHELL-01, EDGE-04, THROUGH-02, PATTERN-03, COMPONEN
 """
 from math import cos, hypot, pi, sin
 
-from cases.spec import Case
+from cases.spec import Case, Edit
 
 CATALOG = "https://github.com/brainboxemb/catalog.cad.cbpf/tree/main/models/basic/"
 
@@ -167,3 +167,128 @@ def cases():
         yield Case("composite_models/"+name,description,*oracle(),
                    origin=CATALOG+source if source else "New composite qualification model",
                    solids=count)
+
+    yield Case("composite_models/mft-straight-coupler",
+               "Edit the rail wall thickness while preserving the print-ready arc-and-roof holes.",
+               *straight_coupler(5), origin=MFT_SOURCE, solids=1,
+               edits=tuple(Edit("wall",f"{w} mm",*straight_coupler(w)) for w in (7,3,5)))
+    yield Case("composite_models/mft-corner-support",
+               "Two frame windows with chamfered upper rims and two orthogonal bolt rows.",
+               *corner_support(), origin=MFT_SOURCE, solids=1)
+    yield Case("composite_models/cross-drilled-manifold",
+               "Intersecting flow passages, four counterbores and two selected axial chamfers.",
+               *manifold(), origin="New composite qualification model", solids=1)
+    yield Case("composite_models/mft-frame-assembly",
+               "Asymmetric T-slot rail geometry and hole stations must rotate with the linked occurrence.",
+               *mft_assembly(), origin=MFT_SOURCE, solids=5)
+
+
+MFT_SOURCE = "https://github.com/brainboxemb/catalog.cad.cbpf/tree/main/models/assemblies/simple_mft_assembly"
+
+
+def straight_coupler(wall):
+    """L-section area minus four arc-and-roof clearances through the wall."""
+    holes = ((-47,4.25),(47,4.25),(-22,3.3),(22,3.3))
+    points = []
+    for station,radius in holes:
+        for dy,dz in ((0,0),(0,-0.8*radius),(0,1.15*radius),
+                      (0,1.5*radius),(0.8*radius,0.9*radius),(1.2*radius,0)):
+            points.append((wall/2,station+dy,19.5+dz))
+    points += [(-8,0,3),(-8,0,10),(wall/2,0,19),
+               (wall+0.3,0,19),(-17.8,0,0.2),(-17.8,0,3),
+               (wall-0.1,0,32.9),(wall/2,56,19)]
+    def contains(x,y,z):
+        stock = (abs(y)<55 and -18<x<wall and 0<z<33
+                 and (x>0 or z<6)
+                 and x+z>-17 and (x>=0 or x-z>-23) and x-z<wall-1
+                 and x+z<wall+32)
+        for station,radius in holes:
+            u,v = y-station,z-19.5
+            t = radius/2**0.5
+            if (v<t and hypot(u,v)<radius) or (t<v<2*t and abs(u)<2*t-v):
+                return stock and x<0
+        return stock
+    area = 106+33*wall
+    hole_area = sum((3*pi/4+1)*radius**2 for _,radius in holes)
+    return 110*area-wall*hole_area, ((-18,-55,0),(wall,55,33)), samples(points,contains)
+
+
+def corner_support():
+    """L-frame, two windows, rail seats, orthogonal holes and upper window chamfers."""
+    points = [(x,y,z) for x,y in ((-8,20),(55,-8),(20,10),(60,10),(5,30),
+                                (20,34),(20,60),(20,47),(38,60),(50,40),
+                                (7.5,34),(7.5,60),(8.5,34),(31.5,34),
+                                (32.5,34),(31.5,60),(32.5,60))
+              for z in (3,12,23.8)]
+    points += [(x,y,z) for x,y in ((4,34),(4,60),(55,10),(70,10))
+               for z in (9,14,19)]
+    def contains(x,y,z):
+        frame = (0<x<80 and 0<y<80 and (x<40 or y<20) and 0<z<24)
+        feet = (0<z<6 and ((-12<x<0 and 0<y<80) or
+                           (-12<y<0 and 0<x<80)))
+        bevel = max(0,z-23)
+        window = any(abs(x-20)<12+bevel and abs(y-cy)<10+bevel for cy in (34,60))
+        side = -2<x<10 and any(hypot(y-cy,z-14)<4 for cy in (34,60))
+        front = -2<y<22 and any(hypot(x-cx,z-14)<4 for cx in (55,70))
+        return (frame or feet) and not (window or side or front)
+    volume = 4000*24+2*12*80*6-2*24*20*24
+    volume -= 2*pi*16*(8+20)+2*(44+4/3)
+    return volume, ((-12,-12,0),(80,80,24)), samples(list(dict.fromkeys(points)),contains)
+
+
+def manifold():
+    """Independent inclusion/exclusion of perpendicular bores and counterbores."""
+    points = [(x,y,z) for x in (-30,-22,-9,0,9,22,30)
+              for y,z in ((0,0),(0,8),(0,13),(7,0),(7,8),(15,0),(15,9.5),(15,10.5))]
+    points += [(x,y,z) for cx in (-28,28) for y in (-18,18)
+               for z in (-12,5,12) for x in (cx,cx+3.5,cx+5.5)]
+    points += [(x,y,0) for x in (-34.8,-33,33,34.8) for y in (5,6.5,7.5)]
+    def contains(x,y,z):
+        stock = abs(x)<35 and abs(y)<25 and abs(z)<15
+        axial_radius = 6+max(0,abs(x)-34)
+        main = hypot(y,z)<axial_radius
+        cross = hypot(x,z)<6
+        port = z>0 and any(hypot(x-cx,y)<6 for cx in (-22,22))
+        mount = any(hypot(x-cx,y-cy)<(5 if z>10 else 2.5)
+                    for cx in (-28,28) for cy in (-18,18))
+        return stock and not (main or cross or port or mount)
+    radius = 6
+    overlap = 16*radius**3/3
+    channels = pi*radius**2*(70+50+2*15)-2*overlap
+    mount = 4*pi*(2.5**2*25+5**2*5)
+    bevel = 2*pi*(radius+1/3)
+    return 70*50*30-channels-mount-bevel, ((-35,-25,-15),(35,25,15)), samples(list(dict.fromkeys(points)),contains)
+
+
+def mft_assembly():
+    """Check asymmetric local features after copying and rotating a linked rail."""
+    points = []
+    for center,sign in ((-45,1),(45,-1)):
+        for x,z in ((2,18),(7,15),(-7,15),(0,10),(9,18),(-2,18)):
+            points.append((center+sign*x,0,z))
+        for y in (-32,20,32,-20):
+            for x,z in ((0,7),(8,7),(0,10.5)):
+                points.append((center+sign*x,sign*y,z))
+    for x in (-20,0,20):
+        for y in (-36,-12,12,36):
+            points += [(x,y,26),(x+5,y,26)]
+    for y in (-40,40):
+        points += [(x,y,13) for x in (-25,-20,0,20,25)]
+    points += [(0,0,13),(0,0,26),(0,0,33),(56,0,10)]
+    def contains(x,y,z):
+        for center,sign in ((-45,1),(45,-1)):
+            u,v = sign*(x-center),sign*y
+            if abs(u)<10 and abs(v)<50 and 0<z<20:
+                slot = (-4<u<8 and 12<z<17) or (-1<u<5 and 17<z<20)
+                bolt = any(hypot(v-cy,z-7)<2.5 for cy in (-32,20))
+                return not(slot or bolt)
+        if abs(x)<35 and abs(y)<50 and 20<z<32:
+            return all(hypot(x-cx,y-cy)>4 for cx in (-20,0,20)
+                       for cy in (-36,-12,12,36))
+        if abs(x)<35 and 10<z<16 and min(abs(y-40),abs(y+40))<5:
+            return all(hypot(x-cx,y-cy)>3 for cx in (-25,25) for cy in (-40,40))
+        return False
+    rail = (400-6*3-12*5)*100-2*pi*2.5**2*20
+    beam = 70*10*6-2*pi*3**2*6
+    worktop = (70*100-12*pi*4**2)*12
+    return 2*rail+2*beam+worktop, ((-55,-50,0),(55,50,32)), samples(list(dict.fromkeys(points)),contains)

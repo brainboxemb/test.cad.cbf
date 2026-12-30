@@ -1,6 +1,7 @@
 """Run a public CBF model and check both global and local geometry."""
 
 import time
+import traceback
 from dataclasses import asdict
 from shutil import copyfile
 
@@ -45,6 +46,7 @@ def build(context):
         context.result.update(
             problem=str(error), exception=type(error).__name__, stage=stage,
             cbf_error=isinstance(error, CbfError),
+            traceback=traceback.format_exc() if not isinstance(error, CbfError) else None,
         )
         # A model refusal does not require restarting CAD. Clear the design;
         # only reopen the program if that reset itself fails.
@@ -52,11 +54,11 @@ def build(context):
             context.backend.clear()
         except Exception as reset_error:
             context.result["reset_problem"] = str(reset_error)
-            context.recovery_attempts += 1
+            context.session_stats["recovery_attempts"] += 1
             try:
                 context.forge.__exit__(None, None, None)
                 context.forge.__enter__()
-                context.session_starts += 1
+                context.session_stats["session_starts"] += 1
             except Exception as restart_error:
                 context.result["restart_problem"] = str(restart_error)
     finally:
@@ -101,7 +103,7 @@ def native_edits(context):
     initial = geometry_errors(context.case, context.result)
     wrong = wrong_points(context.result)
     if wrong:
-        initial.append(f"{len(wrong)} incorrect local material probes")
+        initial.append(f"{len(wrong)} incorrect local material probes: {wrong}")
     context.result["initial_errors"] = initial
     failures = ["as built: "+"; ".join(initial)] if initial else []
     for number, edit in enumerate(context.case.edits, 1):
@@ -116,7 +118,7 @@ def native_edits(context):
             errors = geometry_errors(edit, row)
             wrong = wrong_points(row)
             if wrong:
-                errors.append(f"{len(wrong)} incorrect local material probes")
+                errors.append(f"{len(wrong)} incorrect local material probes: {wrong}")
             row["errors"] = errors
             try:
                 (context.folder / f"edit-{number:02}.png").write_bytes(context.forge.picture())
