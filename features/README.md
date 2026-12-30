@@ -27,4 +27,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Native feature chains](feature_chains.feature) | 14 | Multi-step patterns, compound tool controls, editable grid and finished rounded rectangle. |
 
-**Total: 403 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Actual catalog Corner Bracket](corner_bracket.feature) | 6 | Full original variants, native seat patterns, finishing and cumulative edits, plus two diagnostic stages. |
+
+**Total: 409 scenarios per CAD backend.** A passing volume alone is not sufficient.
