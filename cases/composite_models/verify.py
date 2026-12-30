@@ -83,8 +83,8 @@ def link():
 def enclosure():
     """The floor and walls stay intact except for the side port and boss bores."""
     points = [(0,0,z) for z in (1,3,14,29)]
-    points += [(x,y,z) for x,y in ((-30,-15),(30,15))
-               for z in (1,3,13,16) for x in (x,x+2,x+4)]
+    points += [(x,y,z) for cx,y in ((-30,-15),(30,15))
+               for z in (1,3,13,16) for x in (cx,cx+2,cx+4)]
     points += [(39,y,z) for y in (0,7,10,20) for z in (9,12,15,20,25)]
     points += [(39,24,10),(37,23,10),(-39,0,15),(41,0,15)]
     def contains(x,y,z):

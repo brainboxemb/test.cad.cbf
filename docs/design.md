@@ -118,3 +118,14 @@ for cones, spheres, tori, tapered boxes, extrusions, holes, fillets, chamfers,
 draft, sketch placement, mirror planes and circular solid patterns. The verifier
 calculates the expected cross sections and placements without using CBF.
 This is not a full mutation test of every native command.
+
+## Qualification hierarchy
+
+The design index in cases/hierarchy.json groups stable case IDs by purpose,
+family and test-design concept. The runner is unchanged; every scenario still
+runs. The report counts design groups and individual scenarios separately.
+Pages displays one representative per design and expandable variant details,
+with all non-passing variants linked outside the collapsed section. The index
+is included in snapshot.json so a Publish-only run uses the matching revision.
+The practical parts and assemblies category is the focus for new complex
+models; repeated elementary variants remain useful regressions.

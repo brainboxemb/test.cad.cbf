@@ -1,0 +1,465 @@
+[
+  {
+    "title": "Basic operation qualification",
+    "families": [
+      {
+        "id": "combining",
+        "title": "Boolean combinations",
+        "summary": "Union, difference and intersection order.",
+        "models": [
+          {
+            "id": "base",
+            "title": "Overlapping blocks",
+            "match": ".*",
+            "summary": "Four layouts and multiple boolean sequences.",
+            "representative": "layout-1-sequence-01"
+          }
+        ]
+      },
+      {
+        "id": "combining_3d",
+        "title": "Spatial booleans",
+        "summary": "Check every partition cell in three dimensions.",
+        "models": [
+          {
+            "id": "base",
+            "title": "Overlapping 3D blocks",
+            "match": ".*",
+            "summary": "Three spatial layouts and multiple boolean sequences.",
+            "representative": "layout-1-sequence-01"
+          }
+        ]
+      },
+      {
+        "id": "edges",
+        "title": "Selective edge finishing",
+        "summary": "Select a particular rim without changing similar edges.",
+        "models": [
+          {
+            "id": "base",
+            "title": "Four-hole plate",
+            "match": ".*",
+            "summary": "Two radii, four holes, top or bottom, fillet or chamfer, and rotation.",
+            "representative": "r3-hole-1-top-chamfer-z0"
+          }
+        ]
+      },
+      {
+        "id": "topology",
+        "title": "Merged faces",
+        "summary": "Track faces through joins, slots and transforms.",
+        "models": [
+          {
+            "id": "base",
+            "title": "Three joined blocks",
+            "match": ".*",
+            "summary": "Three source faces, slot present or absent, and rotation.",
+            "representative": "merged-left-slot1-z0"
+          }
+        ]
+      },
+      {
+        "id": "clipped_faces",
+        "title": "Clipped merged faces",
+        "summary": "Identify an edge when a face is partly cut away.",
+        "models": [
+          {
+            "id": "base",
+            "title": "Overlapping pockets",
+            "match": ".*",
+            "summary": "Four cutter positions, two cut orders and two source floor references.",
+            "representative": "x28-a-first-a"
+          }
+        ]
+      },
+      {
+        "id": "patterns",
+        "title": "Mirror and edge selection",
+        "summary": "Check which row and rim receives the chamfer.",
+        "models": [
+          {
+            "id": "base",
+            "title": "Plate with mirrored hole rows",
+            "match": ".*",
+            "summary": "Two to four holes, source or mirrored row, top or bottom, and rotation.",
+            "representative": "mirror-row3-row-top-z0"
+          }
+        ]
+      },
+      {
+        "id": "split",
+        "title": "Split and cut",
+        "summary": "Keep selected material in a disconnected solid.",
+        "models": [
+          {
+            "id": "base",
+            "title": "Slotted plate with bores",
+            "match": ".*",
+            "summary": "Split offset, retained side, operation order and rim finishing.",
+            "representative": "offset0-positive-cut-first-chamfer"
+          }
+        ]
+      },
+      {
+        "id": "sketch_faces",
+        "title": "Named sketch faces",
+        "summary": "Named extruded edges after subsequent operations.",
+        "models": [
+          {
+            "id": "base",
+            "title": "Extruded plate with hole and post",
+            "match": ".*",
+            "summary": "Two heights, four corners, fillet/chamfer and rotation.",
+            "representative": "h10-ne-fillet-z0"
+          }
+        ]
+      },
+      {
+        "id": "shell",
+        "title": "Shell of joined bodies",
+        "summary": "Open the merged top and drill the floor.",
+        "models": [
+          {
+            "id": "base",
+            "title": "Tray from three joined blocks",
+            "match": ".*",
+            "summary": "Three source faces, two wall thicknesses and two hole counts.",
+            "representative": "middle-t2-holes3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Native CAD behavior and regressions",
+    "families": [
+      {
+        "id": "regression",
+        "title": "Earlier geometry regressions",
+        "summary": "Preserve independent checks from CBPF.",
+        "models": [
+          {
+            "id": "circular",
+            "title": "Circular bore plate",
+            "match": "circular-.*",
+            "summary": "Four, six or eight bores, two diameters.",
+            "representative": "circular-6-d6"
+          },
+          {
+            "id": "blind",
+            "title": "Composed blind cutter",
+            "match": "composed-blind-.*",
+            "summary": "Straight and tapered cutters with two to four repeats.",
+            "representative": "composed-blind-3"
+          },
+          {
+            "id": "root",
+            "title": "Joined root",
+            "match": "join-root-.*",
+            "summary": "Concave join with fillet or chamfer.",
+            "representative": "join-root-fillet"
+          },
+          {
+            "id": "refusal",
+            "title": "Removed face",
+            "match": "refuse-missing-edge",
+            "summary": "Expected refusal of a missing edge.",
+            "representative": "refuse-missing-edge"
+          }
+        ]
+      },
+      {
+        "id": "parameter_edits",
+        "title": "Native parameter and configuration edits",
+        "summary": "Reproduce upstream issues and compare controls.",
+        "models": [
+          {
+            "id": "rounded-rectangle",
+            "title": "Rounded rectangles",
+            "match": "rectangle-.*",
+            "summary": "Radius, rotation and linked dimensions.",
+            "representative": "rectangle-radius"
+          },
+          {
+            "id": "outline",
+            "title": "Rounded outlines",
+            "match": "outline-.*",
+            "summary": "Convex and concave corners.",
+            "representative": "outline-radius"
+          },
+          {
+            "id": "config",
+            "title": "Configurable corner bracket",
+            "match": "configuration-.*",
+            "summary": "Sketch rounding and solid fillet control.",
+            "representative": "configuration-solid-fillet"
+          },
+          {
+            "id": "arc",
+            "title": "Arc-to-line corner",
+            "match": "arc-rounded-.*",
+            "summary": "Literal, parameterized and solid fillet control.",
+            "representative": "arc-rounded-literal"
+          },
+          {
+            "id": "ellipse",
+            "title": "Editable ellipse",
+            "match": "ellipse-.*",
+            "summary": "Swap each axis across the other.",
+            "representative": "ellipse-major-crosses"
+          },
+          {
+            "id": "circle",
+            "title": "Circular sketch holes",
+            "match": "circular-sketch-.*",
+            "summary": "Six and eight holes follow radius changes.",
+            "representative": "circular-sketch-six"
+          },
+          {
+            "id": "count",
+            "title": "Editable pattern count",
+            "match": "(solid|through)-pattern-count",
+            "summary": "Ordinary and through-cut count links.",
+            "representative": "through-pattern-count"
+          },
+          {
+            "id": "cylinder",
+            "title": "Editable cylinder",
+            "match": "cylinder-radius-position",
+            "summary": "Change radius and placement.",
+            "representative": "cylinder-radius-position"
+          }
+        ]
+      },
+      {
+        "id": "native_history",
+        "title": "Native command history",
+        "summary": "Review feature versus body operations separately from geometry.",
+        "models": [
+          {
+            "id": "rounded",
+            "title": "Rounded rectangle",
+            "match": "rounded-rectangle",
+            "summary": "Inspect the selected native sketch command.",
+            "representative": "rounded-rectangle"
+          },
+          {
+            "id": "plate",
+            "title": "Plate with repeated operations",
+            "match": "(cut-pattern|join-pattern|through-pattern|finished-pattern|mirrored-cut|three-cuts)",
+            "summary": "Cut, join, mirror, through-cut and direct cut alternatives.",
+            "representative": "finished-pattern"
+          }
+        ]
+      },
+      {
+        "id": "parameter_primitives",
+        "title": "Editable dimensions and operations",
+        "summary": "Modify each operation in the actual CAD design.",
+        "models": [
+          {
+            "id": "cone-top-radius",
+            "title": "cone top radius",
+            "match": "^cone-top-radius$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "cone-top-radius"
+          },
+          {
+            "id": "sphere-radius",
+            "title": "sphere radius",
+            "match": "^sphere-radius$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "sphere-radius"
+          },
+          {
+            "id": "torus-minor-radius",
+            "title": "torus minor radius",
+            "match": "^torus-minor-radius$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "torus-minor-radius"
+          },
+          {
+            "id": "extrude-height",
+            "title": "extrude height",
+            "match": "^extrude-height$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "extrude-height"
+          },
+          {
+            "id": "blind-hole-size",
+            "title": "blind hole size",
+            "match": "^blind-hole-size$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "blind-hole-size"
+          },
+          {
+            "id": "fillet-size",
+            "title": "fillet size",
+            "match": "^fillet-size$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "fillet-size"
+          },
+          {
+            "id": "chamfer-size",
+            "title": "chamfer size",
+            "match": "^chamfer-size$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "chamfer-size"
+          },
+          {
+            "id": "draft-angle",
+            "title": "draft angle",
+            "match": "^draft-angle$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "draft-angle"
+          },
+          {
+            "id": "sketch-circle-position",
+            "title": "sketch circle position",
+            "match": "^sketch-circle-position$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "sketch-circle-position"
+          },
+          {
+            "id": "mirror-plane-offset",
+            "title": "mirror plane offset",
+            "match": "^mirror-plane-offset$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "mirror-plane-offset"
+          },
+          {
+            "id": "circular-solid-sweep",
+            "title": "circular solid sweep",
+            "match": "^circular-solid-sweep$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "circular-solid-sweep"
+          },
+          {
+            "id": "tapered-box-top",
+            "title": "tapered box top",
+            "match": "^tapered-box-top$",
+            "summary": "Native parameter edits and return to the initial value.",
+            "representative": "tapered-box-top"
+          }
+        ]
+      },
+      {
+        "id": "through_patterns",
+        "title": "Through-cut patterns",
+        "summary": "Test the native pattern and expanded-cut paths.",
+        "models": [
+          {
+            "id": "grid",
+            "title": "Plate with hole grid",
+            "match": "(grid.*|nested.*)",
+            "summary": "Native and nested grids, skipped places and chamfered rims.",
+            "representative": "nested-chamfer"
+          },
+          {
+            "id": "mirror",
+            "title": "Mirrored rows",
+            "match": "mirrored-rows",
+            "summary": "Two nested rows and their mirror.",
+            "representative": "mirrored-rows"
+          },
+          {
+            "id": "stack",
+            "title": "Stacked plates",
+            "match": "stack-.*",
+            "summary": "Face-based and free-plane through cuts.",
+            "representative": "stack-plane"
+          },
+          {
+            "id": "cross",
+            "title": "Cross-drilled block",
+            "match": "cross-.*",
+            "summary": "Round and square perpendicular cuts.",
+            "representative": "cross-circle"
+          },
+          {
+            "id": "thickness",
+            "title": "Editable plate thickness",
+            "match": "thickness-.*",
+            "summary": "Fixed cutter compared with through-all.",
+            "representative": "thickness-through"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Practical parts and assemblies",
+    "families": [
+      {
+        "id": "worktop",
+        "title": "Worktop",
+        "summary": "Combined revolved bores, slots and edge finishing.",
+        "models": [
+          {
+            "id": "base",
+            "title": "MFT-style worktop",
+            "match": ".*",
+            "summary": "Three thicknesses, two rim chamfers and two corner chamfers.",
+            "representative": "h10-b1-c2"
+          }
+        ]
+      },
+      {
+        "id": "composite_models",
+        "title": "Composite parts and assemblies",
+        "summary": "Distinct engineering parts with several interacting operations.",
+        "models": [
+          {
+            "id": "bolted-flange",
+            "title": "Bolted flange",
+            "match": "^bolted-flange$",
+            "summary": "Revolved hub, bolt circle, axial bore and rim finishing.",
+            "representative": "bolted-flange"
+          },
+          {
+            "id": "vent-plate",
+            "title": "Vent plate",
+            "match": "^vent-plate$",
+            "summary": "Rounded corners and eighteen chamfered through-cut openings.",
+            "representative": "vent-plate"
+          },
+          {
+            "id": "slotted-mounting-link",
+            "title": "Slotted mounting link",
+            "match": "^slotted-mounting-link$",
+            "summary": "Raised collar, connecting plate and bored tower.",
+            "representative": "slotted-mounting-link"
+          },
+          {
+            "id": "electronics-enclosure",
+            "title": "Electronics enclosure",
+            "match": "^electronics-enclosure$",
+            "summary": "Rounded shell, standoffs and side connector port.",
+            "representative": "electronics-enclosure"
+          },
+          {
+            "id": "flanged-duct",
+            "title": "Flanged duct",
+            "match": "^flanged-duct$",
+            "summary": "Hollow loft and two bolted mounting flanges.",
+            "representative": "flanged-duct"
+          },
+          {
+            "id": "angle-bracket",
+            "title": "Angle bracket",
+            "match": "^angle-bracket$",
+            "summary": "Named faces, internal fillet and perpendicular holes.",
+            "representative": "angle-bracket"
+          },
+          {
+            "id": "fixture-assembly",
+            "title": "Fixture assembly",
+            "match": "^fixture-assembly$",
+            "summary": "Nested components and four linked spacers.",
+            "representative": "fixture-assembly"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from cases import all_cases
+from cases.hierarchy import hierarchy
 from qualification.register import capabilities, classify, findings
 
 CADS = ("solidcraft", "mitcad")
@@ -34,6 +35,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     """Join results by case ID, keeping missing backend results visible."""
     output.mkdir(parents=True, exist_ok=True)
     cases = all_cases()
+    design_index = hierarchy(cases)
     registered = findings()
     known = {(item['case'], item['backend']): item for item in registered}
     inventory = capabilities()
@@ -124,15 +126,25 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     header += ["", "CAD sessions (one per backend unless recovery is needed):", ""]
     for cad, session in sessions.items():
         header.append(f"- {cad}: {session['session_starts']} starts, {session['recovery_attempts']} recovery attempts, {session['seconds']} s.")
+    design_count = sum(len(f["models"]) for category in design_index for f in category["families"])
     header += ["", "Documented/open and accepted limitations are not counted as passes. Raw Behave failures remain failures.",
-               "", "| Family | Cases | SolidCraft pass | MitCAD pass |", "| --- | ---: | ---: | ---: |"]
-    for family, members in groups.items():
-        counts = [sum(s[cad] == "passed" for _,s in members) for cad in CADS]
-        header.append(f"| [{family}]({family}/README.md) | {len(members)} | {counts[0]} | {counts[1]} |")
-        page = [f"# {family}", "", "| Case | SolidCraft | MitCAD |", "| --- | --- | --- |"]
-        for name, status in members:
-            page.append(f"| [{name}]({name}/README.md) | {cell(status['solidcraft'])} | {cell(status['mitcad'])} |")
-        write(output / family / "README.md", "\n".join(page)+"\n")
+               "", f"**{design_count} design groups · {len(cases)} scenarios per backend.**",
+               "A design group is a shared test concept; the scenario count includes its variants.", ""]
+    for category in design_index:
+        header += [f"## {category['title']}", "",
+                   "| Family | Design groups | Scenarios | SolidCraft pass | MitCAD pass |",
+                   "| --- | ---: | ---: | ---: | ---: |"]
+        for family in category["families"]:
+            key = family["id"]
+            members = groups[key]
+            counts = [sum(s[cad] == "passed" for _,s in members) for cad in CADS]
+            header.append(f"| [{family['title']}]({key}/README.md) | {len(family['models'])} | {len(members)} | {counts[0]} | {counts[1]} |")
+            page = [f"# {family['title']}", "", family["summary"], "",
+                    "| Case | SolidCraft | MitCAD |", "| --- | --- | --- |"]
+            for name, status in members:
+                page.append(f"| [{name}]({name}/README.md) | {cell(status['solidcraft'])} | {cell(status['mitcad'])} |")
+            write(output / key / "README.md", "\n".join(page)+"\n")
+        header.append("")
     write(output / "README.md", "\n".join(header)+"\n")
     failures = ["# Failed and missing cases", "",
                 "| Case | SolidCraft | MitCAD |", "| --- | --- | --- |"]
@@ -156,6 +168,8 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         "cad_image_version": image_version,
         "run": run,
         "cases_per_backend": len(cases),
+        "design_groups": design_count,
+        "design_index": design_index,
         "status": {cad: dict(totals[cad]) for cad in CADS},
         "raw_status": {cad: dict(raw_totals[cad]) for cad in CADS},
         "observations": observations,
