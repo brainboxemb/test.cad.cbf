@@ -17,6 +17,7 @@ class Edit:
     probes: tuple[tuple[Point, bool], ...]
     solids: int = 1
     tolerance: float = 0.02
+    operation: str = "parameter"
 
 
 @dataclass(frozen=True)

@@ -225,8 +225,8 @@
     "solidcraft": "open_request",
     "mitcad": "not_assessed",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/59",
-    "note": "SolidCraft-specific upstream limitation report; MitCAD not assessed here.",
-    "coverage": "not_tested",
+    "note": "Issue #59: parameterized line/arc corner, with literal and solid-fillet controls in the same family. Attribution and decision pending.",
+    "coverage": "parameter_edits/arc-rounded-parameter",
     "decision": "not_reviewed"
   },
   {
@@ -235,8 +235,8 @@
     "solidcraft": "open_request",
     "mitcad": "not_assessed",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/58",
-    "note": "SolidCraft-specific upstream report; not independently reproduced.",
-    "coverage": "not_tested",
+    "note": "Issue #58: repeat Medium/Small configurations, with a solid-fillet control. The documented developer decision is not owner approval.",
+    "coverage": "parameter_edits/configuration-rounded-corner",
     "decision": "not_reviewed"
   },
   {
@@ -325,7 +325,7 @@
     "solidcraft": "open_request",
     "mitcad": "open_request",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/83",
-    "note": "Initial 10 scenarios; broader primitive, operation and save/reopen coverage remains incomplete.",
+    "note": "17 cases in the first native parameter/configuration family, including controls; broader operation and save/reopen coverage remains incomplete.",
     "coverage": "parameter_edits/",
     "decision": "not_reviewed"
   }

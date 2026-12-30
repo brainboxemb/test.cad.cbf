@@ -124,7 +124,7 @@ def native_edits(context):
         row = {"expected": asdict(edit)}
         results.append(row)
         try:
-            change(context.backend, context.cad, edit.name, edit.value)
+            change(context.backend, context.cad, edit.name, edit.value, edit.operation)
             solids = context.forge.measure()
             measured = {
                 "solids": len(solids),

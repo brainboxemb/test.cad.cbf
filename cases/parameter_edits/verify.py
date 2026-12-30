@@ -3,7 +3,7 @@
 ---
 rules: [PARAMETER-01, RECT-02, PATTERN-03]
 """
-from math import cos, sin, pi, hypot, radians
+from math import asin, cos, sin, pi, hypot, radians, sqrt
 
 from cases.spec import Case, Edit
 
@@ -101,3 +101,77 @@ def cases():
                                ("place","20 mm",cylinder(9,20)),
                                ("radius","6 mm",cylinder(6,20)),
                                ("place","12 mm",cylinder(6,12))],83)
+
+
+    for id in ("configuration-rounded-corner", "configuration-solid-fillet"):
+        initial = coupler(80,4)
+        yield Case("parameter_edits/"+id,
+                   "Switch Medium and Small repeatedly in the same design; every corner must return.",
+                   *initial, origin=ISSUES+"58", solids=1,
+                   edits=tuple(Edit("configuration",name,*coupler(size,wall),
+                                    operation="configuration")
+                               for name,size,wall in (("Small",60,2),("Medium",80,4),
+                                                      ("Small",60,2),("Medium",80,4))))
+    for id in ("arc-rounded-parameter","arc-rounded-solid"):
+        yield case(id, "Round a line-to-arc corner; compare sketch and solid fillet strategies.",
+                   arc_corner(40), [("size",f"{s} mm",arc_corner(s)) for s in (25,55,40)],59)
+    yield case("arc-rounded-literal", "Control: the same rounded arc with no parameter.",
+               arc_corner(40), [],59)
+    yield case("outline-concave-radius", "Vary an internal corner radius without moving the straight edges.",
+               concave(3), [("r",f"{r} mm",concave(r)) for r in (1,7,3)],57)
+    yield case("through-pattern-count", "Control: a native through-cut feature pattern should retain its count link.",
+               count_geometry(3), [("count",str(n),count_geometry(n)) for n in (2,6,3)],60)
+
+
+def coupler(size, wall):
+    """L-shaped cross section with two convex and one concave quarter-circle fillets."""
+    half = size/2
+    x,z = 12.88+wall,10.24+wall
+    radius = min(10,half-x-6.25)
+    area = x*half+(half-x)*z+(1-pi/4)*(radius**2-2*6**2)
+    probes = (
+        ((2,-4.5,half-1),True), ((half-1,-4.5,2),True),
+        ((x-0.1,-4.5,half-0.1),False), ((half-0.1,-4.5,z-0.1),False),
+        ((x+0.2,-4.5,z+0.2),True), ((x+radius+0.2,-4.5,z+0.2),False),
+        ((half-1,-4.5,half-1),False),
+    )
+    return area*9, ((0,-9,0),(half,0,half)), probes
+
+
+def arc_integral(radius, y):
+    """Integral of sqrt(radius²-y²), used for the circle and tangent fillet."""
+    return (y*sqrt(max(0,radius**2-y**2))+radius**2*asin(y/radius))/2
+
+
+def arc_corner(size):
+    """Integrate the rounded profile independently of CBF and the CAD engines.
+
+    The large arc has radius 14.5 and center (size-10.5, 10).
+    The 3 mm fillet at the upper end is tangent to the arc and the y=20 line.
+    Its center is at y=17 and radius 11.5 from the large arc's center.
+    """
+    big, small = 14.5, 3
+    center = size-10.5
+    fillet_center = center+sqrt((big-small)**2-7**2)
+    tangent = 10+7*big/(big-small)
+    area = (center*tangent+arc_integral(big,tangent-10)-arc_integral(big,-10)
+            +fillet_center*(20-tangent)+arc_integral(small,3)
+            -arc_integral(small,tangent-17))
+    probes = [((2,2,2.5),True),((-1,10,2.5),False)]
+    for y in (1,5,10,15,19.5,19.9):
+        boundary = (center+sqrt(big**2-(y-10)**2) if y<tangent
+                    else fillet_center+sqrt(small**2-(y-17)**2))
+        probes += [((boundary-0.2,y,2.5),True),((boundary+0.2,y,2.5),False)]
+    return area*5, ((0,0,0),(size+4,20,5)), tuple(probes)
+
+
+def concave(radius):
+    """The inside corner of the 500 mm² L-shaped profile gains material."""
+    area = 500+(1-pi/4)*radius**2
+    probes = [((5,25,2.5),True),((25,5,2.5),True),((25,25,2.5),False)]
+    for offset in (0.2,0.7,1.5,2.5,4):
+        distance = hypot(offset-radius,offset-radius)
+        if abs(distance-radius)>0.05:
+            # The fillet only adds material within the r by r corner square.
+            probes.append(((10+offset,10+offset,2.5),offset<radius and distance>radius))
+    return area*5, ((0,0,0),(30,30,5)), tuple(probes)

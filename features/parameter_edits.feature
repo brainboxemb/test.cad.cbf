@@ -27,3 +27,10 @@ Feature: Native parameter changes
       | parameter_edits/circular-sketch-eight | circular sketch eight |
       | parameter_edits/solid-pattern-count | solid pattern count |
       | parameter_edits/cylinder-radius-position | cylinder radius position |
+      | parameter_edits/configuration-rounded-corner | configuration rounded corner |
+      | parameter_edits/configuration-solid-fillet | configuration solid fillet |
+      | parameter_edits/arc-rounded-parameter | arc rounded parameter |
+      | parameter_edits/arc-rounded-literal | arc rounded literal |
+      | parameter_edits/arc-rounded-solid | arc rounded solid |
+      | parameter_edits/outline-concave-radius | outline concave radius |
+      | parameter_edits/through-pattern-count | through pattern count |

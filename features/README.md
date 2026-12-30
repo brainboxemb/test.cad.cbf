@@ -16,7 +16,7 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 | [Combined worktop geometry](worktop.feature) | 12 | Revolved bores, diagonal through slots and both types of chamfer retain their locations and dimensions. |
 | [Follow a partially clipped merged face](clipped_faces.feature) | 16 | Either surviving pocket floor must find the same edge, even when its sampling point is outside the stock. |
 
-| [Native parameter changes](parameter_edits.feature) | 10 | Edit parameters in the live design and measure every state, including return to the start. |
+| [Native parameter changes](parameter_edits.feature) | 17 | Edit parameters in the live design and measure every state, including return to the start. |
 | [Native CAD command history](native_history.feature) | 7 | Separate geometry from native operation selection. |
 
-**Total: 339 scenarios per CAD backend.** A passing volume alone is not sufficient.
+**Total: 346 scenarios per CAD backend.** A passing volume alone is not sufficient.
