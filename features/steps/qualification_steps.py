@@ -52,11 +52,11 @@ def build(context):
             context.backend.clear()
         except Exception as reset_error:
             context.result["reset_problem"] = str(reset_error)
-            context.recovery_attempts += 1
+            context.session_stats["recovery_attempts"] += 1
             try:
                 context.forge.__exit__(None, None, None)
                 context.forge.__enter__()
-                context.session_starts += 1
+                context.session_stats["session_starts"] += 1
             except Exception as restart_error:
                 context.result["restart_problem"] = str(restart_error)
     finally:

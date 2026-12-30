@@ -80,6 +80,17 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                 details += ["```json", json.dumps({
                     key: data.get(key) for key in ("expected","measured","step_volume","step_fixed_volume","step_integration_error","problem","assertions")
                 }, indent=2), "```", ""]
+                if "native_commands" in data:
+                    commands = data["native_commands"]
+                    bad_commands = [cmd for cmd in commands if cmd["error"]
+                                    or cmd["response"].get("failed_features")
+                                    or cmd["response"].get("applied") is False]
+                    details += ["### Actual native command evidence", "",
+                                "The full sequence is in result.json. Engine refusals:", "",
+                                "```json", json.dumps(bad_commands, indent=2), "```", ""]
+                    print(f"{cad} {case.id}: {raw}")
+                    for command in bad_commands:
+                        print(json.dumps(command, default=str)[:8000])
                 if "history" in data:
                     history = data["history"]
                     histories.append({"case": case.id, "backend": cad, **history})

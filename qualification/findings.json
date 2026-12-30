@@ -74,5 +74,24 @@
     "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
     "decision_note": "Independent reproduction; the literal and solid-fillet controls passed. No owner decision to accept the limitation.",
     "priority": "review"
+  },
+  {
+    "id": "QF-004",
+    "title": "Mirrored nested through-cut pattern is refused in MitCAD",
+    "category": "unclassified",
+    "decision": "unreviewed",
+    "owner": "Unassigned; compare CBF-generated frames with the native cut operation",
+    "case": "through_patterns/mirrored-rows",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "BackendError",
+      "problem": "This extrude with through_all=True does not cut anything away."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/through.md",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52805571593",
+    "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
+    "decision_note": "Independently reproduced twice. Diagnostic controls isolate the mirror, sketch plane and through-all extent; neither the cause nor an acceptable limitation has been established.",
+    "priority": "review"
   }
 ]

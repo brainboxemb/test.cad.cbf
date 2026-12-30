@@ -194,8 +194,8 @@ def straight_coupler(wall):
         for dy,dz in ((0,0),(0,-0.8*radius),(0,1.15*radius),
                       (0,1.5*radius),(0.8*radius,0.9*radius),(1.2*radius,0)):
             points.append((wall/2,station+dy,19.5+dz))
-    points += [((-8),0,3),((-8),0,10),((wall/2),0,19),
-               ((wall+0.3),0,19),(-17.8,0,0.2),(-17.8,0,3),
+    points += [(-8,0,3),(-8,0,10),(wall/2,0,19),
+               (wall+0.3,0,19),(-17.8,0,0.2),(-17.8,0,3),
                (wall-0.1,0,32.9),(wall/2,56,19)]
     def contains(x,y,z):
         stock = (abs(y)<55 and -18<x<wall and 0<z<33

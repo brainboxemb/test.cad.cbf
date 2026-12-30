@@ -358,8 +358,8 @@
           {
             "id": "mirror",
             "title": "Mirrored rows",
-            "match": "mirrored-rows",
-            "summary": "Two nested rows and their mirror.",
+            "match": "mirrored-rows.*",
+            "summary": "Nested face-based mirror, single-row control, free plane, independently placed cuts and finite cutters. All use independently specified hole locations.",
             "representative": "mirrored-rows"
           },
           {

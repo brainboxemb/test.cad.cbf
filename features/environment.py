@@ -18,13 +18,12 @@ def before_all(context):
     context.output = Path(os.environ.get("QUALIFICATION_OUTPUT", "build/results")) / context.cad
     context.output.mkdir(parents=True, exist_ok=True)
     context.messages = []
-    context.session_starts = 0
-    context.recovery_attempts = 0
+    context.session_stats = {"session_starts": 0, "recovery_attempts": 0}
     context.session_started_at = time.monotonic()
     context.backend = BACKENDS[context.cad](on_message=context.messages.append)
     context.forge = Forge(context.backend)
     context.forge.__enter__()
-    context.session_starts += 1
+    context.session_stats["session_starts"] += 1
 
 
 def before_scenario(context, scenario):
@@ -38,6 +37,21 @@ def after_scenario(context, scenario):
     """Keep the result and diagnostic log even when an assertion fails."""
     if context.case is None:
         return
+    # Keep a compact excerpt of actual engine commands for the mirror controls.
+    # Record the CAD response, not a reconstruction from the expected geometry.
+    if context.case.id.startswith("through_patterns/mirrored-rows"):
+        records = []
+        for message in context.messages:
+            if not message.builds:
+                continue
+            answer = message.answer if isinstance(message.answer, dict) else {}
+            records.append({
+                "name": message.name, "params": message.params,
+                "error": message.error,
+                "response": {key: answer[key] for key in ("applied", "failed_features", "error", "warning")
+                             if key in answer},
+            })
+        context.result["native_commands"] = records
     context.result["status"] = scenario.status.name
     context.result["case"] = context.case.id
     context.result["description"] = context.case.description
@@ -65,8 +79,7 @@ def after_all(context):
             context.forge.__exit__(None, None, None)
         finally:
             statistics = {
-                "session_starts": context.session_starts,
-                "recovery_attempts": context.recovery_attempts,
+                **context.session_stats,
                 "seconds": round(time.monotonic() - context.session_started_at, 3),
             }
             (context.output / "session.json").write_text(json.dumps(statistics, indent=2), encoding="utf-8")
