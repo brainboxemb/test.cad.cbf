@@ -325,7 +325,7 @@
     "solidcraft": "open_request",
     "mitcad": "open_request",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/83",
-    "note": "17 cases in the first native parameter/configuration family, including controls; broader operation and save/reopen coverage remains incomplete.",
+    "note": "17 issue reproductions/controls plus 12 primitive, finish and placement scenarios. Save/reopen, text, further sketches and other combinations remain gaps.",
     "coverage": "parameter_edits/",
     "decision": "not_reviewed"
   }

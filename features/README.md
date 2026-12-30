@@ -19,4 +19,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 | [Native parameter changes](parameter_edits.feature) | 17 | Edit parameters in the live design and measure every state, including return to the start. |
 | [Native CAD command history](native_history.feature) | 7 | Separate geometry from native operation selection. |
 
-**Total: 346 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Native parameters in primitive and finishing operations](parameter_primitives.feature) | 12 | Change primitive sizes, finishing dimensions and placement in the native design, then return to the start. |
+
+**Total: 358 scenarios per CAD backend.** A passing volume alone is not sufficient.

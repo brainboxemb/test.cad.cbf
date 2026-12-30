@@ -15,9 +15,11 @@ from cases.clipped_faces import verify as clipped_faces
 from cases.parameter_edits import verify as parameter_edits
 from cases.native_history import verify as native_history
 
+from cases.parameter_primitives import verify as parameter_primitives
+
 FAMILIES = (
     combining, combining_3d, edges, topology, patterns, regression,
-    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history,
+    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives,
 )
 
 

@@ -110,3 +110,11 @@ the fixed-order volume in result.json for diagnosis. A synthetic NURBS ellipse
 STEP regression tests the validator independently. Geometric acceptance
 tolerances are unchanged; the integration method is not selected based on the
 expected volume or CAD backend.
+
+## Parameter operation coverage
+
+The parameter_primitives family follows issue #83 with separate model files
+for cones, spheres, tori, tapered boxes, extrusions, holes, fillets, chamfers,
+draft, sketch placement, mirror planes and circular solid patterns. The verifier
+calculates the expected cross sections and placements without using CBF.
+This is not a full mutation test of every native command.
