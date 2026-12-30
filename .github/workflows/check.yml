@@ -55,12 +55,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
+      # MitCAD's container has no git executable. checkout can download a pinned
+      # source archive through the GitHub API in that container.
+      - uses: actions/checkout@v7
+        with:
+          repository: brainboxemb/lib.py.cad.cbf
+          ref: ${{ needs.resolve.outputs.revision }}
+          path: _cbf
+          persist-credentials: false
       - name: Install pinned CBF and independent STEP validator
         env:
           REVISION: ${{ needs.resolve.outputs.revision }}
         run: |
           uv venv --python 3.12
-          uv pip install -r requirements-validation.txt "cbf[solidcraft] @ git+https://github.com/brainboxemb/lib.py.cad.cbf.git@$REVISION"
+          uv pip install -r requirements-validation.txt "./_cbf[solidcraft]"
       - name: Run every scenario in real CAD
         run: |
           mkdir -p build/results

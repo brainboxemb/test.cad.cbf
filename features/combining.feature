@@ -65,13 +65,13 @@ Feature: Nested boolean combinations
       | combining/layout-4-sequence-02 | (a + b) - c / layout 4 |
       | combining/layout-4-sequence-03 | (a - b) + c / layout 4 |
       | combining/layout-4-sequence-04 | a - (b + c) / layout 4 |
-      | combining/layout-4-sequence-05 | a - (b - c) / layout 4 |
+      | combining/layout-4-sequence-05 | refuse empty cutter / layout 4 |
       | combining/layout-4-sequence-06 | (a + b) & c / layout 4 |
       | combining/layout-4-sequence-07 | (a & b) + c / layout 4 |
       | combining/layout-4-sequence-09 | a & (b + c) / layout 4 |
       | combining/layout-4-sequence-11 | (a - b) & c / layout 4 |
       | combining/layout-4-sequence-12 | a - b - c / layout 4 |
-      | combining/layout-4-sequence-13 | a + (b - c) / layout 4 |
+      | combining/layout-4-sequence-13 | refuse empty join operand / layout 4 |
       | combining/layout-4-sequence-14 | (a + b) - (c + d) / layout 4 |
       | combining/layout-4-sequence-15 | (a - b) + (c - d) / layout 4 |
       | combining/layout-4-sequence-16 | (a - b) & (c + d) / layout 4 |

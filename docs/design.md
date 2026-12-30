@@ -30,3 +30,14 @@ suite covers axis-aligned booleans, selected rims, merged faces, mirrored patter
 and several earlier regressions. Independent STEP checks do not yet test native
 history editability or every possible topology. Extend with named sketch faces,
 lofts, shells, splits, parameter edits and three-dimensional boolean layouts.
+
+## First qualification review
+
+Run 52783832692 (CBF cb2b15fa) built 178 SolidCraft cases: 170 passed,
+8 failed. Review of the eight showed two invalid expectations for a subsequent
+operation with an empty operand and six incorrect rotation expectations in the
+suite. CBF rotates around the first operand's origin, (-20, 0, 0) in these cases,
+not the world origin. The test expectations have been corrected to the documented
+contract, retaining all cases and local checks. MitCAD did not start because its
+container has no git executable; the workflow now checks out the pinned CBF
+source separately. No CBF bug is claimed from those eight failures.

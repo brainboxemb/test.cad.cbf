@@ -22,6 +22,15 @@ def cases():
                 continue
             points = tuple(((x + 0.5, 0, 0), x in occupied) for x in range(-27, 28))
             source = "from cbf import Box\n" + "\n".join(lines) + "\nmodel = " + expression + "\n"
+            if layout_index == 3 and number in (4, 12):
+                # b is fully removed by c. CBF refuses to use an empty solid
+                # as an operand (ARCH-COMBINE-01), rather than simplifying it.
+                yield Case(
+                    f"combining/layout-{layout_index+1}-sequence-{number+1:02}",
+                    "Refuse a subsequent operation with a completely removed operand.",
+                    source, error="Nothing is left",
+                )
+                continue
             yield Case(
                 f"combining/layout-{layout_index+1}-sequence-{number+1:02}",
                 f"Check the material of {expression} at each x cell, including gaps.",

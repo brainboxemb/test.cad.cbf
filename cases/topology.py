@@ -31,8 +31,8 @@ def cases():
                     points += [((-2.1,0,4.9),False),((2.1,0,4.9),False),((0,0,4),False),
                                ((-3,0,4.9),True),((3,0,4.9),True)]
                 if rotated:
-                    points = [((-y,x,z),inside) for (x,y,z),inside in points]
-                bounds = ((-10,-30,-5),(10,30,5)) if rotated else ((-30,-10,-5),(30,10,5))
+                    points = [((-20-y,x+20,z),inside) for (x,y,z),inside in points]
+                bounds = ((-30,-10,-5),(-10,50,5)) if rotated else ((-30,-10,-5),(30,10,5))
                 yield Case(
                     f"topology/merged-{chosen}-slot{int(slot)}-z{90 if rotated else 0}",
                     "All surviving pieces of the merged top must be selected.",
