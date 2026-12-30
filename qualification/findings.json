@@ -34,8 +34,10 @@
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/60",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52798186546",
     "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
-    "decision_note": "Independently reproduced documented refusal in both programs; feature-pattern proposal remains open, not accepted as a limitation.",
-    "priority": "review"
+    "decision_note": "The original refusal was independently reproduced at cb2b15fa. The unchanged native count-edit scenario passed on cf8a06c2 and again in run 52829053636. Verified repaired for this case; keep the reproduction as a regression test. A later failure is unexpected, not a limitation accepted by the owner.",
+    "priority": "review",
+    "resolved_revision": "cf8a06c22069c5db59d2be0baebc13f7e4fa4ea6",
+    "resolution_evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52828257301"
   },
   {
     "id": "QF-002-MC",
@@ -53,8 +55,10 @@
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/60",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52798186546",
     "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
-    "decision_note": "Independently reproduced documented refusal in both programs; feature-pattern proposal remains open, not accepted as a limitation.",
-    "priority": "review"
+    "decision_note": "The original refusal was independently reproduced at cb2b15fa. The unchanged native count-edit scenario passed on cf8a06c2 and again in run 52829053636. Verified repaired for this case; keep the reproduction as a regression test. A later failure is unexpected, not a limitation accepted by the owner.",
+    "priority": "review",
+    "resolved_revision": "cf8a06c22069c5db59d2be0baebc13f7e4fa4ea6",
+    "resolution_evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52828257301"
   },
   {
     "id": "QF-003",
@@ -112,5 +116,43 @@
     "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
     "decision_note": "Reproduced on cf8a06c2. The traceback terminates in cbf/backends/mitcad/names.py:89, _face, shape = made.shape. The lookup returned a Grid layout rather than a Made shape. This is a CBF Python exception while choosing edges, not a native CAD refusal. Exact face-name trigger still needs reduction. No owner acceptance.",
     "priority": "review"
+  },
+  {
+    "id": "QF-005-B",
+    "title": "Nested feature pattern fails when selecting the bottom rims",
+    "category": "cbf_backend",
+    "decision": "documented",
+    "owner": "CBF MitCAD face-name resolver; same traceback as QF-005",
+    "case": "feature_chains/nested-tooling-plate",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "AttributeError",
+      "problem": "'Grid' object has no attribute 'shape'"
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cf8a06c22069c5db59d2be0baebc13f7e4fa4ea6/src/cbf/backends/mitcad/names.py",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52829053636",
+    "first_revision": "cf8a06c22069c5db59d2be0baebc13f7e4fa4ea6",
+    "priority": "review",
+    "decision_note": "The actual native patterns contain the expected cut and chamfer features, then the subsequent edge resolver calls made.shape on a Grid in names.py:89. The same Python exception occurs on the cross-drilled manifold. Single-row and independently placed cut controls are added to identify whether nesting or subsequent finishing is required. No fix or acceptance."
+  },
+  {
+    "id": "QF-006",
+    "title": "Explicit feature pattern of a hollow tool is refused",
+    "category": "design_limitation",
+    "decision": "documented",
+    "owner": "CBF MitCAD feature lowering; native combine limitation documented in PR #61",
+    "case": "feature_chains/mounting-posts-explicit-tool",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "NotSupportedError",
+      "problem": "because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cf8a06c22069c5db59d2be0baebc13f7e4fa4ea6/docs/changes/60-count-of-a-solid.md",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52829053636",
+    "first_revision": "cf8a06c22069c5db59d2be0baebc13f7e4fa4ea6",
+    "priority": "review",
+    "decision_note": "SolidCraft accepts the explicit compound tool. MitCAD refuses it before transmission; the fixed-count body-pattern shorthand and separate join/cut feature chain both pass. The documented native cause is not independently isolated here. This is not an owner acceptance."
   }
 ]

@@ -33,6 +33,8 @@ Feature: Nested and redirected through cuts
       | through_patterns/mirrored-rows-plane | mirrored rows plane |
       | through_patterns/mirrored-rows-explicit | mirrored rows explicit |
       | through_patterns/mirrored-rows-finite | mirrored rows finite |
+      | through_patterns/asymmetric-mirror | asymmetric mirror |
+      | through_patterns/asymmetric-explicit | asymmetric explicit |
 
   @cad
   Scenario Outline: <intent>

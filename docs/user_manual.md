@@ -45,3 +45,10 @@ The report groups cases under basic operations, native CAD behavior and
 regressions, and practical parts/assemblies. A design group is not an individual
 scenario. Family pages show a representative with both CAD pictures and links
 to all non-passing scenarios. Expand the variants to see all other pictures.
+
+The Whole-shape comparisons page links both model states and shows material
+present only in each STEP export. A comparison is blocked when one export is
+missing and can error if OpenCascade cannot compute a valid difference. Use
+these results together with the independent scenario measurements; they are
+not included in the CAD scenario totals. The separate compare job is red
+unless all selected comparisons are equal within 0.02 mm³.

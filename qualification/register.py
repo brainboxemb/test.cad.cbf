@@ -35,6 +35,10 @@ def classify(data, finding):
     raw = data.get("status", "missing")
     if finding is None or raw not in ("passed", "failed", "error"):
         return raw
+    # Verified repairs retain their historical record but qualify normally.
+    # A recurrence is a new regression, not a previously accepted refusal.
+    if finding.get("resolved_revision"):
+        return raw
     if raw == "passed":
         return "unexpected_pass"
     match = finding["match"]

@@ -146,3 +146,18 @@ pattern check requires native feature targets without prescribing an exact
 internal decomposition for its second pattern. The compound-tool comparison
 keeps the documented MitCAD limitation visible rather than expecting a refusal
 as a successful geometry result.
+
+## Whole-shape comparison
+
+qualification/comparisons.json lists selected equivalent construction routes,
+including a native parameter edit versus a fresh model made using separate
+cuts or joins. The report job uses existing STEP files from the two CAD jobs.
+It does not start either CAD program. OpenCascade cuts each exported solid
+with the other and integrates the remaining volumes adaptively. The sum of
+both differences must be at most 0.02 mm³. The independent analytic and local
+checks still apply, since equivalent models can be equally wrong.
+
+Only single solids are compared here. Missing exports are blocked; invalid
+solids or boolean failures are comparison errors, not attributed CBF defects.
+The report and its publication remain available when the independent compare
+job fails. Raw CAD scenario counts do not include the comparison gate.

@@ -23,3 +23,7 @@ The existing mirrored-rows test fails in MitCAD and passes in SolidCraft. The fo
 | mirrored-rows-finite | Keep pattern and mirror but use finite solid cutters. |
 
 These are diagnostic variants of the same design, not additional distinct practical models. The original case and its expectations remain unchanged.
+
+An asymmetric L-shaped cut also tests whether a mirror preserves the world Y
+coordinates. An independently drawn pair of L-shapes is the reference. Unlike
+two symmetric rows of circles, this geometry exposes a wrong in-plane axis.

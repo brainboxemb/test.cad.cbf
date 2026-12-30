@@ -211,3 +211,31 @@ The corrected seam-support oracle passed on MitCAD in this run. The old
 solid-pattern-count case also passed (QF-002-MC needs review as a resolved
 finding). The six MitCAD failures are the manifold exception, both ellipse
 edits, and three mirrored through-cut controls.
+
+## Explicit feature chains: independent 394-case qualification
+
+[Run 52829053636](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52829053636)
+with CBF cf8a06c2: SolidCraft 387/394, MitCAD 386/394. Both programs started
+once, no recovery attempts (143.772 s and 48.458 s). The edited flange and
+heatsink passed volume, bounds, local material, and actual native feature
+reference checks. The flange sent Cut 1/Cut 2/Chamfer 1 in SolidCraft and
+F6/F7/F8 in MitCAD; the heatsink sent two join/fillet features in both.
+The nested tooling plate failed after pattern creation on MitCAD with the same
+names.py:89 Grid.shape exception as the manifold, now recorded as QF-005-B.
+The explicit hollow-tool pattern refusal is QF-006, a documented limitation,
+not an accepted one. Its shorthand and separately named join/cut controls pass.
+QF-002-SC/MC are verified repaired at cf8a06c2; their original failures and
+reproduction runs remain recorded. Their tests qualify normally, including
+any recurrence. No CBF fixes were applied in this repository.
+
+## Next diagnostic and comparison run
+
+The new controls retain the original independent geometric expectations.
+The asymmetric mirrored L profile tests in-plane orientation directly; the
+single-row tooling plate removes nesting and separates finish-before/after
+patterns. Freshly built explicit six-hole flange and four-row heatsink provide
+independent construction paths for comparison against native edits. The
+separate whole-shape check uses both directional STEP material differences,
+not just volumes or a finite set of points. It does not prove equal history.
+The next run pins ce65d555, which adds the upstream list-files feature without
+changes to CAD lowering since cf8a06c2. The comparison results are pending.
