@@ -21,4 +21,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Native parameters in primitive and finishing operations](parameter_primitives.feature) | 12 | Change primitive sizes, finishing dimensions and placement in the native design, then return to the start. |
 
-**Total: 358 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Nested and redirected through cuts](through_patterns.feature) | 14 | Native grid, expanded patterns, mirrored holes, separate plates, off-plane cuts and thickness edits. |
+
+**Total: 372 scenarios per CAD backend.** A passing volume alone is not sufficient.

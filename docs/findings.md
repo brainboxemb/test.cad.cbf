@@ -106,3 +106,18 @@ uses adaptive integration for every solid, retains the fixed-order result,
 and adds a synthetic NURBS regression. All original tolerances remain unchanged.
 The next qualification determines whether the original SolidCraft discrepancy
 remains and whether its ellipse parameter edits actually change geometry.
+
+## 358-case run and ellipse verification
+
+[Run 52800476103](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52800476103):
+SolidCraft 346/358, MitCAD 355/358. All 12 added primitive/finish/placement
+parameter scenarios passed on both backends. Both sessions started once, with
+no recovery attempts (147.487 s SolidCraft; 56.406 s MitCAD).
+
+Adaptive integration removed the original baseline STEP volume discrepancy in
+SolidCraft. The actual parameter-edit fault is still present in both programs:
+a 10 x 20 mm ellipse becomes a 10 x 10 mm circle, and a 40 x 60 mm ellipse
+becomes a 40 x 40 mm circle. Native and STEP measurements agree. This confirms
+issue #81 independently; the shared native ellipse parameter convention is
+suspected, but attribution requires a direct engine experiment. The validator
+correction was not a workaround for the geometry defect.

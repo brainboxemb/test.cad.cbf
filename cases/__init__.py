@@ -17,9 +17,11 @@ from cases.native_history import verify as native_history
 
 from cases.parameter_primitives import verify as parameter_primitives
 
+from cases.through_patterns import verify as through_patterns
+
 FAMILIES = (
     combining, combining_3d, edges, topology, patterns, regression,
-    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives,
+    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns,
 )
 
 
