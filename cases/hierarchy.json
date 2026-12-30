@@ -487,6 +487,48 @@
             "representative": "mft-frame-assembly"
           }
         ]
+      },
+      {
+        "id": "feature_chains",
+        "title": "Native feature chains",
+        "summary": "Practical parts that use the feature-step API and live parameter changes.",
+        "models": [
+          {
+            "id": "counterbored-flange",
+            "title": "Counterbored flange",
+            "match": "counterbored-flange",
+            "summary": "Three-step circular bolt pattern and editable bolt count.",
+            "representative": "counterbored-flange"
+          },
+          {
+            "id": "pin-fin-heatsink",
+            "title": "Pin-fin heatsink",
+            "match": "pin-fin-heatsink",
+            "summary": "Joined pins and root fillets in an editable grid.",
+            "representative": "pin-fin-heatsink"
+          },
+          {
+            "id": "nested-tooling-plate",
+            "title": "Nested tooling plate",
+            "match": "nested-tooling-plate",
+            "summary": "Repeated rows with suppressed holes and selected bottom rims.",
+            "representative": "nested-tooling-plate"
+          },
+          {
+            "id": "mounting-posts",
+            "title": "Bored mounting posts",
+            "match": "mounting-posts-.*",
+            "summary": "Compare compound-tool fallback, explicit pattern and separate join/cut steps.",
+            "representative": "mounting-posts-steps"
+          },
+          {
+            "id": "rounded-rim",
+            "title": "Rounded rim",
+            "match": "rounded-rim",
+            "summary": "New native rounded rectangle followed by an editable perimeter chamfer.",
+            "representative": "rounded-rim"
+          }
+        ]
       }
     ]
   }

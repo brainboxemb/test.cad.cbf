@@ -135,3 +135,14 @@ actual native command arguments and refusal details. A diagnostic control is
 a variant within the existing design group. Session counters are held in a
 mutable mapping at the run level so recovery increments survive Behave's
 scenario context cleanup. No additional engine starts are needed.
+
+## Native feature-step qualification (CBF cf8a06c2)
+
+The feature_chains family checks explicit feature patterns using actual
+transmitted native commands and independent geometry. The expected feature
+reference counts are case metadata, not generated model code. Parameter
+changes use the existing CAD session and measure every state. The nested
+pattern check requires native feature targets without prescribing an exact
+internal decomposition for its second pattern. The compound-tool comparison
+keeps the documented MitCAD limitation visible rather than expecting a refusal
+as a successful geometry result.

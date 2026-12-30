@@ -97,9 +97,9 @@
   {
     "id": "QF-005",
     "title": "Grid object has no shape attribute after successive patterned cuts",
-    "category": "unclassified",
-    "decision": "unreviewed",
-    "owner": "CBF Python exception; exact source location pending traceback",
+    "category": "cbf_backend",
+    "decision": "documented",
+    "owner": "CBF MitCAD face-name resolver",
     "case": "composite_models/cross-drilled-manifold",
     "backend": "mitcad",
     "match": {
@@ -110,7 +110,7 @@
     "source": "https://github.com/brainboxemb/test.cad.cbf/blob/d91322ea5fe8019ec12cdfacbba0b2dbc8e26e5b/cases/composite_models/cross-drilled-manifold/model.py",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52827352581",
     "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
-    "decision_note": "Unexpected Python exception during build. SolidCraft completed the model and matched independent volume and bounds; its initial material probe was on a counterbore boundary and has been corrected independently. Rerun on the latest CBF revision with traceback capture.",
+    "decision_note": "Reproduced on cf8a06c2. The traceback terminates in cbf/backends/mitcad/names.py:89, _face, shape = made.shape. The lookup returned a Grid layout rather than a Made shape. This is a CBF Python exception while choosing edges, not a native CAD refusal. Exact face-name trigger still needs reduction. No owner acceptance.",
     "priority": "review"
   }
 ]

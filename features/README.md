@@ -25,4 +25,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Practical composite models](composite_models.feature) | 11 | Catalog-inspired parts and a nested linked assembly. |
 
-**Total: 387 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Native feature chains](feature_chains.feature) | 7 | Multi-step patterns, compound tool controls, editable grid and finished rounded rectangle. |
+
+**Total: 394 scenarios per CAD backend.** A passing volume alone is not sufficient.

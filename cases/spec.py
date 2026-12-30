@@ -35,6 +35,7 @@ class Case:
     tolerance: float = 0.02
     edits: tuple[Edit, ...] = ()
     history: str | None = None
+    feature_steps: tuple[int | None, ...] = ()
 
     @property
     def model_path(self) -> Path:

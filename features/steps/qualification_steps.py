@@ -140,3 +140,21 @@ def inspect_history(context):
     model = context.forge.load_model(context.model_file)
     commands = context.backend.translate(model)
     context.result["history"] = native_history(commands, context.cad, context.case.history)
+
+
+@then("the native pattern must repeat the specified features")
+def verify_feature_plan(context):
+    """Check actual transmitted feature targets, not a second translation of the model."""
+    from qualification.feature_plan import feature_errors, pattern_targets
+
+    patterns = pattern_targets(context.messages)
+    errors = feature_errors(patterns, context.case.feature_steps)
+    context.result["feature_plan"] = {
+        "expected": context.case.feature_steps,
+        "patterns": patterns,
+        "errors": errors,
+    }
+    if errors:
+        context.result.update(stage="feature_plan",exception="NativeFeatureMismatch",
+                              problem="\n".join(errors))
+    assert not errors, "\n".join(errors)
