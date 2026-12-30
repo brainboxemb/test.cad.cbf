@@ -1,7 +1,15 @@
 Feature: Combined worktop geometry
   Revolved bores, diagonal through slots and both types of chamfer retain their locations and dimensions.
 
+  @cad
   Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   Reduced CBPF worktop with revolved bores, diagonal through slots and two
+    #   types of chamfer. Check each local opening and corner against analytic
+    #   geometry.
+    # rules: [EDGE-04, PATTERN-03, THROUGH-01]
+    # ---
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome

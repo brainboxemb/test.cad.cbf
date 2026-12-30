@@ -1,4 +1,8 @@
-"""Open a merged face, then drill the resulting thin floor."""
+"""Open the merged top of three joined boxes. Check the remaining wall, floor and the selected number of holes.
+
+---
+rules: [SHELL-02, PATTERN-03]
+"""
 
 from math import pi
 
@@ -10,14 +14,6 @@ def cases():
     for chosen in ("left","middle","right"):
         for thickness in (1,2):
             for count in (2,3):
-                source = f"""from cbf import Box, Cylinder, Linear
-left = Box(20,20,10).move(x=-20)
-middle = Box(20,20,10)
-right = Box(20,20,10).move(x=20)
-tray = ((left + middle) + right).shell({thickness}, open={chosen}.top)
-seed = Cylinder(d=4,h=20).move(x=-20)
-model = tray - seed.pattern(Linear({count},x=20))
-"""
                 t = thickness
                 z = -5+t/2
                 probes = [
@@ -39,6 +35,6 @@ model = tray - seed.pattern(Linear({count},x=20))
                 yield Case(
                     f"shell/{chosen}-t{t}-holes{count}",
                     "Open all of the merged top and drill exactly the requested holes through the floor.",
-                    source,volume,((-30,-10,-5),(30,10,5)),tuple(probes),
+                    volume,((-30,-10,-5),(30,10,5)),tuple(probes),
                     "CBF SHELL-02 extended to three faces and subsequent pattern cut",solids=1,
                 )

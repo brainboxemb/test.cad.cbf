@@ -3,7 +3,15 @@ Feature: Follow a partially clipped merged face
   pocket's center may fall outside the stock. Either surviving floor reference
   must identify the concave edge along the first pocket wall.
 
+  @cad
   Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   Two overlapping pockets share a floor. A cutter's representative point may
+    #   be outside the stock. Either surviving floor reference must select the same
+    #   edge; QF-001 remains open.
+    # rules: [EDGE-05, ARCH-EDGE-01]
+    # ---
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome

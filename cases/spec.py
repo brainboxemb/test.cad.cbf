@@ -1,6 +1,7 @@
-"""Model source and independent expectations, in millimeters."""
+"""A model path and independent expectations, in millimeters."""
 
 from dataclasses import dataclass
+from pathlib import Path
 
 Point = tuple[float, float, float]
 
@@ -11,7 +12,6 @@ class Case:
 
     id: str
     description: str
-    source: str
     volume: float | None = None
     bounds: tuple[Point, Point] | None = None
     probes: tuple[tuple[Point, bool], ...] = ()
@@ -19,3 +19,13 @@ class Case:
     error: str | None = None
     solids: int | None = None
     tolerance: float = 0.02
+
+    @property
+    def model_path(self) -> Path:
+        """Return the checked-in model file, independent of the working directory."""
+        return Path(__file__).resolve().parent / self.id / "model.py"
+
+    @property
+    def source(self) -> str:
+        """Read the model for display only; never construct CAD code in a verifier."""
+        return self.model_path.read_text(encoding="utf-8")

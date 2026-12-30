@@ -1,4 +1,8 @@
-"""Named outline segments after extrusion, cut, join and rotation."""
+"""An extruded named outline gains a hole and post. Check the selected corner and all three untouched corners after booleans and rotation.
+
+---
+rules: [FACE-01, EDGE-01]
+"""
 
 from math import pi
 
@@ -15,23 +19,9 @@ CORNERS = (
 def cases():
     """Only the edge between the two named sketch segments may be finished."""
     for height in (5,10):
-        for corner,first,second,sx,sy in CORNERS:
+        for corner,_,_,sx,sy in CORNERS:
             for operation in ("chamfer","fillet"):
                 for rotated in (False,True):
-                    lines = [
-                        "from cbf import Box, Cylinder, Edges, Outline, Plane, Sketch",
-                        "with Sketch(Plane.XY) as profile:",
-                        '    Outline(-20,-10).right(40,name="south").up(20,name="east").left(40,name="north").close(name="west")',
-                        f"plate = profile.extrude({height})",
-                        f"hole = Cylinder(d=6,h={height+4}).move(z={height/2})",
-                        f"post = Box(6,6,4).move(x=12,z={height})",
-                        "part = plate - hole + post",
-                    ]
-                    if rotated:
-                        lines.append("part = part.rotate(z=90)")
-                    lines.append(
-                        f'model = part.{operation}(2, Edges.between(plate.face("{first}"), plate.face("{second}")))'
-                    )
                     probes = [
                         ((x*19.85,y*9.85,height/2), (x,y) != (sx,sy))
                         for _,_,_,x,y in CORNERS
@@ -50,7 +40,6 @@ def cases():
                     yield Case(
                         f"sketch_faces/h{height}-{corner}-{operation}-z{90 if rotated else 0}",
                         "Preserve segment identity through booleans and rotation; modify only the chosen corner.",
-                        "\n".join(lines)+"\n",
                         800*height-9*pi*height+72-area*height, bounds, tuple(probes),
                         "CBF FACE-01 extended with join/cut and local controls", solids=1,
                     )

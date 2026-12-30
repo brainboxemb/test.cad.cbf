@@ -1,13 +1,20 @@
-"""Collect the test families without importing CBF or a CAD program."""
+"""Collect the independent verifiers without importing a CAD program."""
 
-from cases import (
-    combining, combining_3d, edges, topology, patterns, regression, split,
-    sketch_faces, shell, worktop, clipped_faces,
-)
+from cases.combining import verify as combining
+from cases.combining_3d import verify as combining_3d
+from cases.edges import verify as edges
+from cases.topology import verify as topology
+from cases.patterns import verify as patterns
+from cases.regression import verify as regression
+from cases.split import verify as split
+from cases.sketch_faces import verify as sketch_faces
+from cases.shell import verify as shell
+from cases.worktop import verify as worktop
+from cases.clipped_faces import verify as clipped_faces
 
 FAMILIES = (
-    combining, combining_3d, edges, topology, patterns, regression, split,
-    sketch_faces, shell, worktop, clipped_faces,
+    combining, combining_3d, edges, topology, patterns, regression,
+    split, sketch_faces, shell, worktop, clipped_faces,
 )
 
 

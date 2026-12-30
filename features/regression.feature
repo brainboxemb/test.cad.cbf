@@ -1,7 +1,14 @@
 Feature: Port earlier CAD regressions
   The model must satisfy the independently specified geometry or the specified refusal.
 
+  @cad
   Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   Port circular bores, composite cutters and joined roots from CBPF, plus
+    #   refusal of a removed face. The migration document lists differences.
+    # rules: [EDGE-01, EDGE-04, PATTERN-03]
+    # ---
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome

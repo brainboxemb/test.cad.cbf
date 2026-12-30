@@ -1,7 +1,14 @@
 Feature: Shell and cut merged faces
   All three source faces refer to the same opening, and the floor has exactly the requested holes.
 
+  @cad
   Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   Open the merged top of three joined boxes. Check the remaining wall, floor
+    #   and the selected number of holes.
+    # rules: [SHELL-02, PATTERN-03]
+    # ---
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome

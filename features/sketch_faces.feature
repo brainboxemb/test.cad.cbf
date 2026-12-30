@@ -1,7 +1,14 @@
 Feature: Named sketch faces after booleans
   Only the corner between the chosen segment faces is modified.
 
+  @cad
   Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   An extruded named outline gains a hole and post. Check the selected corner
+    #   and all three untouched corners after booleans and rotation.
+    # rules: [FACE-01, EDGE-01]
+    # ---
     Given qualification case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome

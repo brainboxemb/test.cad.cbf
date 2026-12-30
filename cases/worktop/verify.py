@@ -1,4 +1,8 @@
-"""A reduced CBPF worktop regression with revolved bores and diagonal slots."""
+"""Reduced CBPF worktop with revolved bores, diagonal through slots and two types of chamfer. Check each local opening and corner against analytic geometry.
+
+---
+rules: [EDGE-04, PATTERN-03, THROUGH-01]
+"""
 
 from math import pi, sqrt
 
@@ -10,18 +14,6 @@ def cases():
     for height in (8,10,12):
         for bevel in (0.5,1):
             for corner in (2,4):
-                source = f"""from cbf import Anchor, Axis, Box, Circular, Edges, Outline, Plane, Rectangular, Sketch, Slot
-board = Box(220,180,{height},anchor=Anchor.BOTTOM)
-with Sketch(Plane.XZ) as half:
-    Outline(0,-1).right(3).up({height+1-bevel}).line_by({bevel+1},{bevel+1}).left({4+bevel}).close()
-bore = half.revolve(Axis.Y)
-bores = bore.pattern(Rectangular(2,2,x=190,y=60,centered=True))
-with Sketch(board.top) as profile:
-    Slot(28,8).at(25,25).rotate(45)
-slots = profile.extrude(through_all=True).pattern(Circular(4))
-part = board.chamfer({corner},Edges.along(Axis.Z)) - bores - slots
-model = part.chamfer({bevel},Edges.between(board.top,slots.side))
-"""
                 d = bevel
                 h = height
                 # A top chamfer of depth d expands a round hole from r to r+d.
@@ -63,6 +55,6 @@ model = part.chamfer({bevel},Edges.between(board.top,slots.side))
                 yield Case(
                     f"worktop/h{h}-b{str(d).replace('.','p')}-c{corner}",
                     "All bores, diagonal slots, slot rims and stock corners match the analytical geometry.",
-                    source,volume,((-110,-90,0),(110,90,h)),tuple(probes),
+                    volume,((-110,-90,0),(110,90,h)),tuple(probes),
                     "CBPF tests/integration/forge/test_combined_worktop_geometry.py",solids=1,
                 )
