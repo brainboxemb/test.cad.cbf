@@ -2,6 +2,7 @@
 
 import json
 import os
+import time
 from pathlib import Path
 
 from cases import all_cases
@@ -17,9 +18,13 @@ def before_all(context):
     context.output = Path(os.environ.get("QUALIFICATION_OUTPUT", "build/results")) / context.cad
     context.output.mkdir(parents=True, exist_ok=True)
     context.messages = []
+    context.session_starts = 0
+    context.recovery_attempts = 0
+    context.session_started_at = time.monotonic()
     context.backend = BACKENDS[context.cad](on_message=context.messages.append)
     context.forge = Forge(context.backend)
     context.forge.__enter__()
+    context.session_starts += 1
 
 
 def before_scenario(context, scenario):
@@ -56,4 +61,13 @@ def after_scenario(context, scenario):
 def after_all(context):
     """Close the CAD program even when some cases failed."""
     if hasattr(context, "forge"):
-        context.forge.__exit__(None, None, None)
+        try:
+            context.forge.__exit__(None, None, None)
+        finally:
+            statistics = {
+                "session_starts": context.session_starts,
+                "recovery_attempts": context.recovery_attempts,
+                "seconds": round(time.monotonic() - context.session_started_at, 3),
+            }
+            (context.output / "session.json").write_text(json.dumps(statistics, indent=2), encoding="utf-8")
+            print(f"{context.cad}: {statistics}")

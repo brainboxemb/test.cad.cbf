@@ -1,6 +1,6 @@
 # Test families
 
-Each feature describes the behavior and lists concrete cases. The Python case definitions contain the model source, analytic geometry and local material probes. The same scenarios run for both backends.
+Each feature describes the behavior and lists concrete cases. Each case has a separate checked-in model.py under cases/; each family has a verify.py with analytic geometry and local material probes. The same scenarios run for both backends.
 
 | Feature | Cases | Purpose |
 | --- | ---: | --- |

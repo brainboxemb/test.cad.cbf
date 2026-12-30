@@ -2,7 +2,7 @@
 
 The library is the software under test, not the source of expected geometry.
 The same Behave scenarios run in SolidCraft and MitCAD with the same model
-source and independent expectations. The Python case definitions require no CBF import.
+source and independent expectations. Each case has a checked-in model.py; the family verify.py calculates independent expectations and requires no CBF import.
 
 Each scenario builds a new design with the public Forge API, measures it, exports
 STEP and checks the exported solids with OpenCascade (OCP). The validator checks
@@ -10,7 +10,7 @@ validity, volume and local material at specified coordinates. Native volume and
 bounds are also checked. Native solid count is specified only where both programs
 promise the same grouping. A wrong equal-volume edge selection must fail local probes.
 
-A case has a stable ID and a written intent, source, expected volume, bounds, material
+A case has a stable ID and a written intent, a separate model file, expected volume, bounds, material
 probes and a provenance reference. Negative tests require a CBF error during build
 with the specified reason; an export or validator crash is not a valid refusal.
 
@@ -79,3 +79,16 @@ directly with OpenCascade: equal volume but a pocket at the wrong location.
 A point on the boundary must not be accepted as material. The output includes a
 separate failure index and a machine-readable snapshot containing the exact CBF
 revision, suite revision and CAD image tag.
+
+## Model files and session lifetime
+
+Each family contains a README, one independent verify.py and ordinary model.py
+files in its case folders. Behave refers to stable case IDs. The runner loads
+those files directly and copies them unchanged to the result artifact. The
+verifier contains only expectations, not CBF code or model-source templates.
+
+Each backend job starts one Forge session before all scenarios. Forge.build
+clears the design before sending a new model. A failed operation is recorded;
+only a failed design reset permits reopening the CAD session. The report records
+session starts, recovery attempts and elapsed time. The structure tests check
+that every model has a scenario and that verification is independent.

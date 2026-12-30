@@ -3,7 +3,7 @@
 Independent qualification of [CBF](https://github.com/brainboxemb/lib.py.cad.cbf) in **both SolidCraft and MitCAD**. Tests use public CBF modeling functions and independently calculated geometry. No recorded CAD replies are reused.
 
 - [Latest build results](https://github.com/brainboxemb/test.cad.cbf/tree/build/main)
-- [Test families and scenarios](features/README.md)
+- [Test families and scenarios](features/README.md) — standalone models and independent verification
 - [User manual](docs/user_manual.md)
 - [Design](docs/design.md)
 - [Migration from CBPF](docs/migration.md)

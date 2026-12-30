@@ -2,7 +2,7 @@
 
 import math
 import time
-from pathlib import Path
+from shutil import copyfile
 
 from behave import given, then, when
 from cbf.errors import CbfError
@@ -12,12 +12,12 @@ from qualification.geometry import inspect
 
 @given('qualification case "{case_id}"')
 def select_case(context, case_id):
-    """Write the reproducible model beside its eventual CAD results."""
+    """Select the checked-in model and copy its unchanged source to the results."""
     context.case = context.cases[case_id]
     context.folder = context.output / case_id
     context.folder.mkdir(parents=True, exist_ok=True)
-    context.model_file = context.folder / "model.py"
-    context.model_file.write_text(context.case.source, encoding="utf-8")
+    context.model_file = context.case.model_path
+    copyfile(context.model_file, context.folder / "model.py")
 
 
 @when("the model is built by the selected CAD backend")
@@ -51,13 +51,19 @@ def build(context):
             problem=str(error), exception=type(error).__name__, stage=stage,
             cbf_error=isinstance(error, CbfError),
         )
-        # A failed command can leave a broken CAD session. Start a clean one
-        # rather than let the failure contaminate later cases.
+        # A model refusal does not require restarting CAD. Clear the design;
+        # only reopen the program if that reset itself fails.
         try:
-            context.forge.__exit__(None, None, None)
-            context.forge.__enter__()
-        except Exception as restart_error:
-            context.result["restart_problem"] = str(restart_error)
+            context.backend.clear()
+        except Exception as reset_error:
+            context.result["reset_problem"] = str(reset_error)
+            context.recovery_attempts += 1
+            try:
+                context.forge.__exit__(None, None, None)
+                context.forge.__enter__()
+                context.session_starts += 1
+            except Exception as restart_error:
+                context.result["restart_problem"] = str(restart_error)
     finally:
         context.result["seconds"] = round(time.monotonic()-start, 3)
 

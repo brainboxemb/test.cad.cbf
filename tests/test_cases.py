@@ -5,13 +5,21 @@ from pathlib import Path
 
 from behave.parser import parse_file
 
-from cases import all_cases
+from cases import FAMILIES, all_cases
 from qualification.report import generate
 
 
 def test_every_case_has_one_behave_scenario():
+    """Every checked-in model has exactly one documented Behave scenario.
+
+    ---
+    given: all feature files and independent case definitions.
+    expect: identical case IDs, no duplicates, and a description for every outline.
+    """
     ids = []
     for path in Path("features").glob("*.feature"):
+        text = path.read_text(encoding="utf-8")
+        assert "# description:" in text and "# rules:" in text, path
         feature = parse_file(str(path))
         for scenario in feature.scenarios:
             for examples in scenario.examples:
@@ -24,8 +32,16 @@ def test_every_case_has_one_behave_scenario():
 
 
 def test_models_are_valid_python_and_expectations_are_complete():
-    for case in all_cases():
-        ast.parse(case.source)
+    """All models are ordinary files, with independent verification data.
+
+    ---
+    given: the registered cases and their model files.
+    expect: each model exists, parses, and has the required geometric expectations.
+    """
+    cases = all_cases()
+    assert {case.model_path for case in cases} == set(Path("cases").resolve().glob("*/*/model.py"))
+    for case in cases:
+        ast.parse(case.model_path.read_text(encoding="utf-8"))
         if case.error:
             assert case.volume is None
         else:
@@ -54,3 +70,23 @@ def test_report_lists_wrong_geometry(tmp_path):
     page = (tmp_path / "output" / "failures.md").read_text()
     assert f"[{case.id}]({case.id}/README.md)" in page
     assert "FAIL" in page
+
+
+def test_verifiers_do_not_build_models():
+    """Verification must not call CBF or construct Python model source.
+
+    ---
+    given: all independent verification modules.
+    expect: no CBF imports, code generation or execution of the model file.
+    """
+    for family in FAMILIES:
+        path = Path(family.__file__)
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        assert ast.get_docstring(tree) and "rules:" in ast.get_docstring(tree), path
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom):
+                assert not (node.module or "").startswith("cbf"), path
+            elif isinstance(node, ast.Import):
+                assert all(not alias.name.startswith("cbf") for alias in node.names), path
+            elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+                assert "from cbf import" not in node.value, path

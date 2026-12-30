@@ -38,6 +38,11 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     known = {(item['case'], item['backend']): item for item in registered}
     inventory = capabilities()
     observations = []
+    sessions = {}
+    for cad in CADS:
+        path = results / cad / 'session.json'
+        if path.is_file():
+            sessions[cad] = json.loads(path.read_text(encoding='utf-8'))
     groups = {}
     totals = {cad: Counter() for cad in CADS}
     raw_totals = {cad: Counter() for cad in CADS}
@@ -100,6 +105,9 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         changed = count["unexpected_pass"]
         remaining = len(cases)-count["passed"]-bad-documented-accepted-changed
         header.append(f"| {cad} | {count['passed']} | {bad} | {documented} | {accepted} | {changed} | {remaining} |")
+    header += ["", "CAD sessions (one per backend unless recovery is needed):", ""]
+    for cad, session in sessions.items():
+        header.append(f"- {cad}: {session['session_starts']} starts, {session['recovery_attempts']} recovery attempts, {session['seconds']} s.")
     header += ["", "Documented/open and accepted limitations are not counted as passes. Raw Behave failures remain failures.",
                "", "| Family | Cases | SolidCraft pass | MitCAD pass |", "| --- | ---: | ---: | ---: |"]
     for family, members in groups.items():
@@ -129,6 +137,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         "status": {cad: dict(totals[cad]) for cad in CADS},
         "raw_status": {cad: dict(raw_totals[cad]) for cad in CADS},
         "observations": observations,
+        "sessions": sessions,
         "capabilities": inventory,
     }, indent=2)+"\n")
     document = [
