@@ -11,6 +11,7 @@ from cases import all_cases
 from qualification.register import capabilities, classify, findings
 
 CADS = ("solidcraft", "mitcad")
+INVENTORY_REVISION = "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc"
 
 
 def write(path, content):
@@ -39,6 +40,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     observations = []
     groups = {}
     totals = {cad: Counter() for cad in CADS}
+    raw_totals = {cad: Counter() for cad in CADS}
     rows = []
     for case in cases:
         family, name = case.id.split("/")
@@ -80,6 +82,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                                      "raw": raw, "finding": finding["id"] if finding else None})
             statuses[cad] = status
             totals[cad][status] += 1
+            raw_totals[cad][raw] += 1
         write(output / case.id / "README.md", "\n".join(details))
         groups.setdefault(family, []).append((name, statuses))
         rows.append((case.id, statuses))
@@ -97,7 +100,8 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         changed = count["unexpected_pass"]
         remaining = len(cases)-count["passed"]-bad-documented-accepted-changed
         header.append(f"| {cad} | {count['passed']} | {bad} | {documented} | {accepted} | {changed} | {remaining} |")
-    header += ["", "| Family | Cases | SolidCraft pass | MitCAD pass |", "| --- | ---: | ---: | ---: |"]
+    header += ["", "Documented/open and accepted limitations are not counted as passes. Raw Behave failures remain failures.",
+               "", "| Family | Cases | SolidCraft pass | MitCAD pass |", "| --- | ---: | ---: | ---: |"]
     for family, members in groups.items():
         counts = [sum(s[cad] == "passed" for _,s in members) for cad in CADS]
         header.append(f"| [{family}]({family}/README.md) | {len(members)} | {counts[0]} | {counts[1]} |")
@@ -114,7 +118,8 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     if len(failures) == 4:
         failures = ["# Failed and missing cases", "", "Every case passed on both backends."]
     write(output / "failures.md", "\n".join(failures)+"\n")
-    write_register_pages(output, registered, inventory, observations)
+    inventory = attach_coverage(inventory, rows)
+    write_register_pages(output, registered, inventory, observations, revision)
     write(output / "snapshot.json", json.dumps({
         "cbf_revision": revision,
         "suite_revision": suite_revision,
@@ -122,6 +127,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         "run": run,
         "cases_per_backend": len(cases),
         "status": {cad: dict(totals[cad]) for cad in CADS},
+        "raw_status": {cad: dict(raw_totals[cad]) for cad in CADS},
         "observations": observations,
         "capabilities": inventory,
     }, indent=2)+"\n")
@@ -132,11 +138,34 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         f'<p>CBF revision: {html.escape(revision)}</p>',
         f'<p>Suite revision: {html.escape(suite_revision or "local")} · CAD image: {html.escape(image_version or "local")}</p>',
         '<p><a href="failures.md">Failed and missing cases</a> · <a href="findings.md">Findings and decisions</a> · <a href="capabilities.md">Capability inventory</a></p>',
-        '<table><thead><tr><th>Backend</th><th>Passed</th><th>Total</th></tr></thead><tbody>',
+        '<table><thead><tr><th>Backend</th><th>Passed</th><th>Unexpected failure</th><th>Documented open</th><th>Accepted limitation</th><th>Unexpected pass</th><th>Not run / other</th></tr></thead><tbody>',
     ]
     for cad in CADS:
-        document.append(f'<tr><td>{cad}</td><td>{totals[cad]["passed"]}</td><td>{len(cases)}</td></tr>')
-    document += ['</tbody></table><h2>Cases</h2><table><thead><tr><th>Case</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>']
+        count = totals[cad]
+        values = [count["passed"], count["failed"]+count["error"], count["documented_failure"],
+                  count["accepted_limitation"], count["unexpected_pass"]]
+        values.append(len(cases)-sum(values))
+        document.append(f"<tr><td>{cad}</td>"+"".join(f"<td>{value}</td>" for value in values)+"</tr>")
+    document += ['</tbody></table><p>Documented does not mean accepted. These labels preserve raw Behave failures.</p>',
+                 '<h2>Findings and decisions</h2><table><thead><tr><th>Finding</th><th>Classification</th><th>Decision</th><th>Observation</th></tr></thead><tbody>']
+    for finding in registered:
+        obs = next((o for o in observations if o["finding"] == finding["id"]), {})
+        document.append("<tr><td>"+html.escape(finding["id"]+" — "+finding["title"])+"</td>"
+                        + "".join(f"<td>{html.escape(value)}</td>" for value in (
+                            finding["category"],finding["decision"],cell(obs.get("status","missing"))))
+                        + "</tr>")
+    document += ['</tbody></table><h2>Capabilities</h2>',
+                 '<p>Documented inventory, not additional test passes or failures. Open requests are not verified missing features.</p>']
+    if revision != INVENTORY_REVISION:
+        document.append("<p>Inventory source revision differs from this build; review it before drawing conclusions.</p>")
+    for title, select in capability_groups():
+        document.append(f"<h3>{html.escape(title)}</h3><table><thead><tr><th>Capability</th><th>SolidCraft</th><th>MitCAD</th><th>External coverage</th></tr></thead><tbody>")
+        for item in inventory:
+            if select(item):
+                values = (item["title"],item["solidcraft"],item["mitcad"],item["coverage"])
+                document.append("<tr>"+"".join(f"<td>{html.escape(v)}</td>" for v in values)+"</tr>")
+        document.append("</tbody></table>")
+    document += ['<h2>Cases</h2><table><thead><tr><th>Case</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>']
     for case_id, status in sorted(rows, key=lambda row: (min(priority(row[1][cad]) for cad in CADS), row[0])):
         document.append(f'<tr><td><a href="{html.escape(case_id)}/README.md">{html.escape(case_id)}</a></td>'
                         + ''.join(f'<td class="{html.escape(status[cad])}">{cell(status[cad])}</td>' for cad in CADS) + '</tr>')
@@ -151,7 +180,29 @@ def priority(status):
     return order.get(status, 1)
 
 
-def write_register_pages(output, registered, inventory, observations):
+def attach_coverage(inventory, rows):
+    """Report execution counts for linked cases without claiming complete feature coverage."""
+    result = []
+    for item in inventory:
+        key = item["coverage"]
+        matched = [status for case, status in rows if case == key or
+                   (key.endswith("/") and case.startswith(key))]
+        counts = {cad: dict(Counter(status[cad] for status in matched)) for cad in CADS}
+        result.append({**item, "linked_results": counts, "linked_cases": len(matched)})
+    return result
+
+
+def capability_groups():
+    """Order explicit missing features, known differences, requests and coverage gaps."""
+    return (
+        ("Not implemented according to the pinned documentation", lambda i: "not_implemented" in (i["solidcraft"],i["mitcad"])),
+        ("Documented backend differences, refusals and limitations", lambda i: i["solidcraft"].startswith("documented_") or i["mitcad"].startswith("documented_") or "cad_limitation" in (i["solidcraft"],i["mitcad"])),
+        ("Open upstream requests (implementation not independently established)", lambda i: "open_request" in (i["solidcraft"],i["mitcad"])),
+        ("External test coverage gaps (not a missing-feature claim)", lambda i: i["solidcraft"] == i["mitcad"] == "not_assessed"),
+    )
+
+
+def write_register_pages(output, registered, inventory, observations, revision):
     """Separate measured findings, documented capabilities and test coverage gaps."""
     page = ["# Findings and decisions", "",
             "Documented does not mean accepted. These labels do not change the raw CAD test result.", "",
@@ -173,19 +224,18 @@ def write_register_pages(output, registered, inventory, observations):
     page = ["# Capability inventory", "",
             "Source-linked snapshot, not an execution result or an acceptance decision. "
             "Open requests may already be implemented in later revisions. Not assessed means unknown, not unsupported.", ""]
-    groups = (
-        ("Not implemented according to the pinned documentation", lambda i: "not_implemented" in (i["solidcraft"],i["mitcad"])),
-        ("Documented backend differences, refusals and limitations", lambda i: i["solidcraft"].startswith("documented_") or i["mitcad"].startswith("documented_") or "cad_limitation" in (i["solidcraft"],i["mitcad"])),
-        ("Open upstream requests (implementation not independently established)", lambda i: "open_request" in (i["solidcraft"],i["mitcad"])),
-        ("External test coverage gaps (not a missing-feature claim)", lambda i: i["solidcraft"] == i["mitcad"] == "not_assessed"),
-    )
-    for title, select in groups:
+    page += [f"Inventory source revision: `{INVENTORY_REVISION}`.", ""]
+    if revision != INVENTORY_REVISION:
+        page += ["**Review required:** inventory source revision differs from this build.", ""]
+    for title, select in capability_groups():
         page += [f"## {title}", "", "| ID | Capability | SolidCraft | MitCAD | External coverage | Source / note |", "| --- | --- | --- | --- | --- | --- |"]
         for item in inventory:
             if select(item):
                 coverage = item["coverage"]
                 if coverage != "not_tested":
                     coverage = f"[{coverage}]({coverage.rstrip('/')}/README.md)"
+                    counts = item["linked_results"]
+                    coverage += f" — linked passes SC {counts['solidcraft'].get('passed', 0)}/{item['linked_cases']}, MC {counts['mitcad'].get('passed', 0)}/{item['linked_cases']}"
                 page.append(f"| {item['id']} | {item['title']} | {item['solidcraft']} | {item['mitcad']} | {coverage} | [Source]({item['source']}) — {item['note']} |")
         page.append("")
     write(output / "capabilities.md", "\n".join(page))

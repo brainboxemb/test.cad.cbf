@@ -42,3 +42,23 @@ def test_documented_is_not_accepted():
     assert classify({"status":"passed"}, record) == "unexpected_pass"
     assert classify({"status":"missing"}, record) == "missing"
     assert classify(failure, None) == "failed"
+
+
+def test_report_preserves_raw_failures_and_separates_inventory(tmp_path):
+    import json
+    from qualification.report import generate
+
+    finding = findings()[0]
+    folder = tmp_path / "results" / finding["backend"] / finding["case"]
+    folder.mkdir(parents=True)
+    (folder / "result.json").write_text(json.dumps({**finding["match"], "status": "failed"}))
+    output = tmp_path / "output"
+    generate(tmp_path / "results", output, "other-revision", "")
+    report = json.loads((output / "snapshot.json").read_text())
+    assert report["status"]["solidcraft"]["documented_failure"] == 1
+    assert report["raw_status"]["solidcraft"]["failed"] == 1
+    assert report["status"]["solidcraft"].get("accepted_limitation",0) == 0
+    assert len(report["capabilities"]) == len(capabilities())
+    assert "Review required" in (output / "capabilities.md").read_text()
+    assert "DOCUMENTED / OPEN" in (output / "index.html").read_text()
+    assert "Not implemented according to the pinned documentation" in (output / "index.html").read_text()

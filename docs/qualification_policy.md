@@ -47,3 +47,9 @@ puts unexpected failures and missing results first, then unexpected passes and
 documented/accepted limitations. findings.md shows review decisions and
 unclassified observations. capabilities.md lists missing features and coverage
 gaps by category. The HTML index uses the same result labels and ordering.
+
+The snapshot stores raw and classified counts separately. A capability's linked
+case counts show only the explicitly linked external tests, not coverage of every
+variant of that capability. The HTML report contains the same ordered categories
+and review decisions. The inventory flags a different tested CBF revision for
+review rather than presenting historical limitations as verified current facts.
