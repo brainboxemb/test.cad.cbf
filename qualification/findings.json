@@ -55,5 +55,24 @@
     "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
     "decision_note": "Independently reproduced documented refusal in both programs; feature-pattern proposal remains open, not accepted as a limitation.",
     "priority": "review"
+  },
+  {
+    "id": "QF-003",
+    "title": "Parameterized line-to-arc corner is refused",
+    "category": "design_limitation",
+    "decision": "documented",
+    "owner": "CBF SolidCraft adapter; upstream #59, attribution provisional",
+    "case": "parameter_edits/arc-rounded-parameter",
+    "backend": "solidcraft",
+    "match": {
+      "stage": "build",
+      "exception": "BackendError",
+      "problem": "SolidCraft sketch.fillet: call_command: invalid parameters for `sketch.fillet`: the curves must share a corner point"
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/59",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52799131761",
+    "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
+    "decision_note": "Independent reproduction; the literal and solid-fillet controls passed. No owner decision to accept the limitation.",
+    "priority": "review"
   }
 ]

@@ -104,3 +104,9 @@ and local material without deriving any expected values from CBF.
 The native_history family additionally records the translated commands against
 upstream proposals. A geometry pass remains a geometry pass; the proposed native
 history is a separate review observation. No program is restarted for an edit.
+
+The STEP volume check uses adaptive OpenCascade integration at 1e-10 and retains
+the fixed-order volume in result.json for diagnosis. A synthetic NURBS ellipse
+STEP regression tests the validator independently. Geometric acceptance
+tolerances are unchanged; the integration method is not selected based on the
+expected volume or CAD backend.

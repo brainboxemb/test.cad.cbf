@@ -80,3 +80,29 @@ The first run also passed all seven geometry cases for native-history review on
 both programs. That does not prove a feature pattern is present. The review
 reports command choices separately. No upstream fix, workaround or acceptance
 was applied. The #58 and #59 reproductions and controls were added afterwards.
+
+## Expanded native-edit run
+
+[Run 52799131761](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52799131761), suite d5a3fd0b:
+SolidCraft 334/346, MitCAD 343/346. The additional reproductions confirm:
+
+| Issue | Independent observation | Classification for review |
+| --- | --- | --- |
+| [#58](https://github.com/brainboxemb/lib.py.cad.cbf/issues/58) | SolidCraft Medium after Small: 6376.515 rather than 9093.939 mm³; two material probes also wrong. Solid fillet control passes. | Upstream attributes to the CAD sketch solver; native isolation still needed, not accepted. |
+| [#59](https://github.com/brainboxemb/lib.py.cad.cbf/issues/59) | SolidCraft refuses the parameterized corner; literal and solid-fillet controls pass. MitCAD passes all three. | Documented adapter limitation, QF-003, not accepted. |
+| [#57](https://github.com/brainboxemb/lib.py.cad.cbf/issues/57) | Additional concave outline fails when radius changes from 3 to 1 (2605.811 instead of 2501.073 mm³). | CBF adapter suspected; upstream diagnosis not independently isolated. |
+| [#82](https://github.com/brainboxemb/lib.py.cad.cbf/issues/82) / [#60](https://github.com/brainboxemb/lib.py.cad.cbf/issues/60) | Geometry passes for all history models; both translators repeat bodies for ordinary cuts/joins and mirror, while the through-cut control uses feature patterns. | Command-plan review, not a geometric defect or an owner decision. |
+
+### Ellipse STEP volume investigation
+
+The original independent validator used fixed-order OpenCascade integration.
+In a separate local experiment (OCP 7.9.3.1), an exact elliptical prism with a
+volume of 3141.592654 mm³ was converted to rational NURBS and round-tripped
+through STEP. Fixed-order integration read 3168.658705 mm³, while adaptive
+integration at 1e-10 read 3141.592686 mm³. That reproduces the type of discrepancy
+without CBF or either CAD program. It is evidence of a validator weakness, not
+proof that the original SolidCraft STEP has correct geometry. The suite now
+uses adaptive integration for every solid, retains the fixed-order result,
+and adds a synthetic NURBS regression. All original tolerances remain unchanged.
+The next qualification determines whether the original SolidCraft discrepancy
+remains and whether its ellipse parameter edits actually change geometry.

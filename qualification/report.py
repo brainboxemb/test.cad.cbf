@@ -76,7 +76,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                 if (dest / "picture.png").exists():
                     details += [f"![{cad}]({cad}/picture.png)", ""]
                 details += ["```json", json.dumps({
-                    key: data.get(key) for key in ("expected","measured","step_volume","problem","assertions")
+                    key: data.get(key) for key in ("expected","measured","step_volume","step_fixed_volume","step_integration_error","problem","assertions")
                 }, indent=2), "```", ""]
                 if "history" in data:
                     history = data["history"]
