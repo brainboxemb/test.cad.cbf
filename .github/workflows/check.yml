@@ -27,7 +27,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - run: |
           uv venv --python 3.12
-          uv pip install pytest behave
+          uv pip install -r requirements-validation.txt
           .venv/bin/python -m pytest -q
   resolve:
     runs-on: ubuntu-latest
@@ -45,7 +45,7 @@ jobs:
           git -C /tmp/cbf-ref fetch -q --depth=1 https://github.com/brainboxemb/lib.py.cad.cbf.git "$ref"
           echo "revision=$(git -C /tmp/cbf-ref rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
   measure:
-    needs: resolve
+    needs: [check, resolve]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -94,7 +94,7 @@ jobs:
         env:
           REVISION: ${{ needs.resolve.outputs.revision }}
         run: |
-          python -m qualification.report --revision "${REVISION:-unresolved}" --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          python -m qualification.report --revision "${REVISION:-unresolved}" --suite-revision "$(git rev-parse HEAD)" --image-version v0.3.20 --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           cat build/output/README.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:

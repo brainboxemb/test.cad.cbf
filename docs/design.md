@@ -70,3 +70,12 @@ SolidCraft merged-face tracker. Either source floor must identify the same conca
 edge. Test both operand orders; the native face name must not affect the result.
 This is a candidate qualification requirement, not an assertion that the current
 CBF implementation already supports it.
+
+## Qualification infrastructure checks
+
+The check job tests the report and scenario registration before starting both
+CAD jobs. The independent validator itself is tested using two STEP models made
+directly with OpenCascade: equal volume but a pocket at the wrong location.
+A point on the boundary must not be accepted as material. The output includes a
+separate failure index and a machine-readable snapshot containing the exact CBF
+revision, suite revision and CAD image tag.

@@ -23,7 +23,7 @@ def cell(status):
     return {"passed": "PASS", "failed": "FAIL", "error": "ERROR"}.get(status, status.upper())
 
 
-def generate(results, output, revision, run):
+def generate(results, output, revision, run, suite_revision='', image_version=''):
     """Join results by case ID, keeping missing backend results visible."""
     output.mkdir(parents=True, exist_ok=True)
     cases = all_cases()
@@ -65,9 +65,11 @@ def generate(results, output, revision, run):
         write(output / case.id / "README.md", "\n".join(details))
         groups.setdefault(family, []).append((name, statuses))
         rows.append((case.id, statuses))
-    header = ["# CBF qualification results", "", f"CBF revision: `{revision}`", "",
+    header = ["# CBF qualification results", "", f"CBF revision: `{revision}`",
+              f"Suite revision: `{suite_revision or 'local'}`",
+              f"CAD container tag: `{image_version or 'local'}`", "",
               f"[Actions run and STEP files]({run})" if run else "Local run.", "",
-              "[HTML results](index.html)", "", "| Backend | Pass | Fail/error | Missing/other |",
+              "[HTML results](index.html) · [Failed and missing cases](failures.md)", "", "| Backend | Pass | Fail/error | Missing/other |",
               "| --- | ---: | ---: | ---: |"]
     for cad, count in totals.items():
         bad = count["failed"] + count["error"]
@@ -81,11 +83,29 @@ def generate(results, output, revision, run):
             page.append(f"| [{name}]({name}/README.md) | {cell(status['solidcraft'])} | {cell(status['mitcad'])} |")
         write(output / family / "README.md", "\n".join(page)+"\n")
     write(output / "README.md", "\n".join(header)+"\n")
+    failures = ["# Failed and missing cases", "",
+                "| Case | SolidCraft | MitCAD |", "| --- | --- | --- |"]
+    for case_id, status in rows:
+        if any(status[cad] != "passed" for cad in CADS):
+            failures.append(f"| [{case_id}]({case_id}/README.md) | {cell(status['solidcraft'])} | {cell(status['mitcad'])} |")
+    if len(failures) == 4:
+        failures = ["# Failed and missing cases", "", "Every case passed on both backends."]
+    write(output / "failures.md", "\n".join(failures)+"\n")
+    write(output / "snapshot.json", json.dumps({
+        "cbf_revision": revision,
+        "suite_revision": suite_revision,
+        "cad_image_version": image_version,
+        "run": run,
+        "cases_per_backend": len(cases),
+        "status": {cad: dict(totals[cad]) for cad in CADS},
+    }, indent=2)+"\n")
     document = [
         '<!doctype html><html lang="en"><meta charset="utf-8"><title>CBF results</title>',
         '<style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%}td,th{padding:.35rem;border-bottom:1px solid #ccc;text-align:left}.passed{color:#176b36}.failed,.error,.missing{color:#b00020}</style>',
         '<h1>CBF qualification results</h1>',
         f'<p>CBF revision: {html.escape(revision)}</p>',
+        f'<p>Suite revision: {html.escape(suite_revision or "local")} · CAD image: {html.escape(image_version or "local")}</p>',
+        '<p><a href="failures.md">Failed and missing cases</a></p>',
         '<table><thead><tr><th>Backend</th><th>Passed</th><th>Total</th></tr></thead><tbody>',
     ]
     for cad in CADS:
@@ -104,5 +124,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=Path("build/output"))
     parser.add_argument("--revision", default=Path("cbf-ref.txt").read_text().strip())
     parser.add_argument("--run", default="")
+    parser.add_argument("--suite-revision", default="")
+    parser.add_argument("--image-version", default="")
     args = parser.parse_args()
-    generate(args.results, args.output, args.revision, args.run)
+    generate(args.results, args.output, args.revision, args.run, args.suite_revision, args.image_version)
