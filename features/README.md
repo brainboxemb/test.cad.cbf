@@ -11,5 +11,8 @@ Each feature describes the behavior and lists concrete cases. The Python case de
 | [Port earlier CAD regressions](regression.feature) | 12 | The model must satisfy the independently specified geometry or the specified refusal. | 
 | [3D boolean combinations](combining_3d.feature) | 48 | Every independently partitioned rectangular cell must have the expected material. |
 | [Split and cut disconnected pieces](split.feature) | 24 | Both retained legs must receive the holes and, when requested, the correct top chamfers. |
+| [Named sketch faces after booleans](sketch_faces.feature) | 32 | Only the corner between the chosen segment faces is modified. |
+| [Shell and cut merged faces](shell.feature) | 12 | All three source faces refer to the same opening, and the floor has exactly the requested holes. |
+| [Combined worktop geometry](worktop.feature) | 12 | Revolved bores, diagonal through slots and both types of chamfer retain their locations and dimensions. |
 
-**Total: 250 scenarios per CAD backend.** A passing volume alone is not sufficient.
+**Total: 306 scenarios per CAD backend.** A passing volume alone is not sufficient.

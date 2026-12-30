@@ -21,5 +21,17 @@ or backend session fixtures.
 | EDGE-01 | Missing-edge refusal retained. |
 
 These are initial adaptations, not a complete migration of CBPF tests. Remaining
-high-value sources include combined worktop geometry, bolted flange, rounded
+high-value sources include bolted flange, rounded
 mirrored cross, linked component placements and parameter-driven saved edits.
+
+## Combined worktop
+
+[CBPF test_combined_worktop_geometry.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e0e844959be2e56ce48051c6abbd6fec15f11880/tests/integration/forge/test_combined_worktop_geometry.py)
+is adapted in worktop/*. The stock, corner chamfers, four revolved lead-in bores
+and diagonal slot geometry are retained. The source now uses CBF's Outline,
+Rectangular and Circular layouts and face-based edge selectors. Four circularly
+repeated diagonal slots replace the older native feature pattern and mirror group.
+Twelve dimension combinations are rebuilt from Python. Analytic volume and local
+probes verify both types of opening and the chamfers. The linked second component,
+native timeline assertions, save/reopen and native parameter editing are not yet
+ported; the new tests do not claim those behaviors are qualified.

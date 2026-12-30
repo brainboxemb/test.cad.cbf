@@ -51,3 +51,12 @@ local differences even when volume and bounds match. Empty intermediate operands
 are excluded from the positive cases; dedicated negative cases remain in combining.
 The split family verifies two disconnected legs, cut order, both split directions,
 three offsets and selected chamfers.
+
+## Named sketch faces, shell and worktop
+
+The sketch_faces family adds a hole and a raised post to an extruded rectangle,
+then selects a single corner through its two named outline segments. All other
+corners must stay sharp. The shell family combines three coplanar faces, shells
+through each of the three references and cuts two or three floor holes. The
+worktop family ports the geometric intent of an earlier CBPF consumer regression,
+with independent formulas for the circular and stadium-shaped chamfers.

@@ -1,6 +1,6 @@
 """Collect the test families without importing CBF or a CAD program."""
 
-from cases import combining, combining_3d, edges, topology, patterns, regression, split
+from cases import combining, combining_3d, edges, topology, patterns, regression, split, sketch_faces, shell, worktop
 
 
 def all_cases():
