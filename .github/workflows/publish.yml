@@ -1,4 +1,4 @@
-name: Results pages
+name: Publish
 
 on:
   workflow_run:
@@ -9,7 +9,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/pages.yml'
+      - '.github/workflows/publish.yml'
       - 'qualification/pages.py'
 
 permissions:
