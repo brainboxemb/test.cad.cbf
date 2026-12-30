@@ -121,3 +121,14 @@ becomes a 40 x 40 mm circle. Native and STEP measurements agree. This confirms
 issue #81 independently; the shared native ellipse parameter convention is
 suspected, but attribution requires a direct engine experiment. The validator
 correction was not a workaround for the geometry defect.
+
+## Nested through-cut qualification
+
+[Run 52802617943](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52802617943):
+SolidCraft 360/372, MitCAD 368/372. Both CAD sessions started once, no recovery
+attempts (138.512 s and 46.816 s). Thirteen of the fourteen added scenarios passed
+both backends. MitCAD refuses through_patterns/mirrored-rows with the message
+"This extrude with through_all=True does not cut anything away." SolidCraft
+passes the same model. All twelve locations are distinct and inside the stock;
+inspect the actual commands and compare a separately placed pattern before
+assigning the cause. The finding is unclassified and open, not accepted.

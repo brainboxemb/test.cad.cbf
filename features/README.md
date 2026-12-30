@@ -23,4 +23,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Nested and redirected through cuts](through_patterns.feature) | 14 | Native grid, expanded patterns, mirrored holes, separate plates, off-plane cuts and thickness edits. |
 
-**Total: 372 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Practical composite models](composite_models.feature) | 7 | Catalog-inspired parts and a nested linked assembly. |
+
+**Total: 379 scenarios per CAD backend.** A passing volume alone is not sufficient.
