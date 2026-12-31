@@ -31,3 +31,18 @@ the original travel edits. The fixed jaw has no resize edits. Independent
 CadQuery calculations for the increased clearance predict base volumes
 of 152679.32564614914 mm³ (original) and 152146.12318364534 mm³ (API).
 The new control results are pending.
+
+## Fixed-dimension control results
+
+[Run 52964668246](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52964668246)
+confirms all six linked-dimension refusals on both backends. Both original
+and API fixed bases pass, including the clearance edits. The API fixed jaw
+and complete printed pair also pass on both engines, including all travel
+edits. The original fixed jaw and its assembly fail: SolidCraft's jaw
+volume is 88064.135677 mm³ (0.782737 mm³ above the original target);
+MitCAD refuses propagation to eight tangent edges. Reviewing the original
+CBPF jaw shows it explicitly uses tangent_chain=True for these four upright
+edges per key. The first CBF port omitted this option. The corrected port
+now includes it, without changing any dimensions or expected values.
+These previous failures therefore do not yet establish a CBF defect in
+the original chamfer use case. The corrected route still needs a native run.

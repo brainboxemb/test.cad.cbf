@@ -338,3 +338,10 @@ This reproduces the documented API restriction in CBF #77 in an actual
 catalog model. The fixed plate-dimension controls retain the original
 geometry and isolate the other CAD operations. They do not replace the
 native resizing cases or resolve the linked rotation limitation.
+
+The subsequent [run 52964668246](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52964668246)
+confirms the linked angle restriction on SolidCraft as well. The original
+fixed jaw's selective end chamfer was initially ported without the
+catalog's tangent-chain option. This is corrected in the model before
+drawing a conclusion about that particular edge operation. The fixed API
+pair and both fixed bases passed both engines.

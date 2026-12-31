@@ -102,7 +102,7 @@ def build_jaw():
         clipped = key & envelope
         # Select only the four upright neck edges, not the sloping foot.
         clipped = clipped.chamfer(0.25,*(Edges.between(key.face(n),envelope.face(e))
-                          for n in ("neck-right","neck-left") for e in ("front","rear")))
+                          for n in ("neck-right","neck-left") for e in ("front","rear")), tangent_chain=True)
         body = body+clipped
     return body
 
