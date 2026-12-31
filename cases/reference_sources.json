@@ -1,0 +1,27 @@
+[
+  {
+    "path": "cases/acrylic_letter/reference/rounded_clamp_reference.py",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp/verify/reference/rounded_clamp_reference.py",
+    "git_blob": "ad3c30c3d68eb8ae2d9468f9118f3405d980d1f3"
+  },
+  {
+    "path": "cases/acrylic_letter/reference/side_dovetail_reference.py",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp/verify/reference/side_dovetail_reference.py",
+    "git_blob": "fcb16e6d4b46ef5d5c0f98df7c61bde7e693ef2b"
+  },
+  {
+    "path": "cases/acrylic_letter/reference/transverse_dovetail_reference.py",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp/verify/reference/transverse_dovetail_reference.py",
+    "git_blob": "a6cb40cea20308c0250e6effb3cdf791ba19abf1"
+  },
+  {
+    "path": "cases/acrylic_letter/reference/inward_jaw_reference.py",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp/verify/reference/inward_jaw_reference.py",
+    "git_blob": "87a4c6778bb4aea1143e36bf95a3419e6f1268e6"
+  },
+  {
+    "path": "cases/flex_bench_dog/reference/reference_calculation.py",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/reference_calculation.py",
+    "git_blob": "70ffa448c17320c78075ee94c248b66b69452c45"
+  }
+]

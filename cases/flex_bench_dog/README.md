@@ -9,3 +9,7 @@ The independent CadQuery reconstruction reproduces the existing flat baseline (1
 The original source license applies to these model adaptations. Both backends must pass actual builds and independent checks before a result is claimed.
 
 The vertical roof checks now bracket the independently calculated curve by ±0.02 mm at three offsets on each side of all four slot mouths. This distinguishes a true semicircle from a small corner fillet even when the overall volume is close. The logo's three holes use explicit sketch subtraction as required by CBF rather than relying on inferred nesting.
+
+## Reproduce the independent calculations
+
+See [reference/README.md](reference/README.md) for the calculation sources, commands and provenance.

@@ -17,3 +17,10 @@ When adding a case, update cases/hierarchy.json. Group variants of a shared
 shape and purpose; do not present them as independent designs. Prefer distinct
 practical parts with several interacting operations over more size variants
 unless a size boundary or specific failure warrants a new variant.
+
+Keep any independent calculation or diagnostic script used to determine a
+reference or explain a failure under the relevant family's reference/ folder.
+Include a short README with the method, pinned dependencies, exact run command,
+inputs, outputs and limits. Retain the source provenance and generated evidence
+separately. Follow [reference calculations](reference_calculations.md); do not
+leave the calculation that produced a test target only in a local scratch file.

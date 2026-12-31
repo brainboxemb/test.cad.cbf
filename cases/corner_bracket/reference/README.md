@@ -41,3 +41,18 @@ unchanged retained asset; do not overwrite or publish it. The archived bytes
 match the recorded blob. Fresh historical SolidCraft replay is not yet demonstrated.
 
 Copied unchanged from https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step. Model license CC-BY-NC-SA-4.0, brainboxemb. Source blob is checked in tests.
+
+## Numerical expectations
+
+The independent analytic calculations are in [../verify.py](../verify.py).
+They compute all four seat volumes from cylinder/frustum sections, the
+inner corner contribution, and the length/width changes relative to the
+historical geometry. Run from the repository root:
+
+```sh
+python -m pytest -q tests/test_cases.py -k 'corner_bracket or catalog_edit_sequences'
+```
+
+This checks the original numerical values and edit checkpoints without
+starting either CAD engine. There is no separate CadQuery model for this
+family: the retained production STEP is the independent geometric reference.
