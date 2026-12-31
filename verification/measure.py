@@ -31,6 +31,11 @@ def geometry_errors(expected, result):
         errors.append(f"bounds: {measured['bounds']}, expected {expected.bounds}")
     if expected.solids is not None and measured["solids"] != expected.solids:
         errors.append(f"solid count: {measured['solids']}, expected {expected.solids}")
+    if getattr(expected,"cylindrical_walls",()):
+        if "cylindrical_walls" not in result:
+            errors.append("Missing cylindrical wall measurements")
+        else:
+            errors.extend(result["wall_errors"])
     if expected.parts:
         from verification.assembly import assembly_errors
 

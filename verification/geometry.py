@@ -3,7 +3,7 @@
 from pathlib import Path
 
 
-def inspect(path: Path, probes, *, assembly=False):
+def inspect(path: Path, probes, *, assembly=False, cylindrical_walls=()):
     """Return solid count, validity, volume and point states from the STEP file.
 
     A point on a boundary is not accepted: test points must be safely inside or outside.
@@ -63,6 +63,10 @@ def inspect(path: Path, probes, *, assembly=False):
         "step_solids": len(solids),
         "points": points,
     }
+    if cylindrical_walls:
+        from verification.cylindrical_walls import inspect_walls
+
+        result["cylindrical_walls"], result["wall_errors"] = inspect_walls(shape,cylindrical_walls)
     if assembly:
         from verification.assembly import measure_parts, overlaps
 

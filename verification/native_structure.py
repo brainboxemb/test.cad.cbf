@@ -14,10 +14,18 @@ IDENTITY = ((1,0,0,0),(0,1,0,0),(0,0,1,0))
 ROTATED = ((-1,0,0,0),(0,-1,0,0),(0,0,1,0))
 
 
-def matrix(raw):
-    """Normalize native 3x4/4x4 affine matrices; missing means identity in MitCAD."""
+def matrix(raw, *, row_vectors=False):
+    """Normalize native affine matrices to a column-vector 3x4 transform.
+
+    SolidCraft stores a row-vector 4x4 transform, MitCAD a column-vector
+    3x4 transform. Missing transforms mean identity.
+    """
     if raw is None:
         return IDENTITY
+    if row_vectors:
+        if len(raw)!=4 or any(len(row)!=4 for row in raw):
+            raise ValueError("Invalid SolidCraft occurrence transform dimensions")
+        raw = tuple(zip(*raw,strict=True))
     if len(raw) == 4:
         if tuple(raw[3]) != (0,0,0,1):
             raise ValueError("Invalid homogeneous transform")
@@ -48,7 +56,7 @@ def read_native(path, cad):
         raise ValueError(f"Unknown CAD backend: {cad}")
     components = [{"id": c[id_key], "name": c["name"]} for c in document["components"]]
     occurrences = [{"id": o[id_key], "component": o["component"],
-                    "parent": o["parent"], "transform": matrix(o.get("transform"))}
+                    "parent": o["parent"], "transform": matrix(o.get("transform"), row_vectors=cad=="solidcraft")}
                    for o in document["occurrences"]]
     parameters = [{"name": p["name"], "expression": p[expression_key], "unit": p["unit"]}
                   for p in user_parameters]
@@ -93,8 +101,8 @@ def structure_errors(data, expected, edits=()):
         errors.append("Occurrence refers to an unknown component")
     root_instances = [o for o in occurrences if o["component"] == root]
     if (len(root_instances) != 1 or root_instances[0]["parent"] != data["root_id"]
-            or not close_matrix(root_instances[0]["transform"], IDENTITY)):
-        errors.append("Assembly root occurrence is not at identity under the document root")
+            or not close_matrix(root_instances[0]["transform"], expected.root_transform)):
+        errors.append("Assembly root occurrence does not have the expected placement under the document root")
     for name,count in expected.children:
         rows = [o for o in occurrences if o["component"] == names[name]]
         targets = [IDENTITY] if count == 1 else [IDENTITY, ROTATED] if count == 2 else []
@@ -110,6 +118,8 @@ def structure_errors(data, expected, edits=()):
                 remaining.pop(matches[0])
     # Each leaf must own actual native modelling features, not empty definitions.
     owners = Counter(f["component"] for f in data["features"])
+    if not expected.children and not owners[root]:
+        errors.append("Fixed component has no native modeling features")
     for name,_ in expected.children:
         if not owners[names[name]]:
             errors.append(f"{name}: no native features in its shared definition")
@@ -117,6 +127,10 @@ def structure_errors(data, expected, edits=()):
         errors.append("Feature has an unknown component owner")
     if len({f["id"] for f in data["features"]}) != len(data["features"]):
         errors.append("Duplicate feature ID")
+    counts = Counter(f["type"] for f in data["features"])
+    for kind, count in expected.feature_counts:
+        if counts[kind] != count:
+            errors.append(f"Native {kind} features: {counts[kind]}, expected {count}")
     parameters = {name:(value,unit) for name,value,unit in expected.parameters}
     for edit in edits:
         if edit.operation != "parameter" or edit.name not in parameters:
