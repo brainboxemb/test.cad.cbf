@@ -11,6 +11,33 @@ The upstream repository contains 91 oracle recipes at the pinned commit 90264cb2
 
 All original dimensions and material are retained. The source recipes are not executed through CBF. Each case is an ordinary CBF model, with the original operation order where the API allows it. The controls separate geometric capability from feature-history and edge-selection capability; they do not replace the original route. Both engines have the same independent expectations. Each model adds one editable dimension and restoration.
 
-The original oracle checks include surface area and, in some cases, topology counts. Here volume, bounds, local material, single-solid validity, native pattern sources and complete STEP material differences are checked. Backend-specific face/edge counts are not yet compared. No native CAD outcome has been established for the new cases.
+The original oracle checks include surface area and, in some cases, topology counts. Here volume, bounds, local material, single-solid validity, native pattern sources and complete STEP material differences are checked. Backend-specific face/edge counts are not yet compared. ## First targeted run and corrections
+
+[Run 52976545947](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52976545947)
+ran exactly the eight new scenarios on each CAD engine, not the other 472.
+All 54 infrastructure tests passed. Both coaxial and both chamfer/fillet
+routes passed on both engines, including all their native edits. The
+remaining four cases per backend failed for two different reasons:
+
+- The overlapping-pattern volumes and complete material comparisons matched,
+  but some local classifications on exact tangent-aligned rays were wrong.
+  The independent OCP classifier on the analytically correct CadQuery
+  geometry reproduced this problem at those coordinates. A small off-axis
+  sampling displacement and half-step angular phase avoid these degenerate
+  classifier rays. The analytic expectation is recomputed at every new
+  location; the hole geometry and volume tolerance have not changed.
+- Both lid routes had an extra 2787.6 mm³. The initial port authored two
+  rectangles as separate sketch profiles rather than explicitly subtracting
+  the inner rectangle. The port now uses the documented CBF profile
+  subtraction syntax, preserving the original skirt ring.
+
+The first run's 32 whole-material comparisons passed, including the two
+incorrect lid routes: comparison between equally wrong models is not
+evidence of correct absolute geometry. Independent analytic targets caught
+the port error. The corrected eight cases still require native confirmation.
+
+The checked-in independent CadQuery replay was run locally for eight
+distinct geometry states: all volumes, bounds, solid counts and 2854 local
+material classifications passed with the revised points.
 
 See [reference](reference/README.md) for source provenance, license and independent calculations.

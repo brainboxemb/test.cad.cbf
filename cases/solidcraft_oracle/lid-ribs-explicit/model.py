@@ -11,8 +11,7 @@ def box(x,y,z,length,width,height):
 stock = box(100,0,0,76.8,89.3,2.4)
 lid = stock.fillet(3,Edges.along(Axis.Z,of=stock))
 with Sketch(Plane.XY.offset(2.4)) as skirt:
-    Rectangle(71.5,84).at(x=138.4,y=44.65)
-    Rectangle(68.5,81).at(x=138.4,y=44.65)
+    Rectangle(71.5,84).at(x=138.4,y=44.65) - Rectangle(68.5,81).at(x=138.4,y=44.65)
 lid = lid+skirt.extrude(3)
 lid = lid-box(104.4,5.4,-1,68,61,8)
 lid = lid-box(116.4,72,-1,44,10,8)

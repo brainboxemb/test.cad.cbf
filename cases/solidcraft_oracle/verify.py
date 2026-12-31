@@ -62,10 +62,12 @@ def overlapping(ring_radius=25):
     points = set(holes)
     for x,y in holes:
         for i in range(16):
-            angle=i*pi/8
+            angle=(i+0.5)*pi/8
             for radius in (4.8,5.2):
                 points.add((x+radius*cos(angle),y+radius*sin(angle)))
     points.update((x,y) for x in range(-48,49,6) for y in range(-48,49,6))
+    # Avoid a classification ray through tangent circle vertices.
+    points = {(x+0.013,y+0.019) for x,y in points}
     probes = []
     for x,y in sorted(points):
         distance=min(hypot(x-u,y-v) for u,v in holes)
