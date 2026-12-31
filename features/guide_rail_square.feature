@@ -22,3 +22,9 @@ Feature: Actual guide rail square
       | guide_rail_square/base-api | complete base with CBF Dovetail section |
       | guide_rail_square/jaw-api | complete jaw with CBF Dovetail section |
       | guide_rail_square/printed-assembly-api | complete printed-assembly with CBF Dovetail section |
+      | guide_rail_square/base-original-fixed | full base with original dovetail, fixed plate dimensions |
+      | guide_rail_square/jaw-original-fixed | full jaw with original dovetail, fixed plate dimensions |
+      | guide_rail_square/printed-assembly-original-fixed | full printed-assembly with original dovetail, fixed plate dimensions |
+      | guide_rail_square/base-api-fixed | full base with api dovetail, fixed plate dimensions |
+      | guide_rail_square/jaw-api-fixed | full jaw with api dovetail, fixed plate dimensions |
+      | guide_rail_square/printed-assembly-api-fixed | full printed-assembly with api dovetail, fixed plate dimensions |

@@ -327,3 +327,14 @@ The original mirror route remains a regression case. The completed models
 are not simplified to avoid the error. All 20 available local whole-shape
 comparisons show zero directional material difference; two MitCAD
 comparisons are blocked by the missing mirror export.
+
+## Guide Rail Square — linked rotation of reinforcing ribs
+
+The full original square and Dovetail alternative calculate the angle of
+the two diagonal ribs from the plate width and rib span. CBF refuses the
+linked angle before CAD generation in all six MitCAD scenarios in
+[run 52962528472](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472).
+This reproduces the documented API restriction in CBF #77 in an actual
+catalog model. The fixed plate-dimension controls retain the original
+geometry and isolate the other CAD operations. They do not replace the
+native resizing cases or resolve the linked rotation limitation.

@@ -110,3 +110,27 @@ def cases():
                    "Two printed solids at Ready, Closed and Open; no reference rail.",
                    volume,bounds,probes,solids=2,tolerance=0.05,origin=SOURCE,
                    parts=parts,edits=tuple(edits))
+
+    # Separate nominal controls for #77. Keep the original linked-angle
+    # cases above unchanged; these cannot resize the rib geometry natively.
+    for mode in ("original","api"):
+        for kind in ("base","jaw"):
+            volume,bounds,probes=expected(kind,mode)
+            edits=()
+            if kind=="base":
+                changed=152679.32564614914 if mode=="original" else 152146.12318364534
+                edits=(Edit("dovetail_clearance_mm","0.4 mm",changed,bounds,probes,tolerance=0.05),
+                       Edit("dovetail_clearance_mm","0.35 mm",volume,bounds,probes,tolerance=0.05))
+            yield Case(f"guide_rail_square/{kind}-{mode}-fixed",
+                       "Full nominal geometry with fixed plate dimensions, separate from linked-angle test.",
+                       volume,bounds,probes,solids=1,tolerance=0.05,origin=SOURCE,edits=edits)
+        volume,bounds,probes,parts=assembly(mode,0)
+        edits=[]
+        for travel in (-3,20,0):
+            v,b,p,placed=assembly(mode,travel)
+            edits.append(Edit("slide_travel_mm",f"{travel} mm",v,b,p,
+                              solids=2,tolerance=0.05,parts=placed))
+        yield Case(f"guide_rail_square/printed-assembly-{mode}-fixed",
+                   "Complete printed pair with fixed plate dimensions and editable travel.",
+                   volume,bounds,probes,solids=2,tolerance=0.05,origin=SOURCE,
+                   parts=parts,edits=tuple(edits))

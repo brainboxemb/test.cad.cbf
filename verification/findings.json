@@ -287,5 +287,119 @@
     "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
     "decision_note": "The full mirrored insert passes on SolidCraft. The geometrically identical insert with explicitly reflected clip profiles passes on both engines, including all six parameter edits. MitCAD fails inside CBF edge selection on the mirrored route. Related to issue #88; the failing shape here is Flip rather than Grid. This is not acceptance of the failure.",
     "priority": "review"
+  },
+  {
+    "id": "QF-010-BASE-ORIGINAL",
+    "title": "Guide square diagonal ribs require a linked rotation angle",
+    "category": "cbf_core",
+    "decision": "documented",
+    "owner": "CBF rotation API",
+    "case": "guide_rail_square/base-original",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "InvalidModelError",
+      "problem": "model.py, line 52: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/77",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "decision_note": "The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-010-JAW-ORIGINAL",
+    "title": "Guide square diagonal ribs require a linked rotation angle",
+    "category": "cbf_core",
+    "decision": "documented",
+    "owner": "CBF rotation API",
+    "case": "guide_rail_square/jaw-original",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "InvalidModelError",
+      "problem": "model.py, line 49: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/77",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "decision_note": "The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-010-PRINTED-ASSEMBLY-ORIGINAL",
+    "title": "Guide square diagonal ribs require a linked rotation angle",
+    "category": "cbf_core",
+    "decision": "documented",
+    "owner": "CBF rotation API",
+    "case": "guide_rail_square/printed-assembly-original",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "InvalidModelError",
+      "problem": "model.py, line 53: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/77",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "decision_note": "The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-010-BASE-API",
+    "title": "Guide square diagonal ribs require a linked rotation angle",
+    "category": "cbf_core",
+    "decision": "documented",
+    "owner": "CBF rotation API",
+    "case": "guide_rail_square/base-api",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "InvalidModelError",
+      "problem": "model.py, line 52: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/77",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "decision_note": "The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-010-JAW-API",
+    "title": "Guide square diagonal ribs require a linked rotation angle",
+    "category": "cbf_core",
+    "decision": "documented",
+    "owner": "CBF rotation API",
+    "case": "guide_rail_square/jaw-api",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "InvalidModelError",
+      "problem": "model.py, line 49: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/77",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "decision_note": "The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-010-PRINTED-ASSEMBLY-API",
+    "title": "Guide square diagonal ribs require a linked rotation angle",
+    "category": "cbf_core",
+    "decision": "documented",
+    "owner": "CBF rotation API",
+    "case": "guide_rail_square/printed-assembly-api",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "InvalidModelError",
+      "problem": "model.py, line 53: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/77",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "decision_note": "The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.",
+    "priority": "review"
   }
 ]

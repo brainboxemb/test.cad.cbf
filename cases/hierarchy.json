@@ -699,21 +699,21 @@
           {
             "id": "base",
             "title": "Base",
-            "match": "base-(original|api)",
+            "match": "base-(original|api)(-fixed)?",
             "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
             "representative": "base-original"
           },
           {
             "id": "jaw",
             "title": "Jaw",
-            "match": "jaw-(original|api)",
+            "match": "jaw-(original|api)(-fixed)?",
             "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
             "representative": "jaw-original"
           },
           {
             "id": "printed-assembly",
             "title": "Printed Assembly",
-            "match": "printed-assembly-(original|api)",
+            "match": "printed-assembly-(original|api)(-fixed)?",
             "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
             "representative": "printed-assembly-original"
           }

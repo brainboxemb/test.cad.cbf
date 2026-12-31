@@ -47,6 +47,10 @@ def main():
                 if i==0:
                     nominal[kind]=shape
                     cq.exporters.export(shape,str(args.output/(label+".step")))
+        volume,bounds,probes=verify.expected("base",mode)
+        changed=152679.32564614914 if mode=="original" else 152146.12318364534
+        rows.append(measure(base(mode,clearance=0.4),(changed,bounds,probes),
+                            f"{mode}-base-fixed-clearance-0.4"))
         for travel in (-3,0,20):
             shift=(-travel*sin(radians(3)),-travel*cos(radians(3)),0)
             shifted=nominal["jaw"].translate(shift)

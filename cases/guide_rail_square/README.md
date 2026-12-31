@@ -12,3 +12,22 @@ The original guide has R0.6 shoulders, R0.8 feet, an R0.5 groove entrance and a 
 The independent CadQuery reconstruction reproduces the original group-edit checkpoints within the original 0.05 mm³ tolerance. For the jaw the simultaneous chamfer kernel's miter differs by approximately 0.0083 mm³ at nominal size; the catalog value is retained. The independent printed assemblies show zero overlap at -3, 0 and 20 mm travel in both designs. Native CBF builds and individual edit states are separate tests and are not yet confirmed.
 
 See [reference/README.md](reference/README.md) for executable calculations and original source provenance. The catalog is unchanged.
+
+## Linked diagonal rib angle: first CAD result
+
+[Run 52962528472](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472)
+refuses all six linked-dimension cases before sending a model to MitCAD.
+The angle of each diagonal rib depends on the span and width, and CBF
+refuses a parameter-linked `rotate(z=angle)`. This is the actual use case
+for [CBF issue #77](https://github.com/brainboxemb/lib.py.cad.cbf/issues/77).
+The six original cases and their native resize expectations remain.
+
+Six additional `-fixed` cases hold the plate width, jaw width, guide spacing
+and locator dimensions constant. They do not freeze an editable angle
+behind the user's back. All original ribs, rounds, guide sections and
+locator geometry stay in the model. The fixed base retains editable
+dovetail clearance (0.35→0.4→0.35 mm), and the fixed assembly retains
+the original travel edits. The fixed jaw has no resize edits. Independent
+CadQuery calculations for the increased clearance predict base volumes
+of 152679.32564614914 mm³ (original) and 152146.12318364534 mm³ (API).
+The new control results are pending.
