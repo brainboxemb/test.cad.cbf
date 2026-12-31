@@ -13,3 +13,15 @@ The vertical roof checks now bracket the independently calculated curve by ±0.0
 ## Reproduce the independent calculations
 
 See [reference/README.md](reference/README.md) for the calculation sources, commands and provenance.
+
+## First complete native run
+
+[Run 52944963154](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52944963154)
+passes the original flat, rounded-before-cut, rounded-after-cut and true
+semicircular roof models on both SolidCraft and MitCAD, with all specified
+native edits and roof-curve probes. The native configuration-table model
+fails on both before geometry verification: slot_corner_radius_mm is
+added twice. The original configuration case remains unchanged. Two new
+controls exercise direct Installed/Free changes on the original flat roof
+and the true semicircular mouth, without the configuration table. These
+are separate models, not evidence that the configuration error is fixed.

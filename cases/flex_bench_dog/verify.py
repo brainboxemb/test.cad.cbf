@@ -120,3 +120,9 @@ def cases():
                *expected(),origin=SOURCE,solids=1,tolerance=0.05,
                edits=tuple(Edit("configuration",name,*expected(index),tolerance=0.05,operation="configuration")
                            for name,index in (("Installed",6),("Free",0),("Installed",6),("Free",0))))
+
+    for name,mode in (("flat-revolved-direct","flat"),("arched-revolved-direct","arch")):
+        yield Case("flex_bench_dog/"+name,"Free/Installed directly edited in the native design, separate from the configuration-table case.",
+                   *expected(mode=mode),origin=SOURCE,solids=1,tolerance=0.05,
+                   edits=tuple(Edit("installed",str(value),*expected(index,mode),tolerance=0.05)
+                               for value,index in ((1,6),(0,0),(1,6),(0,0))))

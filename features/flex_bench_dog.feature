@@ -21,3 +21,5 @@ Feature: Actual MFT Flex Bench Dog
       | flex_bench_dog/rounded-after-cut | same roof by selecting cut-generated edges |
       | flex_bench_dog/arched-slot | true semicircular mouth in two vertical profiles |
       | flex_bench_dog/flat-revolved | same flat model and native Free Installed changes |
+      | flex_bench_dog/flat-revolved-direct | flat roof direct Free Installed parameter edits |
+      | flex_bench_dog/arched-revolved-direct | true semicircle with direct Free Installed edits |

@@ -230,5 +230,43 @@
     "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
     "decision_note": "CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired.",
     "priority": "review"
+  },
+  {
+    "id": "QF-008-SOLIDCRAFT",
+    "title": "Flex Bench Dog configuration duplicates a parameter",
+    "category": "library_defect",
+    "decision": "documented",
+    "owner": "CBF configuration handling",
+    "case": "flex_bench_dog/flat-revolved",
+    "backend": "solidcraft",
+    "match": {
+      "stage": "build",
+      "exception": "BackendError",
+      "problem": "there is already a parameter `slot_corner_radius_mm`"
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/ce65d555fc8046426979b74688a54c6652348979/src/cbf/backends/configurations.py",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52944963154",
+    "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
+    "decision_note": "Both CAD programs reject duplicate native parameter creation in the configuration route. A separate direct parameter control does not replace the original configuration case.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-008-MITCAD",
+    "title": "Flex Bench Dog configuration duplicates a parameter",
+    "category": "library_defect",
+    "decision": "documented",
+    "owner": "CBF configuration handling",
+    "case": "flex_bench_dog/flat-revolved",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "BackendError",
+      "problem": "parameter slot_corner_radius_mm already exists"
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/ce65d555fc8046426979b74688a54c6652348979/src/cbf/backends/configurations.py",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52944963154",
+    "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
+    "decision_note": "Both CAD programs reject duplicate native parameter creation in the configuration route. A separate direct parameter control does not replace the original configuration case.",
+    "priority": "review"
   }
 ]
