@@ -234,7 +234,7 @@
   {
     "id": "QF-008-SOLIDCRAFT",
     "title": "Flex Bench Dog configuration duplicates a parameter",
-    "category": "library_defect",
+    "category": "cbf_core",
     "decision": "documented",
     "owner": "CBF configuration handling",
     "case": "flex_bench_dog/flat-revolved",
@@ -253,7 +253,7 @@
   {
     "id": "QF-008-MITCAD",
     "title": "Flex Bench Dog configuration duplicates a parameter",
-    "category": "library_defect",
+    "category": "cbf_core",
     "decision": "documented",
     "owner": "CBF configuration handling",
     "case": "flex_bench_dog/flat-revolved",
