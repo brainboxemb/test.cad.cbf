@@ -554,7 +554,7 @@
       {
         "id": "acrylic_letter",
         "title": "Acrylic Letter Clamp",
-        "summary": "Original parked catalog design, side and inward-insertion guide models.",
+        "summary": "All three original catalog designs: longitudinal, inward-insertion and top drafted guides.",
         "models": [
           {
             "id": "side-jaw",
@@ -604,6 +604,34 @@
             "match": "vertical-jaw",
             "summary": "Three joined teeth, clearance notch and native clearance edits.",
             "representative": "vertical-jaw"
+          },
+          {
+            "id": "vertical-assembly",
+            "title": "Complete vertical side assembly",
+            "match": "vertical-assembly",
+            "summary": "Seven solids with two linked rail and jaw occurrences, all seven original edits.",
+            "representative": "vertical-assembly"
+          },
+          {
+            "id": "top-frame",
+            "title": "Top guide frame",
+            "match": "top-frame(-loft)?",
+            "summary": "Rounded hooked frame, X openings, draft and count-dependent cuts; independent loft control.",
+            "representative": "top-frame"
+          },
+          {
+            "id": "top-jaw",
+            "title": "Top retaining jaw",
+            "match": "top-jaw(-loft)?",
+            "summary": "Rounded retaining arm and drafted keys with a flush acrylic seat; independent loft control.",
+            "representative": "top-jaw"
+          },
+          {
+            "id": "top-assembly",
+            "title": "Complete top guide assembly",
+            "match": "top-assembly",
+            "summary": "Five solids with editable count, draft ratio and land.",
+            "representative": "top-assembly"
           }
         ]
       }

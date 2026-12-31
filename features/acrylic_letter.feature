@@ -24,3 +24,9 @@ Feature: Actual Acrylic Letter Clamp parts and assembly
       | acrylic_letter/vertical-bridge | original vertical bridge and all final rounds |
       | acrylic_letter/vertical-rail | inward entry and stop sockets, final rounds |
       | acrylic_letter/vertical-jaw | three teeth and native clearance edits |
+      | acrylic_letter/top-frame | top frame |
+      | acrylic_letter/top-jaw | top jaw |
+      | acrylic_letter/top-assembly | top assembly |
+      | acrylic_letter/top-frame-loft | top frame loft |
+      | acrylic_letter/top-jaw-loft | top jaw loft |
+      | acrylic_letter/vertical-assembly | vertical assembly |

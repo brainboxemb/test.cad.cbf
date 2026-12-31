@@ -39,3 +39,20 @@ inward_jaw_reference.py and transverse_dovetail.expected.yml. The rail and
 jaw collect edges from surviving source faces rather than use a nonexistent
 all-edge selector. These are attempts to reproduce the original rounded
 parts; the final seven-solid assembly and insertion path are not yet tested.
+
+## All three original designs
+
+Run 52921546871 confirms all five Side Dovetail scenarios on both backends,
+including the original final rounds and all four assembly edits. All individual
+part volumes and placements agree; all ten interference checks pass in each
+state. Suite totals: SolidCraft 406/419, MitCAD 403/419; 27 infrastructure tests.
+
+The full seven-solid inward-insertion assembly is now implemented. The original
+seven edits change wall thickness, radius and tooth clearance, with all 21
+part pairs checked at each state. The original Top Dovetail model uses native
+sketch rounds, a rounded blank, drafted socket/teeth, mirrored cuts and
+count-dependent feature patterns. The original six edits and five-solid
+assembly are specified. The two fixed-three-count loft controls use the exact
+planar cross-sections from the independent catalog reference; they do not prove
+native draft or editable count support. All these new results remain unverified
+until both CAD runs finish. The catalog remains parked and unchanged.

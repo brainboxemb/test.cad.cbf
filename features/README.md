@@ -29,6 +29,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Actual catalog Corner Bracket](corner_bracket.feature) | 11 | Full original variants, native seat patterns, finishing and cumulative edits, plus two diagnostic stages. |
 
-| [Actual Acrylic Letter Clamp](acrylic_letter.feature) | 8 | Side assembly and three inward-insertion parts, native radius and fit-clearance edits. |
+| [Actual Acrylic Letter Clamp](acrylic_letter.feature) | 14 | All three original assemblies, part tests, native edits and loft controls. |
 
-**Total: 422 scenarios per CAD backend.** A passing volume alone is not sufficient.
+**Total: 428 scenarios per CAD backend.** A passing volume alone is not sufficient.

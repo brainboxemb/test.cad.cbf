@@ -127,6 +127,32 @@ def cases():
                                ("dovetail_side_clearance_mm",0.32,5,0.2,0.32),
                                ("dovetail_side_clearance_mm",0.24,5,0.2,0.24))))
 
+    for name, oracle in (("top-frame",top_frame),("top-jaw",top_jaw),
+                         ("top-assembly",top_assembly)):
+        is_assembly = name=="top-assembly"
+        yield Case("acrylic_letter/"+name,
+                   "Original top dovetail with native draft and count-dependent features.",
+                   *oracle(3,0.1,0.5),origin=SOURCE,solids=5 if is_assembly else 1,
+                   tolerance=0.05,parts=top_parts(3,0.1,0.5) if is_assembly else (),
+                   edits=tuple(Edit(name,value,*oracle(count,ratio,land),
+                                    solids=5 if is_assembly else 1,tolerance=0.05,
+                                    parts=top_parts(count,ratio,land) if is_assembly else ())
+                               for name,value,count,ratio,land in top_edits()))
+    for name,oracle in (("top-frame-loft",top_frame),("top-jaw-loft",top_jaw)):
+        yield Case("acrylic_letter/"+name,
+                   "Equivalent loft route for the original draft at fixed three-key count.",
+                   *oracle(3,0.1,0.5),origin=SOURCE,solids=1,tolerance=0.05,
+                   edits=tuple(Edit(name,value,*oracle(count,ratio,land),tolerance=0.05)
+                               for name,value,count,ratio,land in top_edits()
+                               if name!="dovetail_count"))
+    yield Case("acrylic_letter/vertical-assembly",
+               "Original seven-solid inward-insertion assembly, linked rails and jaws.",
+               *vertical_assembly(5,0.2,0.24),origin=SOURCE,solids=7,tolerance=0.05,
+               parts=vertical_parts(5,0.2,0.24),
+               edits=tuple(Edit(name,f"{value} mm",*vertical_assembly(wall,radius,clearance),
+                                solids=7,tolerance=0.05,parts=vertical_parts(wall,radius,clearance))
+                           for name,value,wall,radius,clearance in vertical_edits()))
+
 
 def rounded_frame(extension, radius):
     """Use the original independent rounded frame data at all three states."""
@@ -217,3 +243,99 @@ def vertical_jaw(wall,radius,clearance):
               ((mouth-0.5,10,15),True),((mouth+0.2,10,15),False),
               ((mouth-2,20,7),True),((mouth-2,-20,7),True))
     return volume, ((28,-27,5),(mouth,27,18.2)), probes
+
+
+# Nominal and changed-state references are from the original catalog's
+# rounded_clamp_reference.py and model.expected.yml, not CAD test output.
+TOP_VOLUMES = {
+    (3,0.1,0.5):(5930.500476294751,1638.5942976330045),
+    (2,0.1,0.5):(6377.086420708442,1451.6636664247958),
+    (3,0.11,0.5):(5909.660464837353,1646.3655769015022),
+    (3,0.1,0.6):(5927.46962673877,1637.701380362638),
+}
+
+
+def top_edits():
+    """The original six count, draft ratio and land changes in their original order."""
+    return (("dovetail_count","2",2,0.1,0.5),
+            ("dovetail_count","3",3,0.1,0.5),
+            ("dovetail_draft_ratio","0.11",3,0.11,0.5),
+            ("dovetail_draft_ratio","0.1",3,0.1,0.5),
+            ("dovetail_edge_land_mm","0.6 mm",3,0.1,0.6),
+            ("dovetail_edge_land_mm","0.5 mm",3,0.1,0.5))
+
+
+def top_frame(count,ratio,land):
+    """Check all six possible sockets and material between them and around the X."""
+    probes = [((0,0,11.5),True),((18,0,11.5),False),
+              ((0,23,11.5),False),((10,10,11.5),True),
+              ((32,10,0),True),((-32,-10,0),True),
+              ((32,0,0),False),((32,22,0),False)]
+    for sign in (-1,1):
+        for y in (-20,0,20):
+            active = y!=0 or count==3
+            probes += [((sign*31,y,11.5),not active),
+                       ((sign*31,y+6,11.5),True)]
+    return TOP_VOLUMES[count,ratio,land][0],((-33.2,-28,-3.2),(33.2,28,13)),tuple(probes)
+
+
+def top_jaw(count,ratio,land):
+    """Check the lip, clear acrylic seat, key locations and fixed horizontal foot."""
+    probes = [((29,0,17),True),((29,0,15.9),False),
+              ((32,10,15),True),((32,10,12),False),((34,0,15),False)]
+    for y in (-20,0,20):
+        probes += [((27,y,11.5),y!=0 or count==3),
+                   ((27,y+6,11.5),False),((27,y,10.1),False),
+                   ((27,y,13.2),False)]
+    return TOP_VOLUMES[count,ratio,land][1],((24,-27,10.2),(33.2,27,18.2)),tuple(probes)
+
+
+def paired_parts(name,volume,bounds):
+    """Two linked occurrences, the second rotated 180 degrees in world XY."""
+    lo,hi = bounds
+    return (Part("Right "+name,volume,bounds),
+            Part("Left "+name,volume,((-hi[0],-hi[1],lo[2]),(-lo[0],-lo[1],hi[2]))))
+
+
+def stock_parts():
+    """The same wood and acrylic references apply to all three assemblies."""
+    lv,lb,_ = glyph()
+    return (Part("Wooden Slat",60000,((-30,-50,0),(30,50,10))),
+            Part("Acrylic Character",lv,lb))
+
+
+def top_parts(count,ratio,land):
+    fv,fb,_ = top_frame(count,ratio,land)
+    jv,jb,_ = top_jaw(count,ratio,land)
+    return (Part("Base Frame",fv,fb),*paired_parts("Jaw",jv,jb),*stock_parts())
+
+
+def top_assembly(count,ratio,land):
+    return sum(p.volume for p in top_parts(count,ratio,land)),((-33.2,-50,-3.2),(33.2,50,18.2)),(
+        ((0,0,5),True),((0,0,14.5),True),((29,0,17),True),((-29,0,17),True),
+        ((0,0,17),False),((0,51,5),False))
+
+
+def vertical_edits():
+    """The original seven cumulative inward-insertion assembly edits."""
+    return (("side_wall_mm",6,6,0.2,0.24),("side_wall_mm",5,5,0.2,0.24),
+            ("fillet_radius_mm",0.15,5,0.15,0.24),("fillet_radius_mm",0.2,5,0.2,0.24),
+            ("dovetail_side_clearance_mm",0.16,5,0.2,0.16),
+            ("dovetail_side_clearance_mm",0.32,5,0.2,0.32),
+            ("dovetail_side_clearance_mm",0.24,5,0.2,0.24))
+
+
+def vertical_parts(wall,radius,clearance):
+    rv,rb,_ = vertical_rail(wall,radius)
+    jv,jb,_ = vertical_jaw(wall,radius,clearance)
+    bv,bb,_ = vertical_bridge(radius)
+    return (*paired_parts("Rail",rv,rb),Part("Center Bridge",bv,bb),
+            *paired_parts("Jaw",jv,jb),*stock_parts())
+
+
+def vertical_assembly(wall,radius,clearance):
+    mouth = 30.2+wall
+    return sum(p.volume for p in vertical_parts(wall,radius,clearance)),(
+        (-mouth,-50,-3.2),(mouth,50,18.2)),(
+        ((0,0,5),True),((0,0,14.5),True),((0,0,11.5),True),
+        ((29,0,17),True),((-29,0,17),True),((0,0,17),False),((0,51,5),False))
