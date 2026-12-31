@@ -31,4 +31,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Actual Acrylic Letter Clamp](acrylic_letter.feature) | 22 | All three original assemblies, part tests, native edits and loft controls. |
 
-**Total: 436 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Actual MFT rail parts](mft_rail.feature) | 7 | Corner insert and both handed corner and seam supports. |
+
+**Total: 443 scenarios per CAD backend.** A passing volume alone is not sufficient.
