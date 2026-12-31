@@ -566,9 +566,23 @@
           {
             "id": "side-frame",
             "title": "Side dovetail frame",
-            "match": "side-frame-before-rounding",
-            "summary": "Exact hooked frame intermediate with X openings, retaining pads and guide cuts; final rounds remain open.",
-            "representative": "side-frame-before-rounding"
+            "match": "side-frame(-before-rounding)?",
+            "summary": "Original hooked frame, all final rounds and native edits; pre-rounding intermediate retained.",
+            "representative": "side-frame"
+          },
+          {
+            "id": "letter-h",
+            "title": "Acrylic letter H",
+            "match": "letter-h",
+            "summary": "Native text in the original DejaVu Sans Bold font.",
+            "representative": "letter-h"
+          },
+          {
+            "id": "side-assembly",
+            "title": "Complete side-guide assembly",
+            "match": "side-assembly",
+            "summary": "Five original solids with linked jaws, per-part checks and interference checks.",
+            "representative": "side-assembly"
           }
         ]
       }

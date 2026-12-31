@@ -5,7 +5,7 @@ rules: [FILLET-01, EDGE-04, CUT-01, FACE-01, PARAMETER-01]
 """
 from math import sqrt
 
-from cases.spec import Case, Edit
+from cases.spec import Case, Edit, Part
 
 SOURCE = "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp"
 
@@ -84,3 +84,67 @@ def cases():
     yield Case("acrylic_letter/side-frame-before-rounding",
                "Original hooked X-frame and side guide cuts, intermediate immediately before final all-edge rounding.",
                *frame(),origin=SOURCE,solids=1,tolerance=0.05)
+
+    yield Case("acrylic_letter/side-frame",
+               "Full original side frame, with all surviving edges selected for the final native rounds.",
+               *rounded_frame(4,0.2),origin=SOURCE,solids=1,tolerance=0.05,
+               edits=tuple(Edit(name,f"{value} mm",*rounded_frame(extension,radius),
+                                tolerance=0.05)
+                           for name,value,extension,radius in original_edits()))
+    yield Case("acrylic_letter/letter-h",
+               "Original native DejaVu Sans Bold H, rotated 90 degrees above the support.",
+               *glyph(),origin=SOURCE,solids=1,tolerance=0.05)
+    yield Case("acrylic_letter/side-assembly",
+               "Complete original side-guide clamp with two linked jaws, wood and acrylic H.",
+               *assembly(4,0.2),origin=SOURCE,solids=5,tolerance=0.05,
+               parts=parts(4,0.2),edits=tuple(
+                   Edit(name,f"{value} mm",*assembly(extension,radius),solids=5,
+                        tolerance=0.05,parts=parts(extension,radius))
+                   for name,value,extension,radius in original_edits()))
+
+
+def rounded_frame(extension, radius):
+    """Use the original independent rounded frame data at all three states."""
+    volume = {(4,0.2):9568.360122086493, (5,0.2):10464.291449507655,
+              (4,0.15):9572.717879222082}[(extension,radius)]
+    bounds = ((-33.2-extension,-28,-3.2),(33.2+extension,28,15))
+    # These probes are well clear of the final rounded edges. The volume
+    # and additional assembly checks retain the full original round target.
+    probes = tuple(((point[0]+extension-4, *point[1:]) if point[0]>34 else point, expected)
+                   for point, expected in frame()[2] if point[0] != 38)
+    return volume, bounds, probes + (((33.2+extension+0.2,0,11),False),)
+
+
+def glyph():
+    """The original DejaVu Sans Bold H, scaled by its capital height."""
+    return (6370.832763209781,
+            ((-30,-26.885465505693237,13),(30,26.885465505693237,16)),
+            (((0,0,14.5),True),((0,-24,14.5),True),((0,24,14.5),True),
+             ((25,0,14.5),False),((-25,0,14.5),False),((31,0,14.5),False)))
+
+
+def parts(extension, radius):
+    """Preserve each catalog placement, not merely the assembly total volume."""
+    fv,fb,_ = rounded_frame(extension,radius)
+    jv,jb,_ = jaw(extension,radius)
+    lv,lb,_ = glyph()
+    mirrored = ((-jb[1][0],-jb[1][1],jb[0][2]),
+                (-jb[0][0],-jb[0][1],jb[1][2]))
+    return (Part("Base Frame",fv,fb), Part("Right Jaw",jv,jb),
+            Part("Left Jaw",jv,mirrored),
+            Part("Wooden Slat",60000,((-30,-50,0),(30,50,10))),
+            Part("Acrylic Character",lv,lb))
+
+
+def assembly(extension,radius):
+    """Reference total, outer bounds, and probes in the assembled material."""
+    return (sum(part.volume for part in parts(extension,radius)),
+            ((-36.4-extension,-50,-3.2),(36.4+extension,50,18.2)),
+            (((0,0,5),True),((0,0,14.5),True),((29,0,17),True),
+             ((-29,0,17),True),((0,0,17),False),((0,51,5),False)))
+
+
+def original_edits():
+    """Original side-dovetail edit order; each pair returns to nominal."""
+    return (("rail_extension_mm",5,5,0.2),("rail_extension_mm",4,4,0.2),
+            ("fillet_radius_mm",0.15,4,0.15),("fillet_radius_mm",0.2,4,0.2))

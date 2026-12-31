@@ -7,6 +7,15 @@ Point = tuple[float, float, float]
 
 
 @dataclass(frozen=True)
+class Part:
+    """Expected solid at one assembly placement, independent of export order."""
+
+    name: str
+    volume: float
+    bounds: tuple[Point, Point]
+
+
+@dataclass(frozen=True)
 class Edit:
     """One native parameter change and the geometry expected afterwards."""
 
@@ -18,6 +27,7 @@ class Edit:
     solids: int = 1
     tolerance: float = 0.02
     operation: str = "parameter"
+    parts: tuple[Part, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -37,6 +47,7 @@ class Case:
     history: str | None = None
     feature_steps: tuple[int | None, ...] = ()
     model_source: str | None = None
+    parts: tuple[Part, ...] = ()
 
     @property
     def model_path(self) -> Path:

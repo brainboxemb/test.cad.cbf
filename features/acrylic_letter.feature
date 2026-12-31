@@ -18,3 +18,6 @@ Feature: Actual Acrylic Letter Clamp subparts
       | case | intent |
       | acrylic_letter/side-jaw | all edge rounds and original native edits |
       | acrylic_letter/side-frame-before-rounding | original X frame and side guides before final rounds |
+      | acrylic_letter/side-frame | full frame and all final edge rounds |
+      | acrylic_letter/letter-h | native text in the original font |
+      | acrylic_letter/side-assembly | complete linked clamp and original edits |
