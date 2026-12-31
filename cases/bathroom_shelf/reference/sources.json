@@ -1,0 +1,32 @@
+[
+  {
+    "file": "adjustable_board.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/verify/parts/adjustable_board.expected.yml",
+    "git_blob": "3724de615d0d296a4acc465ee2d0d47f99eee90c"
+  },
+  {
+    "file": "cabinet_wedge.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/verify/parts/cabinet_wedge.expected.yml",
+    "git_blob": "b73a9f3a7fa66a07f493a5fe512f85a0e459aef1"
+  },
+  {
+    "file": "wall_wedge.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/verify/parts/wall_wedge.expected.yml",
+    "git_blob": "f10230a4ceaf30b7c4440d189017fc854533dd0a"
+  },
+  {
+    "file": "wall_cover.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/verify/parts/wall_cover.expected.yml",
+    "git_blob": "1864f9ed85d5fdb81fd9e30b4bb132163562d135"
+  },
+  {
+    "file": "guide_sleeve.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/verify/parts/guide_sleeve.expected.yml",
+    "git_blob": "579030a776c4052139dc0e1397f249e7a1fa3897"
+  },
+  {
+    "file": "assembly.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/verify/model.expected.yml",
+    "git_blob": "34e2fdf45b11fa5375c402549c44622d7b3c9da0"
+  }
+]

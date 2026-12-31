@@ -7,7 +7,7 @@ from verification.cylindrical_walls import inspect_walls
 
 
 def test_cylindrical_wall_center_radius_and_extent():
-    """An identical-radius pin or a bore at the wrong depth cannot pass the full contract."""
+    """Wrong center, radius or depth must fail independently."""
     box = BRepPrimAPI_MakeBox(10,10,10).Shape()
     tool = BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(4,5,2),gp_Dir(0,0,1)),1.5,9).Shape()
     shape = BRepAlgoAPI_Cut(box,tool).Shape()

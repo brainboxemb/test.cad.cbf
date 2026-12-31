@@ -37,7 +37,6 @@ def probes(shapes,points,label):
 
 def compare_exports(folder,cad,references):
     """Match the actual STEP bodies to independent bounds, then compare material."""
-    from verification.equivalence import difference_volume
     rows=[]
     for case in cases():
         name=case.id.split("/")[-1]
@@ -48,35 +47,37 @@ def compare_exports(folder,cad,references):
 
 
 def compare_state(path,cad,name,case,references):
-        """Compare every placed solid in one original or reopened export."""
-        rows=[]
-        try:
-            actual=list(cq.importers.importStep(str(path)).solids().vals())
-            refs=({"Basic":references["Basic"]} if name=="basic"
-                  else {"Housing":references["Housing"]} if name.startswith("housing")
-                  else {k:v for k,v in references.items() if k!="Basic"})
-            if len(actual)!=len(refs):
-                raise ValueError(f"Expected {len(refs)} solids, got {len(actual)}")
-            for part,shape in refs.items():
-                target=shape.BoundingBox()
-                bounds=(target.xmin,target.ymin,target.zmin,target.xmax,target.ymax,target.zmax)
-                def match(s):
-                    b=s.BoundingBox()
-                    return all(abs(a-e)<1e-4 for a,e in zip(
-                        (b.xmin,b.ymin,b.zmin,b.xmax,b.ymax,b.zmax),bounds,strict=True))
-                matches=[s for s in actual if match(s)]
-                if len(matches)!=1:
-                    raise ValueError(f"{part}: expected one matching set of bounds")
-                s=matches[0]
-                actual.remove(s)
-                a=difference_volume(s.wrapped,shape.wrapped)
-                b=difference_volume(shape.wrapped,s.wrapped)
-                rows.append({"state":f"{cad}/{name}/{path.name}/{part}","cad_only_mm3":a,
-                             "reference_only_mm3":b,
-                             "errors":["Material difference"] if a+b>case.tolerance else []})
-        except Exception as error:
-            rows.append({"state":f"{cad}/{name}/{path.name}","errors":[f"{type(error).__name__}: {error}"]})
-        return rows
+    """Compare every placed solid in one original or reopened export."""
+    from verification.equivalence import difference_volume
+
+    rows=[]
+    try:
+        actual=list(cq.importers.importStep(str(path)).solids().vals())
+        refs=({"Basic":references["Basic"]} if name=="basic"
+              else {"Housing":references["Housing"]} if name.startswith("housing")
+              else {k:v for k,v in references.items() if k!="Basic"})
+        if len(actual)!=len(refs):
+            raise ValueError(f"Expected {len(refs)} solids, got {len(actual)}")
+        for part,shape in refs.items():
+            target=shape.BoundingBox()
+            bounds=(target.xmin,target.ymin,target.zmin,target.xmax,target.ymax,target.zmax)
+            def match(s):
+                b=s.BoundingBox()
+                return all(abs(a-e)<1e-4 for a,e in zip(
+                    (b.xmin,b.ymin,b.zmin,b.xmax,b.ymax,b.zmax),bounds,strict=True))
+            matches=[s for s in actual if match(s)]
+            if len(matches)!=1:
+                raise ValueError(f"{part}: expected one matching set of bounds")
+            s=matches[0]
+            actual.remove(s)
+            a=difference_volume(s.wrapped,shape.wrapped)
+            b=difference_volume(shape.wrapped,s.wrapped)
+            rows.append({"state":f"{cad}/{name}/{path.name}/{part}","cad_only_mm3":a,
+                         "reference_only_mm3":b,
+                         "errors":["Material difference"] if a+b>case.tolerance else []})
+    except Exception as error:
+        rows.append({"state":f"{cad}/{name}/{path.name}","errors":[f"{type(error).__name__}: {error}"]})
+    return rows
 
 
 def main():

@@ -409,6 +409,279 @@
     "tolerance_mm3": 0.05
   },
   {
+    "id": "shelf-tray-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-support-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/support-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-original",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-housing-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-cover-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-tray-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-support-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/support-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-api",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-housing-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-cover-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-guide-bolt-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/guide-bolt",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-bolt",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-guide-sleeve-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-guide-washer-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/guide-washer",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-washer",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-guide-nut-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/guide-nut",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-nut",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-tray-original-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "edit-08.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-support-original-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/support-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-original",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-housing-original-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-cover-original-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "edit-04.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-tray-api-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "edit-08.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-support-api-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/support-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-api",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-housing-api-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-cover-api-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "edit-04.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-guide-sleeve-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
     "id": "hub75-basic-cross-backend",
     "scope": "cross_backend",
     "left": {

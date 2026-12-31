@@ -9,7 +9,7 @@ import pytest
 
 from cases.spec import NativeAssembly
 from verification.native_structure import (
-    IDENTITY, ROTATED, read_native, structure_errors, identity_errors,
+    IDENTITY, ROTATED, matrix, read_native, structure_errors, identity_errors,
 )
 
 
@@ -19,11 +19,13 @@ def test_shared_component_file_identity(tmp_path,cad):
     expected = NativeAssembly("Clamp",(("Jaw",2),),(("width",5,"mm"),))
     if cad == "solidcraft":
         path = tmp_path / "model.sc"
+        def row_matrix(transform):
+            return tuple(zip(*(*transform,(0,0,0,1)),strict=True))
         doc = {"format":"solidcraft/107",
                "components":[{"id":1,"name":"Clamp"},{"id":3,"name":"Jaw"}],
-               "occurrences":[{"id":2,"component":1,"parent":0,"transform":IDENTITY},
-                              {"id":4,"component":3,"parent":1,"transform":IDENTITY},
-                              {"id":6,"component":3,"parent":1,"transform":ROTATED}],
+               "occurrences":[{"id":2,"component":1,"parent":0,"transform":row_matrix(IDENTITY)},
+                              {"id":4,"component":3,"parent":1,"transform":row_matrix(IDENTITY)},
+                              {"id":6,"component":3,"parent":1,"transform":row_matrix(ROTATED)}],
                "params":[{"name":"width","expr":"5 mm","unit":"mm","model":False}],
                "features":[{"id":5,"component":3,"type":"extrude"}]}
         def save():
@@ -89,3 +91,13 @@ def test_native_feature_counts_distinguish_holes_and_cuts():
     assert not structure_errors(data,expected)
     data["features"][0]["type"]="cylinder"
     assert structure_errors(data,expected)
+
+def test_solidcraft_row_vector_matrix():
+    """Actual Basic document uses a translated and rotated row-vector transform."""
+    raw=((1,0,0,0),(0,0,1,0),(0,-1,0,0),(0,7.25,159.855,1))
+    expected=((1,0,0,0),(0,0,-1,7.25),(0,1,0,159.855))
+    assert matrix(raw,row_vectors=True)==expected
+    with pytest.raises(ValueError):
+        matrix(raw)
+    with pytest.raises(ValueError):
+        matrix(((1,0,0,0),(0,0,1,1),(0,-1,0,0),(0,7.25,159.855,1)),row_vectors=True)

@@ -14,10 +14,18 @@ IDENTITY = ((1,0,0,0),(0,1,0,0),(0,0,1,0))
 ROTATED = ((-1,0,0,0),(0,-1,0,0),(0,0,1,0))
 
 
-def matrix(raw):
-    """Normalize native 3x4/4x4 affine matrices; missing means identity in MitCAD."""
+def matrix(raw, *, row_vectors=False):
+    """Normalize native affine matrices to a column-vector 3x4 transform.
+
+    SolidCraft stores a row-vector 4x4 transform, MitCAD a column-vector
+    3x4 transform. Missing transforms mean identity.
+    """
     if raw is None:
         return IDENTITY
+    if row_vectors:
+        if len(raw)!=4 or any(len(row)!=4 for row in raw):
+            raise ValueError("Invalid SolidCraft occurrence transform dimensions")
+        raw = tuple(zip(*raw,strict=True))
     if len(raw) == 4:
         if tuple(raw[3]) != (0,0,0,1):
             raise ValueError("Invalid homogeneous transform")
@@ -48,7 +56,7 @@ def read_native(path, cad):
         raise ValueError(f"Unknown CAD backend: {cad}")
     components = [{"id": c[id_key], "name": c["name"]} for c in document["components"]]
     occurrences = [{"id": o[id_key], "component": o["component"],
-                    "parent": o["parent"], "transform": matrix(o.get("transform"))}
+                    "parent": o["parent"], "transform": matrix(o.get("transform"), row_vectors=cad=="solidcraft")}
                    for o in document["occurrences"]]
     parameters = [{"name": p["name"], "expression": p[expression_key], "unit": p["unit"]}
                   for p in user_parameters]
