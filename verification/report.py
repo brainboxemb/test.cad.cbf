@@ -107,6 +107,14 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                     history = data["history"]
                     histories.append({"case": case.id, "backend": cad, **history})
                     details += ["Native command plan (proposal, not accepted):", "```json", json.dumps(history, indent=2), "```", ""]
+                if "step_parts" in data:
+                    details += ["### Individual assembly solids and interference", "",
+                                "```json", json.dumps({
+                                    "expected": data.get("expected", {}).get("parts", []),
+                                    "native": data["measured"]["parts"],
+                                    "step": data["step_parts"],
+                                    "overlaps": data["overlaps"],
+                                }, indent=2), "```", ""]
                 if "edits" in data:
                     details += ["### Native parameter changes", "", "| Change | Native / expected volume (mm³) | Result |", "| --- | ---: | --- |"]
                     initial = "; ".join(data.get("initial_errors", [])).replace("|", "/") or "PASS"

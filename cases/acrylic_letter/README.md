@@ -12,3 +12,20 @@ The full frame requires selecting generated intersection edges after multiple cu
 Source geometry is adapted from the original CC-BY-NC-SA-4.0 catalog models; the original license applies to these model adaptations. Test data uses the published independent reference. No original catalog files are modified.
 
 [Behave specification](../../features/acrylic_letter.feature) · [Verification](verify.py)
+
+## First test results
+
+[Run 52920245081](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52920245081):
+Both the original rounded jaw (all 27 edges, all four native edits) and the
+original sharp frame intermediate passed SolidCraft and MitCAD. The complete
+suite measured 403/416 and 400/416 passes, with 25 infrastructure tests passing.
+
+The full side frame now attempts the final fillet in one native operation by
+selecting all edges around the surviving stock and cutter faces. Its target
+is the original independent rounded volume, not the sharp intermediate.
+The complete assembly uses the same dimensions, two linked jaw occurrences,
+wood and native DejaVu Sans Bold H. The original four extension/radius edits
+are specified for frame and assembly. A new independent assembly checker
+matches each solid's volume and world bounds, and measures all ten pairwise
+STEP intersection volumes against the original 1e-7 mm³ limit. This checks
+geometry, not native occurrence identity or a swept insertion path.

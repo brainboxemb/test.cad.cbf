@@ -170,3 +170,13 @@ comparisons retain the original catalog's 0.05 mm³ total difference tolerance;
 ordinary equivalent-construction comparisons still use 0.02 mm³. Reference
 and variant volume expectations are independent of the CBF-generated result.
 The report exposes blocked or different results without adjusting the target.
+
+## Individual assembly geometry
+
+Cases with a nonempty parts tuple require each expected solid placement to
+match one measured solid by volume and world bounds in both the native engine
+and exported STEP. The STEP checker calculates exact bounds and adaptive
+volumes for each solid, then measures each pair's positive-volume intersection.
+Touching faces are permitted; unintended overlap above 1e-7 mm³ fails.
+This check is independent of export order and supplements global measurements.
+It does not establish linked native definitions or continuous insertion clearance.

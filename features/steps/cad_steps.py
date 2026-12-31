@@ -37,7 +37,7 @@ def build(context):
         path = context.folder / "model.step"
         context.forge.save(path)
         stage = "independent STEP validation"
-        context.result.update(inspect(path, context.case.probes))
+        context.result.update(inspect(path, context.case.probes, assembly=bool(context.case.parts)))
         try:
             (context.folder / "picture.png").write_bytes(context.forge.picture())
         except Exception as error:
@@ -114,7 +114,7 @@ def native_edits(context):
             row["measured"] = native_measure(context.forge)
             path = context.folder / f"edit-{number:02}.step"
             context.forge.save(path)
-            row.update(inspect(path, edit.probes))
+            row.update(inspect(path, edit.probes, assembly=bool(edit.parts)))
             errors = geometry_errors(edit, row)
             wrong = wrong_points(row)
             if wrong:
@@ -180,7 +180,7 @@ def verify_native_persistence(context):
             row["measured"] = native_measure(context.forge)
             step_path = context.folder / (label + ".step")
             context.forge.save(step_path)
-            row.update(inspect(step_path, expected.probes))
+            row.update(inspect(step_path, expected.probes, assembly=bool(expected.parts)))
             row["errors"] = geometry_errors(expected, row)
             wrong = wrong_points(row)
             if wrong:
