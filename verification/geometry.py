@@ -3,7 +3,7 @@
 from pathlib import Path
 
 
-def inspect(path: Path, probes):
+def inspect(path: Path, probes, *, assembly=False):
     """Return solid count, validity, volume and point states from the STEP file.
 
     A point on a boundary is not accepted: test points must be safely inside or outside.
@@ -56,10 +56,16 @@ def inspect(path: Path, probes):
             states.append(classifier.State())
         actual = True if TopAbs_IN in states else None if TopAbs_ON in states else False
         points.append({"point": xyz, "expected": expected, "actual": actual})
-    return {
+    result = {
         "step_volume": volume,
         "step_fixed_volume": fixed_volume,
         "step_integration_error": integration_error,
         "step_solids": len(solids),
         "points": points,
     }
+    if assembly:
+        from verification.assembly import measure_parts, overlaps
+
+        result["step_parts"] = measure_parts(solids)
+        result["overlaps"] = overlaps(solids,result["step_parts"])
+    return result

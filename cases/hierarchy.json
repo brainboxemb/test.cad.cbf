@@ -550,6 +550,90 @@
             "representative": "fillet"
           }
         ]
+      },
+      {
+        "id": "acrylic_letter",
+        "title": "Acrylic Letter Clamp",
+        "summary": "All three original catalog designs: longitudinal, inward-insertion and top drafted guides.",
+        "models": [
+          {
+            "id": "side-jaw",
+            "title": "Side dovetail jaw",
+            "match": "side-jaw",
+            "summary": "Original retaining lip and dovetail, all 27 edges rounded; extension and radius edits.",
+            "representative": "side-jaw"
+          },
+          {
+            "id": "side-frame",
+            "title": "Side dovetail frame",
+            "match": "side-frame(-before-rounding)?",
+            "summary": "Original hooked frame, all final rounds and native edits; pre-rounding intermediate retained.",
+            "representative": "side-frame"
+          },
+          {
+            "id": "letter-h",
+            "title": "Acrylic letter H",
+            "match": "letter-h",
+            "summary": "Native text in the original DejaVu Sans Bold font.",
+            "representative": "letter-h"
+          },
+          {
+            "id": "side-assembly",
+            "title": "Complete side-guide assembly",
+            "match": "side-assembly(-reopen)?",
+            "summary": "Five original solids with linked jaws, per-part checks and interference checks. Native save, reopen and further editing are tested separately.",
+            "representative": "side-assembly"
+          },
+          {
+            "id": "vertical-bridge",
+            "title": "Vertical X bridge",
+            "match": "vertical-bridge",
+            "summary": "Four vertical dovetail ends and final rounds.",
+            "representative": "vertical-bridge"
+          },
+          {
+            "id": "vertical-rail",
+            "title": "Vertical side rail",
+            "match": "vertical-rail",
+            "summary": "Hook pads, three inward sockets, lower stop and bridge sockets.",
+            "representative": "vertical-rail"
+          },
+          {
+            "id": "vertical-jaw",
+            "title": "Vertical retaining jaw",
+            "match": "vertical-jaw",
+            "summary": "Three joined teeth, clearance notch and native clearance edits.",
+            "representative": "vertical-jaw"
+          },
+          {
+            "id": "vertical-assembly",
+            "title": "Complete vertical side assembly",
+            "match": "vertical-assembly(-reopen)?",
+            "summary": "Seven solids with two linked rail and jaw occurrences, all seven original edits. Native save, reopen and further editing are tested separately.",
+            "representative": "vertical-assembly"
+          },
+          {
+            "id": "top-frame",
+            "title": "Top guide frame",
+            "match": "top-frame(-loft(-pattern)?)?",
+            "summary": "Rounded hooked frame, X openings, draft and count-dependent cuts; independent loft control. Compare the same native count edits with direct loft features.",
+            "representative": "top-frame"
+          },
+          {
+            "id": "top-jaw",
+            "title": "Top retaining jaw",
+            "match": "top-jaw(-loft(-pattern)?)?",
+            "summary": "Rounded retaining arm and drafted keys with a flush acrylic seat; independent loft control. Compare the same native count edits with direct loft features.",
+            "representative": "top-jaw"
+          },
+          {
+            "id": "top-assembly",
+            "title": "Complete top guide assembly",
+            "match": "top-assembly(-reopen|-loft(-pattern(-reopen)?)?)?",
+            "summary": "Five solids with editable count, draft ratio and land. Native save, reopen and further editing are tested separately. Fixed and editable loft routes retain the original independent geometry.",
+            "representative": "top-assembly"
+          }
+        ]
       }
     ]
   }

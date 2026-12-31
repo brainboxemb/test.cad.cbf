@@ -181,3 +181,18 @@ def test_consistent_test_terminology():
         if forbidden.search(content):
             violations.append(name)
     assert not violations, sorted(set(violations))
+
+
+def test_original_acrylic_assembly_targets():
+    """Retain the original five/five/seven solid and six/four/seven edit contracts."""
+    cases = {case.id:case for case in all_cases()}
+    for name,count,edits in (("top",5,6),("side",5,4),("vertical",7,7)):
+        case = cases[f"acrylic_letter/{name}-assembly"]
+        assert case.solids == len(case.parts) == count
+        assert len(case.edits) == edits
+        for state in (case,*case.edits):
+            assert state.solids == len(state.parts) == count
+            assert abs(sum(part.volume for part in state.parts)-state.volume) < 1e-8
+        reopened = cases[case.id+"-reopen"]
+        assert reopened.model_path == case.model_path
+        assert reopened.edits == case.edits[:1]

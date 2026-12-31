@@ -7,6 +7,29 @@ Point = tuple[float, float, float]
 
 
 @dataclass(frozen=True)
+class Part:
+    """Expected solid at one assembly placement, independent of export order."""
+
+    name: str
+    volume: float
+    bounds: tuple[Point, Point]
+
+
+@dataclass(frozen=True)
+class NativeAssembly:
+    """Expected native component definitions, placements and editable parameters.
+
+    Each child is a component name and the number of occurrences. Two
+    occurrences here mean an original at identity and a 180° Z rotation.
+    Parameter entries give name, numeric value and unit.
+    """
+
+    root: str
+    children: tuple[tuple[str, int], ...]
+    parameters: tuple[tuple[str, float, str], ...]
+
+
+@dataclass(frozen=True)
 class Edit:
     """One native parameter change and the geometry expected afterwards."""
 
@@ -18,6 +41,7 @@ class Edit:
     solids: int = 1
     tolerance: float = 0.02
     operation: str = "parameter"
+    parts: tuple[Part, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -37,6 +61,8 @@ class Case:
     history: str | None = None
     feature_steps: tuple[int | None, ...] = ()
     model_source: str | None = None
+    parts: tuple[Part, ...] = ()
+    native_assembly: NativeAssembly | None = None
 
     @property
     def model_path(self) -> Path:

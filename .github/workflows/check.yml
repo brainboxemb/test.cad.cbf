@@ -84,6 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       comparison_ok: ${{ steps.comparisons.outputs.ok }}
+      motion_ok: ${{ steps.comparisons.outputs.motion_ok }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -112,6 +113,8 @@ jobs:
           rows = json.loads(Path("build/output/equivalence.json").read_text())
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print("ok=" + str(bool(rows) and all(row["status"] == "equal" for row in rows)).lower(), file=out)
+              motion = json.loads(Path("build/output/motion.json").read_text())
+              print("motion_ok=" + str(bool(motion) and all(row["status"] == "passed" for row in motion)).lower(), file=out)
           PY
       - uses: actions/upload-artifact@v7
         with:
@@ -127,6 +130,15 @@ jobs:
         env:
           COMPARISON_OK: ${{ needs.report.outputs.comparison_ok }}
         run: test "$COMPARISON_OK" = true
+  motion:
+    needs: report
+    if: ${{ !cancelled() && needs.report.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all nominal assembly motion checks to pass
+        env:
+          MOTION_OK: ${{ needs.report.outputs.motion_ok }}
+        run: test "$MOTION_OK" = true
   publish:
     needs: report
     # Publish successful reports even when a CAD verification failed.

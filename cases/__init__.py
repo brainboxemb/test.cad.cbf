@@ -25,9 +25,11 @@ from cases.feature_chains import verify as feature_chains
 
 from cases.corner_bracket import verify as corner_bracket
 
+from cases.acrylic_letter import verify as acrylic_letter
+
 FAMILIES = (
     combining, combining_3d, edges, topology, patterns, regression,
-    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket,
+    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket, acrylic_letter,
 )
 
 

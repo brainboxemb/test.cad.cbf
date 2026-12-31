@@ -8,6 +8,7 @@ def native_measure(forge):
     solids = forge.measure()
     return {
         "solids": len(solids),
+        "parts": [{"volume":s.volume,"bounds":[s.minimum,s.maximum]} for s in solids],
         "volume": sum(s.volume for s in solids),
         "bounds": [
             [min(s.minimum[i] for s in solids) for i in range(3)],
@@ -30,6 +31,12 @@ def geometry_errors(expected, result):
         errors.append(f"bounds: {measured['bounds']}, expected {expected.bounds}")
     if expected.solids is not None and measured["solids"] != expected.solids:
         errors.append(f"solid count: {measured['solids']}, expected {expected.solids}")
+    if expected.parts:
+        from verification.assembly import assembly_errors
+
+        errors.extend(assembly_errors(expected,result))
+    if expected.solids is not None and result["step_solids"] != expected.solids:
+        errors.append(f"STEP solid count: {result['step_solids']}, expected {expected.solids}")
     return errors
 
 
