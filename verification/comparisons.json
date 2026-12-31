@@ -732,5 +732,265 @@
       "file": "model.step"
     },
     "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-coaxial-extrudes-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-coaxial-extrudes-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-coaxial-cylinders-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-coaxial-cylinders-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-overlapping-features-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-overlapping-features-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-overlapping-explicit-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-overlapping-explicit-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-chamfer-then-fillet-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-chamfer-then-fillet-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-octagonal-then-fillet-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-octagonal-then-fillet-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-lid-ribs-explicit-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-lid-ribs-explicit-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-lid-ribs-patterned-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-lid-ribs-patterned-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-coaxial-extrudes-control",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-overlapping-features-control",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-chamfer-then-fillet-control",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-lid-ribs-explicit-control",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
   }
 ]

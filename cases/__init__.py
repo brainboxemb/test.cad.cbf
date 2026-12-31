@@ -35,9 +35,11 @@ from cases.bathroom_shelf import verify as bathroom_shelf
 
 from cases.hub75_panel import verify as hub75_panel
 
+from cases.solidcraft_oracle import verify as solidcraft_oracle
+
 FAMILIES = (
     combining, combining_3d, edges, topology, patterns, regression,
-    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket, acrylic_letter, flex_bench_dog, mft_rail, bathroom_shelf, hub75_panel,
+    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket, acrylic_letter, flex_bench_dog, mft_rail, bathroom_shelf, hub75_panel, solidcraft_oracle,
 )
 
 

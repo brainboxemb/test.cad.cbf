@@ -39,4 +39,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Actual HUB75 Panel](hub75_panel.feature) | 6 | Basic, full detailed housing and eight-body assembly, native hole and taper alternatives, nominal reopen. |
 
-**Total: 472 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [SolidCraft upstream regressions](solidcraft_oracle.feature) | 8 | Four original high-value cases and independent construction controls. |
+
+**Total: 480 scenarios per CAD backend.** A passing volume alone is not sufficient.

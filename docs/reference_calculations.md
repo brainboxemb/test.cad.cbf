@@ -14,6 +14,7 @@ by CBF and must not read its generated geometry to establish the target.
 | [MFT rail parts](../cases/mft_rail/reference/README.md) | Historical insert STEP, original expected YAML, independent insert and bracket scripts and replay of the parameter states. |
 | [Bathroom Gap Shelf](../cases/bathroom_shelf/reference/README.md) | Original expected geometry and independent complete printed parts, offset dovetail candidates and placement checks. |
 | [HUB75 Panel](../cases/hub75_panel/reference/README.md) | Corrected v2 source JSON, original YAML and independent full panel reconstruction. |
+| [SolidCraft upstream regressions](../cases/solidcraft_oracle/reference/README.md) | Pinned upstream recipes and independent analytic equations. |
 | Other families | Analytic geometry and probe calculations in each family's `verify.py`. |
 
 ## Separate local environment
