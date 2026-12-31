@@ -1122,5 +1122,70 @@
       "file": "edit-04.step"
     },
     "tolerance_mm3": 0.02
+  },
+  {
+    "id": "scaled-stock-vs-direct-dimensions",
+    "scope": "each_backend",
+    "left": {
+      "case": "api_geometry/scale-before-hole",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "api_geometry/scale-before-control",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.02
+  },
+  {
+    "id": "native-countersink-return",
+    "scope": "each_backend",
+    "left": {
+      "case": "api_geometry/native-countersink",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "api_geometry/native-countersink",
+      "file": "edit-05.step"
+    },
+    "tolerance_mm3": 0.02
+  },
+  {
+    "id": "native-counterbore-return",
+    "scope": "each_backend",
+    "left": {
+      "case": "api_geometry/native-counterbore",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "api_geometry/native-counterbore",
+      "file": "edit-06.step"
+    },
+    "tolerance_mm3": 0.02
+  },
+  {
+    "id": "native-drill-point-return",
+    "scope": "each_backend",
+    "left": {
+      "case": "api_geometry/native-drill-point",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "api_geometry/native-drill-point",
+      "file": "edit-05.step"
+    },
+    "tolerance_mm3": 0.02
+  },
+  {
+    "id": "printer-compensation-return",
+    "scope": "each_backend",
+    "left": {
+      "case": "api_geometry/printer-compensation",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "api_geometry/printer-compensation",
+      "file": "edit-08.step"
+    },
+    "tolerance_mm3": 0.02
   }
 ]

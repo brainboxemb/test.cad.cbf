@@ -45,4 +45,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Upstream CBF issue reproductions](upstream_regressions.feature) | 4 | Hole from a pocket floor and invariant configuration anchor; independent controls. |
 
-**Total: 498 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Public API geometry](api_geometry.feature) | 7 | Countersinks, counterbores, drill points, scale order and print compensation. |
+
+**Total: 505 scenarios per CAD backend.** A passing volume alone is not sufficient.

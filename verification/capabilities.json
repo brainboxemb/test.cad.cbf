@@ -215,8 +215,8 @@
     "solidcraft": "open_request",
     "mitcad": "open_request",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/63",
-    "note": "Open upstream concern about differing text without a message.",
-    "coverage": "not_tested",
+    "note": "A named DejaVu Sans bold H has independent geometry in both programs; default-font enclosed glyphs, fallback and additional font families remain untested here.",
+    "coverage": "acrylic_letter/letter-h",
     "decision": "not_reviewed"
   },
   {
@@ -335,7 +335,7 @@
     "solidcraft": "not_assessed",
     "mitcad": "open_request",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/90",
-    "note": "Original upstream example and outer-face control; new tests awaiting execution.",
+    "note": "Original floor reference passes SolidCraft and fails MitCAD in run 52988451631; the outer-face control passes both.",
     "coverage": "upstream_regressions/pocket-floor-hole",
     "decision": "not_reviewed"
   },
@@ -345,7 +345,7 @@
     "solidcraft": "not_assessed",
     "mitcad": "open_request",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/97",
-    "note": "Original upstream example and direct native edit control; new tests awaiting execution.",
+    "note": "Original configuration anchor passes SolidCraft and is refused in MitCAD in run 52988451631; the direct parameter control passes both.",
     "coverage": "upstream_regressions/configuration-anchor",
     "decision": "not_reviewed"
   },

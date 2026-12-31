@@ -591,5 +591,43 @@
     "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
     "priority": "review",
     "decision_note": "Single linear row with finish before repetition reproduces the Grid.shape exception; finish-after and explicit controls pass. Linked to CBF #88; no acceptance."
+  },
+  {
+    "id": "QF-011",
+    "title": "Native hole in the floor of a removed pocket is refused",
+    "category": "unclassified",
+    "decision": "documented",
+    "owner": "CBF issue #90",
+    "case": "upstream_regressions/pocket-floor-hole",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "BackendError",
+      "problem": "the hole does not cut into any participant body. It stays in the timeline; edit it, or remove it with undo or delete_feature"
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/90",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52988451631",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "decision_note": "The original API example passes SolidCraft. The outer-face control passes both CAD engines with the unchanged 2467.725666 mm³ target. The precise direction or engine cause has not been independently isolated. No acceptance.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-012",
+    "title": "Invariant front anchor is refused as a different configuration shape",
+    "category": "cbf_core",
+    "decision": "documented",
+    "owner": "CBF issue #97",
+    "case": "upstream_regressions/configuration-anchor",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "NotSupportedError",
+      "problem": "In configuration 'Small' this is another shape than in 'Medium', and not only another size. A CAD program cannot switch between them. Look for cadmath.value of a parameter that a configuration changes."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/97",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52988451631",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "decision_note": "The original model passes SolidCraft through both Small/Medium cycles. The direct parameter control passes MitCAD and SolidCraft; the front remains y=2.3. Upstream attributes the refusal to numerical comparison; no source fix was made here. No acceptance.",
+    "priority": "review"
   }
 ]
