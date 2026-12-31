@@ -56,3 +56,10 @@ assembly are specified. The two fixed-three-count loft controls use the exact
 planar cross-sections from the independent catalog reference; they do not prove
 native draft or editable count support. All these new results remain unverified
 until both CAD runs finish. The catalog remains parked and unchanged.
+
+Each of the three assemblies also has a separate native file test. It saves
+the nominal document, reopens it without replaying the source, makes the first
+original parameter edit, and saves and reopens the changed document. All part
+geometry and interference requirements apply at the reopened states. The other
+original edits remain in the full assembly test. Native occurrence identity
+and swept or sampled insertion motion are not established by these checks.

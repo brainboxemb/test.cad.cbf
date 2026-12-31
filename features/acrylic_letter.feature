@@ -1,5 +1,5 @@
-Feature: Actual Acrylic Letter Clamp parts and assembly
-  Test the original side and inward-insertion guides without changing the catalog design.
+Feature: Original Acrylic Letter Clamp parts and assemblies
+  Test all three original guide designs without changing the catalog.
 
   @cad
   Scenario Outline: <intent>
@@ -30,3 +30,23 @@ Feature: Actual Acrylic Letter Clamp parts and assembly
       | acrylic_letter/top-frame-loft | top frame loft |
       | acrylic_letter/top-jaw-loft | top jaw loft |
       | acrylic_letter/vertical-assembly | vertical assembly |
+
+  @cad
+  Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   Reopen the saved native assembly, edit one existing parameter without
+    #   replaying source, and reopen the changed assembly. Verify each part's
+    #   placement, volume and pairwise interference in both saved states.
+    # rules: [SAVE-01, PARAMETER-01, COMPONENT-02]
+    # ---
+    Given test case "<case>"
+    When the model is built by the selected CAD backend
+    Then the build must have the expected outcome
+    And the nominal and edited assembly must survive native save and reopen
+
+    Examples:
+      | case | intent |
+      | acrylic_letter/side-assembly-reopen | side guide assembly with changed rail extension |
+      | acrylic_letter/vertical-assembly-reopen | inward insertion assembly with changed wall thickness |
+      | acrylic_letter/top-assembly-reopen | top guide assembly with changed feature count |

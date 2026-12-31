@@ -580,8 +580,8 @@
           {
             "id": "side-assembly",
             "title": "Complete side-guide assembly",
-            "match": "side-assembly",
-            "summary": "Five original solids with linked jaws, per-part checks and interference checks.",
+            "match": "side-assembly(-reopen)?",
+            "summary": "Five original solids with linked jaws, per-part checks and interference checks. Native save, reopen and further editing are tested separately.",
             "representative": "side-assembly"
           },
           {
@@ -608,8 +608,8 @@
           {
             "id": "vertical-assembly",
             "title": "Complete vertical side assembly",
-            "match": "vertical-assembly",
-            "summary": "Seven solids with two linked rail and jaw occurrences, all seven original edits.",
+            "match": "vertical-assembly(-reopen)?",
+            "summary": "Seven solids with two linked rail and jaw occurrences, all seven original edits. Native save, reopen and further editing are tested separately.",
             "representative": "vertical-assembly"
           },
           {
@@ -629,8 +629,8 @@
           {
             "id": "top-assembly",
             "title": "Complete top guide assembly",
-            "match": "top-assembly",
-            "summary": "Five solids with editable count, draft ratio and land.",
+            "match": "top-assembly(-reopen)?",
+            "summary": "Five solids with editable count, draft ratio and land. Native save, reopen and further editing are tested separately.",
             "representative": "top-assembly"
           }
         ]

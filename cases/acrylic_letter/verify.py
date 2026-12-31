@@ -4,6 +4,7 @@
 rules: [FILLET-01, EDGE-04, CUT-01, FACE-01, PARAMETER-01]
 """
 from math import sqrt
+from dataclasses import replace
 
 from cases.spec import Case, Edit, Part
 
@@ -70,7 +71,7 @@ def frame():
     return volume, ((-37.2,-28,-3.2),(37.2,28,15)), probes
 
 
-def cases():
+def original_cases():
     """Test the actual rounded jaw and the exact pre-fillet frame separately."""
     yield Case("acrylic_letter/side-jaw",
                "Original side-dovetail jaw, all 27 prism edges rounded, with rail-extension and radius edits.",
@@ -339,3 +340,16 @@ def vertical_assembly(wall,radius,clearance):
         (-mouth,-50,-3.2),(mouth,50,18.2)),(
         ((0,0,5),True),((0,0,14.5),True),((0,0,11.5),True),
         ((29,0,17),True),((-29,0,17),True),((0,0,17),False),((0,51,5),False))
+
+
+def cases():
+    """Run all part tests, assemblies and separate native persistence scenarios."""
+    originals = tuple(original_cases())
+    yield from originals
+    for case in originals:
+        if case.id in ("acrylic_letter/side-assembly",
+                       "acrylic_letter/vertical-assembly",
+                       "acrylic_letter/top-assembly"):
+            yield replace(case, id=case.id+"-reopen", model_source=case.id,
+                          description="Save and reopen the complete assembly, edit one original parameter in the reopened document, then save and reopen the changed assembly.",
+                          edits=case.edits[:1])

@@ -160,6 +160,7 @@ def verify_feature_plan(context):
     assert not errors, "\n".join(errors)
 
 
+@then("the nominal and edited assembly must survive native save and reopen")
 @then("the original nominal document and edited diameters must survive native save and reopen")
 def verify_native_persistence(context):
     """Reopen nominal and edited files and check both geometry and native editability."""
