@@ -27,9 +27,11 @@ from cases.corner_bracket import verify as corner_bracket
 
 from cases.acrylic_letter import verify as acrylic_letter
 
+from cases.flex_bench_dog import verify as flex_bench_dog
+
 FAMILIES = (
     combining, combining_3d, edges, topology, patterns, regression,
-    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket, acrylic_letter,
+    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket, acrylic_letter, flex_bench_dog,
 )
 
 

@@ -31,4 +31,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Actual Acrylic Letter Clamp](acrylic_letter.feature) | 22 | All three original assemblies, part tests, native edits and loft controls. |
 
-**Total: 436 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Actual MFT Flex Bench Dog](flex_bench_dog.feature) | 5 | Original baseline, rounded roof strategies and true vertical arches. |
+
+**Total: 441 scenarios per CAD backend.** A passing volume alone is not sufficient.
