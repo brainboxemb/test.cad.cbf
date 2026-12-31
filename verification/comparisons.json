@@ -391,6 +391,24 @@
     "tolerance_mm3": 0.05
   },
   {
+    "id": "mft-insert-production-reference",
+    "scope": "each_backend",
+    "left": {
+      "case": "mft_rail/insert",
+      "file": "model.step"
+    },
+    "right": {
+      "reference": "cases/mft_rail/reference/production-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/reference/parts/rail_corner_insert/production-reference.step",
+      "translation_mm": [
+        0,
+        0,
+        26.8
+      ]
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
     "id": "shelf-tray-original-cross-backend",
     "scope": "cross_backend",
     "left": {
