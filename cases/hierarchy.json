@@ -550,6 +550,27 @@
             "representative": "fillet"
           }
         ]
+      },
+      {
+        "id": "acrylic_letter",
+        "title": "Acrylic Letter Clamp",
+        "summary": "Original parked catalog design, beginning with the side guide parts.",
+        "models": [
+          {
+            "id": "side-jaw",
+            "title": "Side dovetail jaw",
+            "match": "side-jaw",
+            "summary": "Original retaining lip and dovetail, all 27 edges rounded; extension and radius edits.",
+            "representative": "side-jaw"
+          },
+          {
+            "id": "side-frame",
+            "title": "Side dovetail frame",
+            "match": "side-frame-before-rounding",
+            "summary": "Exact hooked frame intermediate with X openings, retaining pads and guide cuts; final rounds remain open.",
+            "representative": "side-frame-before-rounding"
+          }
+        ]
       }
     ]
   }
