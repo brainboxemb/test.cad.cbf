@@ -692,6 +692,125 @@
         ]
       },
       {
+        "id": "bathroom_shelf",
+        "title": "Bathroom Gap Shelf",
+        "summary": "Four original printed parts, normal-offset API alternatives and seven-part printed assemblies.",
+        "models": [
+          {
+            "id": "tray",
+            "title": "Tray",
+            "match": "tray-(original|api)",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "tray-original"
+          },
+          {
+            "id": "support",
+            "title": "Support",
+            "match": "support-(original|api)",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "support-original"
+          },
+          {
+            "id": "housing",
+            "title": "Housing",
+            "match": "housing-(original|api)",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "housing-original"
+          },
+          {
+            "id": "cover",
+            "title": "Cover",
+            "match": "cover-(original|api)",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "cover-original"
+          },
+          {
+            "id": "printed-assembly",
+            "title": "Printed Assembly",
+            "match": "printed-assembly-(original|api)",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "printed-assembly-original"
+          },
+          {
+            "id": "hardware",
+            "title": "Guide hardware",
+            "match": "guide-(bolt|sleeve|washer|nut)",
+            "summary": "Original bolt, sleeve, washer and locknut dimensions; linked definitions in complete assembly.",
+            "representative": "guide-sleeve"
+          },
+          {
+            "id": "full-assembly",
+            "title": "Complete adjustable shelf",
+            "match": "full-assembly-(original|api)",
+            "summary": "All 31 original placements, guide stack and three travel states.",
+            "representative": "full-assembly-original"
+          }
+        ]
+      },
+      {
+        "id": "hub75_panel",
+        "title": "HUB75 Panel",
+        "summary": "Fixed purchased panel, complete eight-body detailed model and independent native Hole routes.",
+        "models": [
+          {
+            "id": "basic",
+            "title": "Basic clearance envelope",
+            "match": "basic",
+            "summary": "Original upright cabinet datum and fixed dimensions.",
+            "representative": "basic"
+          },
+          {
+            "id": "housing",
+            "title": "Detailed housing",
+            "match": "housing(-native-holes)?",
+            "summary": "All four bays, six mounting tubes, six bosses, two locator pins and both side trims.",
+            "representative": "housing"
+          },
+          {
+            "id": "detailed",
+            "title": "Complete detailed panel",
+            "match": "detailed(-native-holes|-tapered)?",
+            "summary": "Eight original bodies with native Hole and tapered-box controls.",
+            "representative": "detailed"
+          }
+        ]
+      },
+      {
+        "id": "solidcraft_oracle",
+        "title": "SolidCraft upstream regressions",
+        "summary": "Selected upstream oracle and bug-reproduction geometries, independent checks and diagnostic controls.",
+        "models": [
+          {
+            "id": "coaxial",
+            "title": "Coincident cylinder union",
+            "match": "coaxial-(extrudes|cylinders)",
+            "representative": "coaxial-extrudes",
+            "summary": "Oracle 38: coincident walls and overlapping extents."
+          },
+          {
+            "id": "overlapping",
+            "title": "Overlapping hole patterns",
+            "match": "overlapping-(features|explicit)",
+            "representative": "overlapping-features",
+            "summary": "Oracle 42: interacting rectangular and circular cut patterns."
+          },
+          {
+            "id": "edge-finish",
+            "title": "Chamfer followed by top fillet",
+            "match": "(chamfer|octagonal)-then-fillet",
+            "representative": "chamfer-then-fillet",
+            "summary": "Oracle 34: all eight edges, including generated bevel faces."
+          },
+          {
+            "id": "lid",
+            "title": "Rounded lid with flush ribs",
+            "match": "lid-ribs-(explicit|patterned)",
+            "representative": "lid-ribs-explicit",
+            "summary": "Issue 616: joins flush with window, skirt and plate."
+          }
+        ]
+      },
+      {
         "id": "guide_rail_square",
         "title": "Guide Rail Square",
         "summary": "Complete ribbed base and jaw with original and native Dovetail variants.",

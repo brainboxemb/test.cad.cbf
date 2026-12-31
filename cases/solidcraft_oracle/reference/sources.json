@@ -1,0 +1,47 @@
+[
+  {
+    "file": "38-coincident-cylinders-recipe.json",
+    "source": "https://github.com/tangency-labs/solidcraft/blob/90264cb2467e117663a5d322ad27c3f5b7319b68/tests/oracle/38-coincident-cylinders/recipe.json",
+    "git_blob": "659e104b06b842c77debcf07200d12c0958bbee1"
+  },
+  {
+    "file": "38-coincident-cylinders-expected.json",
+    "source": "https://github.com/tangency-labs/solidcraft/blob/90264cb2467e117663a5d322ad27c3f5b7319b68/tests/oracle/38-coincident-cylinders/expected.json",
+    "git_blob": "bdddcc6352df62d7e1c7bed6f2289a14001add0a"
+  },
+  {
+    "file": "42-overlapping-patterns-recipe.json",
+    "source": "https://github.com/tangency-labs/solidcraft/blob/90264cb2467e117663a5d322ad27c3f5b7319b68/tests/oracle/42-overlapping-patterns/recipe.json",
+    "git_blob": "411fd50fb4e675dc480c17f515d8d558e9c9fb6f"
+  },
+  {
+    "file": "42-overlapping-patterns-expected.json",
+    "source": "https://github.com/tangency-labs/solidcraft/blob/90264cb2467e117663a5d322ad27c3f5b7319b68/tests/oracle/42-overlapping-patterns/expected.json",
+    "git_blob": "b90c20ef055a943305be0fcc20d67bd0c4ffb9e3"
+  },
+  {
+    "file": "34-chamfer-then-fillet-recipe.json",
+    "source": "https://github.com/tangency-labs/solidcraft/blob/90264cb2467e117663a5d322ad27c3f5b7319b68/tests/oracle/34-chamfer-then-fillet/recipe.json",
+    "git_blob": "bfcd0aab16871fe09c24c41b2cc7312d462c9bfb"
+  },
+  {
+    "file": "34-chamfer-then-fillet-expected.json",
+    "source": "https://github.com/tangency-labs/solidcraft/blob/90264cb2467e117663a5d322ad27c3f5b7319b68/tests/oracle/34-chamfer-then-fillet/expected.json",
+    "git_blob": "7ed149fc4ed3bb4682722d30cd11aac48db50622"
+  },
+  {
+    "file": "616-lid-recipe.json",
+    "source": "https://github.com/tangency-labs/solidcraft/blob/90264cb2467e117663a5d322ad27c3f5b7319b68/examples/regressions/lid_ribs_flush_with_window.json",
+    "git_blob": "48ab7687f2354217f03207d11ad31ec3e271228b"
+  },
+  {
+    "file": "616-lid-historical.json",
+    "source": "https://github.com/tangency-labs/solidcraft/blob/90264cb2467e117663a5d322ad27c3f5b7319b68/apps/solidcraft-cli/tests/corpus/issue-616-lid-ribs.expected.json",
+    "git_blob": "cac060415e69e53198aa6ae8a9c501dbe7a0d056"
+  },
+  {
+    "file": "LICENSE-MIT",
+    "source": "https://github.com/tangency-labs/solidcraft/blob/90264cb2467e117663a5d322ad27c3f5b7319b68/LICENSE-MIT",
+    "git_blob": "bd0e0f2680c2ba9d654d3e57e92fe1a77837f641"
+  }
+]

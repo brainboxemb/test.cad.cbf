@@ -35,6 +35,12 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Actual MFT rail parts](mft_rail.feature) | 7 | Corner insert and both handed corner and seam supports. |
 
-| [Guide Rail Square](guide_rail_square.feature) | 14 | Full ribbed square and sliding jaw, original and API dovetail candidates. |
+| [Bathroom Gap Shelf](bathroom_shelf.feature) | 16 | Four complete printed parts, guide hardware, seven- and 31-solid assemblies, original versus CBF Dovetail. |
 
-**Total: 464 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Actual HUB75 Panel](hub75_panel.feature) | 6 | Basic, full detailed housing and eight-body assembly, native hole and taper alternatives, nominal reopen. |
+
+| [SolidCraft upstream regressions](solidcraft_oracle.feature) | 8 | Four original high-value cases and independent construction controls. |
+
+| [Guide Rail Square](guide_rail_square.feature) | 14 | Original/API printed parts, linked-angle failures, fixed controls and full rail assemblies. |
+
+**Total: 494 scenarios per CAD backend.** A passing volume alone is not sufficient.

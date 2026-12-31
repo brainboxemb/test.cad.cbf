@@ -31,11 +31,17 @@ from cases.flex_bench_dog import verify as flex_bench_dog
 
 from cases.mft_rail import verify as mft_rail
 
+from cases.bathroom_shelf import verify as bathroom_shelf
+
+from cases.hub75_panel import verify as hub75_panel
+
+from cases.solidcraft_oracle import verify as solidcraft_oracle
+
 from cases.guide_rail_square import verify as guide_rail_square
 
 FAMILIES = (
     combining, combining_3d, edges, topology, patterns, regression,
-    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket, acrylic_letter, flex_bench_dog, mft_rail, guide_rail_square,
+    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket, acrylic_letter, flex_bench_dog, mft_rail, bathroom_shelf, hub75_panel, solidcraft_oracle, guide_rail_square,
 )
 
 

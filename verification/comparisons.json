@@ -389,5 +389,686 @@
       "file": "edit-06.step"
     },
     "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-insert-production-reference",
+    "scope": "each_backend",
+    "left": {
+      "case": "mft_rail/insert",
+      "file": "model.step"
+    },
+    "right": {
+      "reference": "cases/mft_rail/reference/production-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/reference/parts/rail_corner_insert/production-reference.step",
+      "translation_mm": [
+        0,
+        0,
+        26.8
+      ]
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "shelf-tray-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-support-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/support-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-original",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-housing-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-cover-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-tray-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-support-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/support-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-api",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-housing-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-cover-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-guide-bolt-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/guide-bolt",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-bolt",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-guide-sleeve-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-guide-washer-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/guide-washer",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-washer",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-guide-nut-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "bathroom_shelf/guide-nut",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-nut",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-tray-original-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "edit-08.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-support-original-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/support-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-original",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-housing-original-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-cover-original-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "edit-04.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-tray-api-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "edit-08.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-support-api-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/support-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-api",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-housing-api-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-cover-api-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "edit-04.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "shelf-guide-sleeve-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.1
+  },
+  {
+    "id": "hub75-basic-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "hub75_panel/basic",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "hub75_panel/basic",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.01
+  },
+  {
+    "id": "hub75-housing-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "hub75_panel/housing",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "hub75_panel/housing",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "hub75-housing-native-holes-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "hub75_panel/housing-native-holes",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "hub75_panel/housing-native-holes",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "hub75-housing-native-hole-vs-cut",
+    "scope": "each_backend",
+    "left": {
+      "case": "hub75_panel/housing-native-holes",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "hub75_panel/housing",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-coaxial-extrudes-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-coaxial-extrudes-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-coaxial-cylinders-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-coaxial-cylinders-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-overlapping-features-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-overlapping-features-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-overlapping-explicit-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-overlapping-explicit-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-chamfer-then-fillet-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-chamfer-then-fillet-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-octagonal-then-fillet-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-octagonal-then-fillet-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-lid-ribs-explicit-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-lid-ribs-explicit-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-lid-ribs-patterned-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-lid-ribs-patterned-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-coaxial-extrudes-control",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-overlapping-features-control",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-chamfer-then-fillet-control",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "sc-oracle-lid-ribs-explicit-control",
+    "scope": "each_backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-base-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-base-original-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-jaw-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "guide_rail_square/jaw-original-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/jaw-original-fixed",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-base-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-base-api-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-jaw-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "guide_rail_square/jaw-api-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/jaw-api-fixed",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
   }
 ]

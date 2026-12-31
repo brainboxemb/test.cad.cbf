@@ -58,7 +58,7 @@ def test_pairs_reference_existing_exports():
 def test_missing_exports_are_blocked(tmp_path):
     """An absent export is neither an equal shape nor a skipped success."""
     results = evaluate(tmp_path)
-    assert len(results) == 54
+    assert len(results) == 131
     assert all(row["status"] == "blocked" for row in results)
 
 
@@ -82,3 +82,13 @@ def test_original_bench_dog_reference_is_unchanged():
     import hashlib
     data = Path("cases/flex_bench_dog/reference/regular-logo-reference.step").read_bytes()
     assert hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest() == "0b334add2ff25a4fab778487885b8f5c8bbaecf1"
+
+def test_documented_reference_translation(tmp_path):
+    """An explicit historical datum shift is applied, not guessed from bounds."""
+    left, right = tmp_path / "left.step", tmp_path / "right.step"
+    write_box(left, 0)
+    write_box(right, -4)
+    assert compare(left, right)["status"] == "different"
+    result = compare(left, right, right_translation=(4, 0, 0))
+    assert result["status"] == "equal"
+    assert result["difference_mm3"] == pytest.approx(0)

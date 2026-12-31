@@ -345,3 +345,7 @@ fixed jaw's selective end chamfer was initially ported without the
 catalog's tangent-chain option. This is corrected in the model before
 drawing a conclusion about that particular edge operation. The fixed API
 pair and both fixed bases passed both engines.
+
+The corrected tangent-chain route in [run 52970087208](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52970087208)
+passes all six fixed-dimension cases on both engines. The only six remaining
+guide-square failures per engine are linked rotation refusals under #77.

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "hub75_improved_v2.json",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/hub75_panel/reference/hub75_improved_v2.json",
+    "git_blob": "0f6421023ee2089e9c4b44746376222f28b275fd"
+  },
+  {
+    "file": "SOURCE.md",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/hub75_panel/reference/SOURCE.md",
+    "git_blob": "03449d8e948e8d9929bd185a63bb9e38055f39ec"
+  },
+  {
+    "file": "basic.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/hub75_panel/verify/basic.expected.yml",
+    "git_blob": "e1edd828121695bc861fc475a0a7d9264da53450"
+  },
+  {
+    "file": "detailed.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/hub75_panel/verify/detailed.expected.yml",
+    "git_blob": "2f8a10cb194d05348c541b2984353e61b871edc4"
+  }
+]

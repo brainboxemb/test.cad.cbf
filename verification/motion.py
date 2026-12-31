@@ -222,7 +222,7 @@ def _evaluate_one(task):
         return {**row,"status":"error","problem":f"{type(error).__name__}: {error}"}
 
 
-def evaluate_motion(results, cases):
+def evaluate_motion(results, cases, cads=("solidcraft", "mitcad")):
     """Check nominal original assemblies and the editable loft alternative.
 
     Two independent workers avoid serializing expensive booleans. CAD jobs
@@ -232,7 +232,7 @@ def evaluate_motion(results, cases):
 
     known = {case.id:case for case in cases}
     tasks = [(known[id],cad,variant,results/cad/id)
-             for id,variant in CASES.items() for cad in ("solidcraft","mitcad")]
+             for id,variant in CASES.items() if id in known for cad in cads]
     available = [task for task in tasks if (task[3]/"model.step").is_file()]
     absent = [task for task in tasks if task not in available]
     rows = [_evaluate_one(task) for task in absent]
