@@ -12,6 +12,7 @@ by CBF and must not read its generated geometry to establish the target.
 | [Acrylic Letter Clamp](../cases/acrylic_letter/reference/README.md) | All four original independent CadQuery scripts, including the historical transverse design; assembly and insertion calculations. |
 | [Flex Bench Dog](../cases/flex_bench_dog/reference/README.md) | Original reference STEP and calculation, new roof construction script and replay of all stored parameter states. |
 | [MFT rail parts](../cases/mft_rail/reference/README.md) | Historical insert STEP, original expected YAML, independent insert and bracket scripts and replay of the parameter states. |
+| [Guide Rail Square](../cases/guide_rail_square/reference/README.md) | Original YAML, independent complete printed parts and angled dovetail candidates. |
 | Other families | Analytic geometry and probe calculations in each family's `verify.py`. |
 
 ## Separate local environment

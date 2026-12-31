@@ -1,0 +1,14 @@
+# Guide Rail Square
+
+The [original catalog](https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/guide_rail_square/) has two ribbed printable parts, two guides at 3 degrees to the rail, and a fixed reference Festool rail. These models include the complete base and jaw, all transverse and diagonal ribs, the original 45 degree locator ramp and both key end lead-ins. The original rail solid is not included yet; the assembly tests cover only the two printable parts, not rail contact or physical locking.
+
+The original guide has R0.6 shoulders, R0.8 feet, an R0.5 groove entrance and a 0.4 mm floor clearance. The original key ends are perpendicular to the plate edges and have a 1.5 mm lead-in on both ends plus four 0.25 mm upright edge chamfers per key. The CBF Dovetail API defines a common radius and normal-to-wall clearance, with a different end lead convention. The native API candidate uses width 16.8 mm, height 5.25 mm, neck 1.25 mm, angle atan(1/0.6), radius 0.6 mm and clearance 0.35 mm. Its actual groove depth is 5.6 mm instead of 5.4 mm. The independent square-ended clip keeps both original 1.5 mm lead-ins; the candidate omits the small 0.25 mm end-side chamfers because the API exposes a grouped side face. It is not a drop-in equivalent.
+
+| Part | Original nominal volume (mm³) | API candidate (mm³) |
+| --- | ---: | ---: |
+| Base | 152765.844 | 152371.168 |
+| Jaw | 88063.353 | 88145.606 |
+
+The independent CadQuery reconstruction reproduces the original group-edit checkpoints within the original 0.05 mm³ tolerance. For the jaw the simultaneous chamfer kernel's miter differs by approximately 0.0083 mm³ at nominal size; the catalog value is retained. The independent printed assemblies show zero overlap at -3, 0 and 20 mm travel in both designs. Native CBF builds and individual edit states are separate tests and are not yet confirmed.
+
+See [reference/README.md](reference/README.md) for executable calculations and original source provenance. The catalog is unchanged.

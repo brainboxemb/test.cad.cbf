@@ -1,0 +1,17 @@
+[
+  {
+    "file": "base.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/guide_rail_square/verify/parts/base.expected.yml",
+    "git_blob": "804e14a267a08bfab4e18e75478723737dcf30bf"
+  },
+  {
+    "file": "jaw.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/guide_rail_square/verify/parts/jaw.expected.yml",
+    "git_blob": "63b5b5a7c26ffb5de6a2d7c5af03c19a82bdaed0"
+  },
+  {
+    "file": "assembly.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/guide_rail_square/verify/model.expected.yml",
+    "git_blob": "88df06147a9ec12e1ebd5b6de35c66657a83ff58"
+  }
+]
