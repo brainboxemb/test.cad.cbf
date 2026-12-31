@@ -24,3 +24,20 @@ python -m probes.hole_pattern.run --cad mitcad
 ```
 
 Output: build/probes/hole_pattern/<backend>/. The two native cases do not count as public CBF scenario passes. They investigate linear feature repetition and parameter editing only; no claims about thread patterns, arbitrary feature groups or other layouts.
+
+## Observed results — 31 December 2026
+
+[Native investigation run 52948692499](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52948692499), CBF 912e4666, container v0.3.20.
+
+| Test | SolidCraft | MitCAD |
+| --- | --- | --- |
+| Public CBF Hole selection for pattern | InvalidModelError | InvalidModelError |
+| Direct native through Hole pattern | 7/7 states passed | 7/7 states passed |
+| Direct native countersink pattern | 7/7 states passed | 7/7 states passed |
+
+Both engines accepted the native Hole feature as the pattern source. Both
+retained geometry through native save/reopen, then count 3→5→2→3 and diameter
+5→6→5 changes. All 28 measured states and their 700 independent material probes
+passed, including the volume and bounds checks. No cylinder substitution or CBF
+source change was made. These results establish native support for this linear
+feature pattern, not for every possible layout, thread or finish group.
