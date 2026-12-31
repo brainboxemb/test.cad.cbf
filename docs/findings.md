@@ -303,3 +303,14 @@ refusal of draft itself. The four failures retain their original expectations.
 New alternatives use direct loft cuts and joins with count-dependent feature
 patterns, plus a fixed-count complete loft assembly as a control.
 The original native draft route stays in the suite.
+
+## Flex Bench Dog configuration and slot roof
+
+[Run 52944963154](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52944963154)
+passes four of five new models on both engines. Both rounded cutter and
+rounded cut edge routes, and the true semicircular slot mouth, match the
+independent geometry through all specified parameter changes. The native
+configuration case fails on both engines before measuring: the command
+stream tries to add slot_corner_radius_mm twice. Direct parameter edits of
+a revolved stem are tested separately in the flat and arched variants.
+This is not acceptance of the configuration-table failure.

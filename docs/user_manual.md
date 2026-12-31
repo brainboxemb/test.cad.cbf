@@ -52,3 +52,10 @@ missing and can error if OpenCascade cannot compute a valid difference. Use
 these results together with the independent scenario measurements; they are
 not included in the CAD scenario totals. The separate compare job is red
 unless all selected comparisons are equal within 0.02 mm³.
+
+## Recalculate reference geometry
+
+Use the separate [reference environment and family instructions](reference_calculations.md)
+to rerun the independent CadQuery scripts. They are not required to run the
+normal CBF tests. New results must be compared with the checked-in targets,
+not silently copied over them.

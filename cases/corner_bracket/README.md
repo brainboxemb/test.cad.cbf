@@ -51,3 +51,7 @@ for both variants on both engines. This points to a shared selection or
 construction gap rather than a difference between the CAD programs. The
 original 0.01 mm³ tolerance remains unchanged. The additional generated-face
 selection required by the original CBPF relief is not exposed by CBF #78.
+
+## Reproduce the independent calculations
+
+See [reference/README.md](reference/README.md) for the calculation sources, commands and provenance.

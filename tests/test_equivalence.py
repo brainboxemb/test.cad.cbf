@@ -58,7 +58,7 @@ def test_pairs_reference_existing_exports():
 def test_missing_exports_are_blocked(tmp_path):
     """An absent export is neither an equal shape nor a skipped success."""
     results = evaluate(tmp_path)
-    assert len(results) == 26
+    assert len(results) == 32
     assert all(row["status"] == "blocked" for row in results)
 
 
@@ -75,3 +75,10 @@ def test_catalog_reference_is_unchanged():
     result = compare(path, path, 0.05)
     assert result["status"] == "equal"
     assert result["tolerance_mm3"] == 0.05
+
+
+def test_original_bench_dog_reference_is_unchanged():
+    """Preserve the exact catalog reference blob, not a CBF export."""
+    import hashlib
+    data = Path("cases/flex_bench_dog/reference/regular-logo-reference.step").read_bytes()
+    assert hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest() == "0b334add2ff25a4fab778487885b8f5c8bbaecf1"

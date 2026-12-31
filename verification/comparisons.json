@@ -168,5 +168,44 @@
       "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step"
     },
     "tolerance_mm3": 0.05
+  },
+  {
+    "id": "flex-bench-dog-flat-reference",
+    "scope": "each_backend",
+    "left": {
+      "case": "flex_bench_dog/flat",
+      "file": "model.step"
+    },
+    "right": {
+      "reference": "cases/flex_bench_dog/reference/regular-logo-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "flex-bench-dog-flat-revolved-reference",
+    "scope": "each_backend",
+    "left": {
+      "case": "flex_bench_dog/flat-revolved",
+      "file": "model.step"
+    },
+    "right": {
+      "reference": "cases/flex_bench_dog/reference/regular-logo-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "flex-bench-dog-rounded-before-vs-after",
+    "scope": "each_backend",
+    "left": {
+      "case": "flex_bench_dog/rounded-tool",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "flex_bench_dog/rounded-after-cut",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
   }
 ]
