@@ -391,6 +391,69 @@
             "representative": "asymmetric-explicit"
           }
         ]
+      },
+      {
+        "id": "upstream_regressions",
+        "title": "Upstream CBF issue reproductions",
+        "summary": "Small API reproductions with independent geometric controls.",
+        "models": [
+          {
+            "id": "pocket-floor",
+            "title": "Hole in a pocket floor",
+            "match": "pocket-floor-.*",
+            "summary": "Original floor reference and outer-face control.",
+            "representative": "pocket-floor-hole"
+          },
+          {
+            "id": "configuration-anchor",
+            "title": "Invariant front anchor",
+            "match": "(?:configuration-anchor|parameter-anchor-control)",
+            "summary": "Repeated configuration and direct parameter changes.",
+            "representative": "configuration-anchor"
+          }
+        ]
+      },
+      {
+        "id": "api_geometry",
+        "title": "Public API geometry",
+        "summary": "Native hole forms, scaling order and print compensation.",
+        "models": [
+          {
+            "id": "countersink",
+            "title": "Native countersink",
+            "match": "native-countersink",
+            "summary": "Head diameter and angle edits.",
+            "representative": "native-countersink"
+          },
+          {
+            "id": "counterbore",
+            "title": "Native counterbore",
+            "match": "native-counterbore",
+            "summary": "Bore and head diameters and step depth.",
+            "representative": "native-counterbore"
+          },
+          {
+            "id": "drill-point",
+            "title": "Blind drill point",
+            "match": "native-drill-point",
+            "summary": "Depth and point angle edits.",
+            "representative": "native-drill-point"
+          },
+          {
+            "id": "scale",
+            "title": "Anchored anisotropic scale",
+            "match": "scale-.*",
+            "summary": "Hole before and after scaling, direct dimensions.",
+            "representative": "scale-before-hole"
+          },
+          {
+            "id": "compensation",
+            "title": "Bounded printer compensation",
+            "match": "printer-compensation",
+            "summary": "Fixed and relative correction, both bounds and one-sided height.",
+            "representative": "printer-compensation"
+          }
+        ]
       }
     ]
   },

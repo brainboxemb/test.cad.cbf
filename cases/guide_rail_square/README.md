@@ -63,5 +63,9 @@ material intersection among all three solids at -3, 0 and 20 mm travel
 for both dovetail designs. The new native three-solid tests include 118
 section probes outside the printed parts, one on each side of every
 section edge. They are sampled geometry checks, not physical fit or
-continuous-motion validation. Native results for the three-solid cases
-are pending.
+continuous-motion validation. [Targeted run 52978790703](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52978790703)
+confirms both full three-solid fixed assemblies on both CAD engines, as well
+as the six earlier fixed controls. All eight registered STEP comparisons pass.
+The six linked-angle tests still fail on each engine under CBF #77. These
+failures are not accepted limitations. The fixed controls do not establish
+native resizing or physical fit.

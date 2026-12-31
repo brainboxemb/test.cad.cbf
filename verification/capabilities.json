@@ -5,8 +5,8 @@
     "solidcraft": "not_implemented",
     "mitcad": "not_implemented",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md",
-    "note": "Explicitly listed as not possible yet; issue #78 tracks the feature.",
-    "coverage": "not_tested",
+    "note": "Original CBPF generated-edge relief is not directly expressible. This case is a partial port, not a direct test of the missing selector; #78 remains open.",
+    "coverage": "corner_bracket/sharp-selective-relief",
     "decision": "not_reviewed"
   },
   {
@@ -175,8 +175,8 @@
     "solidcraft": "open_request",
     "mitcad": "open_request",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/77",
-    "note": "Open upstream request.",
-    "coverage": "not_tested",
+    "note": "Parameter-linked rotation refusal independently reproduced in the complete guide square; scaling and polygon count remain untested.",
+    "coverage": "guide_rail_square/base-original",
     "decision": "not_reviewed"
   },
   {
@@ -215,8 +215,8 @@
     "solidcraft": "open_request",
     "mitcad": "open_request",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/63",
-    "note": "Open upstream concern about differing text without a message.",
-    "coverage": "not_tested",
+    "note": "A named DejaVu Sans bold H has independent geometry in both programs; default-font enclosed glyphs, fallback and additional font families remain untested here.",
+    "coverage": "acrylic_letter/letter-h",
     "decision": "not_reviewed"
   },
   {
@@ -255,8 +255,8 @@
     "solidcraft": "not_assessed",
     "mitcad": "not_assessed",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/parameters.md",
-    "note": "Native edit sequences now tested in the live design; save/reopen is still a separate coverage gap.",
-    "coverage": "not_tested",
+    "note": "Nominal native reopen and the first parameter edit are checked; other reopen cases exist for acrylic clamps and Corner Bracket. This does not cover every native file operation.",
+    "coverage": "acrylic_letter/side-assembly-reopen",
     "decision": "not_reviewed"
   },
   {
@@ -275,8 +275,8 @@
     "solidcraft": "not_assessed",
     "mitcad": "not_assessed",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/components.md",
-    "note": "Coverage gap in the migrated CBPF consumer scenarios.",
-    "coverage": "not_tested",
+    "note": "Native definitions, shared occurrences, placements, parameters and ownership are checked in the saved side assembly before and after the first edit. Other component operations remain gaps.",
+    "coverage": "acrylic_letter/side-assembly-reopen",
     "decision": "not_reviewed"
   },
   {
@@ -325,8 +325,48 @@
     "solidcraft": "open_request",
     "mitcad": "open_request",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/83",
-    "note": "17 issue reproductions/controls plus 12 primitive, finish and placement scenarios. Save/reopen, text, further sketches and other combinations remain gaps.",
+    "note": "17 original edit scenarios plus 12 primitive, finish and placement scenarios; subsequent practical families add native edits and reopen. Text and other public API combinations remain gaps.",
     "coverage": "parameter_edits/",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-034",
+    "title": "Native through hole in a cut pocket floor",
+    "solidcraft": "not_assessed",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/90",
+    "note": "Original floor reference passes SolidCraft and fails MitCAD in run 52988451631; the outer-face control passes both.",
+    "coverage": "upstream_regressions/pocket-floor-hole",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-035",
+    "title": "Invariant anchored placement across configurations",
+    "solidcraft": "not_assessed",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/97",
+    "note": "Original configuration anchor passes SolidCraft and is refused in MitCAD in run 52988451631; the direct parameter control passes both.",
+    "coverage": "upstream_regressions/configuration-anchor",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-036",
+    "title": "Mirrored through cuts",
+    "solidcraft": "not_assessed",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/98",
+    "note": "MitCAD refuses a mirrored through cut; explicitly reflected outline passes.",
+    "coverage": "through_patterns/asymmetric-mirror",
+    "decision": "not_reviewed"
+  },
+  {
+    "id": "CAP-037",
+    "title": "Repeat drafted features",
+    "solidcraft": "not_assessed",
+    "mitcad": "open_request",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/101",
+    "note": "MitCAD refuses the original draft and pattern route; independent loft controls pass.",
+    "coverage": "acrylic_letter/top-jaw",
     "decision": "not_reviewed"
   }
 ]

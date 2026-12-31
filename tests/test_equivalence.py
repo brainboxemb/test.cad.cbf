@@ -58,7 +58,25 @@ def test_pairs_reference_existing_exports():
 def test_missing_exports_are_blocked(tmp_path):
     """An absent export is neither an equal shape nor a skipped success."""
     results = evaluate(tmp_path)
-    assert len(results) == 131
+    expected = {
+        (pair["id"], left, right)
+        for pair in definitions()
+        for left, right in (
+            (("solidcraft", "mitcad"),) if pair["scope"] == "cross_backend"
+            else (("solidcraft", "solidcraft"), ("mitcad", "mitcad"))
+        )
+        # A retained STEP reference replaces the endpoint's backend name.
+        for left, right in ((
+            "reference" if "reference" in pair["left"] else left,
+            "reference" if "reference" in pair["right"] else right,
+        ),)
+    }
+    actual = [
+        (row["id"], row["left"]["backend"], row["right"]["backend"])
+        for row in results
+    ]
+    assert len(actual) == len(expected)
+    assert set(actual) == expected
     assert all(row["status"] == "blocked" for row in results)
 
 

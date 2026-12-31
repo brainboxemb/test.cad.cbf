@@ -43,4 +43,8 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Guide Rail Square](guide_rail_square.feature) | 14 | Original/API printed parts, linked-angle failures, fixed controls and full rail assemblies. |
 
-**Total: 494 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Upstream CBF issue reproductions](upstream_regressions.feature) | 4 | Hole from a pocket floor and invariant configuration anchor; independent controls. |
+
+| [Public API geometry](api_geometry.feature) | 7 | Countersinks, counterbores, drill points, scale order and print compensation. |
+
+**Total: 505 scenarios per CAD backend.** A passing volume alone is not sufficient.
