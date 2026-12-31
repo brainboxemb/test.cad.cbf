@@ -1070,5 +1070,57 @@
       "file": "model.step"
     },
     "tolerance_mm3": 0.05
+  },
+  {
+    "id": "pocket-floor-vs-outer-face",
+    "scope": "each_backend",
+    "left": {
+      "case": "upstream_regressions/pocket-floor-hole",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "upstream_regressions/pocket-floor-control",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.02
+  },
+  {
+    "id": "configuration-anchor-vs-parameter",
+    "scope": "each_backend",
+    "left": {
+      "case": "upstream_regressions/configuration-anchor",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "upstream_regressions/parameter-anchor-control",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.02
+  },
+  {
+    "id": "configuration-anchor-return",
+    "scope": "each_backend",
+    "left": {
+      "case": "upstream_regressions/configuration-anchor",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "upstream_regressions/configuration-anchor",
+      "file": "edit-04.step"
+    },
+    "tolerance_mm3": 0.02
+  },
+  {
+    "id": "parameter-anchor-return",
+    "scope": "each_backend",
+    "left": {
+      "case": "upstream_regressions/parameter-anchor-control",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "upstream_regressions/parameter-anchor-control",
+      "file": "edit-04.step"
+    },
+    "tolerance_mm3": 0.02
   }
 ]

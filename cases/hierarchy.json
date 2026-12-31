@@ -391,6 +391,27 @@
             "representative": "asymmetric-explicit"
           }
         ]
+      },
+      {
+        "id": "upstream_regressions",
+        "title": "Upstream CBF issue reproductions",
+        "summary": "Small API reproductions with independent geometric controls.",
+        "models": [
+          {
+            "id": "pocket-floor",
+            "title": "Hole in a pocket floor",
+            "match": "pocket-floor-.*",
+            "summary": "Original floor reference and outer-face control.",
+            "representative": "pocket-floor-hole"
+          },
+          {
+            "id": "configuration-anchor",
+            "title": "Invariant front anchor",
+            "match": "(?:configuration-anchor|parameter-anchor-control)",
+            "summary": "Repeated configuration and direct parameter changes.",
+            "representative": "configuration-anchor"
+          }
+        ]
       }
     ]
   },

@@ -12,10 +12,10 @@
       "exception": "InvalidModelError",
       "problem": "No edge found for Edges.between(Box.bottom, Box.left)."
     },
-    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/99",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52785800710",
     "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
-    "decision_note": "Described by the developer and independently reproduced. Owner has not accepted the limitation; investigation or decision still open.",
+    "decision_note": "Described by the developer and independently reproduced. Owner has not accepted the limitation; investigation or decision still open. Upstream issue #99: https://github.com/brainboxemb/lib.py.cad.cbf/issues/99.",
     "priority": "review"
   },
   {
@@ -92,10 +92,10 @@
       "exception": "BackendError",
       "problem": "This extrude with through_all=True does not cut anything away."
     },
-    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/through.md",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/98",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52805571593",
     "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
-    "decision_note": "Actual commands in published 379-case run show the reflected sketch at z=5 with x_axis=(-1,0,0), y_axis=(0,-1,0), so its normal is +Z. CBF then sends flip=False for a one-sided through cut, away from stock. The correct reflection across YZ retains the world Y direction. The native refusal is consistent with the transmitted geometry; no upstream CAD bug or accepted limitation is established.",
+    "decision_note": "Actual commands in published 379-case run show the reflected sketch at z=5 with x_axis=(-1,0,0), y_axis=(0,-1,0), so its normal is +Z. CBF then sends flip=False for a one-sided through cut, away from stock. The correct reflection across YZ retains the world Y direction. The native refusal is consistent with the transmitted geometry; no upstream CAD bug or accepted limitation is established. Upstream issue #98: https://github.com/brainboxemb/lib.py.cad.cbf/issues/98.",
     "priority": "review"
   },
   {
@@ -111,10 +111,10 @@
       "exception": "AttributeError",
       "problem": "'Grid' object has no attribute 'shape'"
     },
-    "source": "https://github.com/brainboxemb/test.cad.cbf/blob/d91322ea5fe8019ec12cdfacbba0b2dbc8e26e5b/cases/composite_models/cross-drilled-manifold/model.py",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/88",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52827352581",
     "first_revision": "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc",
-    "decision_note": "Reproduced on cf8a06c2. The traceback terminates in cbf/backends/mitcad/names.py:89, _face, shape = made.shape. The lookup returned a Grid layout rather than a Made shape. This is a CBF Python exception while choosing edges, not a native CAD refusal. Exact face-name trigger still needs reduction. No owner acceptance.",
+    "decision_note": "Reproduced on cf8a06c2. The traceback terminates in cbf/backends/mitcad/names.py:89, _face, shape = made.shape. The lookup returned a Grid layout rather than a Made shape. This is a CBF Python exception while choosing edges, not a native CAD refusal. Exact face-name trigger still needs reduction. No owner acceptance. Upstream issue #88: https://github.com/brainboxemb/lib.py.cad.cbf/issues/88.",
     "priority": "review"
   },
   {
@@ -130,11 +130,11 @@
       "exception": "AttributeError",
       "problem": "'Grid' object has no attribute 'shape'"
     },
-    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cf8a06c22069c5db59d2be0baebc13f7e4fa4ea6/src/cbf/backends/mitcad/names.py",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/88",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52829053636",
     "first_revision": "cf8a06c22069c5db59d2be0baebc13f7e4fa4ea6",
     "priority": "review",
-    "decision_note": "The actual native patterns contain the expected cut and chamfer features, then the subsequent edge resolver calls made.shape on a Grid in names.py:89. The same Python exception occurs on the cross-drilled manifold. Single-row and independently placed cut controls are added to identify whether nesting or subsequent finishing is required. No fix or acceptance."
+    "decision_note": "The actual native patterns contain the expected cut and chamfer features, then the subsequent edge resolver calls made.shape on a Grid in names.py:89. The same Python exception occurs on the cross-drilled manifold. Single-row and independently placed cut controls are added to identify whether nesting or subsequent finishing is required. No fix or acceptance. Upstream issue #88: https://github.com/brainboxemb/lib.py.cad.cbf/issues/88."
   },
   {
     "id": "QF-006",
@@ -168,10 +168,10 @@
       "exception": "NotSupportedError",
       "problem": "because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps."
     },
-    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/ce65d555fc8046426979b74688a54c6652348979/src/cbf/backends/mitcad/translate.py",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/101",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52932092613",
     "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
-    "decision_note": "CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired.",
+    "decision_note": "CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired. Upstream issue #101: https://github.com/brainboxemb/lib.py.cad.cbf/issues/101.",
     "priority": "review"
   },
   {
@@ -187,10 +187,10 @@
       "exception": "NotSupportedError",
       "problem": "because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps."
     },
-    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/ce65d555fc8046426979b74688a54c6652348979/src/cbf/backends/mitcad/translate.py",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/101",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52932092613",
     "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
-    "decision_note": "CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired.",
+    "decision_note": "CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired. Upstream issue #101: https://github.com/brainboxemb/lib.py.cad.cbf/issues/101.",
     "priority": "review"
   },
   {
@@ -206,10 +206,10 @@
       "exception": "NotSupportedError",
       "problem": "because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps."
     },
-    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/ce65d555fc8046426979b74688a54c6652348979/src/cbf/backends/mitcad/translate.py",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/101",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52932092613",
     "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
-    "decision_note": "CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired.",
+    "decision_note": "CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired. Upstream issue #101: https://github.com/brainboxemb/lib.py.cad.cbf/issues/101.",
     "priority": "review"
   },
   {
@@ -225,10 +225,10 @@
       "exception": "NotSupportedError",
       "problem": "because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps."
     },
-    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/ce65d555fc8046426979b74688a54c6652348979/src/cbf/backends/mitcad/translate.py",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/101",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52932092613",
     "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
-    "decision_note": "CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired.",
+    "decision_note": "CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired. Upstream issue #101: https://github.com/brainboxemb/lib.py.cad.cbf/issues/101.",
     "priority": "review"
   },
   {
@@ -244,10 +244,10 @@
       "exception": "BackendError",
       "problem": "there is already a parameter `slot_corner_radius_mm`"
     },
-    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/ce65d555fc8046426979b74688a54c6652348979/src/cbf/backends/configurations.py",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/100",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52944963154",
     "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
-    "decision_note": "Both CAD programs reject duplicate native parameter creation in the configuration route. A separate direct parameter control does not replace the original configuration case.",
+    "decision_note": "Both CAD programs reject duplicate native parameter creation in the configuration route. A separate direct parameter control does not replace the original configuration case. Upstream issue #100: https://github.com/brainboxemb/lib.py.cad.cbf/issues/100.",
     "priority": "review"
   },
   {
@@ -263,10 +263,10 @@
       "exception": "BackendError",
       "problem": "parameter slot_corner_radius_mm already exists; the 0 step(s) of the entries before it were undone"
     },
-    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/ce65d555fc8046426979b74688a54c6652348979/src/cbf/backends/configurations.py",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/100",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52944963154",
     "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
-    "decision_note": "Both CAD programs reject duplicate native parameter creation in the configuration route. A separate direct parameter control does not replace the original configuration case.",
+    "decision_note": "Both CAD programs reject duplicate native parameter creation in the configuration route. A separate direct parameter control does not replace the original configuration case. Upstream issue #100: https://github.com/brainboxemb/lib.py.cad.cbf/issues/100.",
     "priority": "review"
   },
   {
@@ -515,5 +515,81 @@
     "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
     "decision_note": "The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.",
     "priority": "review"
+  },
+  {
+    "id": "QF-004-PLANE",
+    "title": "Mirrored nested through-cut pattern is refused in MitCAD",
+    "category": "cbf_backend",
+    "decision": "documented",
+    "owner": "CBF MitCAD sketch-frame lowering",
+    "case": "through_patterns/mirrored-rows-plane",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "BackendError",
+      "problem": "This extrude with through_all=True does not cut anything away."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/98",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52978660973",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "decision_note": "Same MitCAD through-cut refusal at the pinned revision; the asymmetric opening or separate-placement control distinguishes direction and in-plane orientation. CBF #98 tracks the user-visible problem. No acceptance.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-004-SINGLE",
+    "title": "Mirrored nested through-cut pattern is refused in MitCAD",
+    "category": "cbf_backend",
+    "decision": "documented",
+    "owner": "CBF MitCAD sketch-frame lowering",
+    "case": "through_patterns/mirrored-rows-single",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "BackendError",
+      "problem": "This extrude with through_all=True does not cut anything away."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/98",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52978660973",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "decision_note": "Same MitCAD through-cut refusal at the pinned revision; the asymmetric opening or separate-placement control distinguishes direction and in-plane orientation. CBF #98 tracks the user-visible problem. No acceptance.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-004-ASYMMETRIC",
+    "title": "Mirrored nested through-cut pattern is refused in MitCAD",
+    "category": "cbf_backend",
+    "decision": "documented",
+    "owner": "CBF MitCAD sketch-frame lowering",
+    "case": "through_patterns/asymmetric-mirror",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "BackendError",
+      "problem": "This extrude with through_all=True does not cut anything away."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/98",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52978660973",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "decision_note": "Same MitCAD through-cut refusal at the pinned revision; the asymmetric opening or separate-placement control distinguishes direction and in-plane orientation. CBF #98 tracks the user-visible problem. No acceptance.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-005-ROW",
+    "title": "Nested feature pattern fails when selecting the bottom rims",
+    "category": "cbf_backend",
+    "decision": "documented",
+    "owner": "CBF MitCAD face-name resolver; same traceback as QF-005",
+    "case": "feature_chains/nested-tooling-row-before",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "AttributeError",
+      "problem": "'Grid' object has no attribute 'shape'"
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/88",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52978660973",
+    "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
+    "priority": "review",
+    "decision_note": "Single linear row with finish before repetition reproduces the Grid.shape exception; finish-after and explicit controls pass. Linked to CBF #88; no acceptance."
   }
 ]
