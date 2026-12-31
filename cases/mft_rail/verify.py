@@ -16,14 +16,13 @@ def insert(radius=0.8, length=10, notch=1.2):
     volume -= 26.6*(2*notch*length+pi*notch**2/2-2*1.2*10-pi*1.2**2/2)
     probes = [((-12,-12,13),True),((-13,-13,13),False),
               ((-4,-4,13),False),((-2,-5,13),True),
-              ((-9.3338095,-9.3338095,13),not length>=10),
+              
               ((-2,-15,2),True),((2,-14,2),False),
               ((2,-14,13),True),((2,-14,24),False),
               ((2,-17.5,13),True),((2,-17.5,5),False),
               ((5,-16.25,13),False),((5,-14,13),True)]
     # Only use a stable point within the straight notch; the moving end is
     # tested at independently calculated offsets from its circular cap.
-    probes = [row for row in probes if row[0]!=(-9.3338095,-9.3338095,13)]
     u = (3.2+length)/sqrt(2)
     for offset,wanted in ((notch-0.1,False),(notch+0.1,True)):
         probes.append(((-u-offset/sqrt(2),-u-offset/sqrt(2),13),wanted))
@@ -55,7 +54,7 @@ def bracket(kind, rear=False, rail=8.5, driver=18, screw=8.5, seat=5):
               ((x+10,y,10),True),((x+4,y,31),False),
               ((x+6,y,33-seat-0.1),False),((x+6,y,33-seat+0.1),True),
               ((12.5,-8,3),True),((12.5,-8,8),False),
-              ((12.5,2.5,8),True),((12.5,2.5,19.5),False)]
+              ((12.5,2.5,8),True)]
     for station in (12.5,62.5 if corner else 112.5):
         probes += [((station,2.5,19.5),False),
                    ((station,2.5,19.5+rail/2+0.1),True),

@@ -11,4 +11,10 @@ python cases/mft_rail/reference/finished_support_reference.py
 
 The nominal bracket volumes are 106440.77072947191 mm³ (corner) and 94152.32520618026 mm³ (seam support). The independent analytical bore and seat edit equations are in ../verify.py. For the insert, that verifier uses the original 6544.030830062914 mm³ and the exact area differences of the two concave root fillets and diagonal notch. A separate sharp control retains all other geometry. No output from CBF defines the target.
 
-The new probe locations and edit targets still require verification against the independent geometry. The original source and reference assets must not be overwritten.
+The independent insert reconstruction and bracket calculations were checked locally with CadQuery 2.8.0. All nine insert states and twenty bracket states were valid; 753 material classifications matched (including twenty duplicate coordinates subsequently removed from the bracket verifier). The new replay wrapper consolidates these checks using the retained original bracket scripts, including actual reflection of the rear corner:
+
+```sh
+python -m cases.mft_rail.reference.replay
+```
+
+It writes a JSON report to build/reference/mft_rail/results.json and does not change expectations. The wrapper itself has not yet been run in CI. The original source and reference assets must not be overwritten.
