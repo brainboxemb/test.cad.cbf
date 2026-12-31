@@ -93,8 +93,8 @@ def structure_errors(data, expected, edits=()):
         errors.append("Occurrence refers to an unknown component")
     root_instances = [o for o in occurrences if o["component"] == root]
     if (len(root_instances) != 1 or root_instances[0]["parent"] != data["root_id"]
-            or not close_matrix(root_instances[0]["transform"], IDENTITY)):
-        errors.append("Assembly root occurrence is not at identity under the document root")
+            or not close_matrix(root_instances[0]["transform"], expected.root_transform)):
+        errors.append("Assembly root occurrence does not have the expected placement under the document root")
     for name,count in expected.children:
         rows = [o for o in occurrences if o["component"] == names[name]]
         targets = [IDENTITY] if count == 1 else [IDENTITY, ROTATED] if count == 2 else []
@@ -110,6 +110,8 @@ def structure_errors(data, expected, edits=()):
                 remaining.pop(matches[0])
     # Each leaf must own actual native modelling features, not empty definitions.
     owners = Counter(f["component"] for f in data["features"])
+    if not expected.children and not owners[root]:
+        errors.append("Fixed component has no native modeling features")
     for name,_ in expected.children:
         if not owners[names[name]]:
             errors.append(f"{name}: no native features in its shared definition")

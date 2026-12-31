@@ -35,4 +35,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Actual MFT rail parts](mft_rail.feature) | 7 | Corner insert and both handed corner and seam supports. |
 
-**Total: 450 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Actual HUB75 Panel](hub75_panel.feature) | 6 | Basic, full detailed housing and eight-body assembly, native hole and taper alternatives, nominal reopen. |
+
+**Total: 456 scenarios per CAD backend.** A passing volume alone is not sufficient.

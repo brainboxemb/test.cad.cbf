@@ -407,5 +407,57 @@
       ]
     },
     "tolerance_mm3": 0.05
+  },
+  {
+    "id": "hub75-basic-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "hub75_panel/basic",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "hub75_panel/basic",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.01
+  },
+  {
+    "id": "hub75-housing-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "hub75_panel/housing",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "hub75_panel/housing",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "hub75-housing-native-holes-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "hub75_panel/housing-native-holes",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "hub75_panel/housing-native-holes",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "hub75-housing-native-hole-vs-cut",
+    "scope": "each_backend",
+    "left": {
+      "case": "hub75_panel/housing-native-holes",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "hub75_panel/housing",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
   }
 ]

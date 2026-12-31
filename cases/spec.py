@@ -27,6 +27,7 @@ class NativeAssembly:
     root: str
     children: tuple[tuple[str, int], ...]
     parameters: tuple[tuple[str, float, str], ...]
+    root_transform: tuple[tuple[float, ...], ...] = ((1,0,0,0),(0,1,0,0),(0,0,1,0))
 
 
 @dataclass(frozen=True)

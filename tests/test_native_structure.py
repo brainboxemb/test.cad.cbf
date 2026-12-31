@@ -60,3 +60,22 @@ def test_shared_component_file_identity(tmp_path,cad):
     changed["features"][0]["id"] = "new"
     assert identity_errors(original,changed)
     assert structure_errors(original,expected,(edit,))
+
+
+def test_fixed_component_with_nonidentity_root():
+    """Check fixed hardware with a cabinet-facing root and no user parameters."""
+    transform=((1,0,0,0),(0,0,-1,7.25),(0,1,0,159.855))
+    expected=NativeAssembly("Hub75Panel",(),(),transform)
+    data={"components":[{"id":1,"name":"Hub75Panel"}],"root_id":0,
+          "occurrences":[{"id":2,"component":1,"parent":0,"transform":transform}],
+          "features":[{"id":3,"component":1,"type":"box"}],"parameters":[]}
+    assert not structure_errors(data,expected)
+    wrong=deepcopy(data)
+    wrong["occurrences"][0]["transform"]=IDENTITY
+    assert structure_errors(wrong,expected)
+    wrong=deepcopy(data)
+    wrong["parameters"].append({"name":"width","expression":"159.7 mm","unit":"mm"})
+    assert structure_errors(wrong,expected)
+    wrong=deepcopy(data)
+    wrong["features"]=[]
+    assert structure_errors(wrong,expected)
