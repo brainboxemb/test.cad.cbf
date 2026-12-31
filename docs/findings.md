@@ -314,3 +314,16 @@ configuration case fails on both engines before measuring: the command
 stream tries to add slot_corner_radius_mm twice. Direct parameter edits of
 a revolved stem are tested separately in the flat and arched variants.
 This is not acceptance of the configuration-table failure.
+
+## MFT rail corner insert — mirrored lip root
+
+[Run 52950240842](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52950240842):
+the original mirrored insert passes SolidCraft and fails MitCAD before
+geometry verification with `AttributeError: 'Flip' object has no attribute
+'shape'`. The otherwise identical model with explicit reflected clip
+profiles passes on both engines, as do the sharp diagnostic and all four
+full brackets. The failure is recorded as QF-009 (related to CBF #88).
+The original mirror route remains a regression case. The completed models
+are not simplified to avoid the error. All 20 available local whole-shape
+comparisons show zero directional material difference; two MitCAD
+comparisons are blocked by the missing mirror export.

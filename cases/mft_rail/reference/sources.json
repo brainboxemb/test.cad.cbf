@@ -1,0 +1,47 @@
+[
+  {
+    "file": "production-reference.step",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/reference/parts/rail_corner_insert/production-reference.step",
+    "git_blob": "60d3707736ea6243d167d3044b3b696f681ac056"
+  },
+  {
+    "file": "insert-provenance.md",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/reference/parts/rail_corner_insert/README.md",
+    "git_blob": "e02da709d7bfad6fe45cc4b8ea0c5587ef8e5f91"
+  },
+  {
+    "file": "m8_corner_reference.py",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/verify/parts/rail_corner_bracket/reference/m8_corner_reference.py",
+    "git_blob": "4c7a408e1dd03b32b980a6c588e2077492e20661"
+  },
+  {
+    "file": "finished_support_reference.py",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/verify/parts/rail_support_bracket/reference/finished_support_reference.py",
+    "git_blob": "f6a5295cf8746d1ae61fe7a36f5137086218cd07"
+  },
+  {
+    "file": "rail_corner_insert.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/verify/parts/rail_corner_insert.expected.yml",
+    "git_blob": "f4a0d5931633f586d381526f426a6cfb5c9d94f5"
+  },
+  {
+    "file": "rail_corner_bracket.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/verify/parts/rail_corner_bracket.expected.yml",
+    "git_blob": "f0ceb7bc1cbc5585c826bd1756bf10a1a1d8e9ff"
+  },
+  {
+    "file": "rail_corner_bracket_rear.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/verify/parts/rail_corner_bracket_rear.expected.yml",
+    "git_blob": "7846bd8344e9bfd1aa5758977aba6c45e3329014"
+  },
+  {
+    "file": "rail_support_bracket.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/verify/parts/rail_support_bracket.expected.yml",
+    "git_blob": "84c957d46009a4d642c39e4a2a0f5531b0d0dd7d"
+  },
+  {
+    "file": "rail_support_bracket_rear.expected.yml",
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/verify/parts/rail_support_bracket_rear.expected.yml",
+    "git_blob": "4c3a3edcdbff8dcabf277aee6917d2973be68a40"
+  }
+]

@@ -11,6 +11,7 @@ by CBF and must not read its generated geometry to establish the target.
 | [Corner Bracket](../cases/corner_bracket/reference/README.md) | Historical production STEP with exact provenance and reproduction instructions; analytic seat, inner-corner and edited-state volume formulas in [verify.py](../cases/corner_bracket/verify.py). |
 | [Acrylic Letter Clamp](../cases/acrylic_letter/reference/README.md) | All four original independent CadQuery scripts, including the historical transverse design; assembly and insertion calculations. |
 | [Flex Bench Dog](../cases/flex_bench_dog/reference/README.md) | Original reference STEP and calculation, new roof construction script and replay of all stored parameter states. |
+| [MFT rail parts](../cases/mft_rail/reference/README.md) | Historical insert STEP, original expected YAML, independent insert and bracket scripts and replay of the parameter states. |
 | Other families | Analytic geometry and probe calculations in each family's `verify.py`. |
 
 ## Separate local environment

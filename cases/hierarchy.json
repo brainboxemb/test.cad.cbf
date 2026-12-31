@@ -662,6 +662,34 @@
             "representative": "arched-slot"
           }
         ]
+      },
+      {
+        "id": "mft_rail",
+        "title": "MFT rail corner insert and brackets",
+        "summary": "Actual clip insert and front/rear open-frame M8 supports.",
+        "models": [
+          {
+            "id": "insert",
+            "title": "Corner insert",
+            "match": "insert(-mirrored|-sharp)?",
+            "summary": "Quarter circle, diagonal notch, both clip pairs and selective R0.8 roots.",
+            "representative": "insert"
+          },
+          {
+            "id": "corner",
+            "title": "Corner rail bracket",
+            "match": "corner-(front|rear)",
+            "summary": "Rounded open frame with two windows, four rail bores, foot and M8 fixing.",
+            "representative": "corner-front"
+          },
+          {
+            "id": "support",
+            "title": "Rail seam support",
+            "match": "support-(front|rear)",
+            "summary": "Asymmetric open web frame, two rail bores and M8 fixing.",
+            "representative": "support-front"
+          }
+        ]
       }
     ]
   }

@@ -33,4 +33,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Actual MFT Flex Bench Dog](flex_bench_dog.feature) | 7 | Original baseline, rounded roof strategies and true vertical arches. |
 
-**Total: 443 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Actual MFT rail parts](mft_rail.feature) | 7 | Corner insert and both handed corner and seam supports. |
+
+**Total: 450 scenarios per CAD backend.** A passing volume alone is not sufficient.

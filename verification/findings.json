@@ -261,12 +261,31 @@
     "match": {
       "stage": "build",
       "exception": "BackendError",
-      "problem": "parameter slot_corner_radius_mm already exists"
+      "problem": "parameter slot_corner_radius_mm already exists; the 0 step(s) of the entries before it were undone"
     },
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/ce65d555fc8046426979b74688a54c6652348979/src/cbf/backends/configurations.py",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52944963154",
     "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
     "decision_note": "Both CAD programs reject duplicate native parameter creation in the configuration route. A separate direct parameter control does not replace the original configuration case.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-009",
+    "title": "MitCAD cannot fillet the root of a mirrored retaining lip",
+    "category": "cbf_backend",
+    "decision": "documented",
+    "owner": "CBF MitCAD edge selection",
+    "case": "mft_rail/insert-mirrored",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "AttributeError",
+      "problem": "'Flip' object has no attribute 'shape'"
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/88",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52950240842",
+    "first_revision": "ce65d555fc8046426979b74688a54c6652348979",
+    "decision_note": "The full mirrored insert passes on SolidCraft. The geometrically identical insert with explicitly reflected clip profiles passes on both engines, including all six parameter edits. MitCAD fails inside CBF edge selection on the mirrored route. Related to issue #88; the failing shape here is Flip rather than Grid. This is not acceptance of the failure.",
     "priority": "review"
   }
 ]
