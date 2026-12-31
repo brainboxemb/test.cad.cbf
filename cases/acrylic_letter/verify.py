@@ -6,7 +6,7 @@ rules: [FILLET-01, EDGE-04, CUT-01, FACE-01, PARAMETER-01]
 from math import sqrt
 from dataclasses import replace
 
-from cases.spec import Case, Edit, Part
+from cases.spec import Case, Edit, Part, NativeAssembly
 
 SOURCE = "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp"
 
@@ -361,6 +361,24 @@ def vertical_assembly(wall,radius,clearance):
         ((29,0,17),True),((-29,0,17),True),((0,0,17),False),((0,51,5),False))
 
 
+def native_assembly(variant):
+    """The original definition names, occurrence counts and editable parameters."""
+    shared = (("Jaw", 2), ("Wooden Slat", 1), ("Acrylic Character", 1))
+    if variant == "side":
+        return NativeAssembly("Acrylic Letter Clamp", (("Base Frame", 1), *shared),
+                              (("rail_extension_mm", 4, "mm"), ("fillet_radius_mm", 0.2, "mm")))
+    if variant == "vertical":
+        return NativeAssembly("Vertical Side Dovetail Clamp",
+                              (("Rail", 2), ("Center Bridge", 1), *shared),
+                              (("side_wall_mm", 5, "mm"), ("fillet_radius_mm", 0.2, "mm"),
+                               ("dovetail_side_clearance_mm", 0.24, "mm")))
+    if variant == "top":
+        return NativeAssembly("Top Dovetail Clamp", (("Base Frame", 1), *shared),
+                              (("dovetail_count", 3, ""), ("dovetail_draft_ratio", 0.1, ""),
+                               ("dovetail_edge_land_mm", 0.5, "mm")))
+    raise ValueError(f"Unknown assembly variant: {variant}")
+
+
 def cases():
     """Run all part tests, assemblies and separate native persistence scenarios."""
     originals = tuple(original_cases())
@@ -372,4 +390,5 @@ def cases():
                        "acrylic_letter/top-assembly-loft-pattern"):
             yield replace(case, id=case.id+"-reopen", model_source=case.id,
                           description="Save and reopen the complete assembly, edit one original parameter in the reopened document, then save and reopen the changed assembly.",
-                          edits=case.edits[:1])
+                          edits=case.edits[:1],
+                          native_assembly=native_assembly(case.id.split('/')[-1].split('-')[0]))

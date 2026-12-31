@@ -183,6 +183,16 @@ def verify_native_persistence(context):
             context.forge.save(step_path)
             row.update(inspect(step_path, expected.probes, assembly=bool(expected.parts)))
             row["errors"] = geometry_errors(expected, row)
+            if context.case.native_assembly:
+                from verification.native_structure import read_native, structure_errors, identity_errors
+
+                row["native_structure"] = read_native(path, context.cad)
+                edits = () if label == "nominal-reopened" else context.case.edits
+                row["errors"].extend(structure_errors(
+                    row["native_structure"], context.case.native_assembly, edits))
+                if edits and records[0].get("native_structure"):
+                    row["errors"].extend(identity_errors(
+                        records[0]["native_structure"], row["native_structure"]))
             wrong = wrong_points(row)
             if wrong:
                 row["errors"].append(f"Wrong material: {wrong}")

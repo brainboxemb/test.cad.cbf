@@ -1,0 +1,62 @@
+"""Check native-document structure without starting either CAD application."""
+
+import json
+from copy import deepcopy
+from types import SimpleNamespace
+from zipfile import ZipFile
+
+import pytest
+
+from cases.spec import NativeAssembly
+from verification.native_structure import (
+    IDENTITY, ROTATED, read_native, structure_errors, identity_errors,
+)
+
+
+@pytest.mark.parametrize("cad",["solidcraft","mitcad"])
+def test_shared_component_file_identity(tmp_path,cad):
+    """Two jaws must reference one native definition and retain its feature IDs."""
+    expected = NativeAssembly("Clamp",(("Jaw",2),),(("width",5,"mm"),))
+    if cad == "solidcraft":
+        path = tmp_path / "model.sc"
+        doc = {"format":"solidcraft/107",
+               "components":[{"id":1,"name":"Clamp"},{"id":3,"name":"Jaw"}],
+               "occurrences":[{"id":2,"component":1,"parent":0,"transform":IDENTITY},
+                              {"id":4,"component":3,"parent":1,"transform":IDENTITY},
+                              {"id":6,"component":3,"parent":1,"transform":ROTATED}],
+               "params":[{"name":"width","expr":"5 mm","unit":"mm","model":False}],
+               "features":[{"id":5,"component":3,"type":"extrude"}]}
+        def save():
+            with ZipFile(path,"w") as archive:
+                archive.writestr("document.json",json.dumps(doc))
+    else:
+        path = tmp_path / "model.mitcad"
+        doc = {"format":"mitcad","version":2,
+               "components":[{"uid":"C2","name":"Clamp"},{"uid":"C3","name":"Jaw"}],
+               "occurrences":[{"uid":"O2","component":"C2","parent":"C0"},
+                              {"uid":"O3","component":"C3","parent":"C2"},
+                              {"uid":"O4","component":"C3","parent":"C2","transform":ROTATED}],
+               "parameters":[{"name":"width","expression":"5 mm","unit":"mm"},
+                             {"name":"d1","expression":"4 mm","unit":"mm","owner":"F1"}],
+               "features":[{"uid":"F1","component":"C3","type":"extrude"}]}
+        def save():
+            path.write_text(json.dumps(doc),encoding="utf-8")
+    save()
+    original = read_native(path,cad)
+    assert not structure_errors(original,expected)
+    changed = deepcopy(original)
+    changed["parameters"][0]["expression"] = "6 mm"
+    edit = SimpleNamespace(name="width",value="6 mm",operation="parameter")
+    assert not structure_errors(changed,expected,(edit,))
+    assert not identity_errors(original,changed)
+    changed["occurrences"][-1]["transform"] = IDENTITY
+    assert structure_errors(changed,expected,(edit,))
+    assert identity_errors(original,changed)
+    duplicate = deepcopy(original)
+    duplicate["components"].append({"id":"new","name":"Jaw copy"})
+    duplicate["occurrences"][-1]["component"] = "new"
+    assert structure_errors(duplicate,expected)
+    changed = deepcopy(original)
+    changed["features"][0]["id"] = "new"
+    assert identity_errors(original,changed)
+    assert structure_errors(original,expected,(edit,))

@@ -16,6 +16,20 @@ class Part:
 
 
 @dataclass(frozen=True)
+class NativeAssembly:
+    """Expected native component definitions, placements and editable parameters.
+
+    Each child is a component name and the number of occurrences. Two
+    occurrences here mean an original at identity and a 180° Z rotation.
+    Parameter entries give name, numeric value and unit.
+    """
+
+    root: str
+    children: tuple[tuple[str, int], ...]
+    parameters: tuple[tuple[str, float, str], ...]
+
+
+@dataclass(frozen=True)
 class Edit:
     """One native parameter change and the geometry expected afterwards."""
 
@@ -48,6 +62,7 @@ class Case:
     feature_steps: tuple[int | None, ...] = ()
     model_source: str | None = None
     parts: tuple[Part, ...] = ()
+    native_assembly: NativeAssembly | None = None
 
     @property
     def model_path(self) -> Path:

@@ -180,3 +180,14 @@ volumes for each solid, then measures each pair's positive-volume intersection.
 Touching faces are permitted; unintended overlap above 1e-7 mm³ fails.
 This check is independent of export order and supplements global measurements.
 It does not establish linked native definitions or continuous insertion clearance.
+
+## Native assembly structure
+
+The native file test reads the saved SolidCraft document.json or MitCAD v2
+JSON, in addition to measuring its exported geometry. It checks the original
+component names, one shared definition for each pair of rails or jaws, their
+parent and actual affine placements, and the saved user parameter table.
+Every leaf definition must own native features. Component, occurrence and
+feature IDs and ownership must survive the first original parameter edit.
+A changed native file format or unknown schema is a visible test failure,
+not an excuse to fall back to geometry alone.
