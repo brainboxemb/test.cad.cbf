@@ -1,8 +1,26 @@
 # User manual
 
-Run the Test workflow in GitHub Actions. It builds every scenario in
-both CAD containers, even if one backend fails. The optional cbf_ref input accepts
-a CBF commit, tag or branch; by default the tested commit is in cbf-ref.txt.
+Run the Test workflow in GitHub Actions. Choose the scope before starting CAD.
+Pull requests select changed model cases or families and their direct comparison
+partners. Changes to shared CAD execution or the CBF pin require a full run;
+documentation-only changes run infrastructure checks without starting CAD.
+Main pushes and the nightly run execute the full suite for the public report.
+
+For a manual run, explicitly set `selection` to `all`, a family such as
+`bathroom_shelf`, or exact IDs separated by commas, and choose `backend`
+(`both`, `solidcraft`, or `mitcad`). The optional `cbf_ref` accepts a
+commit, tag or branch; the default is cbf-ref.txt.
+
+From a GitHub CLI terminal in the repository:
+
+```sh
+gh workflow run check.yml --ref "$(git branch --show-current)" -f selection=bathroom_shelf/tray-api -f backend=mitcad
+gh workflow run check.yml --ref "$(git branch --show-current)" -f selection=bathroom_shelf -f backend=both
+```
+
+Manual selection is exact. A comparison requiring a second case or backend is
+not run unless both are selected; include both IDs if needed. Partial reports
+are Actions artifacts only and never replace the full public report.
 
 For local use, Python 3.12, SolidCraft and MitCAD CLI are required. Install:
 
@@ -10,14 +28,12 @@ For local use, Python 3.12, SolidCraft and MitCAD CLI are required. Install:
 python -m pip install -r requirements-validation.txt
 python -m pip install "cbf[solidcraft] @ git+https://github.com/brainboxemb/lib.py.cad.cbf.git@$(cat cbf-ref.txt)"
 python -m pytest -q
-python -m behave -D cad=solidcraft
-python -m behave -D cad=mitcad
-python -m verification.report
+python -m verification.selection plan --selection bathroom_shelf/tray-api --backend mitcad
+python -m verification.selection run --cad mitcad --output build/targeted-results
+python -m verification.report --plan build/selection.json --results build/targeted-results --output build/targeted-report
 ```
 
-Open build/output/README.md or index.html. Use a feature path on the Behave
-command line to run just that family. Results are written to build/results.
-Remove old local results before starting a full verification; CI starts clean.
+Open the chosen report's README.md or index.html. Use a fresh results directory for each run; the selected runner rejects an existing nonempty backend directory. Direct Behave invocation remains available for debugging, but use the selection manifest for consistent reports.
 If mitcad-cli is not on PATH, set CBF_MITCAD_CLI to its executable.
 
 ## Results website

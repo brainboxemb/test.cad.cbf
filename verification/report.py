@@ -26,31 +26,52 @@ def write(path, content):
 def cell(status):
     """Keep absent runs distinct from failures and passes."""
     return {
-        "passed": "PASS", "failed": "FAIL", "error": "ERROR", "missing": "NOT RUN",
+        "passed": "PASS",
+        "not_selected": "NOT SELECTED", "failed": "FAIL", "error": "ERROR", "missing": "NOT RUN",
         "documented_failure": "DOCUMENTED / OPEN",
         "accepted_limitation": "ACCEPTED LIMITATION",
         "unexpected_pass": "UNEXPECTED PASS",
     }.get(status, status.upper())
 
 
-def generate(results, output, revision, run, suite_revision='', image_version=''):
+def generate(results, output, revision, run, suite_revision='', image_version='', plan=None):
     """Join results by case ID, keeping missing backend results visible."""
     output.mkdir(parents=True, exist_ok=True)
     cases = all_cases()
     design_index = hierarchy(cases)
-    registered = findings()
+    all_ids = {case.id for case in cases}
+    selected = all_ids if plan is None else set(plan["cases"])
+    cads = CADS if plan is None else tuple(plan["backends"])
+    if not selected or not selected <= all_ids or not cads or not set(cads) <= set(CADS):
+        raise ValueError("Invalid or empty report selection")
+    full = selected == all_ids and set(cads) == set(CADS)
+    if plan is not None and plan["full"] != full:
+        raise ValueError("Incorrect full-suite flag")
+    cases = [case for case in cases if case.id in selected]
+    # The complete hierarchy is checked first, then projected onto this run.
+    for category in design_index:
+        for family in category["families"]:
+            for model in family["models"]:
+                model["cases"] = [name for name in model["cases"]
+                                  if family["id"]+"/"+name in selected]
+                if model["cases"] and model["representative"] not in model["cases"]:
+                    model["representative"] = model["cases"][0]
+            family["models"] = [model for model in family["models"] if model["cases"]]
+        category["families"] = [family for family in category["families"] if family["models"]]
+    design_index = [category for category in design_index if category["families"]]
+    registered = [item for item in findings() if item["case"] in selected and item["backend"] in cads]
     known = {(item['case'], item['backend']): item for item in registered}
     inventory = capabilities()
     observations = []
     histories = []
     sessions = {}
-    for cad in CADS:
+    for cad in cads:
         path = results / cad / 'session.json'
         if path.is_file():
             sessions[cad] = json.loads(path.read_text(encoding='utf-8'))
-    equivalent = evaluate(results)
+    equivalent = evaluate(results, selected, cads)
     write_equivalence(output, equivalent)
-    motion = evaluate_motion(results, cases)
+    motion = evaluate_motion(results, cases, cads)
     write_motion(output, motion)
     groups = {}
     totals = {cad: Counter() for cad in CADS}
@@ -67,7 +88,10 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
             status = "missing"
             finding = known.get((case.id, cad))
             raw = "missing"
-            if (source / "result.json").is_file():
+            if cad not in cads:
+                status = raw = "not_selected"
+                details += [f"## {cad}: NOT SELECTED", ""]
+            elif (source / "result.json").is_file():
                 data = json.loads((source / "result.json").read_text())
                 raw = data["status"]
                 status = classify(data, finding)
@@ -139,7 +163,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                     details += ["Wrong material probes:", "```json", json.dumps(wrong, indent=2), "```", ""]
             else:
                 details += [f"## {cad}: MISSING", ""]
-            if status != "passed" or finding:
+            if cad in cads and (status != "passed" or finding):
                 observations.append({"case": case.id, "backend": cad, "status": status,
                                      "raw": raw, "finding": finding["id"] if finding else None})
             statuses[cad] = status
@@ -151,6 +175,9 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     header = ["# CBF test results", "", f"CBF revision: `{revision}`",
               f"Suite revision: `{suite_revision or 'local'}`",
               f"CAD container tag: `{image_version or 'local'}`", "",
+              f"**Scope: {'full' if full else 'targeted'} — {len(cases)}/{len(all_ids)} registered cases; {', '.join(cads)}.**",
+              (plan["reason"] if plan else "All registered cases requested."),
+              "Only comparisons with all required cases and backends in scope are evaluated.", "",
               f"[Actions run and STEP files]({run})" if run else "Local run.", "",
               "[HTML results](index.html) · [Failed and missing cases](failures.md) · [Findings and decisions](findings.md) · [Capability inventory](capabilities.md) · [Native history review](native_history_review.md) · [Whole-shape comparisons](equivalence.md) · [Assembly motion](motion.md)", "",
               "| Backend | Pass | Unexpected fail/error | Documented open | Accepted limitation | Unexpected pass | Not run/other |",
@@ -194,10 +221,10 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     failures = ["# Failed and missing cases", "",
                 "| Case | SolidCraft | MitCAD |", "| --- | --- | --- |"]
     for case_id, status in sorted(rows, key=lambda row: (min(priority(row[1][cad]) for cad in CADS), row[0])):
-        if any(status[cad] != "passed" for cad in CADS):
+        if any(status[cad] != "passed" for cad in cads):
             failures.append(f"| [{case_id}]({case_id}/README.md) | {cell(status['solidcraft'])} | {cell(status['mitcad'])} |")
     if len(failures) == 4:
-        failures = ["# Failed and missing cases", "", "Every case passed on both backends."]
+        failures = ["# Failed and missing cases", "", "Every selected case passed on the requested backend(s)."]
     write(output / "failures.md", "\n".join(failures)+"\n")
     inventory = attach_coverage(inventory, rows)
     write_register_pages(output, registered, inventory, observations, revision)
@@ -213,6 +240,8 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         "cad_image_version": image_version,
         "run": run,
         "cases_per_backend": len(cases),
+        "selection": {"cases":sorted(selected),"backends":list(cads),"full":full,
+                      "registered_cases":len(all_ids),"reason":plan["reason"] if plan else "Full suite"},
         "design_groups": design_count,
         "design_index": design_index,
         "status": {cad: dict(totals[cad]) for cad in CADS},
@@ -229,6 +258,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         '<style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%}td,th{padding:.35rem;border-bottom:1px solid #ccc;text-align:left}.passed{color:#176b36}.failed,.error,.missing{color:#b00020}.documented_failure,.accepted_limitation,.unexpected_pass{color:#9a5500}</style>',
         '<h1>CBF verification results</h1>',
         f'<p>CBF revision: {html.escape(revision)}</p>',
+        f'<p>Scope: {"full" if full else "targeted"} — {len(cases)}/{len(all_ids)} cases; {", ".join(cads)}.</p>',
         f'<p>Suite revision: {html.escape(suite_revision or "local")} · CAD image: {html.escape(image_version or "local")}</p>',
         '<p><a href="failures.md">Failed and missing cases</a> · <a href="findings.md">Findings and decisions</a> · <a href="capabilities.md">Capability inventory</a></p>',
         '<table><thead><tr><th>Backend</th><th>Passed</th><th>Unexpected failure</th><th>Documented open</th><th>Accepted limitation</th><th>Unexpected pass</th><th>Not run / other</th></tr></thead><tbody>',
@@ -403,5 +433,7 @@ if __name__ == "__main__":
     parser.add_argument("--run", default="")
     parser.add_argument("--suite-revision", default="")
     parser.add_argument("--image-version", default="")
+    parser.add_argument("--plan", type=Path, help="Selection manifest from the CAD runner")
     args = parser.parse_args()
-    generate(args.results, args.output, args.revision, args.run, args.suite_revision, args.image_version)
+    plan = json.loads(args.plan.read_text()) if args.plan else None
+    generate(args.results, args.output, args.revision, args.run, args.suite_revision, args.image_version, plan)

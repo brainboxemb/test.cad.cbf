@@ -205,3 +205,33 @@ original clearance limit. Rectangular envelopes bound the wood and acrylic
 translation in the vertical design. The inward jaw and top jaw checks remain
 sampled, not continuous proofs. These results have a separate report and
 gate; a blocked original route remains blocked, even if another route passes.
+
+## Test execution scope
+
+The selection manifest lists exact case IDs, CAD backends and the reason for
+the run. It is generated before either CAD container starts and is shared
+by both backend jobs and the report. PRs select changed models/families and
+direct comparison partners; shared geometry/runner changes and pin changes
+require the full suite. Scheduling/report changes alone use a small real
+comparison pair. Unknown executable changes use the full suite, not a guess.
+Manual runs select an exact family or case list and may use a single backend.
+Structure tests always run.
+
+Behave receives Examples-row locations, so unselected models are not built.
+The runner rejects stale output and checks that every requested case has a
+fresh result, with no extras. Whole-shape and motion checks run only for
+requested cases and backends; selected missing exports remain blocked.
+No comparison or motion gate is required when none are in scope. Partial
+reports contain only the selected case pages and mark an unselected backend
+explicitly; missing selected results still fail. Only full runs on main may
+publish the main report. Main merges and scheduled runs preserve full regression
+coverage, rather than running it for every model edit.
+
+### Checkout depth
+
+Each job checks out one commit without tags. Only the PR scope-selection job
+needs another revision: it fetches the exact PR base SHA at depth one, if it
+is not already present. The comparison uses the two trees directly, so no
+merge-base search or full commit history is needed. The CBF checkout uses
+the resolved immutable SHA at depth one as well. This avoids downloading
+historical source and model revisions for an individual test run.
