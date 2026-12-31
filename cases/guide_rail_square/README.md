@@ -1,6 +1,6 @@
 # Guide Rail Square
 
-The [original catalog](https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/guide_rail_square/) has two ribbed printable parts, two guides at 3 degrees to the rail, and a fixed reference Festool rail. These models include the complete base and jaw, all transverse and diagonal ribs, the original 45 degree locator ramp and both key end lead-ins. The original rail solid is not included yet; the assembly tests cover only the two printable parts, not rail contact or physical locking.
+The [original catalog](https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/guide_rail_square/) has two ribbed printable parts, two guides at 3 degrees to the rail, and a fixed reference Festool rail. These models include the complete base and jaw, all transverse and diagonal ribs, the original 45 degree locator ramp and both key end lead-ins. The printed-pair diagnostics are retained. The complete fixed-dimension assembly cases add the original 300 mm measured aluminum reference rail, including all 59 section vertices.
 
 The original guide has R0.6 shoulders, R0.8 feet, an R0.5 groove entrance and a 0.4 mm floor clearance. The original key ends are perpendicular to the plate edges and have a 1.5 mm lead-in on both ends plus four 0.25 mm upright edge chamfers per key. The CBF Dovetail API defines a common radius and normal-to-wall clearance, with a different end lead convention. The native API candidate uses width 16.8 mm, height 5.25 mm, neck 1.25 mm, angle atan(1/0.6), radius 0.6 mm and clearance 0.35 mm. Its actual groove depth is 5.6 mm instead of 5.4 mm. The independent square-ended clip keeps both original 1.5 mm lead-ins; the candidate omits the small 0.25 mm end-side chamfers because the API exposes a grouped side face. It is not a drop-in equivalent.
 
@@ -46,3 +46,22 @@ edges per key. The first CBF port omitted this option. The corrected port
 now includes it, without changing any dimensions or expected values.
 These previous failures therefore do not yet establish a CBF defect in
 the original chamfer use case. The corrected route still needs a native run.
+
+## Corrected tangent-chain result and reference rail
+
+[Run 52970087208](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52970087208)
+passes all six fixed-dimension controls on both SolidCraft and MitCAD.
+The original jaw and printed assembly now pass after restoring the source
+tangent-chain option. All six linked-dimension cases still fail on both
+engines as described in CBF #77. No native resizing support is claimed.
+
+The complete fixed assembly now includes the original 300 mm rail. Its
+independent historical section has 59 vertices, area 446.7737 mm² and
+volume 134032.11 mm³. Its world bounds are (0.25,-80,0) to
+(184.45,220,10.5). The independent reconstruction confirms zero positive
+material intersection among all three solids at -3, 0 and 20 mm travel
+for both dovetail designs. The new native three-solid tests include 118
+section probes outside the printed parts, one on each side of every
+section edge. They are sampled geometry checks, not physical fit or
+continuous-motion validation. Native results for the three-solid cases
+are pending.

@@ -3,7 +3,9 @@
 ---
 rules: [DOVETAIL-01, DOVETAIL-02, DOVETAIL-03, PARAMETER-01, PATTERN-07, CHAMFER-01]
 """
-from math import floor,radians,sin,cos,tan
+import ast
+from pathlib import Path
+from math import floor,radians,sin,cos,tan,hypot
 
 from cases.spec import Case,Edit,Part
 
@@ -134,3 +136,51 @@ def cases():
                    "Complete printed pair with fixed plate dimensions and editable travel.",
                    volume,bounds,probes,solids=2,tolerance=0.05,origin=SOURCE,
                    parts=parts,edits=tuple(edits))
+
+
+    for mode in ("original","api"):
+        volume,bounds,probes,parts=full_assembly(mode,0)
+        edits=[]
+        for travel in (-3,20,0):
+            v,b,p,placed=full_assembly(mode,travel)
+            edits.append(Edit("slide_travel_mm",f"{travel} mm",v,b,p,
+                              solids=3,tolerance=0.05,parts=placed))
+        yield Case(f"guide_rail_square/full-assembly-{mode}-fixed",
+                   "Complete printed square and original measured guide rail, at three travel positions.",
+                   volume,bounds,probes,solids=3,tolerance=0.05,origin=SOURCE,
+                   parts=parts,edits=tuple(edits))
+
+
+def rail_points():
+    """Read the independent, unchanged historical section, not the CBF model."""
+    path=Path(__file__).with_name("reference")/"historical_festool.py"
+    tree=ast.parse(path.read_text(encoding="utf-8"))
+    (literal,)= [node.value for node in tree.body if isinstance(node,ast.Assign)
+                 and any(isinstance(t,ast.Name) and t.id=="POINTS" for t in node.targets)]
+    points=list(ast.literal_eval(literal))
+    area=sum(x*v-u*y for (x,y),(u,v) in zip(points,points[1:]+points[:1],strict=True))/2
+    assert len(points)==59 and abs(area-446.7737)<1e-8
+    return points
+
+
+def rail_probes():
+    """Check both sides of each measured section edge outside the printed parts."""
+    points=rail_points()
+    probes=[]
+    for (x,z),(u,v) in zip(points,points[1:]+points[:1],strict=True):
+        length=hypot(u-x,v-z)
+        nx,nz=-(v-z)/length,(u-x)/length
+        for sign,wanted in ((1,True),(-1,False)):
+            probes.append(((0.25+(x+u)/2+sign*0.025*nx,100,
+                            (z+v)/2+sign*0.025*nz),wanted))
+    return tuple(probes)
+
+
+def full_assembly(mode,travel):
+    """Retain the original third body and verify its world-space rail section."""
+    volume,bounds,probes,parts=assembly(mode,travel)
+    rail=Part("Reference Guide Rail",134032.11,((0.25,-80,0),(184.45,220,10.5)))
+    parts=(*parts,rail)
+    bounds=(tuple(min(p.bounds[0][i] for p in parts) for i in range(3)),
+            tuple(max(p.bounds[1][i] for p in parts) for i in range(3)))
+    return volume+rail.volume,bounds,probes+rail_probes(),parts

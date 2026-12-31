@@ -35,6 +35,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Actual MFT rail parts](mft_rail.feature) | 7 | Corner insert and both handed corner and seam supports. |
 
-| [Guide Rail Square](guide_rail_square.feature) | 12 | Full ribbed square and sliding jaw, original and API dovetail candidates. |
+| [Guide Rail Square](guide_rail_square.feature) | 14 | Full ribbed square and sliding jaw, original and API dovetail candidates. |
 
-**Total: 462 scenarios per CAD backend.** A passing volume alone is not sufficient.
+**Total: 464 scenarios per CAD backend.** A passing volume alone is not sufficient.

@@ -28,3 +28,5 @@ Feature: Actual guide rail square
       | guide_rail_square/base-api-fixed | full base with api dovetail, fixed plate dimensions |
       | guide_rail_square/jaw-api-fixed | full jaw with api dovetail, fixed plate dimensions |
       | guide_rail_square/printed-assembly-api-fixed | full printed-assembly with api dovetail, fixed plate dimensions |
+      | guide_rail_square/full-assembly-original-fixed | full original three-solid square and reference rail |
+      | guide_rail_square/full-assembly-api-fixed | full Dovetail three-solid square and reference rail |

@@ -37,6 +37,11 @@ def main():
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     rows=[]
+    rail=(cq.Workplane("XZ",origin=(0.25,220,0)).polyline(verify.rail_points())
+          .close().extrude(300).val())
+    rows.append(measure(rail,(134032.11,((0.25,-80,0),(184.45,220,10.5)),
+                              verify.rail_probes()),"Reference Guide Rail"))
+    cq.exporters.export(rail,str(args.output/"reference-rail.step"))
     for mode in ("original","api"):
         nominal={}
         for kind,builder,count in (("base",base,7),("jaw",jaw,4)):
@@ -60,6 +65,11 @@ def main():
             overlap=nominal["base"].intersect(shifted).Volume(tol=1e-10)
             rows.append({"state":f"{mode}-{travel}-interference","volume_mm3":overlap,
                          "errors":["Assembly interference"] if overlap>1e-7 else []})
+            for name,printed in (("base",nominal["base"]),("jaw",shifted)):
+                intersection=rail.intersect(printed).Volume(tol=1e-10)
+                rows.append({"state":f"{mode}-{travel}-rail-{name}",
+                             "volume_mm3":intersection,
+                             "errors":["Rail interference"] if intersection>1e-7 else []})
     (args.output/"results.json").write_text(json.dumps(rows,indent=2)+"\n")
     for row in rows:
         print(row["state"],"FAIL" if row["errors"] else "PASS",row["errors"])

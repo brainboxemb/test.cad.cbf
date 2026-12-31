@@ -716,6 +716,13 @@
             "match": "printed-assembly-(original|api)(-fixed)?",
             "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
             "representative": "printed-assembly-original"
+          },
+          {
+            "id": "full-assembly",
+            "title": "Complete guide rail square",
+            "match": "full-assembly-(original|api)-fixed",
+            "summary": "Both printable parts and the original measured Festool section, at Ready, Closed and Open.",
+            "representative": "full-assembly-original-fixed"
           }
         ]
       }
