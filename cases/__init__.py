@@ -31,9 +31,11 @@ from cases.flex_bench_dog import verify as flex_bench_dog
 
 from cases.mft_rail import verify as mft_rail
 
+from cases.bathroom_shelf import verify as bathroom_shelf
+
 FAMILIES = (
     combining, combining_3d, edges, topology, patterns, regression,
-    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket, acrylic_letter, flex_bench_dog, mft_rail,
+    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket, acrylic_letter, flex_bench_dog, mft_rail, bathroom_shelf,
 )
 
 

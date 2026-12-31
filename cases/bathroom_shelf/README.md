@@ -1,0 +1,20 @@
+# Bathroom Gap Shelf
+
+The [original catalog](https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/) is a 220 mm shelf for a 140 mm gap, with two adjustable supports, each consisting of A, B1 and B2. These cases retain the complete four printable parts and their seven-part assembly. The guide bolts, sleeves, washers and nuts are not included yet: this is not the full 31-body catalog assembly. The original 0, 20 and 40 mm travel states of the printed parts are retained.
+
+The CBF revision is advanced to 912e4666 for Dovetail and Compensation. This requires a full regression run of the existing suite; the new pin is not yet a tested replacement.
+
+## Is Dovetail a drop-in replacement?
+
+No. The original tray joint has a 7 mm root, 12 mm tip, 3.1 mm height, 0.6 mm tip land and only R0.2 tip corners. Its groove uses a horizontal 0.3 mm allowance and a 0.3 mm roof allowance. CBF uses clearance normal to the flank and rounds all section corners. The original 7.6 mm mouth becomes about 7.849 mm before root rounding; the 45 degree flank shoulder moves from 2.5 to 2.376 mm. The three vertical housing keys have only R0.35 tip corners; the original cover groove uses R0.25 tip corners. A CBF Dovetail uses R0.35 at the foot and R0.65 at the expanded tip of the groove. The API designs are therefore separate candidates, not claimed equivalent to the original.
+
+| Printed part | Original volume (mm³) | API candidate (mm³) |
+| --- | ---: | ---: |
+| Tray | 232926.610 | 232775.826 |
+| Support A | 104208.892 | 104220.746 |
+| Housing B1 | 56332.340 | 56395.116 |
+| Cover B2 | 48255.076 | 48237.975 |
+
+Independent CadQuery reconstruction reproduces the four original catalog nominal volumes and predicts the changed API volumes. All 24 independent part states were checked with local material probes (one cover probe initially intersected the groove and was moved to a known solid location). Independent assemblies of both designs have no positive-volume interference at the three declared travel positions. These are geometric checks, not physical fit or load tests. The native CAD runs are pending.
+
+See [reference/README.md](reference/README.md) for reproduction and original expectations. Catalog source and CBF implementation are unchanged.
