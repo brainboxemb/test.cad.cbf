@@ -68,9 +68,21 @@ def difference_volume(left, right):
     return total
 
 
-def compare(left, right, tolerance=TOLERANCE_MM3):
+def translated(shape, xyz):
+    """Apply the documented reference datum shift, without changing source STEP."""
+    from OCP.gp import gp_Trsf, gp_Vec
+    from OCP.TopLoc import TopLoc_Location
+
+    transform = gp_Trsf()
+    transform.SetTranslation(gp_Vec(*xyz))
+    return shape.Moved(TopLoc_Location(transform))
+
+
+def compare(left, right, tolerance=TOLERANCE_MM3, *, left_translation=(0, 0, 0),
+            right_translation=(0, 0, 0)):
     """Report the non-common material, not simply a difference in total volumes."""
-    a, b = read_one(left), read_one(right)
+    a = translated(read_one(left), left_translation)
+    b = translated(read_one(right), right_translation)
     a_only, b_only = difference_volume(a, b), difference_volume(b, a)
     total = a_only + b_only
     return {
@@ -115,7 +127,9 @@ def evaluate(results):
                 row.update(status="blocked", problem="STEP export missing", missing=missing)
             else:
                 try:
-                    row.update(compare(left, right, row["tolerance_mm3"]))
+                    row.update(compare(left, right, row["tolerance_mm3"],
+                                       left_translation=left_info.get("translation_mm", (0, 0, 0)),
+                                       right_translation=right_info.get("translation_mm", (0, 0, 0))))
                 except Exception as error:
                     row.update(status="error", problem=f"{type(error).__name__}: {error}")
             rows.append(row)
