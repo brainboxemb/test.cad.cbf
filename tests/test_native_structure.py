@@ -65,7 +65,7 @@ def test_shared_component_file_identity(tmp_path,cad):
 def test_fixed_component_with_nonidentity_root():
     """Check fixed hardware with a cabinet-facing root and no user parameters."""
     transform=((1,0,0,0),(0,0,-1,7.25),(0,1,0,159.855))
-    expected=NativeAssembly("Hub75Panel",(),(),transform)
+    expected=NativeAssembly("Hub75Panel",(),(),transform,(("box",1),("loft",0)))
     data={"components":[{"id":1,"name":"Hub75Panel"}],"root_id":0,
           "occurrences":[{"id":2,"component":1,"parent":0,"transform":transform}],
           "features":[{"id":3,"component":1,"type":"box"}],"parameters":[]}
@@ -79,3 +79,13 @@ def test_fixed_component_with_nonidentity_root():
     wrong=deepcopy(data)
     wrong["features"]=[]
     assert structure_errors(wrong,expected)
+
+def test_native_feature_counts_distinguish_holes_and_cuts():
+    """A cylinder cut is not proof of a native Hole feature."""
+    expected=NativeAssembly("Panel",(),(),feature_counts=(("hole",1),("loft",0)))
+    data={"components":[{"id":1,"name":"Panel"}],"root_id":0,
+          "occurrences":[{"id":2,"component":1,"parent":0,"transform":IDENTITY}],
+          "features":[{"id":3,"component":1,"type":"hole"}],"parameters":[]}
+    assert not structure_errors(data,expected)
+    data["features"][0]["type"]="cylinder"
+    assert structure_errors(data,expected)

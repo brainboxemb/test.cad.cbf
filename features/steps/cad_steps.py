@@ -37,7 +37,8 @@ def build(context):
         path = context.folder / "model.step"
         context.forge.save(path)
         stage = "independent STEP validation"
-        context.result.update(inspect(path, context.case.probes, assembly=bool(context.case.parts)))
+        context.result.update(inspect(path, context.case.probes, assembly=bool(context.case.parts),
+                                      cylindrical_walls=context.case.cylindrical_walls))
         try:
             (context.folder / "picture.png").write_bytes(context.forge.picture())
         except Exception as error:
@@ -182,7 +183,8 @@ def verify_native_persistence(context):
             row["measured"] = native_measure(context.forge)
             step_path = context.folder / (label + ".step")
             context.forge.save(step_path)
-            row.update(inspect(step_path, expected.probes, assembly=bool(expected.parts)))
+            row.update(inspect(step_path, expected.probes, assembly=bool(expected.parts),
+                               cylindrical_walls=getattr(expected,"cylindrical_walls",())))
             row["errors"] = geometry_errors(expected, row)
             if context.case.native_assembly:
                 from verification.native_structure import read_native, structure_errors, identity_errors

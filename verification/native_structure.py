@@ -119,6 +119,10 @@ def structure_errors(data, expected, edits=()):
         errors.append("Feature has an unknown component owner")
     if len({f["id"] for f in data["features"]}) != len(data["features"]):
         errors.append("Duplicate feature ID")
+    counts = Counter(f["type"] for f in data["features"])
+    for kind, count in expected.feature_counts:
+        if counts[kind] != count:
+            errors.append(f"Native {kind} features: {counts[kind]}, expected {count}")
     parameters = {name:(value,unit) for name,value,unit in expected.parameters}
     for edit in edits:
         if edit.operation != "parameter" or edit.name not in parameters:

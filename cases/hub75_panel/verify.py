@@ -72,13 +72,19 @@ def cases():
                 ((0,7.2,159),True),((0,7.3,159),False),((0,0,319.8),False)),
                solids=1,tolerance=0.01,origin=SOURCE,
                native_assembly=NativeAssembly("Hub75Panel",(),(),
-                   ((1,0,0,0),(0,0,-1,7.25),(0,1,0,159.855))))
+                   ((1,0,0,0),(0,0,-1,7.25),(0,1,0,159.855)),
+                   (("box",1),)))
     for name in ("housing","housing-native-holes","detailed","detailed-native-holes","detailed-tapered"):
         detail = name.startswith("detailed")
         parts = PARTS if detail else ()
+        counts = (("hole",18 if name.endswith("native-holes") else 0),)
+        if not name.endswith("tapered"):
+            counts += (("loft",0),)
+        walls = tuple((x,y,1.5,2,15) for x in (-72,72) for y in (-152,0,152))
         yield Case("hub75_panel/"+name,
                    "Complete fixed housing with original ordered supports and bore geometry.",
                    sum(p.volume for p in PARTS) if detail else HOUSING.volume,
                    HOUSING.bounds,housing_probes()+(detail_probes() if detail else ()),
                    solids=8 if detail else 1,tolerance=0.05,origin=SOURCE,
-                   parts=parts,native_assembly=NativeAssembly("Hub75Panel",(),()))
+                   parts=parts,native_assembly=NativeAssembly("Hub75Panel",(),(),feature_counts=counts),
+                   cylindrical_walls=walls)

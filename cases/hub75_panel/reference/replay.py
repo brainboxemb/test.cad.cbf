@@ -41,7 +41,15 @@ def compare_exports(folder,cad,references):
     rows=[]
     for case in cases():
         name=case.id.split("/")[-1]
-        path=folder/cad/case.id/"model.step"
+        for filename in ("model.step","nominal-reopened.step"):
+            path=folder/cad/case.id/filename
+            rows.extend(compare_state(path,cad,name,case,references))
+    return rows
+
+
+def compare_state(path,cad,name,case,references):
+        """Compare every placed solid in one original or reopened export."""
+        rows=[]
         try:
             actual=list(cq.importers.importStep(str(path)).solids().vals())
             refs=({"Basic":references["Basic"]} if name=="basic"
@@ -63,12 +71,12 @@ def compare_exports(folder,cad,references):
                 actual.remove(s)
                 a=difference_volume(s.wrapped,shape.wrapped)
                 b=difference_volume(shape.wrapped,s.wrapped)
-                rows.append({"state":f"{cad}/{name}/{part}","cad_only_mm3":a,
+                rows.append({"state":f"{cad}/{name}/{path.name}/{part}","cad_only_mm3":a,
                              "reference_only_mm3":b,
                              "errors":["Material difference"] if a+b>case.tolerance else []})
         except Exception as error:
-            rows.append({"state":f"{cad}/{name}","errors":[f"{type(error).__name__}: {error}"]})
-    return rows
+            rows.append({"state":f"{cad}/{name}/{path.name}","errors":[f"{type(error).__name__}: {error}"]})
+        return rows
 
 
 def main():
