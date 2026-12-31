@@ -19,3 +19,7 @@ python -m cases.bathroom_shelf.reference.compare_exports --results /path/to/extr
 ```
 
 Add `--include-hardware` for the four standalone guide parts. The command measures the two directional differences and fails if an export is missing, invalid or differs by more than 0.1 mm³. It does not align or change the CAD geometry.
+
+## Observed results
+
+[Run 52960952270](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52960952270): all 16 available nominal part exports (eight models on each backend) have zero material difference from the independent solids in both directions. The original and candidate shapes are not compared as if identical. Independent construction of all 31 solids at the six mode/travel combinations gives valid parts and no positive-volume overlap. The full native assembly tests have not run yet. The reference environment is separate from the CBF builds.
