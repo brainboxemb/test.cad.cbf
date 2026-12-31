@@ -8,7 +8,7 @@ Feature: Native parameter changes
     #   Change parameters in the open CAD design, without rebuilding from Python; compare every state, including the return to the start.
     # rules: [PARAMETER-01, RECT-02, PATTERN-03]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And the initial geometry and every native edit must match the independent expectations

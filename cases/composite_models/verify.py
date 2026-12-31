@@ -165,7 +165,7 @@ def cases():
         ("fixture-assembly","Nested fixture with drilled plates and four linked spacers.",assembly,None,6),
     ):
         yield Case("composite_models/"+name,description,*oracle(),
-                   origin=CATALOG+source if source else "New composite qualification model",
+                   origin=CATALOG+source if source else "New composite verification model",
                    solids=count)
 
     yield Case("composite_models/mft-straight-coupler",
@@ -177,7 +177,7 @@ def cases():
                *corner_support(), origin=MFT_SOURCE, solids=1)
     yield Case("composite_models/cross-drilled-manifold",
                "Intersecting flow passages, four counterbores and two selected axial chamfers.",
-               *manifold(), origin="New composite qualification model", solids=1)
+               *manifold(), origin="New composite verification model", solids=1)
     yield Case("composite_models/mft-frame-assembly",
                "Asymmetric T-slot rail geometry and hole stations must rotate with the linked occurrence.",
                *mft_assembly(), origin=MFT_SOURCE, solids=5)

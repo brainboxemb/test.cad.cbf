@@ -1,4 +1,4 @@
-"""Inspect the translated command plan separately from geometric qualification.
+"""Inspect the translated command plan separately from geometric verification.
 
 These observations test proposals in upstream issues #57, #60 and #82.
 They are not assertions about approved design requirements or the native timeline.

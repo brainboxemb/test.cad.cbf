@@ -68,22 +68,26 @@ def difference_volume(left, right):
     return total
 
 
-def compare(left, right):
+def compare(left, right, tolerance=TOLERANCE_MM3):
     """Report the non-common material, not simply a difference in total volumes."""
     a, b = read_one(left), read_one(right)
     a_only, b_only = difference_volume(a, b), difference_volume(b, a)
     total = a_only + b_only
     return {
-        "status": "equal" if total <= TOLERANCE_MM3 else "different",
+        "status": "equal" if total <= tolerance else "different",
         "left_only_mm3": a_only,
         "right_only_mm3": b_only,
         "difference_mm3": total,
-        "tolerance_mm3": TOLERANCE_MM3,
+        "tolerance_mm3": tolerance,
     }
 
 
 def endpoint(results, spec, cad):
     """Describe an exported model or edit state and its raw CAD result."""
+    if "reference" in spec:
+        path = Path(__file__).resolve().parents[1] / spec["reference"]
+        return path, {**spec, "backend": "reference", "file": path.name,
+                      "raw_status": "retained_reference"}
     folder = results / cad / spec["case"]
     path = folder / spec["file"]
     result_file = folder / "result.json"
@@ -103,14 +107,15 @@ def evaluate(results):
         for first, second in backends:
             left, left_info = endpoint(results, item["left"], first)
             right, right_info = endpoint(results, item["right"], second)
-            row = {"id": item["id"], "left": left_info, "right": right_info}
+            row = {"id": item["id"], "left": left_info, "right": right_info,
+                   "tolerance_mm3": item.get("tolerance_mm3", TOLERANCE_MM3)}
             missing = [info for path, info in ((left, left_info), (right, right_info))
                        if not path.is_file()]
             if missing:
                 row.update(status="blocked", problem="STEP export missing", missing=missing)
             else:
                 try:
-                    row.update(compare(left, right))
+                    row.update(compare(left, right, row["tolerance_mm3"]))
                 except Exception as error:
                     row.update(status="error", problem=f"{type(error).__name__}: {error}")
             rows.append(row)

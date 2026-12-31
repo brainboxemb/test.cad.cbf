@@ -1,7 +1,7 @@
 """Known limitations must never hide an unrelated failure or imply acceptance."""
 
 from cases import all_cases
-from qualification.register import (
+from verification.register import (
     CAPABILITY_STATES, CATEGORIES, DECISIONS, capabilities, classify, findings,
 )
 
@@ -46,7 +46,7 @@ def test_documented_is_not_accepted():
 
 def test_report_preserves_raw_failures_and_separates_inventory(tmp_path):
     import json
-    from qualification.report import generate
+    from verification.report import generate
 
     finding = findings()[0]
     folder = tmp_path / "results" / finding["backend"] / finding["case"]

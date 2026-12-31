@@ -1,6 +1,6 @@
 [
   {
-    "title": "Basic operation qualification",
+    "title": "Basic operation verification",
     "families": [
       {
         "id": "combining",
@@ -534,6 +534,20 @@
             "match": "rounded-rim",
             "summary": "New native rounded rectangle followed by an editable perimeter chamfer.",
             "representative": "rounded-rim"
+          }
+        ]
+      },
+      {
+        "id": "corner_bracket",
+        "title": "Catalog Corner Bracket",
+        "summary": "The actual CBPF corner bracket, original geometry and parameter contract, and diagnostic stages.",
+        "models": [
+          {
+            "id": "corner-bracket",
+            "title": "Corner Bracket (fillet, sharp, chamfer)",
+            "match": ".*",
+            "summary": "Complete stepped screw seats and native finishing, three design variants, two R4 routes and diagnostic stages. Compare to the original production STEP.",
+            "representative": "fillet"
           }
         ]
       }

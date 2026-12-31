@@ -9,7 +9,7 @@ Follow the test documentation convention in [CBF's testing guide](https://github
 
 Keep one verifier per family when the equations are shared. Do not copy the same verification code into every variant. Each model is directly loadable, without the test runner.
 
-For migrated cases, record the old source, the changes and the checks not yet ported in [migration.md](migration.md). For findings and missing capabilities, follow [qualification_policy.md](qualification_policy.md). A documented limitation is not owner approval.
+For migrated cases, record the old source, the changes and the checks not yet ported in [migration.md](migration.md). For findings and missing capabilities, follow [test_policy.md](test_policy.md). A documented limitation is not owner approval.
 
 One CAD session serves all scenarios for that backend. Only restart when resetting the design fails. Do not start a program inside a model or verifier.
 

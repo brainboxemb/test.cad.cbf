@@ -142,5 +142,31 @@
       "file": "edit-01.step"
     },
     "scope": "cross_backend"
+  },
+  {
+    "id": "corner-bracket-fillet-production-reference",
+    "scope": "each_backend",
+    "left": {
+      "case": "corner_bracket/fillet",
+      "file": "model.step"
+    },
+    "right": {
+      "reference": "cases/corner_bracket/reference/production-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "corner-bracket-fillet-outline-production-reference",
+    "scope": "each_backend",
+    "left": {
+      "case": "corner_bracket/fillet-outline",
+      "file": "model.step"
+    },
+    "right": {
+      "reference": "cases/corner_bracket/reference/production-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step"
+    },
+    "tolerance_mm3": 0.05
   }
 ]

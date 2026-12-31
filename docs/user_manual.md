@@ -1,6 +1,6 @@
 # User manual
 
-Run the Qualification workflow in GitHub Actions. It builds every scenario in
+Run the Test workflow in GitHub Actions. It builds every scenario in
 both CAD containers, even if one backend fails. The optional cbf_ref input accepts
 a CBF commit, tag or branch; by default the tested commit is in cbf-ref.txt.
 
@@ -12,12 +12,12 @@ python -m pip install "cbf[solidcraft] @ git+https://github.com/brainboxemb/lib.
 python -m pytest -q
 python -m behave -D cad=solidcraft
 python -m behave -D cad=mitcad
-python -m qualification.report
+python -m verification.report
 ```
 
 Open build/output/README.md or index.html. Use a feature path on the Behave
 command line to run just that family. Results are written to build/results.
-Remove old local results before starting a full qualification; CI starts clean.
+Remove old local results before starting a full verification; CI starts clean.
 If mitcad-cli is not on PATH, set CBF_MITCAD_CLI to its executable.
 
 ## Results website
@@ -31,7 +31,7 @@ all cases, findings and capabilities have separate pages.
 Publish writes the rendered website to the gh-pages branch and requests a Pages
 build. For initial setup, run Publish to create the branch, then choose Deploy
 from a branch in Settings > Pages, select gh-pages and / (root), and save.
-Publish also runs when Qualification completes on main, including when a CAD
+Publish also runs when Test completes on main, including when a CAD
 test fails. A run that did not publish the current build/main report does not
 deploy an older report. No Jekyll processing is required.
 

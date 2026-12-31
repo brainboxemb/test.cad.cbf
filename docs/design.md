@@ -31,7 +31,7 @@ and several earlier regressions. Independent STEP checks do not yet test native
 history editability or every possible topology. Extend with named sketch faces,
 lofts, shells, splits, parameter edits and three-dimensional boolean layouts.
 
-## First qualification review
+## First verification review
 
 Run 52783832692 (CBF cb2b15fa) built 178 SolidCraft cases: 170 passed,
 8 failed. Review of the eight showed two invalid expectations for a subsequent
@@ -68,10 +68,10 @@ face remains partially present and merges into the first pocket floor. For x > 3
 its center is outside the stock, targeting the limitation documented in CBF's
 SolidCraft merged-face tracker. Either source floor must identify the same concave
 edge. Test both operand orders; the native face name must not affect the result.
-This is a candidate qualification requirement, not an assertion that the current
+This is a candidate verification requirement, not an assertion that the current
 CBF implementation already supports it.
 
-## Qualification infrastructure checks
+## Verification infrastructure checks
 
 The check job tests the report and scenario registration before starting both
 CAD jobs. The independent validator itself is tested using two STEP models made
@@ -119,7 +119,7 @@ draft, sketch placement, mirror planes and circular solid patterns. The verifier
 calculates the expected cross sections and placements without using CBF.
 This is not a full mutation test of every native command.
 
-## Qualification hierarchy
+## Verification hierarchy
 
 The design index in cases/hierarchy.json groups stable case IDs by purpose,
 family and test-design concept. The runner is unchanged; every scenario still
@@ -136,7 +136,7 @@ a variant within the existing design group. Session counters are held in a
 mutable mapping at the run level so recovery increments survive Behave's
 scenario context cleanup. No additional engine starts are needed.
 
-## Native feature-step qualification (CBF cf8a06c2)
+## Native feature-step verification (CBF cf8a06c2)
 
 The feature_chains family checks explicit feature patterns using actual
 transmitted native commands and independent geometry. The expected feature
@@ -149,7 +149,7 @@ as a successful geometry result.
 
 ## Whole-shape comparison
 
-qualification/comparisons.json lists selected equivalent construction routes,
+verification/comparisons.json lists selected equivalent construction routes,
 including a native parameter edit versus a fresh model made using separate
 cuts or joins. The report job uses existing STEP files from the two CAD jobs.
 It does not start either CAD program. OpenCascade cuts each exported solid
@@ -161,3 +161,12 @@ Only single solids are compared here. Missing exports are blocked; invalid
 solids or boolean failures are comparison errors, not attributed CBF defects.
 The report and its publication remain available when the independent compare
 job fails. Raw CAD scenario counts do not include the comparison gate.
+
+## Original catalog reference geometry
+
+The Corner Bracket family uses an immutable historical production STEP copied
+from the CBPF catalog. Its original Git blob is checked by a test. Reference
+comparisons retain the original catalog's 0.05 mm³ total difference tolerance;
+ordinary equivalent-construction comparisons still use 0.02 mm³. Reference
+and variant volume expectations are independent of the CBF-generated result.
+The report exposes blocked or different results without adjusting the target.

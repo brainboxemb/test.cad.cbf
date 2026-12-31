@@ -9,8 +9,8 @@ from pathlib import Path
 
 from cases import all_cases
 from cases.hierarchy import hierarchy
-from qualification.register import capabilities, classify, findings
-from qualification.equivalence import evaluate
+from verification.register import capabilities, classify, findings
+from verification.equivalence import evaluate
 
 CADS = ("solidcraft", "mitcad")
 INVENTORY_REVISION = "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc"
@@ -118,6 +118,11 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
                         image = f" · [picture]({cad}/edit-{number:02}.png)" if (dest / f"edit-{number:02}.png").exists() else ""
                         details.append(f"| {expected['name']} = {expected['value']}{image} | {actual if actual is not None else '-'} / {expected['volume']:.3f} | {errors} |")
                     details += ["", "All local probe coordinates and expected values are in result.json.", ""]
+                if "persistence" in data:
+                    details += ["### Native save and reopen", "",
+                                "```json", json.dumps(data["persistence"], indent=2), "```", ""]
+                    for state in data["persistence"]:
+                        print(f"{cad} {case.id} {state['state']}: {state['errors'] or 'PASS'}")
                 wrong = [p for p in data.get("points", []) if p["actual"] != p["expected"]]
                 if wrong:
                     details += ["Wrong material probes:", "```json", json.dumps(wrong, indent=2), "```", ""]
@@ -132,7 +137,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         write(output / case.id / "README.md", "\n".join(details))
         groups.setdefault(family, []).append((name, statuses))
         rows.append((case.id, statuses))
-    header = ["# CBF qualification results", "", f"CBF revision: `{revision}`",
+    header = ["# CBF test results", "", f"CBF revision: `{revision}`",
               f"Suite revision: `{suite_revision or 'local'}`",
               f"CAD container tag: `{image_version or 'local'}`", "",
               f"[Actions run and STEP files]({run})" if run else "Local run.", "",
@@ -207,7 +212,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
     document = [
         '<!doctype html><html lang="en"><meta charset="utf-8"><title>CBF results</title>',
         '<style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%}td,th{padding:.35rem;border-bottom:1px solid #ccc;text-align:left}.passed{color:#176b36}.failed,.error,.missing{color:#b00020}.documented_failure,.accepted_limitation,.unexpected_pass{color:#9a5500}</style>',
-        '<h1>CBF qualification results</h1>',
+        '<h1>CBF verification results</h1>',
         f'<p>CBF revision: {html.escape(revision)}</p>',
         f'<p>Suite revision: {html.escape(suite_revision or "local")} · CAD image: {html.escape(image_version or "local")}</p>',
         '<p><a href="failures.md">Failed and missing cases</a> · <a href="findings.md">Findings and decisions</a> · <a href="capabilities.md">Capability inventory</a></p>',
@@ -250,19 +255,21 @@ def write_equivalence(output, rows):
     """Link both exported states, and distinguish wrong geometry from blocked checks."""
     page = ["# Whole-shape comparisons", "",
             "Independent OpenCascade boolean differences in both directions. Equal means "
-            "the sum of material present in only one export is at most 0.02 mm³. "
+            "the sum of material present in only one export is within its stated tolerance. "
             "This does not replace the analytic expectations or prove identical CAD history.", "",
             "Blocked means a STEP export is missing; error means the independent comparison failed. "
             "Neither counts as a pass. Raw CAD scenario results are unchanged.", "",
-            "| Comparison | Left | Right | Result | Left only (mm³) | Right only (mm³) |",
-            "| --- | --- | --- | --- | ---: | ---: |"]
+            "| Comparison | Left | Right | Result | Left only (mm³) | Right only (mm³) | Tolerance (mm³) |",
+            "| --- | --- | --- | --- | ---: | ---: | ---: |"]
     for row in rows:
         def link(info):
+            if "reference" in info:
+                return f"[Retained production STEP]({info['source']})"
             return f"[{info['backend']}: {info['file']}]({info['case']}/README.md)"
         values = [f"{row[key]:.6g}" if key in row else "-" for key in ("left_only_mm3", "right_only_mm3")]
-        page.append(f"| {row['id']} | {link(row['left'])} | {link(row['right'])} | {row['status']} | {' | '.join(values)} |")
-        if row.get("problem"):
-            print(f"Comparison {row['id']} {row['left']['backend']}: {row['status']}: {row['problem']}")
+        page.append(f"| {row['id']} | {link(row['left'])} | {link(row['right'])} | {row['status']} | {' | '.join(values)} | {row['tolerance_mm3']} |")
+        print(f"Comparison {row['id']} {row['left']['backend']}: {row['status']}; "
+              f"left only {values[0]}, right only {values[1]}; {row.get('problem', '')}")
     write(output / "equivalence.md", "\n".join(page)+"\n")
     write(output / "equivalence.json", json.dumps(rows, indent=2)+"\n")
 

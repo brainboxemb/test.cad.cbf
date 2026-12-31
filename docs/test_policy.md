@@ -1,4 +1,4 @@
-# Qualification and findings policy
+# Verification and findings policy
 
 The suite measures capabilities of CBF and both CAD programs. It does not impose
 identical backend support or require workarounds for every limitation.
@@ -14,7 +14,7 @@ identical backend support or require workarounds for every limitation.
 5. The repository owner decides whether to accept a limitation, reject it or
    investigate it. A developer's documented design choice is not owner approval.
 
-Use qualification/findings.json for specific reproduced findings. A record is
+Use verification/findings.json for specific reproduced findings. A record is
 documented until explicitly accepted; acceptance requires accepted_by and
 decision_reference. Do not silently downgrade failures. Match a specific case,
 backend, stage, exception and message. A different failure remains unexpected.
@@ -23,11 +23,11 @@ A later pass triggers review, not automatic deletion of the finding.
 Raw Behave results remain intact. The report adds the classification, so a
 documented failure stays visible and fails CI. Even an accepted limitation does
 not change the raw Behave exit code in this initial implementation. A separate
-qualification gate for accepted limitations can be introduced after approval.
+verification gate for accepted limitations can be introduced after approval.
 
 ## Capabilities not yet implemented
 
-qualification/capabilities.json is a source-linked inventory, independent of
+verification/capabilities.json is a source-linked inventory, independent of
 test results. It distinguishes missing functionality explicitly documented in
 the pinned library, documented backend limitations/differences, open upstream
 requests whose implementation has not been verified, and untested behavior.

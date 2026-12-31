@@ -1,4 +1,4 @@
-# Qualification findings
+# Verification findings
 
 ## QF-001 — Partially clipped merged pocket floor loses its edge reference
 
@@ -10,7 +10,7 @@
 | Suite commit | `d5f849da5d5b9fccd8b3d147dd69f5bcf433f49a` |
 | CAD image | v0.3.20 |
 | Case | `clipped_faces/x37-a-first-b` |
-| Evidence | [Qualification run 52785800710](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52785800710) |
+| Evidence | [Verification run 52785800710](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52785800710) |
 | SolidCraft | 321 passed, 1 failed |
 | MitCAD | 322 passed, 0 failed |
 
@@ -49,7 +49,7 @@ the equivalent selection via a.bottom and the reverse operand order.
 
 The result is consistent with the documented single-point tracking limitation in
 SolidCraft's merged-face tracker; the exact internal cause has not been proven.
-The failure remains a normal qualification failure. No skip or xfail is used.
+The failure remains a normal verification failure. No skip or xfail is used.
 
 Creating a CBF issue through the connected GitHub integration returned HTTP 403.
 This page preserves the reproduction and evidence until an upstream issue can
@@ -104,7 +104,7 @@ without CBF or either CAD program. It is evidence of a validator weakness, not
 proof that the original SolidCraft STEP has correct geometry. The suite now
 uses adaptive integration for every solid, retains the fixed-order result,
 and adds a synthetic NURBS regression. All original tolerances remain unchanged.
-The next qualification determines whether the original SolidCraft discrepancy
+The next verification determines whether the original SolidCraft discrepancy
 remains and whether its ellipse parameter edits actually change geometry.
 
 ## 358-case run and ellipse verification
@@ -122,7 +122,7 @@ issue #81 independently; the shared native ellipse parameter convention is
 suspected, but attribution requires a direct engine experiment. The validator
 correction was not a workaround for the geometry defect.
 
-## Nested through-cut qualification
+## Nested through-cut verification
 
 [Run 52802617943](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52802617943):
 SolidCraft 360/372, MitCAD 368/372. Both CAD sessions started once, no recovery
@@ -212,7 +212,7 @@ solid-pattern-count case also passed (QF-002-MC needs review as a resolved
 finding). The six MitCAD failures are the manifold exception, both ellipse
 edits, and three mirrored through-cut controls.
 
-## Explicit feature chains: independent 394-case qualification
+## Explicit feature chains: independent 394-case verification
 
 [Run 52829053636](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52829053636)
 with CBF cf8a06c2: SolidCraft 387/394, MitCAD 386/394. Both programs started
@@ -225,7 +225,7 @@ names.py:89 Grid.shape exception as the manifold, now recorded as QF-005-B.
 The explicit hollow-tool pattern refusal is QF-006, a documented limitation,
 not an accepted one. Its shorthand and separately named join/cut controls pass.
 QF-002-SC/MC are verified repaired at cf8a06c2; their original failures and
-reproduction runs remain recorded. Their tests qualify normally, including
+reproduction runs remain recorded. Their tests run normally, including
 any recurrence. No CBF fixes were applied in this repository.
 
 ## Next diagnostic and comparison run
@@ -239,3 +239,51 @@ separate whole-shape check uses both directional STEP material differences,
 not just volumes or a finite set of points. It does not prove equal history.
 The next run pins ce65d555, which adds the upstream list-files feature without
 changes to CAD lowering since cf8a06c2. The comparison results are pending.
+
+## 403-case diagnostic run
+
+[Run 52833040887](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52833040887),
+CBF ce65d555: SolidCraft 396/403, MitCAD 393/403, 21 infrastructure tests
+passed. Single-row finish-before repetition reproduces QF-005 without nested
+patterns; separate cuts and finishing after repetition pass. The asymmetric
+L mirror fails on MitCAD while its explicit control passes. Both programs
+start once. Four whole-shape comparisons are blocked by missing exports;
+the other 18 comparisons completed within tolerance. The diagnostic suite was
+merged in PR #10. No unresolved limitation was accepted.
+
+## Actual CBPF Corner Bracket
+
+The user-selected catalog part is now a separate test family, with the original
+three variant targets, four revolved seats, broad-face bevels, print relief,
+and original cumulative parameter expectations. CBF's lack of direct
+selection of a specific finishing operation's new faces (#78) is a material
+porting difference. Naming the bevels in the profile is an attempted alternate
+route, not a verified replacement for the original native history. The native
+profile and seat stages are diagnostic only. Both full R4 routes must meet
+the original volume and compare against the production STEP; results pending.
+
+## Original catalog Corner Bracket
+
+[Run 52838336808](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52838336808),
+CBF ce65d555: SolidCraft 400/409; MitCAD 397/409. Both complete R4 routes passed
+and had zero directional material differences against the unchanged CBPF
+production reference, on both backends. Nine cumulative edits of the native
+R4 route passed, as did the separate native profile and revolved-seat stages.
+The sharp and chamfer alternatives were built but their volumes differed from
+the original accepted values; do not mark these variants verified. See the
+family README for exact discrepancies and the print-relief selection hypothesis.
+The next run expands the three variants to all original 41 edits, tests native
+reopen of direct-diameter states, and compares a more selective relief route.
+No source changes to CBF or acceptance of any limitation.
+
+## Expanded Corner Bracket tests
+
+[Run 52843651597](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52843651597):
+SolidCraft 400/414, MitCAD 398/414; 24 infrastructure tests passed. Both R4
+routes pass all twelve cumulative native edits on both engines. MitCAD also
+passes nominal and edited native-file reopen for the R4 diameter test. The
+SolidCraft reopen helper used an unsupported command (file.open); the engine
+reports doc.open instead. This is a test adapter defect, not a CBF defect.
+Both selective-relief variants now have identical volumes across engines,
+with 1.509881 mm³ excess compared with each original target. The missing
+specific generated-face selection remains under investigation (#78).

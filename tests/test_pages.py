@@ -2,7 +2,7 @@
 
 import json
 
-from qualification.pages import render
+from verification.pages import render
 
 
 def test_family_overview(tmp_path):
@@ -56,7 +56,7 @@ def test_family_overview(tmp_path):
 
 def test_family_design_groups(tmp_path):
     """A representative is visible; repeated variants are collapsed, not lost."""
-    from qualification.pages import family_overview
+    from verification.pages import family_overview
 
     family = tmp_path / "clipped_faces"
     for name in ("one", "two"):

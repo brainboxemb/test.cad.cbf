@@ -9,7 +9,7 @@ Feature: Select the correct edge of equal holes
     #   both ends of all holes, including rotated cases.
     # rules: [EDGE-04]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And successful geometry must match the independent volume and bounds

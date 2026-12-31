@@ -8,7 +8,7 @@ Feature: Native CAD command history
     #   Check the resulting geometry, then record whether the native command plan matches the proposed CAD history. The history target is a review item, not an accepted design decision.
     # rules: [RECT-02, PATTERN-03, CUT-03, MIRROR-02]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And successful geometry must match the independent volume and bounds

@@ -6,7 +6,7 @@ from pathlib import Path
 from behave.parser import parse_file
 
 from cases import FAMILIES, all_cases
-from qualification.report import generate
+from verification.report import generate
 
 
 def test_every_case_has_one_behave_scenario():
@@ -94,7 +94,7 @@ def test_verifiers_do_not_build_models():
 
 
 def test_design_index_covers_all_cases_once():
-    """Group variants without removing any qualification scenario."""
+    """Group variants without removing any verification scenario."""
     from cases.hierarchy import hierarchy
 
     categories = hierarchy(all_cases())
@@ -120,3 +120,64 @@ def test_seam_support_upper_wall_and_manifold_step():
     probes = dict(points)
     assert probes[(-30, 15, 9.5)] is True
     assert probes[(-30, 15, 10.5)] is False
+
+
+def test_corner_bracket_preserves_catalog_volumes():
+    """Verify unchanged historical values and the original analytic seat formula."""
+    import math
+    from cases.corner_bracket.verify import NOMINAL, VOLUMES, expectations, seat_volume
+
+    assert VOLUMES == {
+        "fillet": 35136.38448349045,
+        "sharp": 35053.328422281185,
+        "chamfer": 35246.196661245405,
+    }
+    for variant, volume in VOLUMES.items():
+        expected, bounds, points = expectations(NOMINAL, variant)
+        assert math.isclose(expected, volume, rel_tol=0, abs_tol=1e-8)
+        assert bounds == ((-12, -12, -60), (60, 12, 12))
+        assert len(points) > 60
+    profile = expectations(NOMINAL, stage="profile")[0]
+    seats = expectations(NOMINAL, stage="seats")[0]
+    assert math.isclose(profile - seats, seat_volume(NOMINAL), abs_tol=1e-8)
+
+
+def test_catalog_edit_sequences_match_original_contract():
+    """Check all 41 original edits, and the original final volume checkpoints."""
+    from cases.corner_bracket.verify import parameter_sequence
+
+    final = {"sharp":39601.56626290626, "fillet":39741.86092597416,
+             "chamfer":39927.64538498802}
+    diameters = {"sharp":34804.48286819033, "fillet":34887.53892939960,
+                 "chamfer":34997.35110715455}
+    total = 0
+    for variant in final:
+        changes = list(parameter_sequence(variant))
+        direct = list(parameter_sequence(variant,direct=True))
+        total += len(changes)+len(direct)
+        assert abs(changes[-1].volume-final[variant]) < 1e-8
+        assert abs(direct[-1].volume-diameters[variant]) < 1e-8
+        assert changes[-1].bounds == ((-12,-13,-63),(62,13,12))
+    assert total == 41
+
+
+def test_consistent_test_terminology():
+    """Keep the test suite's own wording consistent in source, docs and CI."""
+    import re
+    from subprocess import check_output
+
+    root = Path(__file__).resolve().parents[1]
+    forbidden = re.compile(r"qual" + r"if(?:ication|ying|ied|y|ies)", re.IGNORECASE)
+    paths = check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
+    violations = []
+    for name in filter(None, paths):
+        path = root / name
+        if forbidden.search(name):
+            violations.append(name)
+        if path.suffix not in {".md", ".py", ".json", ".yml", ".yaml", ".feature", ".txt"}:
+            continue
+        # Do not rewrite links into other repositories or historical evidence.
+        content = re.sub(r"https?://[^\s)\]<>]+", "", path.read_text(encoding="utf-8"))
+        if forbidden.search(content):
+            violations.append(name)
+    assert not violations, sorted(set(violations))
