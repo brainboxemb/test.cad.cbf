@@ -35,7 +35,8 @@ rows are registered in verification/comparisons.json (20 locally passed,
 two missing exports for the failed MitCAD mirrored insert). The new
 combined CI run will repeat them using the pinned verification version.
 
-The retained historical insert STEP is not yet a whole-shape comparison
-in the regular workflow because it has a different Z datum. The current
-catalog nominal expectations and independent calculation remain unchanged.
+The historical insert STEP is included in the whole-shape comparison using
+its catalog-documented +26.8 mm Z translation. Its source bytes and the
+current catalog nominal expectations are unchanged. The new comparison
+must be confirmed in CI.
 

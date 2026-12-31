@@ -18,3 +18,8 @@ python -m cases.mft_rail.reference.replay
 ```
 
 It writes a JSON report to build/reference/mft_rail/results.json and does not change expectations. The wrapper itself has not yet been run in CI. The original source and reference assets must not be overwritten.
+
+The whole-shape comparison now reads the retained STEP and translates it by
+(0, 0, 26.8) mm in memory, as stated in rail_corner_insert.expected.yml.
+Both directional material differences are checked against 0.05 mm³. No
+automatic alignment or modification of the original STEP is performed.
