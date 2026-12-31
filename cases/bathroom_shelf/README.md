@@ -23,4 +23,16 @@ See [reference/README.md](reference/README.md) for reproduction and original exp
 
 [Run 52960952270](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52960952270): Both SolidCraft and MitCAD pass all ten printed-part and printed-assembly scenarios, including 38 native parameter edits per engine. Independent full-material comparisons of all 16 nominal single-part STEP exports against their corresponding CadQuery reconstructions give zero difference in both directions. The original and API variants are checked against their own independent targets, not against one another.
 
-The four separate hardware references have been reconstructed locally and agree with the original catalog volumes. The independent complete 31-solid assemblies are valid and show zero positive-volume interference at 0, 20 and 40 mm travel for both designs. Total material volumes are 656050.4498648 mm³ (original) and 655902.5252534 mm³ (API). Native execution of the new complete assemblies is still pending. They preserve all guide stack placements and check pairwise overlap, not just outer bounds.
+The four separate hardware references have been reconstructed locally and agree with the original catalog volumes. The independent complete 31-solid assemblies are valid and show zero positive-volume interference at 0, 20 and 40 mm travel for both designs. Total material volumes are 656050.4498648 mm³ (original) and 655902.5252534 mm³ (API). Both complete assembly cases now pass on both native CAD programs. They preserve all guide stack placements and check pairwise overlap, not just outer bounds.
+
+## Completed full native runs
+
+[Run 52964393739](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52964393739), CBF 912e4666:
+
+- All 16 shelf scenarios pass on each backend: four original and four API printed parts, four guide hardware parts, two seven-solid assemblies and two 31-solid assemblies.
+- 46 native parameter changes per backend, including both complete assemblies at 0, 40 and restored 20 mm. Every placed part matches the independent volume and bounds; all 465 solid pairs in each complete assembly state are checked for interference.
+- The previous 450 scenarios retain exactly the same failing case IDs on each engine after advancing the CBF pin: 452/466 SolidCraft and 444/466 MitCAD.
+- The actual downloaded STEP files show zero material difference in all twelve single-part cross-backend comparisons and eighteen return-to-start comparisons. The thirty comparisons are registered in the normal report.
+- All four complete nominal assemblies were compared body by body with independent CadQuery solids at their measured world positions: 124 matched solids, zero directional material differences and no unmatched solids.
+
+These results establish complete nominal geometry and sampled native travel. They do not establish continuous motion or physical fit, or native component ownership after reopening. The two dovetail designs remain separate and the original catalog is unchanged.
