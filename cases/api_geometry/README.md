@@ -18,4 +18,8 @@ without opening a large assembly.
 
 No thread-form equality is asserted (the documented unmodeled M6 bore differs
 between programs). Native history verification of the new hole variants and
-physical print fit remain separate questions. The new CAD runs are pending.
+physical print fit remain separate questions.
+
+## Verification
+
+[Targeted run 52989898988](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52989898988): all seven scenarios pass on SolidCraft and MitCAD, including 24 native parameter edits per engine. All ten new independent STEP comparisons report equal geometry (zero directional differences). The two failures in the combined selection reproduce the previously documented MitCAD issues #90 and #97; they are not failures of this family.
