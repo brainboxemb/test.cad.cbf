@@ -12,9 +12,9 @@ No. The original tray joint has a 7 mm root, 12 mm tip, 3.1 mm height, 0.6 mm ti
 | --- | ---: | ---: |
 | Tray | 232926.610 | 232775.826 |
 | Support A | 104208.892 | 104220.746 |
-| Housing B1 | 56332.340 | 56395.116 |
+| Housing B1 | 56332.340 | 56339.016 |
 | Cover B2 | 48255.076 | 48237.975 |
 
-Independent CadQuery reconstruction reproduces the four original catalog nominal volumes and predicts the changed API volumes. All 24 independent part states were checked with local material probes (one cover probe initially intersected the groove and was moved to a known solid location). Independent assemblies of both designs have no positive-volume interference at the three declared travel positions. These are geometric checks, not physical fit or load tests. The native CAD runs are pending.
+Independent CadQuery reconstruction reproduces the four original catalog nominal volumes and predicts the changed API volumes. The initial independent reconstruction was checked at 24 part states. The final reference trims its temporary foot-round construction below the interface, which corrects the candidate housing volume. A cover probe was moved out of the groove. The replay script checks the final reference and all six printed assembly states; its complete rerun is still pending. These are geometric checks, not physical fit or load tests. The native CAD runs are pending.
 
 See [reference/README.md](reference/README.md) for reproduction and original expectations. Catalog source and CBF implementation are unchanged.
