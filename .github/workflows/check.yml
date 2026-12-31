@@ -11,6 +11,16 @@ on:
       cbf_ref:
         description: CBF commit, tag or branch (empty uses cbf-ref.txt)
         type: string
+      selection:
+        description: all, family name, exact family/case ID, or comma-separated selections
+        type: string
+        required: true
+        default: all
+      backend:
+        description: CAD programs to run
+        type: choice
+        options: [both, solidcraft, mitcad]
+        default: both
 
 permissions:
   contents: read
@@ -22,14 +32,31 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      plan: ${{ steps.selection.outputs.plan }}
+      has_cases: ${{ steps.selection.outputs.has_cases }}
+      full: ${{ steps.selection.outputs.full }}
+      backends: ${{ steps.selection.outputs.backends }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v10.4.2
       - run: |
           uv venv --python 3.12
           uv pip install -r requirements-validation.txt
           .venv/bin/python -m pytest -q tests
+      - name: Choose CAD test scope
+        id: selection
+        env:
+          SELECTION: ${{ github.event_name == 'pull_request' && 'auto' || inputs.selection || 'all' }}
+          BACKEND: ${{ inputs.backend || 'both' }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          .venv/bin/python -m verification.selection plan --selection "$SELECTION" --backend "$BACKEND" --event "$GITHUB_EVENT_NAME" --base "$BASE"
   resolve:
+    needs: check
+    if: needs.check.outputs.has_cases == 'true'
     runs-on: ubuntu-latest
     outputs:
       revision: ${{ steps.ref.outputs.revision }}
@@ -50,7 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cad: [solidcraft, mitcad]
+        cad: ${{ fromJSON(needs.check.outputs.backends) }}
     container: ghcr.io/brainboxemb/cad-${{ matrix.cad }}:v0.3.20
     steps:
       - uses: actions/checkout@v7
@@ -69,10 +96,13 @@ jobs:
         run: |
           uv venv --python 3.12
           uv pip install -r requirements-validation.txt "./_cbf[solidcraft]"
-      - name: Run every scenario in real CAD
+      - name: Run only the planned scenarios in real CAD
+        env:
+          PLAN: ${{ needs.check.outputs.plan }}
         run: |
           mkdir -p build/results
-          .venv/bin/python -m behave -D cad=${{ matrix.cad }} --no-capture --format plain
+          printf '%s\n' "$PLAN" > build/selection.json
+          .venv/bin/python -m verification.selection run --cad ${{ matrix.cad }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -80,11 +110,13 @@ jobs:
           path: build/results/
   report:
     needs: [check, resolve, measure]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.check.result == 'success' && needs.check.outputs.has_cases == 'true' }}
     runs-on: ubuntu-latest
     outputs:
       comparison_ok: ${{ steps.comparisons.outputs.ok }}
       motion_ok: ${{ steps.comparisons.outputs.motion_ok }}
+      comparison_required: ${{ steps.comparisons.outputs.comparison_required }}
+      motion_required: ${{ steps.comparisons.outputs.motion_required }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -101,8 +133,10 @@ jobs:
       - name: Generate compact report
         env:
           REVISION: ${{ needs.resolve.outputs.revision }}
+          PLAN: ${{ needs.check.outputs.plan }}
         run: |
-          .venv/bin/python -m verification.report --revision "${REVISION:-unresolved}" --suite-revision "$(git rev-parse HEAD)" --image-version v0.3.20 --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          printf '%s\n' "$PLAN" > build/selection.json
+          .venv/bin/python -m verification.report --plan build/selection.json --revision "${REVISION:-unresolved}" --suite-revision "$(git rev-parse HEAD)" --image-version v0.3.20 --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           cat build/output/README.md >> "$GITHUB_STEP_SUMMARY"
       - name: Record comparison status
         id: comparisons
@@ -112,9 +146,11 @@ jobs:
           from pathlib import Path
           rows = json.loads(Path("build/output/equivalence.json").read_text())
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              print("ok=" + str(bool(rows) and all(row["status"] == "equal" for row in rows)).lower(), file=out)
+              print("comparison_required=" + str(bool(rows)).lower(), file=out)
+              print("ok=" + str(all(row["status"] == "equal" for row in rows)).lower(), file=out)
               motion = json.loads(Path("build/output/motion.json").read_text())
-              print("motion_ok=" + str(bool(motion) and all(row["status"] == "passed" for row in motion)).lower(), file=out)
+              print("motion_required=" + str(bool(motion)).lower(), file=out)
+              print("motion_ok=" + str(all(row["status"] == "passed" for row in motion)).lower(), file=out)
           PY
       - uses: actions/upload-artifact@v7
         with:
@@ -123,7 +159,7 @@ jobs:
   compare:
     # Keep publishing evidence even if this independent comparison gate fails.
     needs: report
-    if: ${{ !cancelled() && needs.report.result == 'success' }}
+    if: ${{ !cancelled() && needs.report.result == 'success' && needs.report.outputs.comparison_required == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Require all whole-shape comparisons to pass
@@ -132,7 +168,7 @@ jobs:
         run: test "$COMPARISON_OK" = true
   motion:
     needs: report
-    if: ${{ !cancelled() && needs.report.result == 'success' }}
+    if: ${{ !cancelled() && needs.report.result == 'success' && needs.report.outputs.motion_required == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Require all nominal assembly motion checks to pass
@@ -140,9 +176,9 @@ jobs:
           MOTION_OK: ${{ needs.report.outputs.motion_ok }}
         run: test "$MOTION_OK" = true
   publish:
-    needs: report
+    needs: [check, report]
     # Publish successful reports even when a CAD verification failed.
-    if: ${{ !cancelled() && needs.report.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && needs.report.result == 'success' && needs.check.outputs.full == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

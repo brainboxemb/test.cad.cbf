@@ -5,7 +5,7 @@ Follow the test documentation convention in [CBF's testing guide](https://github
 1. Add an ordinary Python model in `cases/<family>/<case>/model.py`. Use the public CBF API and name the final solid `model`.
 2. Calculate the expected result in the family's `verify.py`. It must not import CBF, generate model source or read the model to calculate its expectations. Write down the expected volume, bounds, local material and any required refusal.
 3. Add the case ID and purpose to the corresponding Behave feature. Include `description`, applicable CBF rule references and notes where a result is not obvious.
-4. Run the structure tests and the same Behave cases in both CAD programs.
+4. Run the structure tests and deliberately select the changed case or family. Use both CAD programs to finish a model change; a single backend is useful while diagnosing its failure. Do not start the full suite for an isolated edit. See [running selected tests](user_manual.md).
 
 Keep one verifier per family when the equations are shared. Do not copy the same verification code into every variant. Each model is directly loadable, without the test runner.
 

@@ -109,12 +109,17 @@ def endpoint(results, spec, cad):
     return path, {**spec, "backend": cad, "raw_status": status}
 
 
-def evaluate(results):
+def evaluate(results, selected=None, cads=CADS):
     """Run each pair on available exports; missing or invalid data never passes."""
     rows = []
     for item in definitions():
+        endpoints = {item[side]["case"] for side in ("left", "right") if "case" in item[side]}
+        if selected is not None and not endpoints <= set(selected):
+            continue
+        if item["scope"] == "cross_backend" and not set(CADS) <= set(cads):
+            continue
         backends = ((CADS[0], CADS[1]),) if item["scope"] == "cross_backend" else tuple(
-            (cad, cad) for cad in CADS
+            (cad, cad) for cad in cads
         )
         for first, second in backends:
             left, left_info = endpoint(results, item["left"], first)
