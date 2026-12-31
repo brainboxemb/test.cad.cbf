@@ -29,3 +29,13 @@ are specified for frame and assembly. A new independent assembly checker
 matches each solid's volume and world bounds, and measures all ten pairwise
 STEP intersection volumes against the original 1e-7 mm³ limit. This checks
 geometry, not native occurrence identity or a swept insertion path.
+
+## Vertical side guide
+
+Three further standalone models retain the inward-insertion design: the X
+bridge, one side rail and one retaining jaw. Their final edge rounds and
+original wall, radius and clearance edit targets come from the independent
+inward_jaw_reference.py and transverse_dovetail.expected.yml. The rail and
+jaw collect edges from surviving source faces rather than use a nonexistent
+all-edge selector. These are attempts to reproduce the original rounded
+parts; the final seven-solid assembly and insertion path are not yet tested.

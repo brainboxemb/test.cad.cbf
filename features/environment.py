@@ -1,6 +1,7 @@
 """Start the selected CAD once, then build each model in a new design."""
 
 import json
+from dataclasses import asdict
 import os
 import time
 from pathlib import Path
@@ -71,6 +72,7 @@ def after_scenario(context, scenario):
         "bounds": context.case.bounds,
         "solids": context.case.solids,
         "error": context.case.error,
+        "parts": [asdict(part) for part in context.case.parts],
     }
     context.result["backend"] = context.cad
     context.result["assertions"] = [str(step.error_message) for step in scenario.steps if step.error_message]

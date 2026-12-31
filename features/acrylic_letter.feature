@@ -1,5 +1,5 @@
-Feature: Actual Acrylic Letter Clamp subparts
-  Test the original side guide and hooked frame without changing the catalog design.
+Feature: Actual Acrylic Letter Clamp parts and assembly
+  Test the original side and inward-insertion guides without changing the catalog design.
 
   @cad
   Scenario Outline: <intent>
@@ -21,3 +21,6 @@ Feature: Actual Acrylic Letter Clamp subparts
       | acrylic_letter/side-frame | full frame and all final edge rounds |
       | acrylic_letter/letter-h | native text in the original font |
       | acrylic_letter/side-assembly | complete linked clamp and original edits |
+      | acrylic_letter/vertical-bridge | original vertical bridge and all final rounds |
+      | acrylic_letter/vertical-rail | inward entry and stop sockets, final rounds |
+      | acrylic_letter/vertical-jaw | three teeth and native clearance edits |

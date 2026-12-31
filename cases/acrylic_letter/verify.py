@@ -102,6 +102,31 @@ def cases():
                         tolerance=0.05,parts=parts(extension,radius))
                    for name,value,extension,radius in original_edits()))
 
+    yield Case("acrylic_letter/vertical-bridge",
+               "Original separate X bridge, four dovetail tails and all final edge rounds.",
+               *vertical_bridge(0.2),origin=SOURCE,solids=1,tolerance=0.05,
+               edits=tuple(Edit("fillet_radius_mm",f"{radius} mm",*vertical_bridge(radius),
+                                tolerance=0.05) for radius in (0.15,0.2)))
+    yield Case("acrylic_letter/vertical-rail",
+               "Original side rail, four retaining-pad locations across the pair, inward entry and outer stop sockets.",
+               *vertical_rail(5,0.2),origin=SOURCE,solids=1,tolerance=0.05,
+               edits=tuple(Edit(name,f"{value} mm",*vertical_rail(wall,radius),
+                                tolerance=0.05)
+                           for name,value,wall,radius in (
+                               ("side_wall_mm",6,6,0.2),("side_wall_mm",5,5,0.2),
+                               ("fillet_radius_mm",0.15,5,0.15),("fillet_radius_mm",0.2,5,0.2))))
+    yield Case("acrylic_letter/vertical-jaw",
+               "Original three inward teeth and lower-stop notch, all final rounds and native clearance edits.",
+               *vertical_jaw(5,0.2,0.24),origin=SOURCE,solids=1,tolerance=0.05,
+               edits=tuple(Edit(name,f"{value} mm",*vertical_jaw(wall,radius,clearance),
+                                tolerance=0.05)
+                           for name,value,wall,radius,clearance in (
+                               ("side_wall_mm",6,6,0.2,0.24),("side_wall_mm",5,5,0.2,0.24),
+                               ("fillet_radius_mm",0.15,5,0.15,0.24),("fillet_radius_mm",0.2,5,0.2,0.24),
+                               ("dovetail_side_clearance_mm",0.16,5,0.2,0.16),
+                               ("dovetail_side_clearance_mm",0.32,5,0.2,0.32),
+                               ("dovetail_side_clearance_mm",0.24,5,0.2,0.24))))
+
 
 def rounded_frame(extension, radius):
     """Use the original independent rounded frame data at all three states."""
@@ -148,3 +173,47 @@ def original_edits():
     """Original side-dovetail edit order; each pair returns to nominal."""
     return (("rail_extension_mm",5,5,0.2),("rail_extension_mm",4,4,0.2),
             ("fillet_radius_mm",0.15,4,0.15),("fillet_radius_mm",0.2,4,0.2))
+
+
+def vertical_bridge(radius):
+    """Original rounded bridge reference, including its non-rectangular bounds."""
+    volume, ymax = {
+        0.2:(2231.2980102630822,14.431193869821788),
+        0.15:(2233.503351241093,14.448395402366343),
+    }[radius]
+    probes = (((0,0,11.5),True),((0,10,11.5),False),((10,10,11.5),True),
+              ((27,10,11.5),True),((-27,-10,11.5),True),
+              ((27,0,11.5),False),((29,10,11.5),False),
+              ((27,10,13.2),False))
+    return volume, ((-28.8,-ymax,10),(28.8,ymax,13)), probes
+
+
+def vertical_rail(wall,radius):
+    """Original rounded rail and independent stop/socket material checks."""
+    volume = {(5,0.2):3268.7691881040464,
+              (6,0.2):3787.8268519326125,
+              (5,0.15):3271.180085171538}[(wall,radius)]
+    mouth = 30.2+wall
+    probes = (((mouth-0.5,0,5.5),True),((mouth-0.5,0,8),False),
+              ((mouth-2,0,5.5),False),((mouth-2,0,3.8),True),
+              ((mouth-0.5,10,9),True),((26,10,11.5),False),
+              ((26,15,11.5),True),((28,10,-1),True),
+              ((28,0,-1),False),((mouth+0.2,10,9),False),
+              ((24.3,25,11.5),True))
+    return volume, ((24,-28,-3.2),(mouth,28,13.5)), probes
+
+
+def vertical_jaw(wall,radius,clearance):
+    """Original rounded jaw at every declared wall, radius and clearance state."""
+    volume = {(5,0.2,0.24):2392.8860397745066,
+              (6,0.2,0.24):2835.2557034107463,
+              (5,0.15,0.24):2394.4127818787306,
+              (5,0.2,0.16):2412.959639696621,
+              (5,0.2,0.32):2372.8124398523905}[(wall,radius,clearance)]
+    mouth = 30.2+wall
+    probes = (((mouth-0.5,0,5.5),False),((mouth-2,0,5.5),True),
+              ((mouth-0.5,0,8),True),((mouth-2,10,8),False),
+              ((29,0,17),True),((29,0,15.9),False),
+              ((mouth-0.5,10,15),True),((mouth+0.2,10,15),False),
+              ((mouth-2,20,7),True),((mouth-2,-20,7),True))
+    return volume, ((28,-27,5),(mouth,27,18.2)), probes

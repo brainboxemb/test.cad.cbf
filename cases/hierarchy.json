@@ -554,7 +554,7 @@
       {
         "id": "acrylic_letter",
         "title": "Acrylic Letter Clamp",
-        "summary": "Original parked catalog design, beginning with the side guide parts.",
+        "summary": "Original parked catalog design, side and inward-insertion guide models.",
         "models": [
           {
             "id": "side-jaw",
@@ -583,6 +583,27 @@
             "match": "side-assembly",
             "summary": "Five original solids with linked jaws, per-part checks and interference checks.",
             "representative": "side-assembly"
+          },
+          {
+            "id": "vertical-bridge",
+            "title": "Vertical X bridge",
+            "match": "vertical-bridge",
+            "summary": "Four vertical dovetail ends and final rounds.",
+            "representative": "vertical-bridge"
+          },
+          {
+            "id": "vertical-rail",
+            "title": "Vertical side rail",
+            "match": "vertical-rail",
+            "summary": "Hook pads, three inward sockets, lower stop and bridge sockets.",
+            "representative": "vertical-rail"
+          },
+          {
+            "id": "vertical-jaw",
+            "title": "Vertical retaining jaw",
+            "match": "vertical-jaw",
+            "summary": "Three joined teeth, clearance notch and native clearance edits.",
+            "representative": "vertical-jaw"
           }
         ]
       }
