@@ -58,7 +58,7 @@ def test_pairs_reference_existing_exports():
 def test_missing_exports_are_blocked(tmp_path):
     """An absent export is neither an equal shape nor a skipped success."""
     results = evaluate(tmp_path)
-    assert len(results) == 56
+    assert len(results) == 86
     assert all(row["status"] == "blocked" for row in results)
 
 

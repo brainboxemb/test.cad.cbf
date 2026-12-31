@@ -690,6 +690,62 @@
             "representative": "support-front"
           }
         ]
+      },
+      {
+        "id": "bathroom_shelf",
+        "title": "Bathroom Gap Shelf",
+        "summary": "Four original printed parts, normal-offset API alternatives and seven-part printed assemblies.",
+        "models": [
+          {
+            "id": "tray",
+            "title": "Tray",
+            "match": "tray-(original|api)",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "tray-original"
+          },
+          {
+            "id": "support",
+            "title": "Support",
+            "match": "support-(original|api)",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "support-original"
+          },
+          {
+            "id": "housing",
+            "title": "Housing",
+            "match": "housing-(original|api)",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "housing-original"
+          },
+          {
+            "id": "cover",
+            "title": "Cover",
+            "match": "cover-(original|api)",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "cover-original"
+          },
+          {
+            "id": "printed-assembly",
+            "title": "Printed Assembly",
+            "match": "printed-assembly-(original|api)",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "printed-assembly-original"
+          },
+          {
+            "id": "hardware",
+            "title": "Guide hardware",
+            "match": "guide-(bolt|sleeve|washer|nut)",
+            "summary": "Original bolt, sleeve, washer and locknut dimensions; linked definitions in complete assembly.",
+            "representative": "guide-sleeve"
+          },
+          {
+            "id": "full-assembly",
+            "title": "Complete adjustable shelf",
+            "match": "full-assembly-(original|api)",
+            "summary": "All 31 original placements, guide stack and three travel states.",
+            "representative": "full-assembly-original"
+          }
+        ]
       }
     ]
   }
