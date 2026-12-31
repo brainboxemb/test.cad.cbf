@@ -8,7 +8,7 @@ Feature: Practical native feature chains
     #   Verify the final geometry, suppressed locations and native pattern targets.
     # rules: [PATTERN-07, PATTERN-08, EDGE-04]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And successful geometry must match the independent volume and bounds
@@ -37,7 +37,7 @@ Feature: Practical native feature chains
     #   design. Verify all retained, added and obsolete material locations.
     # rules: [PATTERN-07, PARAMETER-01, RECT-02, EDGE-04]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And the initial geometry and every native edit must match the independent expectations

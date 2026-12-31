@@ -4,7 +4,7 @@ CBF is a new library, not a compatible rename. Port the modeling intent and
 independent geometric checks, not the old private IR, native command assertions
 or backend session fixtures.
 
-| CBPF source (main at e0e84495) | CBF qualification cases | Changes and checks not yet ported |
+| CBPF source (main at e0e84495) | CBF test cases | Changes and checks not yet ported |
 | --- | --- | --- |
 | [test_direct_hole_pattern_native.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e0e844959be2e56ce48051c6abbd6fec15f11880/tests/integration/forge/test_direct_hole_pattern_native.py) | regression/circular-* | Hole.on and applied-feature pattern replaced by a cylinder cutter pattern, followed by two face-based chamfers. New radial point checks. Native feature count and save/reopen edits not ported. |
 | [test_composed_cut_pattern_native.py](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e0e844959be2e56ce48051c6abbd6fec15f11880/tests/integration/forge/test_composed_cut_pattern_native.py) | regression/composed-blind-* | Composed cylinder/frustum cutter retained, dimensions simplified to one linear row. Independent bore volume and floor checks. Four grids, parameter edits and native feature assertions not ported. |
@@ -34,4 +34,4 @@ repeated diagonal slots replace the older native feature pattern and mirror grou
 Twelve dimension combinations are rebuilt from Python. Analytic volume and local
 probes verify both types of opening and the chamfers. The linked second component,
 native timeline assertions, save/reopen and native parameter editing are not yet
-ported; the new tests do not claim those behaviors are qualified.
+ported; the new tests do not claim those behaviors are verified.

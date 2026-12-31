@@ -1,4 +1,4 @@
-"""Save and reopen a native file in the same qualification CAD process.
+"""Save and reopen a native file in the same verification CAD process.
 
 Forge currently has no public reopen method. Keep the two small native
 adapters here, separate from model source and geometric verification.
@@ -21,7 +21,7 @@ def reopen(backend, forge, cad, path):
         native_path = Path(backend._folder.name, path.name)
         copyfile(path, native_path)
         backend.clear()
-        call(session, Command("file.open", {"path": str(native_path)}))
+        call(session, Command("doc.open", {"path": str(native_path)}))
     elif cad == "mitcad":
         from cbf.backends.mitcad.design import Design
 

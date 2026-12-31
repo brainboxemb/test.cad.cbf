@@ -15,7 +15,7 @@ def before_all(context):
 
     context.cases = {case.id: case for case in all_cases()}
     context.cad = context.config.userdata.get("cad", "solidcraft")
-    context.output = Path(os.environ.get("QUALIFICATION_OUTPUT", "build/results")) / context.cad
+    context.output = Path(os.environ.get("TEST_OUTPUT", "build/results")) / context.cad
     context.output.mkdir(parents=True, exist_ok=True)
     context.messages = []
     context.session_stats = {"session_starts": 0, "recovery_attempts": 0}
@@ -54,7 +54,7 @@ def after_scenario(context, scenario):
         context.result["native_commands"] = records
     # Retain native pattern evidence even if geometry or a parameter edit failed.
     if (context.case.feature_steps or context.case.id.startswith("feature_chains/")) and "feature_plan" not in context.result:
-        from qualification.feature_plan import feature_errors, pattern_targets
+        from verification.feature_plan import feature_errors, pattern_targets
 
         patterns = pattern_targets(context.messages)
         context.result["feature_plan"] = {

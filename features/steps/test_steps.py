@@ -8,13 +8,13 @@ from shutil import copyfile
 from behave import given, then, when
 from cbf.errors import CbfError
 
-from qualification.geometry import inspect
-from qualification.measure import geometry_errors, native_measure, wrong_points
-from qualification.native_edits import change
-from qualification.history import native_history
+from verification.geometry import inspect
+from verification.measure import geometry_errors, native_measure, wrong_points
+from verification.native_edits import change
+from verification.history import native_history
 
 
-@given('qualification case "{case_id}"')
+@given('test case "{case_id}"')
 def select_case(context, case_id):
     """Select the checked-in model and copy its unchanged source to the results."""
     context.case = context.cases[case_id]
@@ -145,7 +145,7 @@ def inspect_history(context):
 @then("the native pattern must repeat the specified features")
 def verify_feature_plan(context):
     """Check actual transmitted feature targets, not a second translation of the model."""
-    from qualification.feature_plan import feature_errors, pattern_targets
+    from verification.feature_plan import feature_errors, pattern_targets
 
     patterns = pattern_targets(context.messages)
     errors = feature_errors(patterns, context.case.feature_steps)
@@ -163,7 +163,7 @@ def verify_feature_plan(context):
 @then("the original nominal document and edited diameters must survive native save and reopen")
 def verify_native_persistence(context):
     """Reopen nominal and edited files and check both geometry and native editability."""
-    from qualification.native_persistence import reopen
+    from verification.native_persistence import reopen
 
     failures = []
     records = []
@@ -190,6 +190,11 @@ def verify_native_persistence(context):
         failures.extend(f"{label}: {error}" for error in row["errors"])
 
     checkpoint("nominal-reopened", context.case)
+    # Do not edit an empty or wrong document after an unsuccessful reopen.
+    if "measured" not in records[-1] or "step_volume" not in records[-1]:
+        context.result.update(stage="native_persistence", exception="ReopenFailed",
+                              problem="\n".join(failures))
+        assert not failures, "\n".join(failures)
     try:
         native_edits(context)
     except AssertionError as error:

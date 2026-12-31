@@ -1,7 +1,7 @@
 """Verify the native feature-target check without loading CBF or a CAD program."""
 from types import SimpleNamespace
 
-from qualification.feature_plan import feature_errors, pattern_targets
+from verification.feature_plan import feature_errors, pattern_targets
 
 
 def test_native_feature_targets():

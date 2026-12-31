@@ -9,7 +9,7 @@ Feature: Nested boolean combinations
     #   occupied interval and gap; two cases require refusal of an empty operand.
     # rules: [JOIN, CUT-01, CUT-02, CUT-03, CUT-04, INTER]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And successful geometry must match the independent volume and bounds

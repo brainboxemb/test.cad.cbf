@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from cases import all_cases
-from qualification.equivalence import compare, definitions, evaluate
+from verification.equivalence import compare, definitions, evaluate
 
 
 def write_box(path: Path, x: float):
@@ -66,7 +66,7 @@ def test_catalog_reference_is_unchanged():
     """The original 2026 production STEP must retain its exact Git blob identity."""
     import hashlib
 
-    from qualification.equivalence import compare
+    from verification.equivalence import compare
 
     path = Path("cases/corner_bracket/reference/production-reference.step")
     data = path.read_bytes()

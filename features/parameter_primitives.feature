@@ -9,7 +9,7 @@ Feature: Native parameters in primitive and finishing operations
     #   design, then return to the original parameter value. Verify every state.
     # rules: [PARAMETER-01, CONE-01, SPH-01, TORUS-01, EXTRUDE-01, HOLE-01, FILLET-01, CHAMFER-01, DRAFT-01, MIRROR-01, CIRCULAR-01]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And the initial geometry and every native edit must match the independent expectations

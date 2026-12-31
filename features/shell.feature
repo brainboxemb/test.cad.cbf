@@ -9,7 +9,7 @@ Feature: Shell and cut merged faces
     #   and the selected number of holes.
     # rules: [SHELL-02, PATTERN-03]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And successful geometry must match the independent volume and bounds

@@ -9,7 +9,7 @@ Feature: Named sketch faces after booleans
     #   and all three untouched corners after booleans and rotation.
     # rules: [FACE-01, EDGE-01]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And successful geometry must match the independent volume and bounds

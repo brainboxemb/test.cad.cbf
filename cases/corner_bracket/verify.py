@@ -170,7 +170,7 @@ def parameter_sequence(variant, direct=False):
 
 
 def cases():
-    """Qualify the original variants and separate fresh-document diameter edits."""
+    """Verify the original variants and separate fresh-document diameter edits."""
     for name,variant,description in (
         ("fillet","fillet","Complete R4 bracket, native inner fillet, structural and print relief bevels, four stepped seats."),
         ("fillet-outline","fillet","Same complete bracket with a named R4 sketch arc for selective finishing."),

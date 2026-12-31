@@ -1,6 +1,6 @@
 """Check that command-plan review distinguishes bodies from features."""
 from types import SimpleNamespace
-from qualification.history import native_history
+from verification.history import native_history
 
 
 def test_pattern_targets():

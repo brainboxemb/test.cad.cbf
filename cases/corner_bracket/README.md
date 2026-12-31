@@ -2,7 +2,7 @@
 
 This is the actual [CBPF Corner Bracket](https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py), not the simpler MFT bracket. All three original design variants retain the 60 × 60 mm arms, 24 mm width, 12 mm wall, R4/4 mm/ sharp inner corner, outer 6 mm bevel, 3 mm arm-end bevels, 2 mm broad-face bevels, 0.6 mm print relief and four stepped M5 seats.
 
-CBF does not expose a direct equivalent to CBPF's `Edges.from_operation(...)` (see [#78](https://github.com/brainboxemb/lib.py.cad.cbf/issues/78)). The complete ports therefore place the three outer/arm-end bevel faces in the named outline. One R4 route retains the native inner fillet; the alternative uses an explicitly named arc. The inner chamfer variant names its bevel in the outline. The side bevel and print-relief operations remain native and selective. The first attempt is an unqualified port, not a claim that the resulting tip junctions are identical.
+CBF does not expose a direct equivalent to CBPF's `Edges.from_operation(...)` (see [#78](https://github.com/brainboxemb/lib.py.cad.cbf/issues/78)). The complete ports therefore place the three outer/arm-end bevel faces in the named outline. One R4 route retains the native inner fillet; the alternative uses an explicitly named arc. The inner chamfer variant names its bevel in the outline. The side bevel and print-relief operations remain native and selective. The first attempt is an unverified port, not a claim that the resulting tip junctions are identical.
 
 Both revolved seats retain the full stepped axial section, using local revolve axes and transformed placements, followed by two native feature patterns. The original source uses arbitrary AxisLine origins; CBF uses sketch-local axes.
 
@@ -10,7 +10,7 @@ The original independent volumes and dimensions are unchanged (0.01 mm³ and 0.0
 
 [Behave specification](../../features/corner_bracket.feature) · [Verification](verify.py)
 
-## First independent qualification
+## First independent verification
 
 [Run 52838336808](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52838336808)
 built both complete R4 routes on both CAD engines, passed their geometry
@@ -33,6 +33,21 @@ variants, plus twelve for the alternate R4 route. The three direct-diameter
 scenarios share the original checked-in model files and start fresh. The
 native save/reopen adapter uses the existing process and the engine workspace,
 because Forge exposes save but not reopen. Native persistence, parameter table
-identity and the expanded edits must not be claimed qualified before evidence;
+identity and the expanded edits must not be claimed verified before evidence;
 this implementation checks geometry and editability, not the exact parameter
 table or a further change after the final reopened state.
+
+## Expanded test results
+
+[Run 52843651597](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52843651597)
+confirms both R4 constructions and all twelve cumulative edits in both
+programs. MitCAD also saves and reopens the R4 diameter test successfully,
+including the two native edits between reopens. SolidCraft rejected the test
+adapter's file.open command; use doc.open instead and rerun. Do not edit an
+empty document if reopening fails.
+
+The explicit face-pair variants reduce the remaining excess to 1.509881 mm³
+for both variants on both engines. This points to a shared selection or
+construction gap rather than a difference between the CAD programs. The
+original 0.01 mm³ tolerance remains unchanged. The additional generated-face
+selection required by the original CBPF relief is not exposed by CBF #78.

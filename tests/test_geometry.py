@@ -10,7 +10,7 @@ from OCP.gp import gp_Pnt
 from OCP.IFSelect import IFSelect_RetDone
 from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
 
-from qualification.geometry import inspect
+from verification.geometry import inspect
 
 
 def make_pocket(path: Path, center: float) -> None:

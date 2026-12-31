@@ -6,7 +6,7 @@ from pathlib import Path
 from behave.parser import parse_file
 
 from cases import FAMILIES, all_cases
-from qualification.report import generate
+from verification.report import generate
 
 
 def test_every_case_has_one_behave_scenario():
@@ -94,7 +94,7 @@ def test_verifiers_do_not_build_models():
 
 
 def test_design_index_covers_all_cases_once():
-    """Group variants without removing any qualification scenario."""
+    """Group variants without removing any verification scenario."""
     from cases.hierarchy import hierarchy
 
     categories = hierarchy(all_cases())
@@ -159,3 +159,25 @@ def test_catalog_edit_sequences_match_original_contract():
         assert abs(direct[-1].volume-diameters[variant]) < 1e-8
         assert changes[-1].bounds == ((-12,-13,-63),(62,13,12))
     assert total == 41
+
+
+def test_consistent_test_terminology():
+    """Keep the test suite's own wording consistent in source, docs and CI."""
+    import re
+    from subprocess import check_output
+
+    root = Path(__file__).resolve().parents[1]
+    forbidden = re.compile(r"qual" + r"if(?:ication|ying|ied|y|ies)", re.IGNORECASE)
+    paths = check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
+    violations = []
+    for name in filter(None, paths):
+        path = root / name
+        if forbidden.search(name):
+            violations.append(name)
+        if path.suffix not in {".md", ".py", ".json", ".yml", ".yaml", ".feature", ".txt"}:
+            continue
+        # Do not rewrite links into other repositories or historical evidence.
+        content = re.sub(r"https?://[^\s)\]<>]+", "", path.read_text(encoding="utf-8"))
+        if forbidden.search(content):
+            violations.append(name)
+    assert not violations, sorted(set(violations))

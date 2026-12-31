@@ -9,7 +9,7 @@ Feature: Nested and redirected through cuts
     #   top-rim selection, and copies turned away from the original plane.
     # rules: [THROUGH-01, THROUGH-02, PATTERN-03, PATTERN-05, EDGE-04]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And successful geometry must match the independent volume and bounds
@@ -44,7 +44,7 @@ Feature: Nested and redirected through cuts
     #   A through cut follows the full thickness; a fixed tool has its own depth.
     # rules: [THROUGH-01, PARAMETER-01]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And the initial geometry and every native edit must match the independent expectations

@@ -27,7 +27,7 @@ def publish(folder: Path, branch: str = "build/main") -> None:
             return subprocess.check_output(["git", *args], env=env, text=True).strip()
 
         git(f"--work-tree={folder.resolve()}", "add", "--all", "--force", ".")
-        commit = git("commit-tree", git("write-tree"), "-m", "Qualification results")
+        commit = git("commit-tree", git("write-tree"), "-m", "Test results")
         git("push", "--force", "origin", f"{commit}:refs/heads/{branch}")
 
 

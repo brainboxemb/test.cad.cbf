@@ -9,7 +9,7 @@ Feature: Practical composite parts and assemblies
     #   holes, thin walls, interfaces and finished edges.
     # rules: [REVOLVE-01, LOFT-01, SHELL-01, EDGE-04, THROUGH-02, PATTERN-03, COMPONENT-02]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And successful geometry must match the independent volume and bounds
@@ -37,7 +37,7 @@ Feature: Practical composite parts and assemblies
     #   with the independent expectations after each change.
     # rules: [PARAMETER-01, EXTRUDE-01, OUTLINE-01, CUT-01]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And the initial geometry and every native edit must match the independent expectations

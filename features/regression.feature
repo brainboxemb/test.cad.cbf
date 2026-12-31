@@ -9,7 +9,7 @@ Feature: Port earlier CAD regressions
     #   refusal of a removed face. The migration document lists differences.
     # rules: [EDGE-01, EDGE-04, PATTERN-03]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And successful geometry must match the independent volume and bounds

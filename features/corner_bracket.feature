@@ -9,7 +9,7 @@ Feature: Actual catalog corner bracket
     #   independently calculated geometry. No reduced model replaces the product.
     # rules: [FACE-01, EDGE-04, CHAMFER-01, FILLET-01, REVOLVE-01, PATTERN-07]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And the initial geometry and every native edit must match the independent expectations
@@ -30,7 +30,7 @@ Feature: Actual catalog corner bracket
     #   parameter sequence, without rebuilding between edits.
     # rules: [PARAMETER-01, FACE-01, PATTERN-07]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And the initial geometry and every native edit must match the independent expectations
@@ -51,7 +51,7 @@ Feature: Actual catalog corner bracket
     #   Change both direct diameters and verify persistence in the native file.
     # rules: [PARAMETER-01, SAVE-01, PATTERN-07]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And the original nominal document and edited diameters must survive native save and reopen

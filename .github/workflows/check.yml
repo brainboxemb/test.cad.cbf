@@ -1,4 +1,4 @@
-name: Qualification
+name: Test
 
 on:
   pull_request:
@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: qualification-${{ github.ref }}
+  group: test-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -101,7 +101,7 @@ jobs:
         env:
           REVISION: ${{ needs.resolve.outputs.revision }}
         run: |
-          .venv/bin/python -m qualification.report --revision "${REVISION:-unresolved}" --suite-revision "$(git rev-parse HEAD)" --image-version v0.3.20 --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          .venv/bin/python -m verification.report --revision "${REVISION:-unresolved}" --suite-revision "$(git rev-parse HEAD)" --image-version v0.3.20 --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           cat build/output/README.md >> "$GITHUB_STEP_SUMMARY"
       - name: Record comparison status
         id: comparisons
@@ -129,7 +129,7 @@ jobs:
         run: test "$COMPARISON_OK" = true
   publish:
     needs: report
-    # Publish successful reports even when a CAD qualification failed.
+    # Publish successful reports even when a CAD verification failed.
     if: ${{ !cancelled() && needs.report.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
@@ -140,4 +140,4 @@ jobs:
         with:
           name: output
           path: build/output
-      - run: python -m qualification.publish
+      - run: python -m verification.publish

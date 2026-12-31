@@ -12,7 +12,7 @@ Feature: Follow a partially clipped merged face
     #   edge; QF-001 remains open.
     # rules: [EDGE-05, ARCH-EDGE-01]
     # ---
-    Given qualification case "<case>"
+    Given test case "<case>"
     When the model is built by the selected CAD backend
     Then the build must have the expected outcome
     And successful geometry must match the independent volume and bounds

@@ -1,4 +1,4 @@
-# Working on the qualification suite
+# Working on the verification suite
 
 Read [docs/agent_manual.md](docs/agent_manual.md) and [docs/design.md](docs/design.md).
 Use public CBF functions. Keep the model and its independent expectations in separate files.
