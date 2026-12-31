@@ -23,3 +23,17 @@ include exact tangent contacts; OCP's local classifier can misclassify
 a ray through their tangent vertices even when volume is exact. The
 sampling coordinates are deliberately off-axis. No reference geometry is
 moved, and no tolerance is increased.
+
+For the final [native run 52977391875](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52977391875),
+both directional material differences were independently measured using
+OCP 7.9.3.1 for all 48 exported solids, including the two edit states
+per case. All were zero. To reproduce using the shared comparison helper
+and independently generated reference STEP files:
+
+```sh
+python -m cases.solidcraft_oracle.reference.compare_exports --results /path/to/extracted/artifacts
+```
+
+The wrapper uses the same STEP material comparison routine as the normal
+report. The recorded local comparison used direct OCP cuts; the wrapper
+has not yet been executed against that archive.

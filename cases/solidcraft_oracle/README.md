@@ -34,10 +34,25 @@ remaining four cases per backend failed for two different reasons:
 The first run's 32 whole-material comparisons passed, including the two
 incorrect lid routes: comparison between equally wrong models is not
 evidence of correct absolute geometry. Independent analytic targets caught
-the port error. The corrected eight cases still require native confirmation.
+the port error. The corrected eight cases passed on both native CAD programs.
 
 The checked-in independent CadQuery replay was run locally for eight
 distinct geometry states: all volumes, bounds, solid counts and 2854 local
 material classifications passed with the revised points.
 
 See [reference](reference/README.md) for source provenance, license and independent calculations.
+
+## Completed targeted results
+
+[Run 52977391875](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52977391875)
+passes 8/8 scenarios on each backend, all 32 native parameter edits,
+and all 32 registered whole-material comparisons. The actual eight-case
+CAD sessions took 14.61 seconds on SolidCraft and 5.114 seconds on MitCAD.
+The other 472 cases were not run in this PR. All 54 infrastructure tests
+passed.
+
+Independent full-material checks of the actual downloaded STEP exports
+against the eight CadQuery reference solids give zero directional
+difference for all 48 model/edit/restoration states. No geometry or
+expected volume is derived from CBF output. The original source and
+historical evidence are preserved. No CBF or upstream change was made.
