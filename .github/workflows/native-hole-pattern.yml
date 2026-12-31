@@ -1,0 +1,37 @@
+name: Native Hole pattern investigation
+on:
+  pull_request:
+    paths:
+      - 'probes/hole_pattern/**'
+      - '.github/workflows/native-hole-pattern.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cad: [solidcraft, mitcad]
+    container: ghcr.io/brainboxemb/cad-${{ matrix.cad }}:v0.3.20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/checkout@v7
+        with:
+          repository: brainboxemb/lib.py.cad.cbf
+          ref: 912e46662046f0413c5a951251a4fc89e9fc38a9
+          path: _cbf
+          persist-credentials: false
+      - run: |
+          uv venv --python 3.12
+          uv pip install -r requirements-validation.txt "./_cbf[solidcraft]"
+          .venv/bin/python -m probes.hole_pattern.run --cad ${{ matrix.cad }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: hole-pattern-${{ matrix.cad }}
+          path: build/probes/hole_pattern/
