@@ -177,8 +177,14 @@ def run(plan, cad, output):
         raise ValueError(f"Result directory is not empty: {target}; use a fresh output directory")
     # Each Behave location refers to a single Examples row. Use a separate
     # argument for each row; a colon-separated list is not supported.
-    args = [f"{path}:{line}" for path, lines in sorted(paths.items())
-            for line in sorted(lines)]
+    # When every row in a feature is selected, load that feature once.
+    args = []
+    for path, lines in sorted(paths.items()):
+        all_lines = {line for source, line in locations.values() if source == path}
+        if set(lines) == all_lines:
+            args.append(path)
+        else:
+            args.extend(f"{path}:{line}" for line in sorted(lines))
     command = [sys.executable, "-m", "behave", "-D", f"cad={cad}",
                "--no-capture", "--format", "plain", *args]
     print(f"Selected {len(selected)} cases for {cad}: {', '.join(sorted(selected))}", flush=True)
@@ -195,7 +201,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     plan_parser = sub.add_parser("plan")
-    plan_parser.add_argument("--selection",default="all")
+    plan_parser.add_argument("--selection",required=True)
     plan_parser.add_argument("--backend",default="both",choices=("both",*CADS))
     plan_parser.add_argument("--event",default="local")
     plan_parser.add_argument("--base",default="")

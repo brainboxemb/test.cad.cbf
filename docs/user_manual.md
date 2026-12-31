@@ -6,7 +6,7 @@ partners. Changes to shared CAD execution or the CBF pin require a full run;
 documentation-only changes run infrastructure checks without starting CAD.
 Main pushes and the nightly run execute the full suite for the public report.
 
-For a manual run, set `selection` to `all`, a family such as
+For a manual run, explicitly set `selection` to `all`, a family such as
 `bathroom_shelf`, or exact IDs separated by commas, and choose `backend`
 (`both`, `solidcraft`, or `mitcad`). The optional `cbf_ref` accepts a
 commit, tag or branch; the default is cbf-ref.txt.

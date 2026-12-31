@@ -94,3 +94,28 @@ def test_partial_report_does_not_count_unselected_as_failed(tmp_path):
     # Missing selected exports remain blocked, even in a targeted run.
     assert evaluate(tmp_path,{case},("mitcad",))[0]["status"] == "blocked"
     assert evaluate_motion(tmp_path,[c for c in all_cases() if c.id==case],("mitcad",)) == []
+
+
+def test_scope_diff_with_shallow_checkout(tmp_path):
+    """Two depth-one commits suffice to compare trees, without their history."""
+    origin = tmp_path / "origin"
+    origin.mkdir()
+    def git(directory, *args):
+        return subprocess.check_output(["git", "-C", str(directory), *args], text=True).strip()
+    git(origin, "init", "-q")
+    git(origin, "config", "user.name", "Test")
+    git(origin, "config", "user.email", "test@example.invalid")
+    model = origin / "model.py"
+    model.write_text("model = 1\n")
+    git(origin, "add", ".")
+    git(origin, "commit", "-qm", "base")
+    base = git(origin, "rev-parse", "HEAD")
+    model.write_text("model = 2\n")
+    git(origin, "commit", "-qam", "head")
+    work = tmp_path / "checkout"
+    subprocess.run(["git", "clone", "-q", "--depth=1", "--no-tags",
+                    origin.as_uri(), str(work)], check=True)
+    assert git(work, "rev-parse", "--is-shallow-repository") == "true"
+    git(work, "fetch", "--depth=1", "--no-tags", "--no-recurse-submodules", "origin", base)
+    assert git(work, "diff", "--name-only", "--no-renames", base, "HEAD") == "model.py"
+    assert git(work, "rev-list", "--count", "HEAD") == "1"

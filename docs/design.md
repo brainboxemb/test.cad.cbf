@@ -226,3 +226,12 @@ reports contain only the selected case pages and mark an unselected backend
 explicitly; missing selected results still fail. Only full runs on main may
 publish the main report. Main merges and scheduled runs preserve full regression
 coverage, rather than running it for every model edit.
+
+### Checkout depth
+
+Each job checks out one commit without tags. Only the PR scope-selection job
+needs another revision: it fetches the exact PR base SHA at depth one, if it
+is not already present. The comparison uses the two trees directly, so no
+merge-base search or full commit history is needed. The CBF checkout uses
+the resolved immutable SHA at depth one as well. This avoids downloading
+historical source and model revisions for an individual test run.
