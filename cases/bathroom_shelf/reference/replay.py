@@ -8,6 +8,7 @@ import cadquery as cq
 
 from cases.bathroom_shelf import verify
 from cases.bathroom_shelf.reference.shelf_reference import tray,support,cheek,placed
+from cases.bathroom_shelf.reference.hardware_reference import hardware,complete
 
 
 def measure(shape,target,label):
@@ -34,9 +35,14 @@ def measure(shape,target,label):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,default=Path("build/reference/bathroom_shelf"))
+    parser.add_argument('--include-hardware',action='store_true',help='Also check all hardware and complete 31-solid assemblies')
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     rows=[]
+    if args.include_hardware:
+        for kind in ("bolt","sleeve","washer","nut"):
+            rows.append(measure(hardware(kind),verify.hardware(kind),f"guide-{kind}"))
+        rows.append(measure(hardware("sleeve",7),verify.hardware("sleeve",7),"guide-sleeve-7"))
     for mode in ("original","api"):
         for kind,builder,suffix in (("tray",tray,"groove"),("support",support,"rail"),
                                     ("housing",cheek,"key"),("cover",cheek,"slot")):
@@ -50,8 +56,9 @@ def main():
                 if index==0:
                     cq.exporters.export(shape,str(args.output/(label+".step")))
         for travel in (0,20,40):
-            shapes=placed(mode,travel)
-            expected=verify.assembly(mode,travel)[-1]
+            shapes=complete(mode,travel) if args.include_hardware else placed(mode,travel)
+            expected=(verify.full_assembly(mode,travel) if args.include_hardware
+                      else verify.assembly(mode,travel))[-1]
             for part in expected:
                 rows.append(measure(shapes[part.name],(part.volume,part.bounds,()),
                                     f"{mode}-{travel}-{part.name}"))

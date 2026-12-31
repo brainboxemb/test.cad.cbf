@@ -26,3 +26,9 @@ Feature: Actual bathroom gap shelf printed parts and dovetail variants
       | bathroom_shelf/housing-api | complete housing with CBF Dovetail section |
       | bathroom_shelf/cover-api | complete cover with CBF Dovetail section |
       | bathroom_shelf/printed-assembly-api | complete printed-assembly with CBF Dovetail section |
+      | bathroom_shelf/guide-bolt | original socket-head guide bolt |
+      | bathroom_shelf/guide-sleeve | original printable guide sleeve |
+      | bathroom_shelf/guide-washer | original large washer |
+      | bathroom_shelf/guide-nut | original hexagonal locknut envelope |
+      | bathroom_shelf/full-assembly-original | all 31 solids with original dovetails |
+      | bathroom_shelf/full-assembly-api | all 31 solids with CBF Dovetail |

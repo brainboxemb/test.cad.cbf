@@ -3,6 +3,7 @@
 ---
 rules: [DOVETAIL-01, DOVETAIL-02, DOVETAIL-03, DOVETAIL-04, PATTERN-07, PARAMETER-01]
 """
+from math import pi, sqrt
 from cases.spec import Case, Edit, Part
 
 SOURCE = "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/"
@@ -116,3 +117,67 @@ def cases():
                    "Seven printed parts, linked copies and original travel states, no guide hardware.",
                    volume,bounds,probes,solids=7,tolerance=0.1,origin=SOURCE,
                    parts=parts,edits=tuple(edits))
+
+    for kind in ("bolt","sleeve","washer","nut"):
+        edits=()
+        if kind=="sleeve":
+            edits=tuple(Edit("sleeve_length_mm",f"{length} mm",*hardware(kind,length),tolerance=0.1)
+                        for length in (7,6.6))
+        yield Case("bathroom_shelf/guide-"+kind,"Original guide hardware envelope.",
+                   *hardware(kind),solids=1,tolerance=0.1,origin=SOURCE,edits=edits)
+    for mode in ("original","api"):
+        volume,bounds,probes,parts=full_assembly(mode,20)
+        edits=[]
+        for travel in (0,40,20):
+            v,b,p,placed=full_assembly(mode,travel)
+            edits.append(Edit("travel_mm",f"{travel} mm",v,b,p,solids=31,
+                              tolerance=0.1,parts=placed))
+        yield Case(f"bathroom_shelf/full-assembly-{mode}",
+                   "Full 31-solid shelf with fixed guide hardware and adjustable housing.",
+                   volume,bounds,probes,solids=31,tolerance=0.1,origin=SOURCE,
+                   parts=parts,edits=tuple(edits))
+
+
+def hardware(kind,length=6.6):
+    """Analytic thread-free fastener and sleeve geometry, independent of CAD."""
+    if kind=="bolt":
+        volume=pi*3.5**2*4+pi*2**2*35-2.5*sqrt(3)*3**2/2
+        bounds=((-3.5,-4,-3.5),(3.5,35,3.5))
+        probes=(((0,-3,0),False),((0,-1.4,0),True),((2.5,-3,0),True),
+                ((0,34,0),True),((2.1,34,0),False),((0,35.1,0),False))
+    elif kind in ("sleeve","washer"):
+        radius=4 if kind=="sleeve" else 6
+        length=length if kind=="sleeve" else 1
+        volume=pi*(radius**2-2.15**2)*length
+        bounds=((-radius,-length/2,-radius),(radius,length/2,radius))
+        probes=(((0,0,0),False),((2.1,0,0),False),((2.2,0,0),True),
+                ((radius-0.1,0,0),True),((radius+0.1,0,0),False),
+                ((3,length/2-0.1,0),True),((3,length/2+0.1,0),False))
+    else:
+        radius=7/sqrt(3)
+        volume=(sqrt(3)*7**2/2-pi*2.15**2)*5
+        bounds=((-radius,-2.5,-3.5),(radius,2.5,3.5))
+        probes=(((0,0,0),False),((2.2,0,0),True),((3.9,0,0),True),
+                ((0,0,3.4),True),((0,0,3.6),False),((3,2.6,0),False))
+    return volume,bounds,probes
+
+
+def full_assembly(mode,travel):
+    """Original 31 placements: seven printed parts and four guide stacks."""
+    _,_,probes,printed=assembly(mode,travel)
+    parts=list(printed)
+    for side,y in (("L",-65),("R",65)):
+        for i,(x,z) in enumerate(((86,-106),(93.5,-76)),1):
+            label=f"{side}{i}"
+            for kind,suffix,offset in (("bolt","",-13.6),
+                    ("sleeve","-1",-9.3),("sleeve","-2",9.3),
+                    ("washer","-1",-13.1),("washer","-2",13.1),
+                    ("nut","",16.1)):
+                volume,bounds,_=hardware(kind)
+                shift=(x,y+offset,z)
+                parts.append(Part(kind.capitalize()+" "+label+suffix,volume,
+                                  tuple(tuple(a+b for a,b in zip(row,shift,strict=True))
+                                        for row in bounds)))
+    bounds=(tuple(min(p.bounds[0][i] for p in parts) for i in range(3)),
+            tuple(max(p.bounds[1][i] for p in parts) for i in range(3)))
+    return sum(p.volume for p in parts),bounds,probes,tuple(parts)

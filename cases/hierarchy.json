@@ -730,6 +730,20 @@
             "match": "printed-assembly-(original|api)",
             "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
             "representative": "printed-assembly-original"
+          },
+          {
+            "id": "hardware",
+            "title": "Guide hardware",
+            "match": "guide-(bolt|sleeve|washer|nut)",
+            "summary": "Original bolt, sleeve, washer and locknut dimensions; linked definitions in complete assembly.",
+            "representative": "guide-sleeve"
+          },
+          {
+            "id": "full-assembly",
+            "title": "Complete adjustable shelf",
+            "match": "full-assembly-(original|api)",
+            "summary": "All 31 original placements, guide stack and three travel states.",
+            "representative": "full-assembly-original"
           }
         ]
       }

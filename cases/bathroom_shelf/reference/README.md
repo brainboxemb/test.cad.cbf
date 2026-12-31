@@ -8,4 +8,14 @@ Run from the repository root:
 python -m cases.bathroom_shelf.reference.replay
 ```
 
-The report is written under build/reference/bathroom_shelf. The calculation does not call CBF or rewrite expected values. The hardware placements in assembly.expected.yml are retained for the later full assembly test.
+The report is written under build/reference/bathroom_shelf. The calculation does not call CBF or rewrite expected values. The hardware placements in assembly.expected.yml are retained for the complete 31-solid tests.
+
+Use `--include-hardware` to also build the original fastener envelopes and all 31 placements at each of the three positions. The bolt, sleeve, washer and nut are checked against independent analytic volumes, not candidate measurements. Metal threads are intentionally not modeled, as in the catalog.
+
+To compare the actual CAD STEP files with independent material:
+
+```sh
+python -m cases.bathroom_shelf.reference.compare_exports --results /path/to/extracted/artifact --cad mitcad
+```
+
+Add `--include-hardware` for the four standalone guide parts. The command measures the two directional differences and fails if an export is missing, invalid or differs by more than 0.1 mm³. It does not align or change the CAD geometry.

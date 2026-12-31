@@ -21,3 +21,18 @@ def test_original_shelf_and_distinct_api_geometry():
     for mode in ("original","api"):
         for travel in (0,20,40):
             assert len(assembly(mode,travel)[-1])==7
+
+
+def test_full_assembly_matches_catalog_hardware():
+    """Original guide envelope dimensions and all 31 nominal placements."""
+    from cases.bathroom_shelf.verify import hardware,full_assembly
+    from math import isclose
+
+    for kind,volume in (("bolt",574.27543994),("sleeve",235.90690475),
+                        ("washer",98.57532349),("nut",139.56616372)):
+        assert isclose(hardware(kind)[0],volume,rel_tol=0,abs_tol=1e-8)
+    for mode in ("original","api"):
+        for travel in (0,20,40):
+            parts=full_assembly(mode,travel)[-1]
+            assert len(parts)==31
+            assert len({p.name for p in parts})==31

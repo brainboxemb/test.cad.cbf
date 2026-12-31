@@ -1,6 +1,6 @@
 # Bathroom Gap Shelf
 
-The [original catalog](https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/) is a 220 mm shelf for a 140 mm gap, with two adjustable supports, each consisting of A, B1 and B2. These cases retain the complete four printable parts and their seven-part assembly. The guide bolts, sleeves, washers and nuts are not included yet: this is not the full 31-body catalog assembly. The original 0, 20 and 40 mm travel states of the printed parts are retained.
+The [original catalog](https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/) is a 220 mm shelf for a 140 mm gap, with two adjustable supports, each consisting of A, B1 and B2. These cases retain the complete four printable parts and their seven-part assembly. The seven-body cases are retained as separate diagnostics. Additional cases include the original guide bolts, sleeves, washers and nuts, giving the complete 31-body assembly. The original 0, 20 and 40 mm travel states of the printed parts are retained.
 
 The CBF revision is advanced to 912e4666 for Dovetail and Compensation. This requires a full regression run of the existing suite; the new pin is not yet a tested replacement.
 
@@ -18,3 +18,9 @@ No. The original tray joint has a 7 mm root, 12 mm tip, 3.1 mm height, 0.6 mm ti
 Independent CadQuery reconstruction reproduces the four original catalog nominal volumes and predicts the changed API volumes. The initial independent reconstruction was checked at 24 part states. The final reference trims its temporary foot-round construction below the interface, which corrects the candidate housing volume. A cover probe was moved out of the groove. The replay script checks the final reference and all six printed assembly states; its complete rerun is still pending. These are geometric checks, not physical fit or load tests. The native CAD runs are pending.
 
 See [reference/README.md](reference/README.md) for reproduction and original expectations. Catalog source and CBF implementation are unchanged.
+
+## First native results
+
+[Run 52960952270](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52960952270): MitCAD passes all ten original printed-part and printed-assembly scenarios, including 38 native parameter edits. Independent full-material comparisons of the eight nominal single-part STEP exports against the corresponding CadQuery reconstructions give zero difference in both directions. The original and API variants are checked against their own independent targets, not against one another.
+
+The four separate hardware references have been reconstructed locally and agree with the original catalog volumes. The new complete assembly cases still require native CAD execution. They preserve all guide stack placements and check pairwise overlap, not just outer bounds.
