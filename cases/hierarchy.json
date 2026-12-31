@@ -774,6 +774,41 @@
             "representative": "detailed"
           }
         ]
+      },
+      {
+        "id": "solidcraft_oracle",
+        "title": "SolidCraft upstream regressions",
+        "summary": "Selected upstream oracle and bug-reproduction geometries, independent checks and diagnostic controls.",
+        "models": [
+          {
+            "id": "coaxial",
+            "title": "Coincident cylinder union",
+            "match": "coaxial-(extrudes|cylinders)",
+            "representative": "coaxial-extrudes",
+            "summary": "Oracle 38: coincident walls and overlapping extents."
+          },
+          {
+            "id": "overlapping",
+            "title": "Overlapping hole patterns",
+            "match": "overlapping-(features|explicit)",
+            "representative": "overlapping-features",
+            "summary": "Oracle 42: interacting rectangular and circular cut patterns."
+          },
+          {
+            "id": "edge-finish",
+            "title": "Chamfer followed by top fillet",
+            "match": "(chamfer|octagonal)-then-fillet",
+            "representative": "chamfer-then-fillet",
+            "summary": "Oracle 34: all eight edges, including generated bevel faces."
+          },
+          {
+            "id": "lid",
+            "title": "Rounded lid with flush ribs",
+            "match": "lid-ribs-(explicit|patterned)",
+            "representative": "lid-ribs-explicit",
+            "summary": "Issue 616: joins flush with window, skirt and plate."
+          }
+        ]
       }
     ]
   }
