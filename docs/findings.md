@@ -287,3 +287,19 @@ reports doc.open instead. This is a test adapter defect, not a CBF defect.
 Both selective-relief variants now have identical volumes across engines,
 with 1.509881 mm³ excess compared with each original target. The missing
 specific generated-face selection remains under investigation (#78).
+
+## All three Acrylic Letter Clamp assemblies
+
+[Run 52932092613](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52932092613):
+SolidCraft 418/431, MitCAD 411/431; 28 infrastructure tests passed. All
+17 acrylic cases pass on SolidCraft. MitCAD passes 13/17, including the
+complete side and vertical assemblies, all their original parameter edits,
+and their two native file tests. Both separate fixed-count top loft controls
+pass all ratio/land edits. The original top-frame, top-jaw, top-assembly and
+top-assembly-reopen are refused in MitCAD before CAD transmission (QF-007).
+The planner's _is_direct accepts Placed but not Tilted; _add_step then cannot
+supply native repeatable feature IDs. This is not a measured native-engine
+refusal of draft itself. The four failures retain their original expectations.
+New alternatives use direct loft cuts and joins with count-dependent feature
+patterns, plus a fixed-count complete loft assembly as a control.
+The original native draft route stays in the suite.

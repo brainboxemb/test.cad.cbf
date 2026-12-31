@@ -615,22 +615,22 @@
           {
             "id": "top-frame",
             "title": "Top guide frame",
-            "match": "top-frame(-loft)?",
-            "summary": "Rounded hooked frame, X openings, draft and count-dependent cuts; independent loft control.",
+            "match": "top-frame(-loft(-pattern)?)?",
+            "summary": "Rounded hooked frame, X openings, draft and count-dependent cuts; independent loft control. Compare the same native count edits with direct loft features.",
             "representative": "top-frame"
           },
           {
             "id": "top-jaw",
             "title": "Top retaining jaw",
-            "match": "top-jaw(-loft)?",
-            "summary": "Rounded retaining arm and drafted keys with a flush acrylic seat; independent loft control.",
+            "match": "top-jaw(-loft(-pattern)?)?",
+            "summary": "Rounded retaining arm and drafted keys with a flush acrylic seat; independent loft control. Compare the same native count edits with direct loft features.",
             "representative": "top-jaw"
           },
           {
             "id": "top-assembly",
             "title": "Complete top guide assembly",
-            "match": "top-assembly(-reopen)?",
-            "summary": "Five solids with editable count, draft ratio and land. Native save, reopen and further editing are tested separately.",
+            "match": "top-assembly(-reopen|-loft(-pattern(-reopen)?)?)?",
+            "summary": "Five solids with editable count, draft ratio and land. Native save, reopen and further editing are tested separately. Fixed and editable loft routes retain the original independent geometry.",
             "representative": "top-assembly"
           }
         ]

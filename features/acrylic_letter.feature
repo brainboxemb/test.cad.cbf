@@ -30,6 +30,8 @@ Feature: Original Acrylic Letter Clamp parts and assemblies
       | acrylic_letter/top-frame-loft | top frame loft |
       | acrylic_letter/top-jaw-loft | top jaw loft |
       | acrylic_letter/vertical-assembly | vertical assembly |
+      | acrylic_letter/top-assembly-loft | complete top guide with three fixed loft stations |
+      | acrylic_letter/top-assembly-loft-pattern | complete top guide with editable loft features |
 
   @cad
   Scenario Outline: <intent>
@@ -50,3 +52,23 @@ Feature: Original Acrylic Letter Clamp parts and assemblies
       | acrylic_letter/side-assembly-reopen | side guide assembly with changed rail extension |
       | acrylic_letter/vertical-assembly-reopen | inward insertion assembly with changed wall thickness |
       | acrylic_letter/top-assembly-reopen | top guide assembly with changed feature count |
+      | acrylic_letter/top-assembly-loft-pattern-reopen | direct loft features and native count edit after reopen |
+
+  @cad
+  Scenario Outline: <intent>
+    # ---
+    # description: >-
+    #   Repeat direct loft cuts or joins instead of a separately drafted body.
+    #   All original geometry and count, ratio and land changes must match.
+    # rules: [LOFT-01, PATTERN-07, PARAMETER-01]
+    # ---
+    Given test case "<case>"
+    When the model is built by the selected CAD backend
+    Then the build must have the expected outcome
+    And the initial geometry and every native edit must match the independent expectations
+    And the native pattern must repeat the specified features
+
+    Examples:
+      | case | intent |
+      | acrylic_letter/top-frame-loft-pattern | repeat direct loft socket cuts |
+      | acrylic_letter/top-jaw-loft-pattern | repeat direct loft key joins |

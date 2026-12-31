@@ -154,6 +154,25 @@ def original_cases():
                                 solids=7,tolerance=0.05,parts=vertical_parts(wall,radius,clearance))
                            for name,value,wall,radius,clearance in vertical_edits()))
 
+    for name,oracle,steps in (
+        ("top-frame-loft-pattern",top_frame,(None,None,None)),
+        ("top-jaw-loft-pattern",top_jaw,(None,)),
+        ("top-assembly-loft-pattern",top_assembly,()),
+        ("top-assembly-loft",top_assembly,()),
+    ):
+        is_assembly = name.startswith("top-assembly")
+        fixed_count = name=="top-assembly-loft"
+        yield Case("acrylic_letter/"+name,
+                   "Original top guide using direct lofts and "+("three fixed stations." if fixed_count else "editable native feature patterns."),
+                   *oracle(3,0.1,0.5),origin=SOURCE,solids=5 if is_assembly else 1,
+                   tolerance=0.05,parts=top_parts(3,0.1,0.5) if is_assembly else (),
+                   feature_steps=steps,
+                   edits=tuple(Edit(name,value,*oracle(count,ratio,land),
+                                    solids=5 if is_assembly else 1,tolerance=0.05,
+                                    parts=top_parts(count,ratio,land) if is_assembly else ())
+                               for name,value,count,ratio,land in top_edits()
+                               if not fixed_count or name!="dovetail_count"))
+
 
 def rounded_frame(extension, radius):
     """Use the original independent rounded frame data at all three states."""
@@ -349,7 +368,8 @@ def cases():
     for case in originals:
         if case.id in ("acrylic_letter/side-assembly",
                        "acrylic_letter/vertical-assembly",
-                       "acrylic_letter/top-assembly"):
+                       "acrylic_letter/top-assembly",
+                       "acrylic_letter/top-assembly-loft-pattern"):
             yield replace(case, id=case.id+"-reopen", model_source=case.id,
                           description="Save and reopen the complete assembly, edit one original parameter in the reopened document, then save and reopen the changed assembly.",
                           edits=case.edits[:1])

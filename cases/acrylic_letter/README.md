@@ -63,3 +63,22 @@ original parameter edit, and saves and reopens the changed document. All part
 geometry and interference requirements apply at the reopened states. The other
 original edits remain in the full assembly test. Native occurrence identity
 and swept or sampled insertion motion are not established by these checks.
+
+## Complete assembly test results
+
+[Run 52932092613](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52932092613)
+confirms all 17 acrylic scenarios on SolidCraft, and 13 on MitCAD.
+
+| Assembly | SolidCraft | MitCAD |
+| --- | --- | --- |
+| Side, all four edits and native reopen | Pass | Pass |
+| Vertical, all seven edits and native reopen | Pass | Pass |
+| Top, all six edits and native reopen | Pass | Refused by CBF pattern planning |
+| Fixed-count top loft frame and jaw, all four ratio/land edits | Pass | Pass |
+
+The top refusal is before engine transmission. It occurs because the CBF
+MitCAD translator cannot repeat a separate drafted tool as a direct feature
+step (QF-007). A complete fixed-count loft assembly and direct patterned-loft
+frame, jaw and assembly are now separate controls. The latter preserve all six
+original edits, including count, and have a native reopen scenario. They are
+not replacements for the original draft-based tests. New results are pending.
