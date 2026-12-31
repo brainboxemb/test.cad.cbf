@@ -27,6 +27,8 @@ class NativeAssembly:
     root: str
     children: tuple[tuple[str, int], ...]
     parameters: tuple[tuple[str, float, str], ...]
+    root_transform: tuple[tuple[float, ...], ...] = ((1,0,0,0),(0,1,0,0),(0,0,1,0))
+    feature_counts: tuple[tuple[str,int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,7 @@ class Case:
     model_source: str | None = None
     parts: tuple[Part, ...] = ()
     native_assembly: NativeAssembly | None = None
+    cylindrical_walls: tuple[tuple[float,float,float,float,float], ...] = ()
 
     @property
     def model_path(self) -> Path:

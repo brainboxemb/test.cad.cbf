@@ -746,6 +746,34 @@
             "representative": "full-assembly-original"
           }
         ]
+      },
+      {
+        "id": "hub75_panel",
+        "title": "HUB75 Panel",
+        "summary": "Fixed purchased panel, complete eight-body detailed model and independent native Hole routes.",
+        "models": [
+          {
+            "id": "basic",
+            "title": "Basic clearance envelope",
+            "match": "basic",
+            "summary": "Original upright cabinet datum and fixed dimensions.",
+            "representative": "basic"
+          },
+          {
+            "id": "housing",
+            "title": "Detailed housing",
+            "match": "housing(-native-holes)?",
+            "summary": "All four bays, six mounting tubes, six bosses, two locator pins and both side trims.",
+            "representative": "housing"
+          },
+          {
+            "id": "detailed",
+            "title": "Complete detailed panel",
+            "match": "detailed(-native-holes|-tapered)?",
+            "summary": "Eight original bodies with native Hole and tapered-box controls.",
+            "representative": "detailed"
+          }
+        ]
       }
     ]
   }

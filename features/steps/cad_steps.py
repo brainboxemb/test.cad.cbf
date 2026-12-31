@@ -37,7 +37,8 @@ def build(context):
         path = context.folder / "model.step"
         context.forge.save(path)
         stage = "independent STEP validation"
-        context.result.update(inspect(path, context.case.probes, assembly=bool(context.case.parts)))
+        context.result.update(inspect(path, context.case.probes, assembly=bool(context.case.parts),
+                                      cylindrical_walls=context.case.cylindrical_walls))
         try:
             (context.folder / "picture.png").write_bytes(context.forge.picture())
         except Exception as error:
@@ -160,6 +161,7 @@ def verify_feature_plan(context):
     assert not errors, "\n".join(errors)
 
 
+@then("the fixed native document must survive save and reopen")
 @then("the nominal and edited assembly must survive native save and reopen")
 @then("the original nominal document and edited diameters must survive native save and reopen")
 def verify_native_persistence(context):
@@ -181,7 +183,8 @@ def verify_native_persistence(context):
             row["measured"] = native_measure(context.forge)
             step_path = context.folder / (label + ".step")
             context.forge.save(step_path)
-            row.update(inspect(step_path, expected.probes, assembly=bool(expected.parts)))
+            row.update(inspect(step_path, expected.probes, assembly=bool(expected.parts),
+                               cylindrical_walls=getattr(expected,"cylindrical_walls",())))
             row["errors"] = geometry_errors(expected, row)
             if context.case.native_assembly:
                 from verification.native_structure import read_native, structure_errors, identity_errors
@@ -206,11 +209,12 @@ def verify_native_persistence(context):
         context.result.update(stage="native_persistence", exception="ReopenFailed",
                               problem="\n".join(failures))
         assert not failures, "\n".join(failures)
-    try:
-        native_edits(context)
-    except AssertionError as error:
-        failures.append(str(error))
-    checkpoint("edited-reopened", context.case.edits[-1])
+    if context.case.edits:
+        try:
+            native_edits(context)
+        except AssertionError as error:
+            failures.append(str(error))
+        checkpoint("edited-reopened", context.case.edits[-1])
     if failures:
         context.result.update(stage="native_persistence", exception="PersistenceMismatch",
                               problem="\n".join(failures))
