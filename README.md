@@ -11,6 +11,8 @@ Independent verification of [CBF](https://github.com/brainboxemb/lib.py.cad.cbf)
 - [Verification findings](docs/findings.md)
 - [Verification policy](docs/test_policy.md)
 - [Capability inventory](verification/capabilities.json)
+- [Independent reference calculations](docs/reference_calculations.md)
 - [Adding tests](docs/agent_manual.md)
+- [Native Hole pattern investigation](probes/hole_pattern/README.md) — separate CAD capability experiment for CBF issue #96
 
 The library retains its own unit and integration tests. This suite focuses on combinations, topology and the actual location of selected edges.

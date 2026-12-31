@@ -636,6 +636,34 @@
         ]
       },
       {
+        "id": "flex_bench_dog",
+        "title": "MFT Flex Bench Dog",
+        "summary": "Original catalog dog and experimental rounded slot termination.",
+        "models": [
+          {
+            "id": "flat",
+            "title": "Original Flex Bench Dog",
+            "match": "flat(-revolved(-direct)?)?",
+            "summary": "Original flat roof, rounded XY cross and logo, parameter edits and Free/Installed.",
+            "representative": "flat"
+          },
+          {
+            "id": "rounded-roof",
+            "title": "Rounded slot roof",
+            "match": "rounded-(tool|after-cut)",
+            "summary": "Compare rounded cutter with selective fillet after the cut; unchanged 4 mm root.",
+            "representative": "rounded-tool"
+          },
+          {
+            "id": "arched-slot",
+            "title": "Semicircular slot mouths",
+            "match": "arched-(slot|revolved-direct)",
+            "summary": "True semicircle in two vertical sketches; separate candidate with a center intersection.",
+            "representative": "arched-slot"
+          }
+        ]
+      },
+      {
         "id": "mft_rail",
         "title": "MFT rail corner insert and brackets",
         "summary": "Actual clip insert and front/rear open-frame M8 supports.",

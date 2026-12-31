@@ -99,3 +99,7 @@ the specified movement. Only nominal motion is checked; the complete original
 edit sequences retain all per-state static interference requirements.
 The motion report distinguishes clearance, interference, blocked and
 kernel-error results. It does not claim physical insertion or strength.
+
+## Reproduce the independent calculations
+
+See [reference/README.md](reference/README.md) for the calculation sources, commands and provenance.

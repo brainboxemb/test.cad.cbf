@@ -168,5 +168,226 @@
       "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step"
     },
     "tolerance_mm3": 0.05
+  },
+  {
+    "id": "flex-bench-dog-flat-reference",
+    "scope": "each_backend",
+    "left": {
+      "case": "flex_bench_dog/flat",
+      "file": "model.step"
+    },
+    "right": {
+      "reference": "cases/flex_bench_dog/reference/regular-logo-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "flex-bench-dog-flat-revolved-reference",
+    "scope": "each_backend",
+    "left": {
+      "case": "flex_bench_dog/flat-revolved",
+      "file": "model.step"
+    },
+    "right": {
+      "reference": "cases/flex_bench_dog/reference/regular-logo-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "flex-bench-dog-rounded-before-vs-after",
+    "scope": "each_backend",
+    "left": {
+      "case": "flex_bench_dog/rounded-tool",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "flex_bench_dog/rounded-after-cut",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-insert-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "mft_rail/insert",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/insert",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-insert-sharp-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "mft_rail/insert-sharp",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/insert-sharp",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-corner-front-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "mft_rail/corner-front",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/corner-front",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-corner-rear-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "mft_rail/corner-rear",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/corner-rear",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-support-front-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "mft_rail/support-front",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/support-front",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-support-rear-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "mft_rail/support-rear",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/support-rear",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-insert-mirror-vs-explicit",
+    "scope": "each_backend",
+    "left": {
+      "case": "mft_rail/insert-mirrored",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/insert",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-insert-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "mft_rail/insert",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/insert",
+      "file": "edit-06.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-insert-sharp-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "mft_rail/insert-sharp",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/insert-sharp",
+      "file": "edit-04.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-corner-front-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "mft_rail/corner-front",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/corner-front",
+      "file": "edit-08.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-corner-rear-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "mft_rail/corner-rear",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/corner-rear",
+      "file": "edit-08.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-support-front-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "mft_rail/support-front",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/support-front",
+      "file": "edit-08.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-support-rear-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "mft_rail/support-rear",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/support-rear",
+      "file": "edit-08.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "mft-insert-mirrored-return-to-start",
+    "scope": "each_backend",
+    "left": {
+      "case": "mft_rail/insert-mirrored",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "mft_rail/insert-mirrored",
+      "file": "edit-06.step"
+    },
+    "tolerance_mm3": 0.05
   }
 ]
