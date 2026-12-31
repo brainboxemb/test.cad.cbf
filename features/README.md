@@ -41,4 +41,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [SolidCraft upstream regressions](solidcraft_oracle.feature) | 8 | Four original high-value cases and independent construction controls. |
 
-**Total: 480 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Guide Rail Square](guide_rail_square.feature) | 14 | Original/API printed parts, linked-angle failures, fixed controls and full rail assemblies. |
+
+**Total: 494 scenarios per CAD backend.** A passing volume alone is not sufficient.

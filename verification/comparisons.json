@@ -992,5 +992,83 @@
       "file": "model.step"
     },
     "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-base-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-base-original-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-jaw-original-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "guide_rail_square/jaw-original-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/jaw-original-fixed",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-base-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-base-api-restore",
+    "scope": "each_backend",
+    "left": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "edit-02.step"
+    },
+    "tolerance_mm3": 0.05
+  },
+  {
+    "id": "guide-jaw-api-cross-backend",
+    "scope": "cross_backend",
+    "left": {
+      "case": "guide_rail_square/jaw-api-fixed",
+      "file": "model.step"
+    },
+    "right": {
+      "case": "guide_rail_square/jaw-api-fixed",
+      "file": "model.step"
+    },
+    "tolerance_mm3": 0.05
   }
 ]

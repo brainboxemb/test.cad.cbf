@@ -809,6 +809,41 @@
             "summary": "Issue 616: joins flush with window, skirt and plate."
           }
         ]
+      },
+      {
+        "id": "guide_rail_square",
+        "title": "Guide Rail Square",
+        "summary": "Complete ribbed base and jaw with original and native Dovetail variants.",
+        "models": [
+          {
+            "id": "base",
+            "title": "Base",
+            "match": "base-(original|api)(-fixed)?",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "base-original"
+          },
+          {
+            "id": "jaw",
+            "title": "Jaw",
+            "match": "jaw-(original|api)(-fixed)?",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "jaw-original"
+          },
+          {
+            "id": "printed-assembly",
+            "title": "Printed Assembly",
+            "match": "printed-assembly-(original|api)(-fixed)?",
+            "summary": "Original section and CBF Dovetail candidate with independent geometry and native edits.",
+            "representative": "printed-assembly-original"
+          },
+          {
+            "id": "full-assembly",
+            "title": "Complete guide rail square",
+            "match": "full-assembly-(original|api)-fixed",
+            "summary": "Both printable parts and the original measured Festool section, at Ready, Closed and Open.",
+            "representative": "full-assembly-original-fixed"
+          }
+        ]
       }
     ]
   }

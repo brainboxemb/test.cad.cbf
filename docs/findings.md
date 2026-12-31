@@ -327,3 +327,25 @@ The original mirror route remains a regression case. The completed models
 are not simplified to avoid the error. All 20 available local whole-shape
 comparisons show zero directional material difference; two MitCAD
 comparisons are blocked by the missing mirror export.
+
+## Guide Rail Square — linked rotation of reinforcing ribs
+
+The full original square and Dovetail alternative calculate the angle of
+the two diagonal ribs from the plate width and rib span. CBF refuses the
+linked angle before CAD generation in all six MitCAD scenarios in
+[run 52962528472](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472).
+This reproduces the documented API restriction in CBF #77 in an actual
+catalog model. The fixed plate-dimension controls retain the original
+geometry and isolate the other CAD operations. They do not replace the
+native resizing cases or resolve the linked rotation limitation.
+
+The subsequent [run 52964668246](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52964668246)
+confirms the linked angle restriction on SolidCraft as well. The original
+fixed jaw's selective end chamfer was initially ported without the
+catalog's tangent-chain option. This is corrected in the model before
+drawing a conclusion about that particular edge operation. The fixed API
+pair and both fixed bases passed both engines.
+
+The corrected tangent-chain route in [run 52970087208](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52970087208)
+passes all six fixed-dimension cases on both engines. The only six remaining
+guide-square failures per engine are linked rotation refusals under #77.
