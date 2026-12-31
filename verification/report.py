@@ -11,6 +11,7 @@ from cases import all_cases
 from cases.hierarchy import hierarchy
 from verification.register import capabilities, classify, findings
 from verification.equivalence import evaluate
+from verification.motion import evaluate_motion
 
 CADS = ("solidcraft", "mitcad")
 INVENTORY_REVISION = "cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc"
@@ -49,6 +50,8 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
             sessions[cad] = json.loads(path.read_text(encoding='utf-8'))
     equivalent = evaluate(results)
     write_equivalence(output, equivalent)
+    motion = evaluate_motion(results, cases)
+    write_motion(output, motion)
     groups = {}
     totals = {cad: Counter() for cad in CADS}
     raw_totals = {cad: Counter() for cad in CADS}
@@ -149,7 +152,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
               f"Suite revision: `{suite_revision or 'local'}`",
               f"CAD container tag: `{image_version or 'local'}`", "",
               f"[Actions run and STEP files]({run})" if run else "Local run.", "",
-              "[HTML results](index.html) · [Failed and missing cases](failures.md) · [Findings and decisions](findings.md) · [Capability inventory](capabilities.md) · [Native history review](native_history_review.md) · [Whole-shape comparisons](equivalence.md)", "",
+              "[HTML results](index.html) · [Failed and missing cases](failures.md) · [Findings and decisions](findings.md) · [Capability inventory](capabilities.md) · [Native history review](native_history_review.md) · [Whole-shape comparisons](equivalence.md) · [Assembly motion](motion.md)", "",
               "| Backend | Pass | Unexpected fail/error | Documented open | Accepted limitation | Unexpected pass | Not run/other |",
               "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for cad, count in totals.items():
@@ -159,6 +162,9 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         changed = count["unexpected_pass"]
         remaining = len(cases)-count["passed"]-bad-documented-accepted-changed
         header.append(f"| {cad} | {count['passed']} | {bad} | {documented} | {accepted} | {changed} | {remaining} |")
+    motion_counts = Counter(row["status"] for row in motion)
+    header += ["", "Nominal assembly motion (separate from scenario counts): "
+               + ", ".join(f"{count} {status}" for status,count in sorted(motion_counts.items()))+"."]
     comparison_counts = Counter(row["status"] for row in equivalent)
     header += ["", "Whole-shape comparisons (separate from scenario counts): "
                + ", ".join(f"{count} {status}" for status, count in sorted(comparison_counts.items())) + ".",
@@ -214,6 +220,7 @@ def generate(results, output, revision, run, suite_revision='', image_version=''
         "observations": observations,
         "native_history": histories,
         "equivalence": equivalent,
+        "motion": motion,
         "sessions": sessions,
         "capabilities": inventory,
     }, indent=2)+"\n")
@@ -280,6 +287,39 @@ def write_equivalence(output, rows):
               f"left only {values[0]}, right only {values[1]}; {row.get('problem', '')}")
     write(output / "equivalence.md", "\n".join(page)+"\n")
     write(output / "equivalence.json", json.dumps(rows, indent=2)+"\n")
+
+
+def write_motion(output, rows):
+    """Report nominal sampled paths, conservative envelopes and retention stops."""
+    page = ["# Assembly motion", "",
+            "Independent checks on the exported nominal assembly. A sampled path "
+            "is not a continuous clearance proof. Continuous checks use a verified "
+            "containing section prism or rectangular envelope. The bound includes "
+            "any material outside the initial envelope. Original clearance limit "
+            "1e-7 mm³; positive stop must exceed 0.01 mm³.", "",
+            "Wood and acrylic are absent from insertion steps where the original "
+            "assembly procedure installs them afterwards. Parameter edits and "
+            "static interference remain in the CAD scenario reports.", "",
+            "| Case | Backend | Result | Checks passed |",
+            "| --- | --- | --- | ---: |"]
+    for row in rows:
+        checks = row.get("checks",[])
+        page.append(f"| [{row['case']}]({row['case']}/README.md) | {row['backend']} | "
+                    f"{row['status']} | {sum(c['passed'] for c in checks)}/{len(checks)} |")
+        print(f"Motion {row['case']} {row['backend']}: {row['status']}; "
+              f"{sum(c['passed'] for c in checks)}/{len(checks)} checks")
+    for row in rows:
+        page += ["",f"## {row['case']} — {row['backend']}", ""]
+        if row.get("problem"):
+            page += [row["problem"], ""]
+        page += ["| Check | Volume (mm³) | Required | Result |",
+                 "| --- | ---: | --- | --- |"]
+        for check in row.get("checks",[]):
+            page.append(f"| {check['check']} | {check['volume_mm3']:.9g} | "
+                        f"{check['relation']} {check['limit_mm3']} | "
+                        f"{'PASS' if check['passed'] else 'FAIL'} |")
+    write(output / "motion.md","\n".join(page)+"\n")
+    write(output / "motion.json",json.dumps(rows,indent=2)+"\n")
 
 
 def priority(status):

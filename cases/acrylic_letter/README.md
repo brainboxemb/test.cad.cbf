@@ -82,3 +82,20 @@ step (QF-007). A complete fixed-count loft assembly and direct patterned-loft
 frame, jaw and assembly are now separate controls. The latter preserve all six
 original edits, including count, and have a native reopen scenario. They are
 not replacements for the original draft-based tests. New results are pending.
+
+## Native component definitions and nominal insertion
+
+The native file checks now inspect the saved component and feature IDs,
+occurrence parents and placements, and the original editable parameter
+table before and after the first original edit. The same shared definitions
+must persist. This supplements the independent geometry checks.
+
+The original insertion reference checks are now also run on nominal STEP
+assemblies. The side jaw and center bridge have continuous conservative
+section-prism checks; the inward jaw and top jaw use the original sampled
+positions. Wood and acrylic have conservative rectangular envelopes in the
+vertical variant, and the three geometric retention stops must obstruct
+the specified movement. Only nominal motion is checked; the complete original
+edit sequences retain all per-state static interference requirements.
+The motion report distinguishes clearance, interference, blocked and
+kernel-error results. It does not claim physical insertion or strength.

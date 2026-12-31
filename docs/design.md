@@ -191,3 +191,17 @@ Every leaf definition must own native features. Component, occurrence and
 feature IDs and ownership must survive the first original parameter edit.
 A changed native file format or unknown schema is a visible test failure,
 not an excuse to fall back to geometry alone.
+
+## Independent assembly motion
+
+The report job checks the nominal exported STEP of all three original clamp
+assemblies and the editable top-loft alternative. No CAD process is started.
+The family specifies actual moving and fixed parts, original sample positions
+and positive retention stops. For the longitudinal side jaw and vertical
+bridge, an interior STEP cross-section is extended along the insertion axis.
+The original solid must fit in the initial prism. Material outside it plus
+the intersection of the extended prism and fixed part must stay below the
+original clearance limit. Rectangular envelopes bound the wood and acrylic
+translation in the vertical design. The inward jaw and top jaw checks remain
+sampled, not continuous proofs. These results have a separate report and
+gate; a blocked original route remains blocked, even if another route passes.
