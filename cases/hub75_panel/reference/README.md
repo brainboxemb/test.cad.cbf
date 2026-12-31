@@ -11,3 +11,10 @@ python -m cases.hub75_panel.reference.replay
 ```
 
 The report and independent STEP exports go under build/reference/hub75_panel. The script checks volume, exact bounds, validity, all 210 detailed material probes and pairwise interference. It never rewrites the original JSON or expected data.
+
+To compare all actual exported bodies against the independent solid material,
+use `--results /path/to/extracted/artifact --cad solidcraft` (or mitcad).
+The script matches individual bodies by exact bounds and calculates both
+directional material differences; it does not align the geometry or accept
+an absent export. The standalone housing routes are also registered in
+the normal cross-backend comparison job.
