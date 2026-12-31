@@ -59,10 +59,12 @@ i = w/sqrt(3)
 a = (h+w/2)/(sqrt(3)/2)
 upper = [(-i/2,w/2),(2-3*i/2,h-w/2),(-2+i/2,h-w/2),(-4+3*i/2,w/2)]
 with Sketch(Plane.XY.offset(above_worktop_mm)) as logo:
-    polygon([(a*cos(radians(t)),a*sin(radians(t))) for t in range(30,390,60)])
-    polygon(turn([(i,0),(2,h-w),(4-i,0),(2,-h+w)]))
-    polygon(turn(upper))
-    polygon(turn([(x,-y) for x,y in reversed(upper)]))
+    outer = polygon([(a*cos(radians(t)),a*sin(radians(t))) for t in range(30,390,60)])
+    right = polygon(turn([(i,0),(2,h-w),(4-i,0),(2,-h+w)]))
+    left_upper = polygon(turn(upper))
+    left_lower = polygon(turn([(x,-y) for x,y in reversed(upper)]))
+    # CBF requires explicit holes rather than inferring them from nesting.
+    engraving = outer - right - left_upper - left_lower
 model = dog - logo.extrude(-0.6)
 
 model = Configurations(model, Configuration("Free"),

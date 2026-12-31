@@ -59,6 +59,21 @@ def expected(index=0,mode="flat",roof=0.5):
             # Near the former square corner: the arc must retain material
             # while the original flat roof removes it.
             probes.append((point(8,half-0.04,-4.08),mode!="flat"))
+            # Measure the actual vertical roof curve on both sides of each mouth.
+            # The crown stays at -4; a true arch differs from a small fillet.
+            for fraction in (0.2,0.5,0.8):
+                for across in (-1,1):
+                    offset = fraction*half
+                    if mode == "flat":
+                        height = -4
+                    else:
+                        radius = half if mode=="arch" else roof
+                        dx = max(0,offset-(half-radius))
+                        height = -4-radius+sqrt(radius**2-dx**2)
+                    probes.extend((
+                        (point(8,across*offset,height-0.02),False),
+                        (point(8,across*offset,height+0.02),True),
+                    ))
     for sx in (-1,1):
         for sy in (-1,1):
             # The original reentrant XY corner retains its independent radius.

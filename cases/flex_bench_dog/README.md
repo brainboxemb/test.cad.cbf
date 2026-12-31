@@ -7,3 +7,5 @@ The original slot roof is flat at Z=-4. The requested upper slot termination is 
 The independent CadQuery reconstruction reproduces the existing flat baseline (11711.406810627539 mm³ versus 11711.40681062187 in the retained reference). The R0.5 roof target is 11715.368438255495 mm³; full semicircular mouth target is 11720.665149080947 mm³. Neither new geometry is approved for the catalog. No catalog changes. Native CBF configuration rows are an alternative to the original checkbox; the latter is not claimed reproduced.
 
 The original source license applies to these model adaptations. Both backends must pass actual builds and independent checks before a result is claimed.
+
+The vertical roof checks now bracket the independently calculated curve by ±0.02 mm at three offsets on each side of all four slot mouths. This distinguishes a true semicircle from a small corner fillet even when the overall volume is close. The logo's three holes use explicit sketch subtraction as required by CBF rather than relying on inferred nesting.
