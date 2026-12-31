@@ -52,8 +52,7 @@ SolidCraft's merged-face tracker; the exact internal cause has not been proven.
 The failure remains a normal verification failure. No skip or xfail is used.
 
 Creating a CBF issue through the connected GitHub integration returned HTTP 403.
-This page preserves the reproduction and evidence until an upstream issue can
-be filed.
+This preserved the reproduction until the upstream issue could be filed. It is now tracked in [CBF #99](https://github.com/brainboxemb/lib.py.cad.cbf/issues/99).
 
 ### Initial suite corrections (not CBF defects)
 

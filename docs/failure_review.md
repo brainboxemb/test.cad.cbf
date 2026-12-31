@@ -55,7 +55,7 @@ Those links show only the covered scenario, not complete coverage of the
 corresponding API. Add the original minimal examples of #90 (pocket floor
 hole) and #97 (configuration anchor) plus control models. Both families
 use independent closed-form geometry and retain the original behavior.
-Their new CAD results are pending.
+[Run 52988451631](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52988451631) passed all four new cases in SolidCraft and both controls in MitCAD. The two original MitCAD problems reproduce their upstream issues. The 21-case selected run passed 59 infrastructure tests and generated a report; no full suite was requested for this PR.
 
 Still to investigate: isolate the rounded-slot configuration duplication,
 check native CAD behavior separately where upstream attribution is not
