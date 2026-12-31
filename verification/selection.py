@@ -175,10 +175,10 @@ def run(plan, cad, output):
     target = output / cad
     if target.exists() and any(target.iterdir()):
         raise ValueError(f"Result directory is not empty: {target}; use a fresh output directory")
-    # Behave accepts multiple line selectors per feature file. Each selector
-    # points to the specific Examples row, not the whole Scenario Outline.
-    args = [path + ":" + ":".join(map(str, sorted(lines)))
-            for path, lines in sorted(paths.items())]
+    # Each Behave location refers to a single Examples row. Use a separate
+    # argument for each row; a colon-separated list is not supported.
+    args = [f"{path}:{line}" for path, lines in sorted(paths.items())
+            for line in sorted(lines)]
     command = [sys.executable, "-m", "behave", "-D", f"cad={cad}",
                "--no-capture", "--format", "plain", *args]
     print(f"Selected {len(selected)} cases for {cad}: {', '.join(sorted(selected))}", flush=True)

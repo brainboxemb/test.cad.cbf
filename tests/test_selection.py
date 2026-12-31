@@ -64,7 +64,7 @@ def test_behave_selects_only_requested_example_rows(tmp_path):
         "    with open('seen.txt','a') as f: f.write(case+'\\n')\n",
         encoding="utf-8")
     result = subprocess.run([sys.executable,"-m","behave","--format","plain",
-                             str(feature)+":6:8"],cwd=tmp_path,capture_output=True,text=True)
+                             str(feature)+":6",str(feature)+":8"],cwd=tmp_path,capture_output=True,text=True)
     assert result.returncode == 0,result.stdout+result.stderr
     assert (tmp_path/"seen.txt").read_text().splitlines() == ["first","third"]
 
