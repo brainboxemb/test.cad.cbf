@@ -2,6 +2,9 @@
 
 Independent verification of [CBF](https://github.com/brainboxemb/lib.py.cad.cbf) in **both SolidCraft and MitCAD**. Tests use public CBF modeling functions and independently calculated geometry. No recorded CAD replies are reused.
 
+A green Test workflow means the verification run completed, not that every CAD
+scenario passed. Read the report for the individual test and comparison outcomes.
+
 - [Results website](https://brainboxemb.github.io/test.cad.cbf/) (GitHub Pages)
 - [Latest build results](https://github.com/brainboxemb/test.cad.cbf/tree/build/main)
 - [Test families and scenarios](features/README.md) — standalone models and independent verification

@@ -36,6 +36,19 @@ python -m verification.report --plan build/selection.json --results build/target
 Open the chosen report's README.md or index.html. Use a fresh results directory for each run; the selected runner rejects an existing nonempty backend directory. Direct Behave invocation remains available for debugging, but use the selection manifest for consistent reports.
 If mitcad-cli is not on PATH, set CBF_MITCAD_CLI to its executable.
 
+## CI status versus CAD test results
+
+A green Test workflow means the requested cases were executed, their
+results were recorded and a report was produced. It does not mean all
+CAD tests passed. Inspect the report for failed, errored or blocked
+tests and comparisons. A red workflow indicates an execution or
+infrastructure problem, such as a missing result, a runner crash,
+failed framework tests or a report/publication failure.
+
+The selected runner returns success for a complete run with recorded
+CAD failures. Direct Behave invocation retains its normal exit code.
+Incomplete results do not replace the full public report.
+
 ## Results website
 
 The Publish workflow publishes the latest build/main report at
@@ -66,8 +79,8 @@ The Whole-shape comparisons page links both model states and shows material
 present only in each STEP export. A comparison is blocked when one export is
 missing and can error if OpenCascade cannot compute a valid difference. Use
 these results together with the independent scenario measurements; they are
-not included in the CAD scenario totals. The separate compare job is red
-unless all selected comparisons are equal within 0.02 mm³.
+not included in the CAD scenario totals. The report retains the original
+comparison tolerances and shows every equal, different, blocked or errored result.
 
 ## Recalculate reference geometry
 

@@ -342,10 +342,10 @@
   {
     "id": "CAP-035",
     "title": "Invariant anchored placement across configurations",
-    "solidcraft": "not_assessed",
-    "mitcad": "open_request",
+    "solidcraft": "documented_supported",
+    "mitcad": "documented_supported",
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/97",
-    "note": "Original configuration anchor passes SolidCraft and is refused in MitCAD in run 52988451631; the direct parameter control passes both.",
+    "note": "Original configuration anchor passes SolidCraft and is refused in MitCAD in run 52988451631; the direct parameter control passes both. Both CAD engines pass the unchanged scenario at v0.3.1 in run 53120340558; MitCAD original/control and return-to-start STEP comparisons are equal.",
     "coverage": "upstream_regressions/configuration-anchor",
     "decision": "not_reviewed"
   },

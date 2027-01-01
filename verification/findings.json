@@ -627,7 +627,9 @@
     "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/97",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/52988451631",
     "first_revision": "912e46662046f0413c5a951251a4fc89e9fc38a9",
-    "decision_note": "The original model passes SolidCraft through both Small/Medium cycles. The direct parameter control passes MitCAD and SolidCraft; the front remains y=2.3. Upstream attributes the refusal to numerical comparison; no source fix was made here. No acceptance.",
-    "priority": "review"
+    "decision_note": "The original model passes SolidCraft through both Small/Medium cycles. The direct parameter control passes MitCAD and SolidCraft; the front remains y=2.3. Upstream attributes the refusal to numerical comparison; no source fix was made here. No acceptance. Verified repaired in v0.3.1: both Small/Medium cycles pass in MitCAD; the original/control and return-to-start STEP comparisons have zero material difference. Retain the regression test. A recurrence is a failure.",
+    "priority": "review",
+    "resolved_revision": "9d4be4a14e9d6f5f99833fddf36f72affd044254",
+    "resolution_evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53120340558"
   }
 ]

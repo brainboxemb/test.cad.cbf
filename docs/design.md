@@ -159,8 +159,9 @@ checks still apply, since equivalent models can be equally wrong.
 
 Only single solids are compared here. Missing exports are blocked; invalid
 solids or boolean failures are comparison errors, not attributed CBF defects.
-The report and its publication remain available when the independent compare
-job fails. Raw CAD scenario counts do not include the comparison gate.
+Comparison outcomes are recorded in the report, including differences, errors
+and blocked exports. They do not determine the CI execution status or count
+as CAD scenario outcomes.
 
 ## Original catalog reference geometry
 
@@ -203,8 +204,8 @@ The original solid must fit in the initial prism. Material outside it plus
 the intersection of the extended prism and fixed part must stay below the
 original clearance limit. Rectangular envelopes bound the wood and acrylic
 translation in the vertical design. The inward jaw and top jaw checks remain
-sampled, not continuous proofs. These results have a separate report and
-gate; a blocked original route remains blocked, even if another route passes.
+sampled, not continuous proofs. These results have a separate report;
+a blocked original route remains blocked, even if another route passes.
 
 ## Test execution scope
 
@@ -221,11 +222,33 @@ Behave receives Examples-row locations, so unselected models are not built.
 The runner rejects stale output and checks that every requested case has a
 fresh result, with no extras. Whole-shape and motion checks run only for
 requested cases and backends; selected missing exports remain blocked.
-No comparison or motion gate is required when none are in scope. Partial
-reports contain only the selected case pages and mark an unselected backend
-explicitly; missing selected results still fail. Only full runs on main may
-publish the main report. Main merges and scheduled runs preserve full regression
+Partial reports contain only the selected case pages and mark an unselected
+backend explicitly. Missing selected results are an execution failure.
+Only full, complete runs on main may publish the main report. Main merges and scheduled runs preserve full regression
 coverage, rather than running it for every model edit.
+
+## CI execution status and test outcomes
+
+This is a verification suite, not a release gate for the CBF library.
+A green Test workflow means that its infrastructure checks passed, the
+selected CAD scenarios ran to completion, and the report was generated
+and uploaded. It does not mean all CAD behavior is correct.
+
+The selected runner requires exactly one fresh terminal result per case
+and backend, valid case/backend identities, a clean CAD session shutdown,
+and a normal Behave exit consistent with the results. A recorded failed
+or errored case is an outcome, not an infrastructure failure. Missing,
+skipped, malformed or unexpected results, a runner crash or an unclosed
+session make the execution fail. The report job checks the downloaded
+results again before publication. Incomplete runs do not overwrite the
+public report.
+
+Scenario failures, geometry mismatches, blocked or different STEP
+comparisons and assembly motion failures remain visible in the report
+with their original expectations. They do not make a completed workflow
+red. Direct Behave invocation still returns its normal test exit code.
+A failure in the test framework itself, dependency installation, report
+generation or publication remains a CI failure.
 
 ### Checkout depth
 

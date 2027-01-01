@@ -87,11 +87,14 @@ def after_scenario(context, scenario):
 def after_all(context):
     """Close the CAD program even when some cases failed."""
     if hasattr(context, "forge"):
+        completed = False
         try:
             context.forge.__exit__(None, None, None)
+            completed = True
         finally:
             statistics = {
                 **context.session_stats,
+                "completed": completed,
                 "seconds": round(time.monotonic() - context.session_started_at, 3),
             }
             (context.output / "session.json").write_text(json.dumps(statistics, indent=2), encoding="utf-8")
