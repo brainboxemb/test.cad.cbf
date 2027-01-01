@@ -35,3 +35,22 @@ Twelve dimension combinations are rebuilt from Python. Analytic volume and local
 probes verify both types of opening and the chamfers. The linked second component,
 native timeline assertions, save/reopen and native parameter editing are not yet
 ported; the new tests do not claim those behaviors are verified.
+
+## Complete sketch extrusions (2027-01-01)
+
+[CBPF #440 / S0194](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/440)
+and [#1203 / S0195](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/1203)
+are covered by two separate families. multi_region_extrusion draws three
+circles independently; patterned_sketch_extrusion uses one circle with
+CBF's centered Linear sketch pattern. Both apply the complete sketch once.
+The analytic checks measure volume, bounds, local material, and parameter
+edits. The patterned cases also change and restore pitch. Native command
+and per-face assertions from CBPF are not ported.
+
+Focused [run 53183207326](https://github.com/brainboxemb/test.cad.cbf/actions/runs/53183207326)
+on CBF commit 9d4be4a14e9d6f5f99833fddf36f72affd044254 passed both applied
+join/cut families in both CAD programs. The standalone model exports three
+STEP solids with correct geometry, but Forge.measure() returns one entry;
+[CBF #121](https://github.com/brainboxemb/lib.py.cad.cbf/issues/121) asks
+whether the API measures bodies or individual solids. No expectation was
+relaxed. Rechecking on v0.4.0 is still open.
