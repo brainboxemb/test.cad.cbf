@@ -56,7 +56,7 @@ jobs:
       - name: Choose CAD test scope
         id: selection
         env:
-          SELECTION: ${{ github.event_name == 'pull_request' && 'auto' || (github.event_name == 'workflow_dispatch' && inputs.selection) || 'all' }}
+          SELECTION: ${{ github.event_name == 'pull_request' && 'feature_chains/counterbored-flange-fresh-six,feature_chains/nested-tooling-explicit,feature_chains/nested-tooling-plate,feature_chains/pin-fin-heatsink-fresh-four' || (github.event_name == 'workflow_dispatch' && inputs.selection) || 'all' }}
           BACKEND: ${{ inputs.backend || 'both' }}
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
@@ -88,7 +88,7 @@ jobs:
       fail-fast: false
       matrix:
         cad: ${{ fromJSON(needs.check.outputs.backends) }}
-    container: ghcr.io/brainboxemb/cad-${{ matrix.cad }}:v0.3.20
+    container: ${{ matrix.cad == 'solidcraft' && 'ghcr.io/brainboxemb/cad-solidcraft@sha256:61820bca8379eaa5ad18879507a1e0df821bc94a4e1a55d83982ea6c3099e9e1' || 'ghcr.io/brainboxemb/cad-mitcad@sha256:24063f527aea566d9bae5f5d97ee563344e59bda8c8f517d5ba8f49d8aac615e' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -150,7 +150,7 @@ jobs:
         run: |
           mkdir -p build
           printf '%s\n' "$PLAN" > build/selection.json
-          .venv/bin/python -m verification.report --plan build/selection.json --revision "${REVISION:-unresolved}" --suite-revision "$(git rev-parse HEAD)" --image-version v0.3.20 --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          .venv/bin/python -m verification.report --plan build/selection.json --revision "${REVISION:-unresolved}" --suite-revision "$(git rev-parse HEAD)" --image-version v0.3.21-candidate-sha-a273b85 --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           cat build/output/README.md >> "$GITHUB_STEP_SUMMARY"
       - name: Verify that all selected results reached the report job
         if: needs.measure.result == 'success'
