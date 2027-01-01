@@ -47,4 +47,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Public API geometry](api_geometry.feature) | 7 | Countersinks, counterbores, drill points, scale order and print compensation. |
 
-**Total: 505 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Complete multi-region extrusion](multi_region_extrusion.feature) | 3 | Standalone multiple bodies, symmetric join and cut from one sketch. |
+
+**Total: 508 scenarios per CAD backend.** A passing volume alone is not sufficient.

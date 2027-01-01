@@ -127,6 +127,20 @@
             "representative": "middle-t2-holes3"
           }
         ]
+      },
+      {
+        "id": "multi_region_extrusion",
+        "title": "Complete multi-region extrusion",
+        "summary": "One sketch with three separate closed regions; standalone, join and cut.",
+        "models": [
+          {
+            "id": "three-circles",
+            "title": "Three separate circle regions",
+            "match": ".*",
+            "summary": "Verify multiple independent results and the same complete sketch applied to one stock.",
+            "representative": "symmetric-join"
+          }
+        ]
       }
     ]
   },
