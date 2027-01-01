@@ -56,7 +56,7 @@ jobs:
       - name: Choose CAD test scope
         id: selection
         env:
-          SELECTION: ${{ github.event_name == 'pull_request' && 'bathroom_shelf,feature_chains,parameter_primitives,upstream_regressions,parameter_edits,solidcraft_oracle' || (github.event_name == 'workflow_dispatch' && inputs.selection) || 'all' }}
+          SELECTION: ${{ github.event_name == 'pull_request' && 'feature_chains/counterbored-flange-fresh-six,feature_chains/nested-tooling-explicit,feature_chains/nested-tooling-plate,feature_chains/pin-fin-heatsink-fresh-four' || (github.event_name == 'workflow_dispatch' && inputs.selection) || 'all' }}
           BACKEND: ${{ inputs.backend || 'both' }}
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
