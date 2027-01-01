@@ -141,6 +141,20 @@
             "representative": "symmetric-join"
           }
         ]
+      },
+      {
+        "id": "patterned_sketch_extrusion",
+        "title": "Patterned sketch extrusion",
+        "summary": "One seed and one linked sketch pattern applied in one extrusion.",
+        "models": [
+          {
+            "id": "linear",
+            "title": "Three patterned half cylinders",
+            "match": "symmetric-.*",
+            "summary": "Symmetric join and cut; independent diameter, pitch and length edits.",
+            "representative": "symmetric-join"
+          }
+        ]
       }
     ]
   },

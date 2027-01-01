@@ -49,4 +49,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Complete multi-region extrusion](multi_region_extrusion.feature) | 3 | Standalone multiple bodies, symmetric join and cut from one sketch. |
 
-**Total: 508 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Patterned sketch extrusion](patterned_sketch_extrusion.feature) | 2 | One linked circle pattern, symmetric join and cut, pitch and size edits. |
+
+**Total: 510 scenarios per CAD backend.** A passing volume alone is not sufficient.
