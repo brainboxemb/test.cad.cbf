@@ -907,6 +907,27 @@
             "representative": "full-assembly-original-fixed"
           }
         ]
+      },
+      {
+        "id": "tutorial_brackets",
+        "title": "Actual tutorial brackets",
+        "summary": "Two original catalog tutorials with native mirror, slot, pocket and counterbore.",
+        "models": [
+          {
+            "id": "inclined-clevis",
+            "title": "Inclined Clevis Bracket",
+            "match": "^inclined-clevis$",
+            "summary": "Mirrored ear, boss and communicating bore.",
+            "representative": "inclined-clevis"
+          },
+          {
+            "id": "counterbored-c",
+            "title": "Counterbored C-Bracket",
+            "match": "^counterbored-c$",
+            "summary": "Slotted base, open jaws and through counterbore.",
+            "representative": "counterbored-c"
+          }
+        ]
       }
     ]
   }

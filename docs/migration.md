@@ -35,3 +35,7 @@ Twelve dimension combinations are rebuilt from Python. Analytic volume and local
 probes verify both types of opening and the chamfers. The linked second component,
 native timeline assertions, save/reopen and native parameter editing are not yet
 ported; the new tests do not claim those behaviors are verified.
+
+## Inclined Clevis Bracket and Counterbored C-Bracket
+
+Ported the two original catalog tutorials at the immutable sources linked in the family verifier. The CBF 0.4.0 grouped mirror is used for the clevis ear, boss and bore. CBF has no asymmetric chamfer in the public API at this revision; the C-bracket uses an equivalent triangular cut. The outer rectangle is written as a named outline for the upper-face native hole. The original size, volume, orientation and five parameter edits per model remain independent test targets; the local material probes add checks for both ears, both jaws and the two coaxial bore intervals. Native feature-history equivalence, saved reopen and exact STEP comparison have not yet been ported. Test both backends before claiming support.
