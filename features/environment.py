@@ -78,20 +78,24 @@ def after_scenario(context, scenario):
     context.result["assertions"] = [str(step.error_message) for step in scenario.steps if step.error_message]
     folder = context.output / context.case.id
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "result.json").write_text(json.dumps(context.result, indent=2), encoding="utf-8")
     (folder / "commands.txt").write_text(
         "\n".join(str(message) for message in context.messages), encoding="utf-8"
     )
+    # Record completion only after the diagnostic log has been saved.
+    (folder / "result.json").write_text(json.dumps(context.result, indent=2), encoding="utf-8")
 
 
 def after_all(context):
     """Close the CAD program even when some cases failed."""
     if hasattr(context, "forge"):
+        completed = False
         try:
             context.forge.__exit__(None, None, None)
+            completed = True
         finally:
             statistics = {
                 **context.session_stats,
+                "completed": completed,
                 "seconds": round(time.monotonic() - context.session_started_at, 3),
             }
             (context.output / "session.json").write_text(json.dumps(statistics, indent=2), encoding="utf-8")

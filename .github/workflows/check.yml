@@ -123,22 +123,17 @@ jobs:
         with:
           name: measured-${{ matrix.cad }}
           path: build/results/
+          if-no-files-found: error
   report:
     needs: [check, resolve, measure]
     if: ${{ !cancelled() && needs.check.result == 'success' && needs.check.outputs.has_cases == 'true' }}
     runs-on: ubuntu-latest
-    outputs:
-      comparison_ok: ${{ steps.comparisons.outputs.ok }}
-      motion_ok: ${{ steps.comparisons.outputs.motion_ok }}
-      comparison_required: ${{ steps.comparisons.outputs.comparison_required }}
-      motion_required: ${{ steps.comparisons.outputs.motion_required }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           fetch-tags: false
       - uses: actions/download-artifact@v8
-        continue-on-error: true
         with:
           pattern: measured-*
           path: build/results
@@ -157,47 +152,19 @@ jobs:
           printf '%s\n' "$PLAN" > build/selection.json
           .venv/bin/python -m verification.report --plan build/selection.json --revision "${REVISION:-unresolved}" --suite-revision "$(git rev-parse HEAD)" --image-version v0.3.20 --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           cat build/output/README.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Record comparison status
-        id: comparisons
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          rows = json.loads(Path("build/output/equivalence.json").read_text())
-          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              print("comparison_required=" + str(bool(rows)).lower(), file=out)
-              print("ok=" + str(all(row["status"] == "equal" for row in rows)).lower(), file=out)
-              motion = json.loads(Path("build/output/motion.json").read_text())
-              print("motion_required=" + str(bool(motion)).lower(), file=out)
-              print("motion_ok=" + str(all(row["status"] == "passed" for row in motion)).lower(), file=out)
-          PY
+      - name: Verify that all selected results reached the report job
+        if: needs.measure.result == 'success'
+        run: .venv/bin/python -m verification.selection validate
       - uses: actions/upload-artifact@v7
         with:
           name: output
           path: build/output/
-  compare:
-    # Keep publishing evidence even if this independent comparison gate fails.
-    needs: report
-    if: ${{ !cancelled() && needs.report.result == 'success' && needs.report.outputs.comparison_required == 'true' }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require all whole-shape comparisons to pass
-        env:
-          COMPARISON_OK: ${{ needs.report.outputs.comparison_ok }}
-        run: test "$COMPARISON_OK" = true
-  motion:
-    needs: report
-    if: ${{ !cancelled() && needs.report.result == 'success' && needs.report.outputs.motion_required == 'true' }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require all nominal assembly motion checks to pass
-        env:
-          MOTION_OK: ${{ needs.report.outputs.motion_ok }}
-        run: test "$MOTION_OK" = true
+          if-no-files-found: error
   publish:
-    needs: [check, report]
-    # Publish successful reports even when a CAD verification failed.
-    if: ${{ !cancelled() && needs.report.result == 'success' && needs.check.outputs.full == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: [check, measure, report]
+    # Publish complete reports regardless of the recorded CAD test outcomes.
+    # An interrupted or incomplete execution must not replace build/main.
+    if: ${{ !cancelled() && needs.measure.result == 'success' && needs.report.result == 'success' && needs.check.outputs.full == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

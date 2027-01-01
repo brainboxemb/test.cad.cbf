@@ -162,8 +162,39 @@ def make_plan(selection="all", backend="both", *, event="local", base=""):
             "registered_cases":len(known)}
 
 
+def validate_results(plan, cad, output):
+    """Require one terminal result per selected case and a closed CAD session.
+
+    A failed or errored CAD case is a recorded test outcome, not a failed
+    test execution. Missing, malformed, skipped or misidentified results
+    indicate an incomplete run and must not be published as a full report.
+    """
+    if cad not in plan["backends"] or not plan["cases"]:
+        raise ValueError(f"No requested cases for {cad}")
+    target = output / cad
+    selected = set(plan["cases"])
+    actual = {str(path.parent.relative_to(target)): path
+              for path in target.glob("*/*/result.json")}
+    if set(actual) != selected:
+        raise ValueError(
+            f"{cad}: missing results {sorted(selected - actual.keys())}; "
+            f"unexpected results {sorted(actual.keys() - selected)}"
+        )
+    session = json.loads((target / "session.json").read_text(encoding="utf-8"))
+    if session.get("completed") is not True:
+        raise ValueError(f"{cad}: CAD session did not finish cleanly")
+    counts = {"passed": 0, "failed": 0, "error": 0}
+    for case, path in sorted(actual.items()):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        status = data.get("status")
+        if data.get("case") != case or data.get("backend") != cad or status not in counts:
+            raise ValueError(f"{cad}: invalid or incomplete result in {path}")
+        counts[status] += 1
+    return counts
+
+
 def run(plan, cad, output):
-    """Run only selected feature rows and require exactly their fresh results."""
+    """Run selected cases; return success for a complete set of test results."""
     if cad not in plan["backends"] or not plan["cases"]:
         raise ValueError("No requested cases for this backend")
     locations = case_locations()
@@ -189,12 +220,17 @@ def run(plan, cad, output):
                "--no-capture", "--format", "plain", *args]
     print(f"Selected {len(selected)} cases for {cad}: {', '.join(sorted(selected))}", flush=True)
     code = subprocess.run(command, env={**os.environ,"TEST_OUTPUT":str(output)}).returncode
-    actual = {str(path.parent.relative_to(target)) for path in target.glob("*/*/result.json")}
-    if actual != selected:
-        print(f"Missing selected results: {sorted(selected-actual)}; unexpected results: {sorted(actual-selected)}",
+    counts = validate_results(plan, cad, output)
+    # Behave uses exit 1 for failed scenarios. Only that normal exit with
+    # matching recorded outcomes is accepted; crashes and unrelated runner
+    # errors must still make CI fail.
+    expected_code = int(bool(counts["failed"] or counts["error"]))
+    if code != expected_code:
+        print(f"{cad}: Behave exit {code}, expected {expected_code} from {counts}",
               file=sys.stderr)
         return 1
-    return code
+    print(f"{cad}: execution complete; test results: {counts}", flush=True)
+    return 0
 
 
 def main():
@@ -210,9 +246,17 @@ def main():
     run_parser.add_argument("--plan",type=Path,default=Path("build/selection.json"))
     run_parser.add_argument("--cad",choices=CADS,required=True)
     run_parser.add_argument("--output",type=Path,default=Path("build/results"))
+    validate_parser = sub.add_parser("validate")
+    validate_parser.add_argument("--plan", type=Path, default=Path("build/selection.json"))
+    validate_parser.add_argument("--output", type=Path, default=Path("build/results"))
     args = parser.parse_args()
     if args.action == "run":
         return run(json.loads(args.plan.read_text()),args.cad,args.output)
+    if args.action == "validate":
+        plan = json.loads(args.plan.read_text())
+        for cad in plan["backends"]:
+            print(f"{cad}: downloaded results complete: {validate_results(plan, cad, args.output)}")
+        return 0
     plan = make_plan(args.selection,args.backend,event=args.event,base=args.base)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(plan,indent=2)+"\n",encoding="utf-8")

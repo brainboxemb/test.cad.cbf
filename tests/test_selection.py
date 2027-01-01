@@ -119,3 +119,78 @@ def test_scope_diff_with_shallow_checkout(tmp_path):
     git(work, "fetch", "--depth=1", "--no-tags", "--no-recurse-submodules", "origin", base)
     assert git(work, "diff", "--name-only", "--no-renames", base, "HEAD") == "model.py"
     assert git(work, "rev-list", "--count", "HEAD") == "1"
+
+
+@pytest.mark.parametrize("statuses, code, expected", [
+    (("passed", "passed"), 0, 0),
+    (("passed", "failed"), 1, 0),
+    (("error", "failed"), 1, 0),
+    (("passed", "passed"), 1, 1),
+    (("passed", "failed"), 0, 1),
+    (("passed", "failed"), -9, 1),
+    (("passed", "failed"), 2, 1),
+])
+def test_execution_exit_is_independent_of_cad_outcome(tmp_path, monkeypatch,
+                                                       statuses, code, expected):
+    """Only a normal Behave exit with all recorded terminal results succeeds."""
+    from verification import selection
+
+    ids = ("example/first", "example/second")
+    plan = {"cases": list(ids), "backends": ["mitcad"]}
+    monkeypatch.setattr(selection, "case_locations",
+                        lambda: {case: ("example.feature", index + 10)
+                                 for index, case in enumerate(ids)})
+
+    def fake_behave(command, env):
+        target = Path(env["TEST_OUTPUT"]) / "mitcad"
+        target.mkdir(parents=True)
+        for case, status in zip(ids, statuses):
+            folder = target / case
+            folder.mkdir(parents=True)
+            (folder / "result.json").write_text(json.dumps({
+                "case": case, "backend": "mitcad", "status": status,
+            }))
+        (target / "session.json").write_text(json.dumps({"completed": True}))
+        return subprocess.CompletedProcess(command, code)
+
+    monkeypatch.setattr(selection.subprocess, "run", fake_behave)
+    assert selection.run(plan, "mitcad", tmp_path) == expected
+    # A successful execution does not rewrite failed/error outcomes.
+    for case, status in zip(ids, statuses):
+        result = json.loads((tmp_path / "mitcad" / case / "result.json").read_text())
+        assert result["status"] == status
+
+
+@pytest.mark.parametrize("defect", [
+    "missing", "extra", "wrong-case", "wrong-backend", "skipped",
+    "hook_error", "malformed", "session-missing", "session-incomplete",
+])
+def test_incomplete_execution_cannot_pass(tmp_path, defect):
+    """Reject missing or invalid evidence even if a process exits normally."""
+    from verification.selection import validate_results
+
+    case = "example/first"
+    plan = {"cases": [case], "backends": ["mitcad"]}
+    target = tmp_path / "mitcad"
+    folder = target / case
+    folder.mkdir(parents=True)
+    record = {"case": case, "backend": "mitcad", "status": "failed"}
+    if defect == "wrong-case":
+        record["case"] = "example/other"
+    if defect == "wrong-backend":
+        record["backend"] = "solidcraft"
+    if defect in ("skipped", "hook_error"):
+        record["status"] = defect
+    if defect != "missing":
+        (folder / "result.json").write_text(
+            "not JSON" if defect == "malformed" else json.dumps(record))
+    if defect == "extra":
+        other = target / "example/extra"
+        other.mkdir()
+        (other / "result.json").write_text(json.dumps(record))
+    if defect != "session-missing":
+        (target / "session.json").write_text(json.dumps({
+            "completed": defect != "session-incomplete",
+        }))
+    with pytest.raises((ValueError, FileNotFoundError)):
+        validate_results(plan, "mitcad", tmp_path)
