@@ -726,5 +726,81 @@
     "first_revision": "eb07861cd96d7564cf861020e3c346ba76b02304",
     "decision_note": "The named-face API documents selection for edge operations, not a local frame for drilling. The original tutorial remains a visible failing case. Separate cutting-sketch control verifies the target geometry. No acceptance.",
     "priority": "review"
+  },
+  {
+    "id": "QF-016-SC",
+    "title": "The number of edges of a fillet follows the rib count",
+    "category": "design_limitation",
+    "decision": "documented",
+    "owner": "CBF, issue #125",
+    "case": "tutorial_brackets/split-clamp-block",
+    "backend": "solidcraft",
+    "match": {
+      "stage": "build",
+      "exception": "NotSupportedError",
+      "problem": "/__w/test.cad.cbf/test.cad.cbf/cases/tutorial_brackets/split-clamp-block/model.py:147: The number of edges of Edges.between(Extrude.top, Extrude.side) follows a parameter, and this fillet would only have those that there are now. Make it on the first one, and repeat that step along, as in plate.pattern([hole, beveled], Linear(count, x=20))."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/125",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53302109381",
+    "first_revision": "eb07861cd96d7564cf861020e3c346ba76b02304",
+    "decision_note": "The original CBF construction reaches the rib-end fillet. The CBF guard refuses a dynamic edge set. The separate fixed-count control builds; native support for dynamically selecting the complete joined pattern on saved count edits is not demonstrated. No acceptance.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-016-MC",
+    "title": "CBF refuses a variable-count joined sketch pattern",
+    "category": "cbf_backend",
+    "decision": "documented",
+    "owner": "CBF, issue #125",
+    "case": "tutorial_brackets/split-clamp-block",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "NotSupportedError",
+      "problem": "/__w/test.cad.cbf/test.cad.cbf/cases/tutorial_brackets/split-clamp-block/model.py:73: The number of copies of a drawing that is not cut away cannot follow a parameter. Use cadmath.value(...) for the number that it has now, or repeat a drawing on a sketch and cut that away."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/125",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53302109381",
+    "first_revision": "eb07861cd96d7564cf861020e3c346ba76b02304",
+    "decision_note": "The CBF MitCAD path refuses the joined sketch pattern before the fillets. A fixed three-rib count builds the complete control. The original desired CAD operation has not been reproduced directly in MitCAD; do not call this a demonstrated MitCAD limitation. No acceptance.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-017-SC",
+    "title": "Fixed-count clamp volume differs from the independent catalog reference",
+    "category": "unclassified",
+    "decision": "documented",
+    "owner": "Catalog geometry review, issue #694",
+    "case": "tutorial_brackets/split-clamp-block-fixed-count",
+    "backend": "solidcraft",
+    "match": {
+      "stage": "native_edit_validation",
+      "exception": "GeometryMismatch",
+      "problem": "as built: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619\npad_height_mm=3 mm: native volume: 1252387.111928, expected 1252387.040549; STEP volume: 1252387.111874, expected 1252387.040549\npad_height_mm=2 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619\nrib_diameter_mm=6 mm: native volume: 1252600.508598, expected 1252600.437219; STEP volume: 1252600.508546, expected 1252600.437219\nrib_diameter_mm=4 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619\nsplit_width_mm=10 mm: native volume: 1246693.435382, expected 1246693.371941; STEP volume: 1246693.435328, expected 1246693.371941\nsplit_width_mm=8 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619\nfront_hole_diameter_mm=14 mm: native volume: 1250683.086025, expected 1250683.014646; STEP volume: 1250683.085972, expected 1250683.014646\nfront_hole_diameter_mm=12 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619\nfront_hole_depth_mm=4 mm: native volume: 1250769.271314, expected 1250769.199935; STEP volume: 1250769.271260, expected 1250769.199935\nfront_hole_depth_mm=3 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619\nrib_pitch_mm=12 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619\nrib_pitch_mm=10 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619\nfront_hole_pitch_mm=96 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619\nfront_hole_pitch_mm=100 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619\ngroove_span_mm=60 mm: native volume: 1251660.333183, expected 1251660.261804; STEP volume: 1251660.333130, expected 1251660.261804\ngroove_span_mm=56 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619\ngroove_depth_mm=4 mm: native volume: 1250998.670160, expected 1250998.592960; STEP volume: 1250998.670127, expected 1250998.592960\ngroove_depth_mm=3 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.049944, expected 1251673.978619"
+    },
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/issues/694",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53302109381",
+    "first_revision": "eb07861cd96d7564cf861020e3c346ba76b02304",
+    "decision_note": "The complete fixed-count model builds and all nine edited dimensions and restorations execute. The only reported failures are native and STEP volume comparisons outside 0.05 mm³. Nominal measured native volume 1251674.049998 mm³ versus independent target 1251673.978619 mm³. The independent CBPF reproducer localizes the SolidCraft difference to bore/slit/cap transitions; this run alone does not establish the corresponding cause for MitCAD. No acceptance or change to the expected volume.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-017-MC",
+    "title": "Fixed-count clamp volume differs from the independent catalog reference",
+    "category": "unclassified",
+    "decision": "documented",
+    "owner": "Catalog geometry review, issue #694",
+    "case": "tutorial_brackets/split-clamp-block-fixed-count",
+    "backend": "mitcad",
+    "match": {
+      "stage": "native_edit_validation",
+      "exception": "GeometryMismatch",
+      "problem": "as built: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619\npad_height_mm=3 mm: native volume: 1252387.111928, expected 1252387.040549; STEP volume: 1252387.111929, expected 1252387.040549\npad_height_mm=2 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619\nrib_diameter_mm=6 mm: native volume: 1252600.508598, expected 1252600.437219; STEP volume: 1252600.508600, expected 1252600.437219\nrib_diameter_mm=4 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619\nsplit_width_mm=10 mm: native volume: 1246693.435382, expected 1246693.371941; STEP volume: 1246693.435384, expected 1246693.371941\nsplit_width_mm=8 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619\nfront_hole_diameter_mm=14 mm: native volume: 1250683.086025, expected 1250683.014646; STEP volume: 1250683.086027, expected 1250683.014646\nfront_hole_diameter_mm=12 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619\nfront_hole_depth_mm=4 mm: native volume: 1250769.271314, expected 1250769.199935; STEP volume: 1250769.271315, expected 1250769.199935\nfront_hole_depth_mm=3 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619\nrib_pitch_mm=12 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619\nrib_pitch_mm=10 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619\nfront_hole_pitch_mm=96 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619\nfront_hole_pitch_mm=100 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619\ngroove_span_mm=60 mm: native volume: 1251660.333183, expected 1251660.261804; STEP volume: 1251660.333185, expected 1251660.261804\ngroove_span_mm=56 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619\ngroove_depth_mm=4 mm: native volume: 1250998.670160, expected 1250998.592960; STEP volume: 1250998.670161, expected 1250998.592960\ngroove_depth_mm=3 mm: native volume: 1251674.049998, expected 1251673.978619; STEP volume: 1251674.050000, expected 1251673.978619"
+    },
+    "source": "https://github.com/brainboxemb/catalog.cad.cbpf/issues/694",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53302109381",
+    "first_revision": "eb07861cd96d7564cf861020e3c346ba76b02304",
+    "decision_note": "The complete fixed-count model builds and all nine edited dimensions and restorations execute. The only reported failures are native and STEP volume comparisons outside 0.05 mm³. Nominal measured native volume 1251674.049998 mm³ versus independent target 1251673.978619 mm³. The independent CBPF reproducer localizes the SolidCraft difference to bore/slit/cap transitions; this run alone does not establish the corresponding cause for MitCAD. No acceptance or change to the expected volume.",
+    "priority": "review"
   }
 ]

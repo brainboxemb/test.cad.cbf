@@ -939,7 +939,7 @@
       {
         "id": "tutorial_brackets",
         "title": "Actual tutorial brackets",
-        "summary": "Two original catalog tutorials and separate equivalent-geometry controls.",
+        "summary": "Original catalog tutorial parts and separate equivalent-geometry controls.",
         "models": [
           {
             "id": "inclined-clevis",
@@ -954,6 +954,13 @@
             "match": "^counterbored-c(-control)?$",
             "summary": "Slotted base, open jaws and through counterbore.",
             "representative": "counterbored-c"
+          },
+          {
+            "id": "split-clamp-block",
+            "title": "Split Clamp Block",
+            "match": "^split-clamp-block(-fixed-count)?$",
+            "summary": "Original split block, patterned ribs, mirrored blind cuts and seven finishing groups.",
+            "representative": "split-clamp-block"
           }
         ]
       }
