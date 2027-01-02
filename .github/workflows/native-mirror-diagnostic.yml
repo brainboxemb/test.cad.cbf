@@ -1,0 +1,24 @@
+name: Native MitCAD mirror diagnostic
+on:
+  push:
+    branches: [issue/27-native-mirror-diagnostic]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    container: ghcr.io/brainboxemb/cad-mitcad:v0.3.20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/checkout@v7
+        with:
+          repository: brainboxemb/lib.py.cad.cbf
+          ref: eb07861cd96d7564cf861020e3c346ba76b02304
+          path: _cbf
+          persist-credentials: false
+      - run: |
+          uv venv --python 3.12
+          uv pip install ./_cbf
+          mitcad-cli --version
+          .venv/bin/python -u diagnostics/native_annular_mirror.py
