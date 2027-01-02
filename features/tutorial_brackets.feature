@@ -18,3 +18,5 @@ Feature: Actual CBPF tutorial brackets on CBF
       | case | intent |
       | tutorial_brackets/inclined-clevis | grouped mirror of ear, boss and communicating bore |
       | tutorial_brackets/counterbored-c | slot, open section, mirrored corners and counterbore |
+      | tutorial_brackets/inclined-clevis-control | mirror separate pin cut as well as ear and boss |
+      | tutorial_brackets/counterbored-c-control | coaxial cutting sketches instead of named-face Hole |

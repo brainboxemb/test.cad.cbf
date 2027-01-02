@@ -77,3 +77,6 @@ def cases():
             changes.append(Edit(parameter, f"{nominal} mm", *oracle(), tolerance=0.01))
         yield Case("tutorial_brackets/"+name, description, *oracle(), origin=origin,
                    solids=1, tolerance=0.01, edits=tuple(changes))
+        yield Case("tutorial_brackets/"+name+"-control",
+                   "Equivalent geometry with a different construction: "+description,
+                   *oracle(), origin=origin, solids=1, tolerance=0.01, edits=tuple(changes))

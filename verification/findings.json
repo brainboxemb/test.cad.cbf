@@ -669,5 +669,62 @@
     "first_revision": "9d4be4a14e9d6f5f99833fddf36f72affd044254",
     "decision_note": "Independent STEP checks confirm three solids, correct total volume, bounds and local material at every state. Only the measurement count differs. Clarify whether the existing API measures bodies or individual solids. No modeling defect, acceptance or new reporting requirement is implied. Recheck v0.4.0.",
     "priority": "review"
+  },
+  {
+    "id": "QF-014-MC",
+    "title": "MitCAD cannot mirror an ear containing an integral pin hole",
+    "category": "design_limitation",
+    "decision": "documented",
+    "owner": "CBF MitCAD mirror API",
+    "case": "tutorial_brackets/inclined-clevis",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "NotSupportedError",
+      "problem": "/__w/test.cad.cbf/test.cad.cbf/cases/tutorial_brackets/inclined-clevis/model.py:67: MitCAD cannot repeat the step of /__w/test.cad.cbf/test.cad.cbf/cases/tutorial_brackets/inclined-clevis/model.py:53, because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/v0.4.0/api/solid/placement/mirror.yml",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53267976313",
+    "first_revision": "eb07861cd96d7564cf861020e3c346ba76b02304",
+    "decision_note": "Matches the public API limitation. The original construction passes SolidCraft. The separate-pin-cut control will test the suggested construction independently. Not accepted by the owner.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-015-SC",
+    "title": "Named planar extrusion face is not accepted for Hole",
+    "category": "not_implemented",
+    "decision": "documented",
+    "owner": "CBF Hole placement, issue #122",
+    "case": "tutorial_brackets/counterbored-c",
+    "backend": "solidcraft",
+    "match": {
+      "stage": "build",
+      "exception": "InvalidModelError",
+      "problem": "model.py, line 57: hole needs one flat face, such as plate.top."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/122",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53267976313",
+    "first_revision": "eb07861cd96d7564cf861020e3c346ba76b02304",
+    "decision_note": "The named-face API documents selection for edge operations, not a local frame for drilling. The original tutorial remains a visible failing case. Separate cutting-sketch control verifies the target geometry. No acceptance.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-015-MC",
+    "title": "Named planar extrusion face is not accepted for Hole",
+    "category": "not_implemented",
+    "decision": "documented",
+    "owner": "CBF Hole placement, issue #122",
+    "case": "tutorial_brackets/counterbored-c",
+    "backend": "mitcad",
+    "match": {
+      "stage": "build",
+      "exception": "InvalidModelError",
+      "problem": "model.py, line 57: hole needs one flat face, such as plate.top."
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/122",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53267976313",
+    "first_revision": "eb07861cd96d7564cf861020e3c346ba76b02304",
+    "decision_note": "The named-face API documents selection for edge operations, not a local frame for drilling. The original tutorial remains a visible failing case. Separate cutting-sketch control verifies the target geometry. No acceptance.",
+    "priority": "review"
   }
 ]
