@@ -54,3 +54,7 @@ STEP solids with correct geometry, but Forge.measure() returns one entry;
 [CBF #121](https://github.com/brainboxemb/lib.py.cad.cbf/issues/121) asks
 whether the API measures bodies or individual solids. No expectation was
 relaxed. Rechecking on v0.4.0 is still open.
+
+## Inclined Clevis Bracket and Counterbored C-Bracket
+
+Ported the two original catalog tutorials at the immutable sources linked in the family verifier. The CBF 0.4.0 grouped mirror is used for the clevis ear, boss and bore. CBF has no asymmetric chamfer in the public API at this revision; the C-bracket uses an equivalent triangular cut. The outer rectangle is written as a named outline for the upper-face native hole. The original size, volume, orientation and five parameter edits per model remain independent test targets; the local material probes add checks for both ears, both jaws and the two coaxial bore intervals. Native feature-history equivalence, saved reopen and exact STEP comparison have not yet been ported. Test both backends before claiming support.
