@@ -51,4 +51,6 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Patterned sketch extrusion](patterned_sketch_extrusion.feature) | 2 | One linked circle pattern, symmetric join and cut, pitch and size edits. |
 
-**Total: 510 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Actual tutorial brackets](tutorial_brackets.feature) | 4 | Original clevis and C-bracket and separate geometry controls. |
+
+**Total: 514 scenarios per CAD backend.** A passing volume alone is not sufficient.
