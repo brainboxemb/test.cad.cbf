@@ -673,7 +673,7 @@
   {
     "id": "QF-014-MC",
     "title": "CBF refuses grouped mirror of the holed ear on its MitCAD backend",
-    "category": "cbf_adapter",
+    "category": "cbf_backend",
     "decision": "documented",
     "owner": "CBF, issue #124",
     "case": "tutorial_brackets/inclined-clevis",
