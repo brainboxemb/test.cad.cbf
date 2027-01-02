@@ -21,3 +21,4 @@ Feature: Actual CBPF tutorial parts on CBF
       | tutorial_brackets/inclined-clevis-control | mirror separate pin cut as well as ear and boss |
       | tutorial_brackets/counterbored-c-control | coaxial cutting sketches instead of named-face Hole |
       | tutorial_brackets/split-clamp-block | split block with patterned ribs, mirrored cuts and seven fillet groups |
+      | tutorial_brackets/split-clamp-block-fixed-count | fixed three-rib control with the same seven fillet groups |

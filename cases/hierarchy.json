@@ -958,7 +958,7 @@
           {
             "id": "split-clamp-block",
             "title": "Split Clamp Block",
-            "match": "^split-clamp-block$",
+            "match": "^split-clamp-block(-fixed-count)?$",
             "summary": "Original split block, patterned ribs, mirrored blind cuts and seven finishing groups.",
             "representative": "split-clamp-block"
           }

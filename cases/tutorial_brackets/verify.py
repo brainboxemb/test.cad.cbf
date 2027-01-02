@@ -83,6 +83,7 @@ def cases():
 
 
     yield split_clamp_case()
+    yield split_clamp_case(fixed_count=True)
 
 
 CLAMP = "https://github.com/brainboxemb/catalog.cad.cbpf/blob/43d3852c03816ca9e5d5a1cfe9202ad470f85de4/models/basic/split_clamp_block/verify/verification.md"
@@ -150,7 +151,7 @@ def clamp_geometry(volume=CLAMP_VOLUME, **edits):
     return volume, ((-70-rib_radius, -50, 0), (70, 50, 140+pad_height)), tuple(points)
 
 
-def split_clamp_case():
+def split_clamp_case(fixed_count=False):
     """Require the catalog finishing geometry and all saved edits, without waivers."""
     edits = []
     for parameter, changed, nominal, volume in CLAMP_EDITS:
@@ -163,11 +164,12 @@ def split_clamp_case():
     area = a*a*(1-pi/4)
     moment = a**3*(5/6-pi/4)
     rib_volume = pi*r*r*length/2 - 2*pi*(r*area-moment)
-    for count in (2, 4):
+    for count in (() if fixed_count else (2, 4)):
         edits.append(Edit("rib_count", str(count),
                           *clamp_geometry(CLAMP_VOLUME+(count-3)*rib_volume,
                                           rib_count=count), tolerance=0.05))
         edits.append(Edit("rib_count", "3", *clamp_geometry(), tolerance=0.05))
-    return Case("tutorial_brackets/split-clamp-block",
-                "Original split block, patterned ribs, mirrored blind cuts and seven fillet groups.",
+    return Case("tutorial_brackets/split-clamp-block" + ("-fixed-count" if fixed_count else ""),
+                ("Fixed-three-rib control: " if fixed_count else "Original: ") +
+                "split block, patterned ribs, mirrored blind cuts and seven fillet groups.",
                 *clamp_geometry(), origin=CLAMP, solids=1, tolerance=0.05, edits=tuple(edits))
