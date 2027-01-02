@@ -631,5 +631,43 @@
     "priority": "review",
     "resolved_revision": "9d4be4a14e9d6f5f99833fddf36f72affd044254",
     "resolution_evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53120340558"
+  },
+  {
+    "id": "QF-013-SC",
+    "title": "Standalone multi-profile extrusion returns a combined measurement",
+    "category": "unclassified",
+    "decision": "documented",
+    "owner": "CBF measurement API, issue #121",
+    "case": "multi_region_extrusion/standalone",
+    "backend": "solidcraft",
+    "match": {
+      "stage": "native_edit_validation",
+      "exception": "GeometryMismatch",
+      "problem": "as built: solid count: 1, expected 3\ndiameter_mm=6 mm: solid count: 1, expected 3\nlength_mm=48 mm: solid count: 1, expected 3\ndiameter_mm=4 mm: solid count: 1, expected 3\nlength_mm=40 mm: solid count: 1, expected 3"
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/121",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53183207326",
+    "first_revision": "9d4be4a14e9d6f5f99833fddf36f72affd044254",
+    "decision_note": "Independent STEP checks confirm three solids, correct total volume, bounds and local material at every state. Only the measurement count differs. Clarify whether the existing API measures bodies or individual solids. No modeling defect, acceptance or new reporting requirement is implied. Recheck v0.4.0.",
+    "priority": "review"
+  },
+  {
+    "id": "QF-013-MC",
+    "title": "Standalone multi-profile extrusion returns a combined measurement",
+    "category": "unclassified",
+    "decision": "documented",
+    "owner": "CBF measurement API, issue #121",
+    "case": "multi_region_extrusion/standalone",
+    "backend": "mitcad",
+    "match": {
+      "stage": "native_edit_validation",
+      "exception": "GeometryMismatch",
+      "problem": "as built: solid count: 1, expected 3\ndiameter_mm=6 mm: solid count: 1, expected 3\nlength_mm=48 mm: solid count: 1, expected 3\ndiameter_mm=4 mm: solid count: 1, expected 3\nlength_mm=40 mm: solid count: 1, expected 3"
+    },
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/121",
+    "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53183207326",
+    "first_revision": "9d4be4a14e9d6f5f99833fddf36f72affd044254",
+    "decision_note": "Independent STEP checks confirm three solids, correct total volume, bounds and local material at every state. Only the measurement count differs. Clarify whether the existing API measures bodies or individual solids. No modeling defect, acceptance or new reporting requirement is implied. Recheck v0.4.0.",
+    "priority": "review"
   }
 ]
