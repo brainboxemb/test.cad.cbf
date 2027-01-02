@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>circular-sketch-eight</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>circular-sketch-eight</h1>
+<p>All hole centers must follow the edited pattern radius.</p>
+<p>Source: https://github.com/brainboxemb/lib.py.cad.cbf/issues/80</p>
+<pre><code class="language-python">from cbf import Circle, Circular, Cylinder, Parameter, Sketch
+
+a = Parameter(20)
+disc = Cylinder(d=100, h=5)
+with Sketch(disc.top) as drill:
+    Circle(d=6).at(x=a).pattern(Circular(8))
+
+model = disc - drill.extrude(-5)
+</code></pre>
+<h2>solidcraft: FAIL</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 38138.93481458009,
+    &quot;bounds&quot;: [
+      [
+        -50,
+        -50,
+        -2.5
+      ],
+      [
+        50,
+        50,
+        2.5
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 38138.934814580076,
+        &quot;bounds&quot;: [
+          [
+            -49.99999999999999,
+            -50.0,
+            -2.5000000000000004
+          ],
+          [
+            50.0,
+            50.0,
+            2.5000000000000004
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 38138.934814580076,
+    &quot;bounds&quot;: [
+      [
+        -49.99999999999999,
+        -50.0,
+        -2.5000000000000004
+      ],
+      [
+        50.0,
+        50.0,
+        2.5000000000000004
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 38138.93481458011,
+  &quot;step_fixed_volume&quot;: 38138.93481458011,
+  &quot;step_integration_error&quot;: 3.769546289141946e-16,
+  &quot;problem&quot;: &quot;a=35 mm: 8 incorrect local material probes: [{'point': (-20.0, 2.4492935982947065e-15, 0), 'expected': True, 'actual': False}, {'point': (24.748737341529164, 24.74873734152916, 0), 'expected': False, 'actual': True}, {'point': (2.1431318985078682e-15, 35.0, 0), 'expected': False, 'actual': True}, {'point': (-24.74873734152916, 24.748737341529164, 0), 'expected': False, 'actual': True}, {'point': (-35.0, 4.2862637970157365e-15, 0), 'expected': False, 'actual': True}, {'point': (-24.748737341529168, -24.74873734152916, 0), 'expected': False, 'actual': True}, {'point': (-6.429395695523604e-15, -35.0, 0), 'expected': False, 'actual': True}, {'point': (24.748737341529157, -24.748737341529168, 0), 'expected': False, 'actual': True}]\na=12 mm: 6 incorrect local material probes: [{'point': (7.347880794884119e-16, 12.0, 0), 'expected': False, 'actual': True}, {'point': (-8.48528137423857, 8.485281374238571, 0), 'expected': False, 'actual': True}, {'point': (-12.0, 1.4695761589768238e-15, 0), 'expected': False, 'actual': True}, {'point': (-8.485281374238571, -8.48528137423857, 0), 'expected': False, 'actual': True}, {'point': (-2.204364238465236e-15, -12.0, 0), 'expected': False, 'actual': True}, {'point': (-20.0, 2.4492935982947065e-15, 0), 'expected': True, 'actual': False}]\na=27 mm: 8 incorrect local material probes: [{'point': (-14.14213562373095, 14.142135623730951, 0), 'expected': True, 'actual': False}, {'point': (-20.0, 2.4492935982947065e-15, 0), 'expected': True, 'actual': False}, {'point': (-14.142135623730955, -14.14213562373095, 0), 'expected': True, 'actual': False}, {'point': (1.6532731788489269e-15, 27.0, 0), 'expected': False, 'actual': True}, {'point': (-19.09188309203678, 19.091883092036785, 0), 'expected': False, 'actual': True}, {'point': (-27.0, 3.3065463576978537e-15, 0), 'expected': False, 'actual': True}, {'point': (-19.091883092036788, -19.09188309203678, 0), 'expected': False, 'actual': True}, {'point': (-4.95981953654678e-15, -27.0, 0), 'expected': False, 'actual': True}]&quot;,
+  &quot;assertions&quot;: [
+    &quot;ASSERT FAILED: a=35 mm: 8 incorrect local material probes: [{'point': (-20.0, 2.4492935982947065e-15, 0), 'expected': True, 'actual': False}, {'point': (24.748737341529164, 24.74873734152916, 0), 'expected': False, 'actual': True}, {'point': (2.1431318985078682e-15, 35.0, 0), 'expected': False, 'actual': True}, {'point': (-24.74873734152916, 24.748737341529164, 0), 'expected': False, 'actual': True}, {'point': (-35.0, 4.2862637970157365e-15, 0), 'expected': False, 'actual': True}, {'point': (-24.748737341529168, -24.74873734152916, 0), 'expected': False, 'actual': True}, {'point': (-6.429395695523604e-15, -35.0, 0), 'expected': False, 'actual': True}, {'point': (24.748737341529157, -24.748737341529168, 0), 'expected': False, 'actual': True}]\na=12 mm: 6 incorrect local material probes: [{'point': (7.347880794884119e-16, 12.0, 0), 'expected': False, 'actual': True}, {'point': (-8.48528137423857, 8.485281374238571, 0), 'expected': False, 'actual': True}, {'point': (-12.0, 1.4695761589768238e-15, 0), 'expected': False, 'actual': True}, {'point': (-8.485281374238571, -8.48528137423857, 0), 'expected': False, 'actual': True}, {'point': (-2.204364238465236e-15, -12.0, 0), 'expected': False, 'actual': True}, {'point': (-20.0, 2.4492935982947065e-15, 0), 'expected': True, 'actual': False}]\na=27 mm: 8 incorrect local material probes: [{'point': (-14.14213562373095, 14.142135623730951, 0), 'expected': True, 'actual': False}, {'point': (-20.0, 2.4492935982947065e-15, 0), 'expected': True, 'actual': False}, {'point': (-14.142135623730955, -14.14213562373095, 0), 'expected': True, 'actual': False}, {'point': (1.6532731788489269e-15, 27.0, 0), 'expected': False, 'actual': True}, {'point': (-19.09188309203678, 19.091883092036785, 0), 'expected': False, 'actual': True}, {'point': (-27.0, 3.3065463576978537e-15, 0), 'expected': False, 'actual': True}, {'point': (-19.091883092036788, -19.09188309203678, 0), 'expected': False, 'actual': True}, {'point': (-4.95981953654678e-15, -27.0, 0), 'expected': False, 'actual': True}]&quot;
+  ]
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">38138.934814580076 / 38138.935</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>a = 35 mm · <a href="solidcraft/edit-01.png">picture</a></td>
+<td style="text-align: right;">38138.934814580076 / 38138.935</td>
+<td>8 incorrect local material probes: [{'point': (-20.0, 2.4492935982947065e-15, 0), 'expected': True, 'actual': False}, {'point': (24.748737341529164, 24.74873734152916, 0), 'expected': False, 'actual': True}, {'point': (2.1431318985078682e-15, 35.0, 0), 'expected': False, 'actual': True}, {'point': (-24.74873734152916, 24.748737341529164, 0), 'expected': False, 'actual': True}, {'point': (-35.0, 4.2862637970157365e-15, 0), 'expected': False, 'actual': True}, {'point': (-24.748737341529168, -24.74873734152916, 0), 'expected': False, 'actual': True}, {'point': (-6.429395695523604e-15, -35.0, 0), 'expected': False, 'actual': True}, {'point': (24.748737341529157, -24.748737341529168, 0), 'expected': False, 'actual': True}]</td>
+</tr>
+<tr>
+<td>a = 12 mm · <a href="solidcraft/edit-02.png">picture</a></td>
+<td style="text-align: right;">38138.934814580076 / 38138.935</td>
+<td>6 incorrect local material probes: [{'point': (7.347880794884119e-16, 12.0, 0), 'expected': False, 'actual': True}, {'point': (-8.48528137423857, 8.485281374238571, 0), 'expected': False, 'actual': True}, {'point': (-12.0, 1.4695761589768238e-15, 0), 'expected': False, 'actual': True}, {'point': (-8.485281374238571, -8.48528137423857, 0), 'expected': False, 'actual': True}, {'point': (-2.204364238465236e-15, -12.0, 0), 'expected': False, 'actual': True}, {'point': (-20.0, 2.4492935982947065e-15, 0), 'expected': True, 'actual': False}]</td>
+</tr>
+<tr>
+<td>a = 27 mm · <a href="solidcraft/edit-03.png">picture</a></td>
+<td style="text-align: right;">38138.934814580076 / 38138.935</td>
+<td>8 incorrect local material probes: [{'point': (-14.14213562373095, 14.142135623730951, 0), 'expected': True, 'actual': False}, {'point': (-20.0, 2.4492935982947065e-15, 0), 'expected': True, 'actual': False}, {'point': (-14.142135623730955, -14.14213562373095, 0), 'expected': True, 'actual': False}, {'point': (1.6532731788489269e-15, 27.0, 0), 'expected': False, 'actual': True}, {'point': (-19.09188309203678, 19.091883092036785, 0), 'expected': False, 'actual': True}, {'point': (-27.0, 3.3065463576978537e-15, 0), 'expected': False, 'actual': True}, {'point': (-19.091883092036788, -19.09188309203678, 0), 'expected': False, 'actual': True}, {'point': (-4.95981953654678e-15, -27.0, 0), 'expected': False, 'actual': True}]</td>
+</tr>
+<tr>
+<td>a = 20 mm · <a href="solidcraft/edit-04.png">picture</a></td>
+<td style="text-align: right;">38138.934814580076 / 38138.935</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 38138.93481458009,
+    &quot;bounds&quot;: [
+      [
+        -50,
+        -50,
+        -2.5
+      ],
+      [
+        50,
+        50,
+        2.5
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 38138.93481458008,
+        &quot;bounds&quot;: [
+          [
+            -50.0,
+            -50.0,
+            -2.5
+          ],
+          [
+            50.0,
+            50.0,
+            2.5
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 38138.93481458008,
+    &quot;bounds&quot;: [
+      [
+        -50.0,
+        -50.0,
+        -2.5
+      ],
+      [
+        50.0,
+        50.0,
+        2.5
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 38138.9348145801,
+  &quot;step_fixed_volume&quot;: 38138.934814581604,
+  &quot;step_integration_error&quot;: 3.769546289141947e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">38138.93481458008 / 38138.935</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>a = 35 mm · <a href="mitcad/edit-01.png">picture</a></td>
+<td style="text-align: right;">38138.9348145801 / 38138.935</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>a = 12 mm · <a href="mitcad/edit-02.png">picture</a></td>
+<td style="text-align: right;">38138.93481458008 / 38138.935</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>a = 27 mm · <a href="mitcad/edit-03.png">picture</a></td>
+<td style="text-align: right;">38138.93481458013 / 38138.935</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>a = 20 mm · <a href="mitcad/edit-04.png">picture</a></td>
+<td style="text-align: right;">38138.93481458008 / 38138.935</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p></main></html>

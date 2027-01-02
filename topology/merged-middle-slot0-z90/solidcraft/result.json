@@ -1,0 +1,120 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 11980.166666666668,
+        "bounds": [
+          [
+            -30.0,
+            -10.000000000000004,
+            -5.0
+          ],
+          [
+            -9.999999999999998,
+            50.0,
+            5.000000000000001
+          ]
+        ]
+      }
+    ],
+    "volume": 11980.166666666668,
+    "bounds": [
+      [
+        -30.0,
+        -10.000000000000004,
+        -5.0
+      ],
+      [
+        -9.999999999999998,
+        50.0,
+        5.000000000000001
+      ]
+    ]
+  },
+  "step_volume": 11980.166666666666,
+  "step_fixed_volume": 11980.166666666664,
+  "step_integration_error": 3.505967446184705e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -20,
+        -9.899999999999999,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        49.9,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -29.9,
+        0,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -29.9,
+        40,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        0,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20,
+        40,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "seconds": 0.167,
+  "status": "passed",
+  "case": "topology/merged-middle-slot0-z90",
+  "description": "All surviving pieces of the merged top must be selected.",
+  "origin": "New extended case",
+  "expected": {
+    "volume": 11980.166666666666,
+    "bounds": [
+      [
+        -30,
+        -10,
+        -5
+      ],
+      [
+        -10,
+        50,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

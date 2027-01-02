@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>jaw-api</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>jaw-api</h1>
+<p>Full ribbed square part, angled original or API dovetail.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/guide_rail_square/</p>
+<pre><code class="language-python">&quot;&quot;&quot;Full guide rail square jaw, api dovetail route.&quot;&quot;&quot;
+from cbf import (Anchor, Axis, Box, Component, Dovetail, Edges, Linear, Outline,
+                 Parameter, Plane, Sketch, cadmath)
+width_mm = Parameter(80)
+jaw_width_mm = Parameter(86)
+guide_spacing_mm = Parameter(38)
+
+# Preserve the original Ready datum and angled guide stations.
+ready = 0.25-3*cadmath.sin(3)
+left = ready-jaw_width_mm
+center = 0.25-jaw_width_mm/2-3.25
+stations = (center-guide_spacing_mm/2,center+guide_spacing_mm/2)
+
+
+def polygon(points,radii=None):
+    &quot;&quot;&quot;Draw a closed section, rounding only the specified vertices.&quot;&quot;&quot;
+    radii = radii or {}
+    path = Outline(*points[0])
+    for i,point in enumerate(points[1:],1):
+        path.line_to(*point,radius=radii.get(i))
+    path.close(radius=radii.get(0))
+
+
+def plate(right,z):
+    &quot;&quot;&quot;Keep the original 1 mm plan corner chamfers.&quot;&quot;&quot;
+    stock = Box(right-left,width_mm,12,anchor=Anchor.BOTTOM)
+    return stock.chamfer(1,Edges.along(Axis.Z)).move(x=(left+right)/2,y=-width_mm/2,z=z)
+
+
+def ribs(body,z,spans,cross):
+    &quot;&quot;&quot;Original transverse pockets and two tapered diagonal ribs.&quot;&quot;&quot;
+    count = cadmath.floor((width_mm-20)/10)+1
+    first = -width_mm/2-(count-1)*5
+    web = z+5
+    for a,b in spans:
+        with Sketch(Plane.YZ) as profile:
+            polygon([(-2.5,0),(2.5,0),(3,-4.5),(3.5,-5),(3.5,-6),
+                     (-3.5,-6),(-3.5,-5),(-3,-4.5)],{0:1,1:1})
+        pocket = profile.extrude(b-a,centered=True).move(x=(a+b)/2,y=first,z=web)
+        body = (body-pocket).pattern(pocket,Linear(count,y=10))
+    a,b = cross
+    run_x,run_y = b-a,width_mm-8
+    length = cadmath.sqrt(run_x*run_x+run_y*run_y)
+    angle = cadmath.atan(run_y/run_x)
+    for direction in (-angle,angle):
+        with Sketch(Plane.YZ) as profile:
+            polygon([(-4,0.5),(4,0.5),(4,0),(2.5,0),(2,-4.5),(1.5,-5),
+                     (-1.5,-5),(-2,-4.5),(-2.5,0),(-4,0)],{3:1,8:1})
+        rib = profile.extrude(length,centered=True).rotate(z=direction)
+        body = body+rib.move(x=(a+b)/2,y=-width_mm/2,z=web)
+    return body
+
+
+def locator_section(x0,x1,z):
+    &quot;&quot;&quot;The original chamfered locator outline on its horizontal section.&quot;&quot;&quot;
+    with Sketch(Plane.XY.offset(z)) as profile:
+        polygon([(x0+1,-width_mm),(x1-1,-width_mm),(x1,-width_mm+1),
+                 (x1,-1),(x1-1,0),(x0+1,0),(x0,-1),(x0,-width_mm+1)])
+    return profile
+
+
+def base_profile(groove,station,clearance=0.35):
+    &quot;&quot;&quot;The original unequal shoulder/foot radii and separate groove entrance.&quot;&quot;&quot;
+    depth = 5+(0.4 if groove else 0)
+    neck = 6+(clearance if groove else 0)
+    foot = neck+(depth-1)*0.6
+    with Sketch(Plane.XZ) as profile:
+        path = (Outline(-foot,-depth).line_to(foot,-depth,radius=0.8,name=&quot;foot&quot;)
+                .line_to(neck,-1,radius=0.6,name=&quot;flank-right&quot;))
+        if groove:
+            outer = neck+0.5
+            diagonal = 0.5/2**0.5
+            (path.line_to(neck,-0.5,name=&quot;neck-right&quot;)
+             .arc_to(outer,0,through=(outer-diagonal,-0.5+diagonal))
+             .line_to(outer,1).line_to(-outer,1).line_to(-outer,0)
+             .arc_to(-neck,-0.5,through=(-outer+diagonal,-0.5+diagonal))
+             .line_to(-neck,-1,radius=0.6,name=&quot;neck-left&quot;))
+        else:
+            (path.line_to(neck,1,name=&quot;neck-right&quot;).line_to(-neck,1)
+             .line_to(-neck,-1,radius=0.6,name=&quot;neck-left&quot;))
+        path.close(radius=0.8,name=&quot;flank-left&quot;)
+    return profile.extrude(width_mm+10,centered=True).rotate(z=-3).move(x=station,y=-width_mm/2)
+
+
+def key_envelope(station):
+    &quot;&quot;&quot;Retain the original square end faces and both 1.5 mm foot lead-ins.&quot;&quot;&quot;
+    rear,front = -width_mm+3,-3
+    with Sketch(Plane.YZ.offset(station)) as profile:
+        (Outline(rear,-3.5).line_to(rear+1.5,-5)
+         .line_to(front-1.5,-5).line_to(front,-3.5)
+         .line_to(front,2,name=&quot;front&quot;).line_to(rear,2).close(name=&quot;rear&quot;))
+    return profile.extrude(jaw_width_mm,centered=True)
+
+def build_jaw():
+    &quot;&quot;&quot;Complete sliding jaw, ribbed underside and both clipped keys.&quot;&quot;&quot;
+    a,b = stations
+    spans = ((left+4,a-10),(a+10,b-10),(b+10,ready-8))
+    body = ribs(plate(ready,0.25),0.25,spans,spans[1])
+    for station in stations:
+        slide = Dovetail(16.8,5.25,clearance=0.35,
+                         angle=cadmath.atan(1/0.6),neck=1.25,radius=0.6)
+        key = slide.rail(width_mm+10).rotate(x=180,z=-93).move(x=station,y=-width_mm/2,z=0.25)
+        envelope = key_envelope(station)
+        clipped = key &amp; envelope
+        # The API has one grouped side face; this candidate omits the
+        # four small end-side chamfers. The original model retains them.
+        body = body+clipped
+    return body
+
+model = build_jaw()
+</code></pre>
+<h2>solidcraft: DOCUMENTED / OPEN</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p>Finding: <a href="../../findings.html">QF-010-JAW-API-SC</a> · documented · raw result: failed</p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 88145.60580250152,
+    &quot;bounds&quot;: [
+      [
+        -85.90700786872883,
+        -80,
+        -5
+      ],
+      [
+        0.09299213127116851,
+        0,
+        12.25
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: null,
+  &quot;step_volume&quot;: null,
+  &quot;step_fixed_volume&quot;: null,
+  &quot;step_integration_error&quot;: null,
+  &quot;problem&quot;: &quot;model.py, line 49: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now.&quot;,
+  &quot;assertions&quot;: [
+    &quot;ASSERT FAILED: {'problem': 'model.py, line 49: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now.', 'exception': 'InvalidModelError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.006}&quot;
+  ]
+}
+</code></pre>
+<h2>mitcad: DOCUMENTED / OPEN</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p>Finding: <a href="../../findings.html">QF-010-JAW-API</a> · documented · raw result: failed</p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 88145.60580250152,
+    &quot;bounds&quot;: [
+      [
+        -85.90700786872883,
+        -80,
+        -5
+      ],
+      [
+        0.09299213127116851,
+        0,
+        12.25
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: null,
+  &quot;step_volume&quot;: null,
+  &quot;step_fixed_volume&quot;: null,
+  &quot;step_integration_error&quot;: null,
+  &quot;problem&quot;: &quot;model.py, line 49: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now.&quot;,
+  &quot;assertions&quot;: [
+    &quot;ASSERT FAILED: {'problem': 'model.py, line 49: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now.', 'exception': 'InvalidModelError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.009}&quot;
+  ]
+}
+</code></pre></main></html>

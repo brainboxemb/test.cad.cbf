@@ -1,0 +1,194 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 4273.637749400914,
+        "bounds": [
+          [
+            0.0,
+            -1.7763568394002505e-15,
+            0.0
+          ],
+          [
+            44.0,
+            20.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 4273.637749400914,
+    "bounds": [
+      [
+        0.0,
+        -1.7763568394002505e-15,
+        0.0
+      ],
+      [
+        44.0,
+        20.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 4273.637749400972,
+  "step_fixed_volume": 4273.637749400972,
+  "step_integration_error": 1.821993924383951e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        2,
+        2,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -1,
+        10,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        40.66881700090207,
+        1,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        41.06881700090207,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        42.91065758881619,
+        5,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        43.3106575888162,
+        5,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        43.8,
+        10,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        44.2,
+        10,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        42.91065758881619,
+        15,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        43.3106575888162,
+        15,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        40.08245619062503,
+        19.5,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        40.48245619062504,
+        19.5,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        39.19225837023419,
+        19.9,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        39.5922583702342,
+        19.9,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.093,
+  "edits": [],
+  "initial_errors": [],
+  "status": "passed",
+  "case": "parameter_edits/arc-rounded-literal",
+  "description": "Control: the same rounded arc with no parameter.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/59",
+  "expected": {
+    "volume": 4273.637749400913,
+    "bounds": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        44,
+        20,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

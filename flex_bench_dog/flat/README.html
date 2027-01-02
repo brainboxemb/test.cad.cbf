@@ -1,0 +1,406 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>flat</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>flat</h1>
+<p>Original catalog baseline, native collar/entry/head chamfers and rounded XY cross.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog</p>
+<pre><code class="language-python">&quot;&quot;&quot;Original Flex Bench Dog with flat slot roof and native cone.&quot;&quot;&quot;
+from math import sqrt, cos, sin, radians
+from cbf import (Anchor, Axis, Cone, Configuration, Configurations, Cylinder,
+                 Edges, Outline, Parameter, Plane, Sketch, Type)
+
+hole_diameter_mm = Parameter(20)
+interference_mm = Parameter(0.2)
+rim_diameter_mm = Parameter(22)
+above_worktop_mm = Parameter(20)
+insertion_length_mm = Parameter(20)
+slot_width_mm = Parameter(1.5)
+slot_corner_radius_mm = Parameter(0.5)
+installed = Parameter(0, Type.COUNT)
+
+# Original datum, collar, head and bottom entry bevel.
+rim = Cylinder(d=rim_diameter_mm, h=1.5, anchor=Anchor.BOTTOM)
+rim_finished = rim.chamfer(1, Edges.around(rim.bottom))
+head = Cylinder(d=hole_diameter_mm, h=above_worktop_mm-1.5,
+                anchor=Anchor.BOTTOM).move(z=1.5)
+head_finished = head.chamfer(0.6, Edges.around(head.top))
+diameter = hole_diameter_mm + interference_mm*(1-installed)
+stem = Cone(d=diameter, top_d=hole_diameter_mm, h=insertion_length_mm,
+            anchor=Anchor.BOTTOM).move(z=-insertion_length_mm)
+dog = (rim_finished + head_finished + stem).chamfer(1, Edges.around(stem.bottom))
+
+span = hole_diameter_mm + interference_mm + 2
+half = slot_width_mm/2
+arm = (span-slot_width_mm)/2
+r = slot_corner_radius_mm
+with Sketch(Plane.XY.offset(-insertion_length_mm)) as slots:
+    (Outline(-span/2,-half)
+     .right(arm,radius=r).down(arm).right(slot_width_mm)
+     .up(arm,radius=r).right(arm).up(slot_width_mm)
+     .left(arm,radius=r).up(arm).left(slot_width_mm)
+     .down(arm,radius=r).left(arm).close())
+
+dog = dog - slots.extrude(insertion_length_mm-4)
+
+# Original regular cube logo, with three uncut diamond islands.
+# Construct the same point-up hexagon and three inset rhombi explicitly.
+def polygon(points):
+    &quot;&quot;&quot;Draw a closed outline in the current sketch.&quot;&quot;&quot;
+    path = Outline(*points[0])
+    for point in points[1:]:
+        path.line_to(*point)
+    return path.close()
+
+def turn(points):
+    &quot;&quot;&quot;Rotate the original flat-top artwork 90 degrees about Z.&quot;&quot;&quot;
+    return [(-y,x) for x,y in points]
+
+h = 4*sqrt(3)/2
+w = 0.6
+i = w/sqrt(3)
+a = (h+w/2)/(sqrt(3)/2)
+upper = [(-i/2,w/2),(2-3*i/2,h-w/2),(-2+i/2,h-w/2),(-4+3*i/2,w/2)]
+with Sketch(Plane.XY.offset(above_worktop_mm)) as logo:
+    outer = polygon([(a*cos(radians(t)),a*sin(radians(t))) for t in range(30,390,60)])
+    right = polygon(turn([(i,0),(2,h-w),(4-i,0),(2,-h+w)]))
+    left_upper = polygon(turn(upper))
+    left_lower = polygon(turn([(x,-y) for x,y in reversed(upper)]))
+    # CBF requires explicit holes rather than inferring them from nesting.
+    engraving = outer - right - left_upper - left_lower
+model = dog - logo.extrude(-0.6)
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 11711.40681062187,
+    &quot;bounds&quot;: [
+      [
+        -11.0,
+        -11.0,
+        -20
+      ],
+      [
+        11.0,
+        11.0,
+        20
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 11711.40681061998,
+        &quot;bounds&quot;: [
+          [
+            -11.000000000000002,
+            -11.0,
+            -20.00000000000009
+          ],
+          [
+            11.0,
+            11.000000000000002,
+            20.00000000000015
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 11711.40681061998,
+    &quot;bounds&quot;: [
+      [
+        -11.000000000000002,
+        -11.0,
+        -20.00000000000009
+      ],
+      [
+        11.0,
+        11.000000000000002,
+        20.00000000000015
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 11711.404018252671,
+  &quot;step_fixed_volume&quot;: 11711.404018250254,
+  &quot;step_integration_error&quot;: 1.860214906225178e-15,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">11711.40681061998 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>hole_diameter_mm = 19.9 mm · <a href="solidcraft/edit-01.png">picture</a></td>
+<td style="text-align: right;">11595.461849567526 / 11595.462</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>hole_diameter_mm = 20 mm · <a href="solidcraft/edit-02.png">picture</a></td>
+<td style="text-align: right;">11711.40681061998 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>interference_mm = 0.3 mm · <a href="solidcraft/edit-03.png">picture</a></td>
+<td style="text-align: right;">11740.047820946582 / 11740.048</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>interference_mm = 0.2 mm · <a href="solidcraft/edit-04.png">picture</a></td>
+<td style="text-align: right;">11711.40681061998 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rim_diameter_mm = 22.2 mm · <a href="solidcraft/edit-05.png">picture</a></td>
+<td style="text-align: right;">11721.50703100127 / 11721.507</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rim_diameter_mm = 22 mm · <a href="solidcraft/edit-06.png">picture</a></td>
+<td style="text-align: right;">11711.40681061998 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>slot_width_mm = 1.6 mm · <a href="solidcraft/edit-07.png">picture</a></td>
+<td style="text-align: right;">11652.374848215373 / 11652.375</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>slot_width_mm = 1.5 mm · <a href="solidcraft/edit-08.png">picture</a></td>
+<td style="text-align: right;">11711.40681061998 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>slot_corner_radius_mm = 0.6 mm · <a href="solidcraft/edit-09.png">picture</a></td>
+<td style="text-align: right;">11709.896013690299 / 11709.896</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>slot_corner_radius_mm = 0.5 mm · <a href="solidcraft/edit-10.png">picture</a></td>
+<td style="text-align: right;">11711.40681061998 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>above_worktop_mm = 25 mm · <a href="solidcraft/edit-11.png">picture</a></td>
+<td style="text-align: right;">13282.203137414876 / 13282.203</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>above_worktop_mm = 20 mm · <a href="solidcraft/edit-12.png">picture</a></td>
+<td style="text-align: right;">11711.40681061998 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>insertion_length_mm = 15 mm · <a href="solidcraft/edit-13.png">picture</a></td>
+<td style="text-align: right;">10415.975172081642 / 10415.975</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>above_worktop_mm = 25 mm · <a href="solidcraft/edit-14.png">picture</a></td>
+<td style="text-align: right;">11986.771498876538 / 11986.771</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>above_worktop_mm = 20 mm · <a href="solidcraft/edit-15.png">picture</a></td>
+<td style="text-align: right;">10415.975172081642 / 10415.975</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>insertion_length_mm = 20 mm · <a href="solidcraft/edit-16.png">picture</a></td>
+<td style="text-align: right;">11711.40681061998 / 11711.407</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 11711.40681062187,
+    &quot;bounds&quot;: [
+      [
+        -11.0,
+        -11.0,
+        -20
+      ],
+      [
+        11.0,
+        11.0,
+        20
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 11711.40681062451,
+        &quot;bounds&quot;: [
+          [
+            -11.0,
+            -11.0,
+            -20.000000000000004
+          ],
+          [
+            11.0,
+            11.0,
+            20.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 11711.40681062451,
+    &quot;bounds&quot;: [
+      [
+        -11.0,
+        -11.0,
+        -20.000000000000004
+      ],
+      [
+        11.0,
+        11.0,
+        20.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 11711.406810632752,
+  &quot;step_fixed_volume&quot;: 11711.40681063641,
+  &quot;step_integration_error&quot;: 6.08602566594172e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">11711.40681062451 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>hole_diameter_mm = 19.9 mm · <a href="mitcad/edit-01.png">picture</a></td>
+<td style="text-align: right;">11595.461849572119 / 11595.462</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>hole_diameter_mm = 20 mm · <a href="mitcad/edit-02.png">picture</a></td>
+<td style="text-align: right;">11711.40681062451 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>interference_mm = 0.3 mm · <a href="mitcad/edit-03.png">picture</a></td>
+<td style="text-align: right;">11740.047820948894 / 11740.048</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>interference_mm = 0.2 mm · <a href="mitcad/edit-04.png">picture</a></td>
+<td style="text-align: right;">11711.40681062451 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rim_diameter_mm = 22.2 mm · <a href="mitcad/edit-05.png">picture</a></td>
+<td style="text-align: right;">11721.507031005807 / 11721.507</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rim_diameter_mm = 22 mm · <a href="mitcad/edit-06.png">picture</a></td>
+<td style="text-align: right;">11711.40681062451 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>slot_width_mm = 1.6 mm · <a href="mitcad/edit-07.png">picture</a></td>
+<td style="text-align: right;">11652.374848220177 / 11652.375</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>slot_width_mm = 1.5 mm · <a href="mitcad/edit-08.png">picture</a></td>
+<td style="text-align: right;">11711.40681062451 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>slot_corner_radius_mm = 0.6 mm · <a href="mitcad/edit-09.png">picture</a></td>
+<td style="text-align: right;">11709.8960136948 / 11709.896</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>slot_corner_radius_mm = 0.5 mm · <a href="mitcad/edit-10.png">picture</a></td>
+<td style="text-align: right;">11711.40681062451 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>above_worktop_mm = 25 mm · <a href="mitcad/edit-11.png">picture</a></td>
+<td style="text-align: right;">13282.203137419407 / 13282.203</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>above_worktop_mm = 20 mm · <a href="mitcad/edit-12.png">picture</a></td>
+<td style="text-align: right;">11711.40681062451 / 11711.407</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>insertion_length_mm = 15 mm · <a href="mitcad/edit-13.png">picture</a></td>
+<td style="text-align: right;">10415.97517208255 / 10415.975</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>above_worktop_mm = 25 mm · <a href="mitcad/edit-14.png">picture</a></td>
+<td style="text-align: right;">11986.771498877442 / 11986.771</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>above_worktop_mm = 20 mm · <a href="mitcad/edit-15.png">picture</a></td>
+<td style="text-align: right;">10415.97517208255 / 10415.975</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>insertion_length_mm = 20 mm · <a href="mitcad/edit-16.png">picture</a></td>
+<td style="text-align: right;">11711.40681062451 / 11711.407</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p></main></html>

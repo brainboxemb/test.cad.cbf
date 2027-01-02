@@ -1,0 +1,5333 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 2766.9026644707674,
+        "bounds": [
+          [
+            -8.0,
+            -6.0,
+            2.0
+          ],
+          [
+            22.0,
+            0.0,
+            18.0
+          ]
+        ]
+      }
+    ],
+    "volume": 2766.9026644707674,
+    "bounds": [
+      [
+        -8.0,
+        -6.0,
+        2.0
+      ],
+      [
+        22.0,
+        0.0,
+        18.0
+      ]
+    ]
+  },
+  "step_volume": 2766.9026644707683,
+  "step_fixed_volume": 2766.9026644707674,
+  "step_integration_error": 3.7695462891419513e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -9,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -5.7,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -4.6,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -3.9,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -2.1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -1.4,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -0.3,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        1,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -5.7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -4.6,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -3.9,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -3,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -2.1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -1.4,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -0.3,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -5.7,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -4.6,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -3.9,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -2.1,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -1.4,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -0.3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -5.7,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -4.6,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -3.9,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -2.1,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -1.4,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -0.3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -5.7,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -4.6,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -3.9,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -2.1,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -1.4,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -0.3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -5.7,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        -4.6,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        -3.9,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -3,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -2.1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -1.4,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        -0.3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -5.7,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        -4.6,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        -3.9,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -3,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -2.1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -1.4,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        -0.3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -5.7,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        -4.6,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        -3.9,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -3,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -2.1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -1.4,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        -0.3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -5.7,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -4.6,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -3.9,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -2.1,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -1.4,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -0.3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -5.7,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -4.6,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -3.9,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -2.1,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -1.4,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -0.3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -5.7,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -4.6,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -3.9,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -2.1,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -1.4,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -0.3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -5.7,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -4.6,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -3.9,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -2.1,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -1.4,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -0.3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -5.7,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -4.6,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -3.9,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -2.1,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -1.4,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -0.3,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -5.7,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -4.6,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -3.9,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -3,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -2.1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -1.4,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -0.3,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        1,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -5.7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -4.6,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -3.9,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -3,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -2.1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -1.4,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -0.3,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -5.7,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -4.6,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -3.9,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -2.1,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -1.4,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -0.3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -5.7,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -4.6,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -3.9,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -2.1,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -1.4,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -0.3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -5.7,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -4.6,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -3.9,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -2.1,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -1.4,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -0.3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -5.7,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        -4.6,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        -3.9,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -3,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -2.1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -1.4,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        -0.3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -5.7,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        -4.6,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        -3.9,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -3,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -2.1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -1.4,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        -0.3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -5.7,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        -4.6,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        -3.9,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -3,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -2.1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -1.4,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        -0.3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -5.7,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -4.6,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -3.9,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -2.1,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -1.4,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -0.3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -5.7,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -4.6,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -3.9,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -2.1,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -1.4,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -0.3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -5.7,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -4.6,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -3.9,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -2.1,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -1.4,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -0.3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -5.7,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -4.6,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -3.9,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -2.1,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -1.4,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -0.3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -5.7,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -4.6,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -3.9,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -2.1,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -1.4,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -0.3,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -5.7,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -4.6,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -3.9,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -3,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -2.1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -1.4,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -0.3,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        1,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -5.7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -4.6,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -3.9,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -3,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -2.1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -1.4,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -0.3,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -5.7,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -4.6,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -3.9,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -2.1,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -1.4,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        -0.3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -7,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -5.7,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -4.6,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -3.9,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -2.1,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -1.4,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        -0.3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -5.7,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -4.6,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -3.9,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -2.1,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -1.4,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        -0.3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -5.7,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        -4.6,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        -3.9,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -3,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -2.1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -1.4,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        -0.3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.2,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -5.7,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        -4.6,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        -3.9,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -3,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -2.1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -1.4,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        -0.3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        11,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -5.7,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        -4.6,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        -3.9,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -3,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -2.1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -1.4,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        -0.3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -5.7,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -4.6,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -3.9,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -2.1,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -1.4,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        -0.3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -5.7,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -4.6,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -3.9,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -2.1,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -1.4,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        -0.3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -5.7,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -4.6,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -3.9,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -2.1,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -1.4,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        -0.3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -5.7,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -4.6,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -3.9,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -2.1,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -1.4,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -0.3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -5.7,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -4.6,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -3.9,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -2.1,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -1.4,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        -0.3,
+        17.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -5.7,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -4.6,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -3.9,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -3,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -2.1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -1.4,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -0.3,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        1,
+        17.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -9,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -7,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        9,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.2,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        11,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        21,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -5.7,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -4.6,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -3.9,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -2.1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -1.4,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        -0.3,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23,
+        1,
+        19
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.177,
+  "edits": [],
+  "initial_errors": [],
+  "status": "passed",
+  "case": "api_geometry/scale-before-control",
+  "description": "Keep the moved bottom anchor and verify hole geometry after scaling.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/912e46662046f0413c5a951251a4fc89e9fc38a9/api/solid/operations/scale.yml",
+  "expected": {
+    "volume": 2766.9026644707674,
+    "bounds": [
+      [
+        -8,
+        -6,
+        2
+      ],
+      [
+        22,
+        0,
+        18
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

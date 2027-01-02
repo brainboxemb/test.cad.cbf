@@ -1,0 +1,165 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 11816.333333333336,
+        "bounds": [
+          [
+            -30.0,
+            -10.0,
+            -5.0
+          ],
+          [
+            30.0,
+            10.0,
+            5.000000000000003
+          ]
+        ]
+      }
+    ],
+    "volume": 11816.333333333336,
+    "bounds": [
+      [
+        -30.0,
+        -10.0,
+        -5.0
+      ],
+      [
+        30.0,
+        10.0,
+        5.000000000000003
+      ]
+    ]
+  },
+  "step_volume": 11816.333333333341,
+  "step_fixed_volume": 11816.33333333334,
+  "step_integration_error": 3.55008495947735e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -29.9,
+        0,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        29.9,
+        0,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        9.9,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        20,
+        9.9,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        0,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        0,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -2.1,
+        0,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        2.1,
+        0,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -3,
+        0,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        3,
+        0,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "seconds": 0.188,
+  "status": "passed",
+  "case": "topology/merged-right-slot1-z0",
+  "description": "All surviving pieces of the merged top must be selected.",
+  "origin": "New extended case",
+  "expected": {
+    "volume": 11816.333333333334,
+    "bounds": [
+      [
+        -30,
+        -10,
+        -5
+      ],
+      [
+        30,
+        10,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

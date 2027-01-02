@@ -1,0 +1,732 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 44607.079934122994,
+        "bounds": [
+          [
+            -40.0,
+            -30.0,
+            -5.0
+          ],
+          [
+            40.0,
+            30.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 44607.079934122994,
+    "bounds": [
+      [
+        -40.0,
+        -30.0,
+        -5.0
+      ],
+      [
+        40.0,
+        30.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 44607.07993412305,
+  "step_fixed_volume": 44607.07993412365,
+  "step_integration_error": 3.7695462891419365e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -28,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -24.6,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -24.6,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -23.8,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -28,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -24.6,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -24.6,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -23.8,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -16,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -12.6,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -12.6,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -11.8,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -16,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -12.6,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -12.6,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -11.8,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -4,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0.20000000000000018,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -4,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0.20000000000000018,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        4,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        8.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        4,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        8.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        19.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        19.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        28,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        31.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        31.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        28,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        31.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        31.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        25,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        41,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.199,
+  "native_commands": [
+    {
+      "name": "document_close",
+      "params": {
+        "document": "D500",
+        "discard": true
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "document_create",
+      "params": {},
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F1",
+        "def": {
+          "type": "box",
+          "plane": {
+            "origin": [
+              0.0,
+              0.0,
+              -5.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "corner": [
+            -40.0,
+            -30.0
+          ],
+          "length": 80.0,
+          "width": 60.0,
+          "height": 10.0,
+          "symmetric": false,
+          "operation": "new_body",
+          "participants": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F2",
+        "def": {
+          "type": "cylinder",
+          "plane": {
+            "origin": [
+              -28.0,
+              -14.0,
+              -10.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "center": [
+            0.0,
+            0.0
+          ],
+          "diameter": 6.0,
+          "height": 20.0,
+          "symmetric": false,
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F3",
+        "def": {
+          "type": "rectangular_pattern",
+          "distance_type": "spacing",
+          "objects": {
+            "type": "features",
+            "features": [
+              "F2"
+            ]
+          },
+          "compute": "identical",
+          "direction1": {
+            "axis": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "direction": [
+                12.0,
+                0.0,
+                0.0
+              ]
+            },
+            "quantity": 3,
+            "distance": 12.0
+          }
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F4",
+        "def": {
+          "type": "rectangular_pattern",
+          "distance_type": "spacing",
+          "objects": {
+            "type": "features",
+            "features": [
+              "F2",
+              "F3"
+            ]
+          },
+          "compute": "identical",
+          "direction1": {
+            "axis": {
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "direction": [
+                0.0,
+                28.0,
+                0.0
+              ]
+            },
+            "quantity": 2,
+            "distance": 28.0
+          }
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F5",
+        "def": {
+          "type": "mirror",
+          "objects": {
+            "type": "features",
+            "features": [
+              "F2",
+              "F3",
+              "F4"
+            ]
+          },
+          "compute": "identical",
+          "plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "combine": false
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    }
+  ],
+  "status": "passed",
+  "case": "through_patterns/mirrored-rows-finite",
+  "description": "Repeat the same mirror and nested pattern using finite cutter bodies.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/through.md",
+  "expected": {
+    "volume": 44607.07993412302,
+    "bounds": [
+      [
+        -40,
+        -30,
+        -5
+      ],
+      [
+        40,
+        30,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

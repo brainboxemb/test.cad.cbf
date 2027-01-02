@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h5-sw-fillet-z90</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>h5-sw-fillet-z90</h1>
+<p>Preserve segment identity through booleans and rotation; modify only the chosen corner.</p>
+<p>Source: CBF FACE-01 extended with join/cut and local controls</p>
+<pre><code class="language-python">from cbf import Box, Cylinder, Edges, Outline, Plane, Sketch
+
+with Sketch(Plane.XY) as profile:
+    Outline(-20, -10).right(40, name=&quot;south&quot;).up(20, name=&quot;east&quot;).left(40, name=&quot;north&quot;).close(name=&quot;west&quot;)
+
+plate = profile.extrude(5)
+hole = Cylinder(d=6, h=9).move(z=2.5)
+post = Box(6, 6, 4).move(x=12, z=5)
+part = plate - hole + post
+part = part.rotate(z=90)
+model = part.fillet(2, Edges.between(plate.face(&quot;south&quot;), plate.face(&quot;west&quot;)))
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 3926.3362938564082,
+    &quot;bounds&quot;: [
+      [
+        -10,
+        -20,
+        0
+      ],
+      [
+        10,
+        20,
+        7
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 3926.336293856408,
+        &quot;bounds&quot;: [
+          [
+            -10.0,
+            -20.0,
+            -8.881784197001252e-16
+          ],
+          [
+            10.0,
+            20.0,
+            7.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 3926.336293856408,
+    &quot;bounds&quot;: [
+      [
+        -10.0,
+        -20.0,
+        -8.881784197001252e-16
+      ],
+      [
+        10.0,
+        20.0,
+        7.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 3926.3362938564082,
+  &quot;step_fixed_volume&quot;: 3926.3362938564082,
+  &quot;step_integration_error&quot;: 3.769546289141945e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 3926.3362938564082,
+    &quot;bounds&quot;: [
+      [
+        -10,
+        -20,
+        0
+      ],
+      [
+        10,
+        20,
+        7
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 3926.336293856408,
+        &quot;bounds&quot;: [
+          [
+            -10.0,
+            -20.0,
+            0.0
+          ],
+          [
+            10.0,
+            20.0,
+            7.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 3926.336293856408,
+    &quot;bounds&quot;: [
+      [
+        -10.0,
+        -20.0,
+        0.0
+      ],
+      [
+        10.0,
+        20.0,
+        7.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 3926.3362938564164,
+  &quot;step_fixed_volume&quot;: 3926.3362938564164,
+  &quot;step_integration_error&quot;: 2.277380563333654e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre></main></html>

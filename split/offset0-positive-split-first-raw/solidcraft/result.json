@@ -1,0 +1,183 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 9948.672587712816,
+        "bounds": [
+          [
+            -7.105427357601002e-15,
+            -20.0,
+            -5.0
+          ],
+          [
+            30.0,
+            20.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 9948.672587712816,
+    "bounds": [
+      [
+        -7.105427357601002e-15,
+        -20.0,
+        -5.0
+      ],
+      [
+        30.0,
+        20.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 9948.672587712817,
+  "step_fixed_volume": 9948.672587712817,
+  "step_integration_error": 2.120369787642339e-16,
+  "step_solids": 2,
+  "points": [
+    {
+      "point": [
+        20,
+        -12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        20,
+        -9.8,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        -9.8,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        -9.8,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        25,
+        -12,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -25,
+        -12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        20,
+        12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        20,
+        14.2,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        14.2,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        14.2,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        25,
+        12,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -25,
+        12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        25,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.212,
+  "status": "passed",
+  "case": "split/offset0-positive-split-first-raw",
+  "description": "Both disconnected legs must retain the selected split side, holes and finish.",
+  "origin": "New extended case",
+  "expected": {
+    "volume": 9948.672587712817,
+    "bounds": [
+      [
+        0,
+        -20,
+        -5
+      ],
+      [
+        30,
+        20,
+        5
+      ]
+    ],
+    "solids": null,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

@@ -1,0 +1,581 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Findings and decisions</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="./index.html">Overview</a> · <a href="./cases.html">All cases</a></nav><main><h1>Findings and decisions</h1>
+<p>Documented does not mean accepted. These labels do not change the raw CAD test result.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Classification</th>
+<th>Decision</th>
+<th>Current observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QF-001</td>
+<td><a href="clipped_faces/x37-a-first-b/README.html">Partially clipped merged pocket floor loses its edge reference</a></td>
+<td>design_limitation</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-002-MC</td>
+<td><a href="parameter_edits/solid-pattern-count/README.html">A solid pattern count cannot follow a parameter</a></td>
+<td>not_implemented</td>
+<td>documented</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>QF-002-SC</td>
+<td><a href="parameter_edits/solid-pattern-count/README.html">A solid pattern count cannot follow a parameter</a></td>
+<td>not_implemented</td>
+<td>documented</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>QF-003</td>
+<td><a href="parameter_edits/arc-rounded-parameter/README.html">Parameterized line-to-arc corner is refused</a></td>
+<td>design_limitation</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-004</td>
+<td><a href="through_patterns/mirrored-rows/README.html">Mirrored nested through-cut pattern is refused in MitCAD</a></td>
+<td>cbf_backend</td>
+<td>documented</td>
+<td>UNEXPECTED PASS</td>
+</tr>
+<tr>
+<td>QF-004-ASYMMETRIC</td>
+<td><a href="through_patterns/asymmetric-mirror/README.html">Mirrored nested through-cut pattern is refused in MitCAD</a></td>
+<td>cbf_backend</td>
+<td>documented</td>
+<td>UNEXPECTED PASS</td>
+</tr>
+<tr>
+<td>QF-004-PLANE</td>
+<td><a href="through_patterns/mirrored-rows-plane/README.html">Mirrored nested through-cut pattern is refused in MitCAD</a></td>
+<td>cbf_backend</td>
+<td>documented</td>
+<td>UNEXPECTED PASS</td>
+</tr>
+<tr>
+<td>QF-004-SINGLE</td>
+<td><a href="through_patterns/mirrored-rows-single/README.html">Mirrored nested through-cut pattern is refused in MitCAD</a></td>
+<td>cbf_backend</td>
+<td>documented</td>
+<td>UNEXPECTED PASS</td>
+</tr>
+<tr>
+<td>QF-005</td>
+<td><a href="composite_models/cross-drilled-manifold/README.html">Grid object has no shape attribute after successive patterned cuts</a></td>
+<td>cbf_backend</td>
+<td>documented</td>
+<td>UNEXPECTED PASS</td>
+</tr>
+<tr>
+<td>QF-005-B</td>
+<td><a href="feature_chains/nested-tooling-plate/README.html">Nested feature pattern fails when selecting the bottom rims</a></td>
+<td>cbf_backend</td>
+<td>documented</td>
+<td>UNEXPECTED PASS</td>
+</tr>
+<tr>
+<td>QF-005-ROW</td>
+<td><a href="feature_chains/nested-tooling-row-before/README.html">Nested feature pattern fails when selecting the bottom rims</a></td>
+<td>cbf_backend</td>
+<td>documented</td>
+<td>UNEXPECTED PASS</td>
+</tr>
+<tr>
+<td>QF-006</td>
+<td><a href="feature_chains/mounting-posts-explicit-tool/README.html">Explicit feature pattern of a hollow tool is refused</a></td>
+<td>design_limitation</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-007-ASSEMBLY</td>
+<td><a href="acrylic_letter/top-assembly/README.html">MitCAD cannot repeat a drafted top-dovetail tool</a></td>
+<td>design_limitation</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-007-FRAME</td>
+<td><a href="acrylic_letter/top-frame/README.html">MitCAD cannot repeat a drafted top-dovetail tool</a></td>
+<td>design_limitation</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-007-JAW</td>
+<td><a href="acrylic_letter/top-jaw/README.html">MitCAD cannot repeat a drafted top-dovetail tool</a></td>
+<td>design_limitation</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-007-REOPEN</td>
+<td><a href="acrylic_letter/top-assembly-reopen/README.html">MitCAD cannot repeat a drafted top-dovetail tool</a></td>
+<td>design_limitation</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-008-MITCAD</td>
+<td><a href="flex_bench_dog/flat-revolved/README.html">Flex Bench Dog configuration duplicates a parameter</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-008-SOLIDCRAFT</td>
+<td><a href="flex_bench_dog/flat-revolved/README.html">Flex Bench Dog configuration duplicates a parameter</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-009</td>
+<td><a href="mft_rail/insert-mirrored/README.html">MitCAD cannot fillet the root of a mirrored retaining lip</a></td>
+<td>cbf_backend</td>
+<td>documented</td>
+<td>UNEXPECTED PASS</td>
+</tr>
+<tr>
+<td>QF-010-BASE-API</td>
+<td><a href="guide_rail_square/base-api/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-010-BASE-API-SC</td>
+<td><a href="guide_rail_square/base-api/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-010-BASE-ORIGINAL</td>
+<td><a href="guide_rail_square/base-original/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-010-BASE-ORIGINAL-SC</td>
+<td><a href="guide_rail_square/base-original/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-010-JAW-API</td>
+<td><a href="guide_rail_square/jaw-api/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-010-JAW-API-SC</td>
+<td><a href="guide_rail_square/jaw-api/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-010-JAW-ORIGINAL</td>
+<td><a href="guide_rail_square/jaw-original/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-010-JAW-ORIGINAL-SC</td>
+<td><a href="guide_rail_square/jaw-original/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-010-PRINTED-ASSEMBLY-API</td>
+<td><a href="guide_rail_square/printed-assembly-api/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-010-PRINTED-ASSEMBLY-API-SC</td>
+<td><a href="guide_rail_square/printed-assembly-api/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-010-PRINTED-ASSEMBLY-ORIGINAL</td>
+<td><a href="guide_rail_square/printed-assembly-original/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-010-PRINTED-ASSEMBLY-ORIGINAL-SC</td>
+<td><a href="guide_rail_square/printed-assembly-original/README.html">Guide square diagonal ribs require a linked rotation angle</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-011</td>
+<td><a href="upstream_regressions/pocket-floor-hole/README.html">Native hole in the floor of a removed pocket is refused</a></td>
+<td>unclassified</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-012</td>
+<td><a href="upstream_regressions/configuration-anchor/README.html">Invariant front anchor is refused as a different configuration shape</a></td>
+<td>cbf_core</td>
+<td>documented</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>QF-013-MC</td>
+<td><a href="multi_region_extrusion/standalone/README.html">Standalone multi-profile extrusion returns a combined measurement</a></td>
+<td>unclassified</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-013-SC</td>
+<td><a href="multi_region_extrusion/standalone/README.html">Standalone multi-profile extrusion returns a combined measurement</a></td>
+<td>unclassified</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-014-MC</td>
+<td><a href="tutorial_brackets/inclined-clevis/README.html">CBF refuses grouped mirror of the holed ear on its MitCAD backend</a></td>
+<td>cbf_backend</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-015-MC</td>
+<td><a href="tutorial_brackets/counterbored-c/README.html">Named planar extrusion face is not accepted for Hole</a></td>
+<td>not_implemented</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+<tr>
+<td>QF-015-SC</td>
+<td><a href="tutorial_brackets/counterbored-c/README.html">Named planar extrusion face is not accepted for Hole</a></td>
+<td>not_implemented</td>
+<td>documented</td>
+<td>DOCUMENTED / OPEN</td>
+</tr>
+</tbody>
+</table>
+<h2>QF-001</h2>
+<p>Described by the developer and independently reproduced. Owner has not accepted the limitation; investigation or decision still open. Upstream issue #99: https://github.com/brainboxemb/lib.py.cad.cbf/issues/99.</p>
+<p>Attribution: CBF SolidCraft adapter / CAD capability boundary; attribution provisional.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/99">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52785800710">Reproduction run</a></p>
+<h2>QF-002-SC</h2>
+<p>The original refusal was independently reproduced at cb2b15fa. The unchanged native count-edit scenario passed on cf8a06c2 and again in run 52829053636. Verified repaired for this case; keep the reproduction as a regression test. A later failure is unexpected, not a limitation accepted by the owner.</p>
+<p>Attribution: CBF feature-pattern design, issue #60.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/60">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52798186546">Reproduction run</a></p>
+<p>Verified repaired at <code>cf8a06c22069c5db59d2be0baebc13f7e4fa4ea6</code> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52828257301">Verification run</a>. Any recurrence remains a failure.</p>
+<h2>QF-002-MC</h2>
+<p>The original refusal was independently reproduced at cb2b15fa. The unchanged native count-edit scenario passed on cf8a06c2 and again in run 52829053636. Verified repaired for this case; keep the reproduction as a regression test. A later failure is unexpected, not a limitation accepted by the owner.</p>
+<p>Attribution: CBF feature-pattern design, issue #60.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/60">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52798186546">Reproduction run</a></p>
+<p>Verified repaired at <code>cf8a06c22069c5db59d2be0baebc13f7e4fa4ea6</code> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52828257301">Verification run</a>. Any recurrence remains a failure.</p>
+<h2>QF-003</h2>
+<p>Independent reproduction; the literal and solid-fillet controls passed. No owner decision to accept the limitation.</p>
+<p>Attribution: CBF SolidCraft adapter; upstream #59, attribution provisional.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/59">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52799131761">Reproduction run</a></p>
+<h2>QF-004</h2>
+<p>Actual commands in published 379-case run show the reflected sketch at z=5 with x_axis=(-1,0,0), y_axis=(0,-1,0), so its normal is +Z. CBF then sends flip=False for a one-sided through cut, away from stock. The correct reflection across YZ retains the world Y direction. The native refusal is consistent with the transmitted geometry; no upstream CAD bug or accepted limitation is established. Upstream issue #98: https://github.com/brainboxemb/lib.py.cad.cbf/issues/98.</p>
+<p>Attribution: CBF MitCAD sketch-frame lowering.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/98">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52805571593">Reproduction run</a></p>
+<h2>QF-005</h2>
+<p>Reproduced on cf8a06c2. The traceback terminates in cbf/backends/mitcad/names.py:89, _face, shape = made.shape. The lookup returned a Grid layout rather than a Made shape. This is a CBF Python exception while choosing edges, not a native CAD refusal. Exact face-name trigger still needs reduction. No owner acceptance. Upstream issue #88: https://github.com/brainboxemb/lib.py.cad.cbf/issues/88.</p>
+<p>Attribution: CBF MitCAD face-name resolver.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/88">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52827352581">Reproduction run</a></p>
+<h2>QF-005-B</h2>
+<p>The actual native patterns contain the expected cut and chamfer features, then the subsequent edge resolver calls made.shape on a Grid in names.py:89. The same Python exception occurs on the cross-drilled manifold. Single-row and independently placed cut controls are added to identify whether nesting or subsequent finishing is required. No fix or acceptance. Upstream issue #88: https://github.com/brainboxemb/lib.py.cad.cbf/issues/88.</p>
+<p>Attribution: CBF MitCAD face-name resolver; same traceback as QF-005.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/88">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52829053636">Reproduction run</a></p>
+<h2>QF-006</h2>
+<p>SolidCraft accepts the explicit compound tool. MitCAD refuses it before transmission; the fixed-count body-pattern shorthand and separate join/cut feature chain both pass. The documented native cause is not independently isolated here. This is not an owner acceptance.</p>
+<p>Attribution: CBF MitCAD feature lowering; native combine limitation documented in PR #61.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/blob/cf8a06c22069c5db59d2be0baebc13f7e4fa4ea6/docs/changes/60-count-of-a-solid.md">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52829053636">Reproduction run</a></p>
+<h2>QF-007-FRAME</h2>
+<p>CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired. Upstream issue #101: https://github.com/brainboxemb/lib.py.cad.cbf/issues/101.</p>
+<p>Attribution: CBF MitCAD direct-feature planning.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/101">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52932092613">Reproduction run</a></p>
+<h2>QF-007-JAW</h2>
+<p>CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired. Upstream issue #101: https://github.com/brainboxemb/lib.py.cad.cbf/issues/101.</p>
+<p>Attribution: CBF MitCAD direct-feature planning.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/101">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52932092613">Reproduction run</a></p>
+<h2>QF-007-ASSEMBLY</h2>
+<p>CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired. Upstream issue #101: https://github.com/brainboxemb/lib.py.cad.cbf/issues/101.</p>
+<p>Attribution: CBF MitCAD direct-feature planning.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/101">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52932092613">Reproduction run</a></p>
+<h2>QF-007-REOPEN</h2>
+<p>CBF refuses the explicit repeated step before sending the translated model to MitCAD. _is_direct does not recognize Tilted, and _add_again requires direct native step IDs. Both independently placed loft controls pass all their original ratio/land edits. SolidCraft passes the original draft and count-edit route. This is a CBF planning restriction, not an independently proven MitCAD draft limitation. The direct loft feature alternative is tested separately; the original draft cases remain failing until repaired. Upstream issue #101: https://github.com/brainboxemb/lib.py.cad.cbf/issues/101.</p>
+<p>Attribution: CBF MitCAD direct-feature planning.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/101">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52932092613">Reproduction run</a></p>
+<h2>QF-008-SOLIDCRAFT</h2>
+<p>Both CAD programs reject duplicate native parameter creation in the configuration route. A separate direct parameter control does not replace the original configuration case. Upstream issue #100: https://github.com/brainboxemb/lib.py.cad.cbf/issues/100.</p>
+<p>Attribution: CBF configuration handling.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/100">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52944963154">Reproduction run</a></p>
+<h2>QF-008-MITCAD</h2>
+<p>Both CAD programs reject duplicate native parameter creation in the configuration route. A separate direct parameter control does not replace the original configuration case. Upstream issue #100: https://github.com/brainboxemb/lib.py.cad.cbf/issues/100.</p>
+<p>Attribution: CBF configuration handling.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/100">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52944963154">Reproduction run</a></p>
+<h2>QF-009</h2>
+<p>The full mirrored insert passes on SolidCraft. The geometrically identical insert with explicitly reflected clip profiles passes on both engines, including all six parameter edits. MitCAD fails inside CBF edge selection on the mirrored route. Related to issue #88; the failing shape here is Flip rather than Grid. This is not acceptance of the failure.</p>
+<p>Attribution: CBF MitCAD edge selection.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/88">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52950240842">Reproduction run</a></p>
+<h2>QF-010-BASE-ORIGINAL</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472">Reproduction run</a></p>
+<h2>QF-010-JAW-ORIGINAL</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472">Reproduction run</a></p>
+<h2>QF-010-PRINTED-ASSEMBLY-ORIGINAL</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472">Reproduction run</a></p>
+<h2>QF-010-BASE-API</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472">Reproduction run</a></p>
+<h2>QF-010-JAW-API</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472">Reproduction run</a></p>
+<h2>QF-010-PRINTED-ASSEMBLY-API</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52962528472">Reproduction run</a></p>
+<h2>QF-010-BASE-ORIGINAL-SC</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52964668246">Reproduction run</a></p>
+<h2>QF-010-JAW-ORIGINAL-SC</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52964668246">Reproduction run</a></p>
+<h2>QF-010-PRINTED-ASSEMBLY-ORIGINAL-SC</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52964668246">Reproduction run</a></p>
+<h2>QF-010-BASE-API-SC</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52964668246">Reproduction run</a></p>
+<h2>QF-010-JAW-API-SC</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52964668246">Reproduction run</a></p>
+<h2>QF-010-PRINTED-ASSEMBLY-API-SC</h2>
+<p>The documented restriction prevents native resizing of the complete ribbed guide square. Fixed-dimension controls isolate the remaining geometry; the linked-dimension case remains failing.</p>
+<p>Attribution: CBF rotation API.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52964668246">Reproduction run</a></p>
+<h2>QF-004-PLANE</h2>
+<p>Same MitCAD through-cut refusal at the pinned revision; the asymmetric opening or separate-placement control distinguishes direction and in-plane orientation. CBF #98 tracks the user-visible problem. No acceptance.</p>
+<p>Attribution: CBF MitCAD sketch-frame lowering.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/98">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52978660973">Reproduction run</a></p>
+<h2>QF-004-SINGLE</h2>
+<p>Same MitCAD through-cut refusal at the pinned revision; the asymmetric opening or separate-placement control distinguishes direction and in-plane orientation. CBF #98 tracks the user-visible problem. No acceptance.</p>
+<p>Attribution: CBF MitCAD sketch-frame lowering.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/98">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52978660973">Reproduction run</a></p>
+<h2>QF-004-ASYMMETRIC</h2>
+<p>Same MitCAD through-cut refusal at the pinned revision; the asymmetric opening or separate-placement control distinguishes direction and in-plane orientation. CBF #98 tracks the user-visible problem. No acceptance.</p>
+<p>Attribution: CBF MitCAD sketch-frame lowering.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/98">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52978660973">Reproduction run</a></p>
+<h2>QF-005-ROW</h2>
+<p>Single linear row with finish before repetition reproduces the Grid.shape exception; finish-after and explicit controls pass. Linked to CBF #88; no acceptance.</p>
+<p>Attribution: CBF MitCAD face-name resolver; same traceback as QF-005.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/88">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52978660973">Reproduction run</a></p>
+<h2>QF-011</h2>
+<p>The original API example passes SolidCraft. The outer-face control passes both CAD engines with the unchanged 2467.725666 mm³ target. The precise direction or engine cause has not been independently isolated. No acceptance.</p>
+<p>Attribution: CBF issue #90.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/90">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52988451631">Reproduction run</a></p>
+<h2>QF-012</h2>
+<p>The original model passes SolidCraft through both Small/Medium cycles. The direct parameter control passes MitCAD and SolidCraft; the front remains y=2.3. Upstream attributes the refusal to numerical comparison; no source fix was made here. No acceptance. Verified repaired in v0.3.1: both Small/Medium cycles pass in MitCAD; the original/control and return-to-start STEP comparisons have zero material difference. Retain the regression test. A recurrence is a failure.</p>
+<p>Attribution: CBF issue #97.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/97">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/52988451631">Reproduction run</a></p>
+<p>Verified repaired at <code>9d4be4a14e9d6f5f99833fddf36f72affd044254</code> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/53120340558">Verification run</a>. Any recurrence remains a failure.</p>
+<h2>QF-013-SC</h2>
+<p>Independent STEP checks confirm three solids, correct total volume, bounds and local material at every state. Only the measurement count differs. Clarify whether the existing API measures bodies or individual solids. No modeling defect, acceptance or new reporting requirement is implied. Recheck v0.4.0.</p>
+<p>Attribution: CBF measurement API, issue #121.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/121">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/53183207326">Reproduction run</a></p>
+<h2>QF-013-MC</h2>
+<p>Independent STEP checks confirm three solids, correct total volume, bounds and local material at every state. Only the measurement count differs. Clarify whether the existing API measures bodies or individual solids. No modeling defect, acceptance or new reporting requirement is implied. Recheck v0.4.0.</p>
+<p>Attribution: CBF measurement API, issue #121.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/121">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/53183207326">Reproduction run</a></p>
+<h2>QF-014-MC</h2>
+<p>CBF v0.4.0 raises NotSupportedError in the translator, before issuing the native mirror command. CBF's shared drawing planner deliberately makes a hole as a separate solid cut rather than selecting an inner-loop profile. Its MitCAD backend cannot replay the resulting step as a native feature. CBF's own native probe PROBE-MIRROR-06 demonstrates that MitCAD 0.98.0 refuses mirroring a Combine, but does not test a single native extrusion of an annular profile joined directly to a receiver. Independent native MitCAD 0.98.0 run 53270027085 selected the annular region of two concentric circles, joined it to the plate in one extrusion and mirrored that extrusion successfully, with one body and the expected volumes 33036.725576 and 34073.451151 mm³. This confirms native support for the simpler operation. The original CBF translator refusal is attributable to CBF's chosen construction; native support for all details of the full clevis is not yet demonstrated. The original passes SolidCraft and the separate pin-cut control passes both backends (run 53269167386). Not accepted; CBF issue #124 remains open.</p>
+<p>Attribution: CBF, issue #124.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/124">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/53267976313">Reproduction run</a></p>
+<h2>QF-015-SC</h2>
+<p>The named-face API documents selection for edge operations, not a local frame for drilling. The original tutorial remains a visible failing case. Separate cutting-sketch control verifies the target geometry. No acceptance.</p>
+<p>Attribution: CBF Hole placement, issue #122.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/122">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/53267976313">Reproduction run</a></p>
+<h2>QF-015-MC</h2>
+<p>The named-face API documents selection for edge operations, not a local frame for drilling. The original tutorial remains a visible failing case. Separate cutting-sketch control verifies the target geometry. No acceptance.</p>
+<p>Attribution: CBF Hole placement, issue #122.</p>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/122">Architecture source</a> · <a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/53267976313">Reproduction run</a></p>
+<h2>Unclassified observations</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Backend</th>
+<th>Result</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="corner_bracket/chamfer/README.html">corner_bracket/chamfer</a></td>
+<td>mitcad</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="corner_bracket/chamfer/README.html">corner_bracket/chamfer</a></td>
+<td>solidcraft</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="corner_bracket/chamfer-diameters/README.html">corner_bracket/chamfer-diameters</a></td>
+<td>mitcad</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="corner_bracket/chamfer-diameters/README.html">corner_bracket/chamfer-diameters</a></td>
+<td>solidcraft</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="corner_bracket/chamfer-selective-relief/README.html">corner_bracket/chamfer-selective-relief</a></td>
+<td>mitcad</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="corner_bracket/chamfer-selective-relief/README.html">corner_bracket/chamfer-selective-relief</a></td>
+<td>solidcraft</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="corner_bracket/sharp/README.html">corner_bracket/sharp</a></td>
+<td>mitcad</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="corner_bracket/sharp/README.html">corner_bracket/sharp</a></td>
+<td>solidcraft</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="corner_bracket/sharp-diameters/README.html">corner_bracket/sharp-diameters</a></td>
+<td>mitcad</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="corner_bracket/sharp-diameters/README.html">corner_bracket/sharp-diameters</a></td>
+<td>solidcraft</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="corner_bracket/sharp-selective-relief/README.html">corner_bracket/sharp-selective-relief</a></td>
+<td>mitcad</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="corner_bracket/sharp-selective-relief/README.html">corner_bracket/sharp-selective-relief</a></td>
+<td>solidcraft</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="parameter_edits/circular-sketch-eight/README.html">parameter_edits/circular-sketch-eight</a></td>
+<td>solidcraft</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/80">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="parameter_edits/circular-sketch-six/README.html">parameter_edits/circular-sketch-six</a></td>
+<td>solidcraft</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/80">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="parameter_edits/configuration-rounded-corner/README.html">parameter_edits/configuration-rounded-corner</a></td>
+<td>solidcraft</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/58">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="parameter_edits/ellipse-major-crosses/README.html">parameter_edits/ellipse-major-crosses</a></td>
+<td>mitcad</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/81">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="parameter_edits/ellipse-major-crosses/README.html">parameter_edits/ellipse-major-crosses</a></td>
+<td>solidcraft</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/81">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="parameter_edits/ellipse-minor-crosses/README.html">parameter_edits/ellipse-minor-crosses</a></td>
+<td>mitcad</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/81">Upstream</a></td>
+</tr>
+<tr>
+<td><a href="parameter_edits/ellipse-minor-crosses/README.html">parameter_edits/ellipse-minor-crosses</a></td>
+<td>solidcraft</td>
+<td>FAIL</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/81">Upstream</a></td>
+</tr>
+</tbody>
+</table></main></html>

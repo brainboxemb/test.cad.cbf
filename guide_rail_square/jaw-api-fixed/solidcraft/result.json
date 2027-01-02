@@ -1,0 +1,248 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 88145.60580224032,
+        "bounds": [
+          [
+            -85.907007868729,
+            -80.0,
+            -5.000000000000001
+          ],
+          [
+            0.09299213127100359,
+            0.0,
+            12.25
+          ]
+        ]
+      }
+    ],
+    "volume": 88145.60580224032,
+    "bounds": [
+      [
+        -85.907007868729,
+        -80.0,
+        -5.000000000000001
+      ],
+      [
+        0.09299213127100359,
+        0.0,
+        12.25
+      ]
+    ]
+  },
+  "step_volume": 88145.60580264521,
+  "step_fixed_volume": 88145.60580402294,
+  "step_integration_error": 8.619193317358177e-13,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -65.0,
+        -40.0,
+        -3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -57.7,
+        -40.0,
+        -4.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -55.7,
+        -40.0,
+        -3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -65.0,
+        -40.0,
+        -5.1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -63.07663450031239,
+        -3.3,
+        -4.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -63.07663450031239,
+        -3.3,
+        -3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -63.07663450031239,
+        -2.8,
+        -2
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -27.0,
+        -40.0,
+        -3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -19.7,
+        -40.0,
+        -4.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -17.7,
+        -40.0,
+        -3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -27.0,
+        -40.0,
+        -5.1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -25.076634500312387,
+        -3.3,
+        -4.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -25.076634500312387,
+        -3.3,
+        -3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -25.076634500312387,
+        -2.8,
+        -2
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -78.45350393436442,
+        -70.0,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -78.45350393436442,
+        -65.0,
+        1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -78.45350393436442,
+        -70.0,
+        6
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -1.9070078687288314,
+        -40.0,
+        10
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0.19299213127116852,
+        -40.0,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -1.9070078687288314,
+        -40.0,
+        12.3
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 1.54,
+  "edits": [],
+  "initial_errors": [],
+  "status": "passed",
+  "case": "guide_rail_square/jaw-api-fixed",
+  "description": "Full nominal geometry with fixed plate dimensions, separate from linked-angle test.",
+  "origin": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/guide_rail_square/",
+  "expected": {
+    "volume": 88145.60580250152,
+    "bounds": [
+      [
+        -85.90700786872883,
+        -80,
+        -5
+      ],
+      [
+        0.09299213127116851,
+        0,
+        12.25
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

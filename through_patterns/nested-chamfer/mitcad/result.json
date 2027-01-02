@@ -1,0 +1,408 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 45361.062170984565,
+        "bounds": [
+          [
+            -40.0,
+            -30.0,
+            -5.0
+          ],
+          [
+            40.0,
+            30.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 45361.062170984565,
+    "bounds": [
+      [
+        -40.0,
+        -30.0,
+        -5.0
+      ],
+      [
+        40.0,
+        30.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 45361.06217098444,
+  "step_fixed_volume": 45361.062170984405,
+  "step_integration_error": 1.953410005959123e-15,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -25,
+        -15,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -21.6,
+        -15,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -21.6,
+        -15,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20.8,
+        -15,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -25,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -21.6,
+        0,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -21.6,
+        0,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20.8,
+        0,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -25,
+        15,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -21.6,
+        15,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -21.6,
+        15,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20.8,
+        15,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -10,
+        -15,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.6,
+        -15,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.6,
+        -15,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -5.8,
+        -15,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -10,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.6,
+        0,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.6,
+        0,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -5.8,
+        0,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -10,
+        15,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.6,
+        15,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.6,
+        15,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -5.8,
+        15,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        5,
+        -15,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        8.4,
+        -15,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        8.4,
+        -15,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9.2,
+        -15,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        5,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        8.4,
+        0,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        8.4,
+        0,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9.2,
+        0,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        5,
+        15,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        8.4,
+        15,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        8.4,
+        15,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9.2,
+        15,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        25,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        41,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.295,
+  "status": "passed",
+  "case": "through_patterns/nested-chamfer",
+  "description": "Every retained hole is cut; skipped positions remain solid. Only the retained top rims receive a 1 mm chamfer.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/through.md",
+  "expected": {
+    "volume": 45361.06217098457,
+    "bounds": [
+      [
+        -40,
+        -30,
+        -5
+      ],
+      [
+        40,
+        30,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

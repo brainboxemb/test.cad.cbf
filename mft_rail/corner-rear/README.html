@@ -1,0 +1,410 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>corner-rear</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>corner-rear</h1>
+<p>Original complete open-frame M8 rail support with both entry bevels.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/</p>
+<pre><code class="language-python">&quot;&quot;&quot;Original MFT open-frame corner bracket, rear handing.&quot;&quot;&quot;
+from cbf import Axis, Edges, Linear, Outline, Parameter, Plane, Sketch
+
+wall_thickness_mm = Parameter(5)
+foot_thickness_mm = Parameter(6)
+rail_bolt_diameter_mm = Parameter(8.5)
+fixing_y_mm = Parameter(118)
+pad_width_mm = Parameter(30)
+rib_width_mm = Parameter(6)
+mft_screw_diameter_mm = Parameter(8.5)
+screwdriver_clearance_diameter_mm = Parameter(18)
+screw_seat_thickness_mm = Parameter(5)
+
+wall = wall_thickness_mm
+foot_height = foot_thickness_mm
+height = 27 + foot_height
+pad = pad_width_mm
+rib = rib_width_mm
+near = fixing_y_mm - pad/2
+far = fixing_y_mm + pad/2
+
+
+def rounded_prism(points, rounded, h):
+    &quot;&quot;&quot;Draw the independent reference's exact rounded vertices.&quot;&quot;&quot;
+    with Sketch(Plane.XY) as profile:
+        path = Outline(*points[0])
+        for i, point in enumerate(points[1:], 1):
+            path.line_to(*point, radius=2 if i in rounded else None)
+        path.close(radius=2 if 0 in rounded else None)
+    return profile.extrude(h)
+
+
+def window(points):
+    &quot;&quot;&quot;A full-height opening, with all original R2 vertices rounded.&quot;&quot;&quot;
+    return rounded_prism(points, range(len(points)), height)
+
+
+def rail_bore():
+    &quot;&quot;&quot;Revolve the complete two-bevel rail screw clearance section.&quot;&quot;&quot;
+    radius = rail_bolt_diameter_mm/2
+    with Sketch(Plane.XZ) as section:
+        (Outline(0,-1).line_to(radius+0.4,-1)
+         .line_to(radius+0.4,0).line_to(radius,0.4)
+         .line_to(radius,wall-0.4).line_to(radius+0.4,wall)
+         .line_to(radius+0.4,wall+1).line_to(0,wall+1).close())
+    return section.revolve(Axis.Y)
+
+
+def worktop_tool():
+    &quot;&quot;&quot;M8 access from below, with the original flat washer seat.&quot;&quot;&quot;
+    a = screwdriver_clearance_diameter_mm/2
+    b = mft_screw_diameter_mm/2
+    seat = height-screw_seat_thickness_mm
+    with Sketch(Plane.XZ) as section:
+        (Outline(0,0).line_to(a+0.4,0).line_to(a,0.4)
+         .line_to(a,seat).line_to(b,seat)
+         .line_to(b,height-0.4).line_to(b+0.4,height)
+         .line_to(0,height).close())
+    return section.revolve(Axis.Y).move(x=fixing_x_mm,y=fixing_y_mm)
+
+arm_length_mm = Parameter(75)
+long_arm_mm = Parameter(145)
+fixing_x_mm = Parameter(34)
+rail_hole_first_mm = Parameter(12.5)
+rail_hole_second_mm = Parameter(62.5)
+
+arm = arm_length_mm
+long = long_arm_mm
+left = fixing_x_mm-pad/2
+right = fixing_x_mm+pad/2
+blank = rounded_prism([(0,0),(arm,0),(arm,wall),(right,wall),(right,far),
+                       (left,far),(wall,far+2),(wall,long),(0,long)],
+                      (2,3,4,5,6,7),height)
+lower = window([(wall,wall),(right-rib,wall),(right-rib,near),(left,near),(wall,near-8)])
+upper = window([(wall,near-8+rib),(left,near+rib),(left,far-rib),(wall,far+2-rib)])
+frame = blank-lower-upper
+frame = frame.chamfer(0.8,Edges.around(blank.top))
+
+with Sketch(Plane.XY) as profile:
+    (Outline(0,0).line_to(arm,0,name=&quot;seat_x&quot;)
+     .line_to(arm,-18,radius=2,name=&quot;end_x&quot;)
+     .line_to(0,-18,name=&quot;outer_x&quot;)
+     .arc_to(-18,0,through=(-18*2**-0.5,-18*2**-0.5),name=&quot;round&quot;)
+     .line_to(-18,long,radius=2,name=&quot;outer_y&quot;)
+     .line_to(0,long,name=&quot;end_y&quot;).close(name=&quot;seat_y&quot;))
+foot = profile.extrude(foot_height)
+foot_finished = foot.chamfer(0.8,*(Edges.between(foot.top,foot.face(name))
+                             for name in (&quot;end_x&quot;,&quot;outer_x&quot;,&quot;round&quot;,&quot;outer_y&quot;,&quot;end_y&quot;)),
+                             tangent_chain=True)
+body = (frame+foot_finished).chamfer(0.8,Edges.around(blank.bottom),Edges.around(foot.bottom))
+z = foot_height+13.5
+spacing = rail_hole_second_mm-rail_hole_first_mm
+short = rail_bore().rotate(x=-90).move(x=rail_hole_first_mm,z=z)
+body = (body-short).pattern(short,Linear(2,x=spacing))
+long_bore = rail_bore().rotate(y=90).move(y=rail_hole_first_mm,z=z)
+body = (body-long_bore).pattern(long_bore,Linear(2,y=spacing))
+body = body-worktop_tool()
+model = body.rotate(z=-45).mirror(Plane.XZ).rotate(z=45)
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 106440.77072947191,
+    &quot;bounds&quot;: [
+      [
+        -18,
+        -18,
+        0
+      ],
+      [
+        145,
+        75,
+        33
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 106440.77072947146,
+        &quot;bounds&quot;: [
+          [
+            -18.000000000000046,
+            -18.000000000000036,
+            -1.9895196601282808e-13
+          ],
+          [
+            145.00000000000006,
+            75.00000000000003,
+            33.00000000000011
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 106440.77072947146,
+    &quot;bounds&quot;: [
+      [
+        -18.000000000000046,
+        -18.000000000000036,
+        -1.9895196601282808e-13
+      ],
+      [
+        145.00000000000006,
+        75.00000000000003,
+        33.00000000000011
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 106440.77072946836,
+  &quot;step_fixed_volume&quot;: 106440.7707294686,
+  &quot;step_integration_error&quot;: 1.0674663512431665e-15,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Actual native feature pattern targets</h3>
+<pre><code class="language-json">{
+  &quot;expected&quot;: [
+    1,
+    1
+  ],
+  &quot;patterns&quot;: [
+    {
+      &quot;command&quot;: &quot;solid.pattern.rectangular&quot;,
+      &quot;features&quot;: [
+        &quot;Cut 1&quot;
+      ],
+      &quot;bodies&quot;: []
+    },
+    {
+      &quot;command&quot;: &quot;solid.pattern.rectangular&quot;,
+      &quot;features&quot;: [
+        &quot;Cut 2&quot;
+      ],
+      &quot;bodies&quot;: []
+    }
+  ],
+  &quot;errors&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">106440.77072947146 / 106440.771</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rail_bolt_diameter_mm = 9 mm · <a href="solidcraft/edit-01.png">picture</a></td>
+<td style="text-align: right;">106302.32074122765 / 106302.321</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rail_bolt_diameter_mm = 8.5 mm · <a href="solidcraft/edit-02.png">picture</a></td>
+<td style="text-align: right;">106440.77072947146 / 106440.771</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>screwdriver_clearance_diameter_mm = 19 mm · <a href="solidcraft/edit-03.png">picture</a></td>
+<td style="text-align: right;">105626.84690477945 / 105626.847</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>screwdriver_clearance_diameter_mm = 18 mm · <a href="solidcraft/edit-04.png">picture</a></td>
+<td style="text-align: right;">106440.77072947146 / 106440.771</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>mft_screw_diameter_mm = 9 mm · <a href="solidcraft/edit-05.png">picture</a></td>
+<td style="text-align: right;">106406.28389611655 / 106406.284</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>mft_screw_diameter_mm = 8.5 mm · <a href="solidcraft/edit-06.png">picture</a></td>
+<td style="text-align: right;">106440.77072947146 / 106440.771</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>screw_seat_thickness_mm = 4.5 mm · <a href="solidcraft/edit-07.png">picture</a></td>
+<td style="text-align: right;">106341.90873565381 / 106341.909</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>screw_seat_thickness_mm = 5 mm · <a href="solidcraft/edit-08.png">picture</a></td>
+<td style="text-align: right;">106440.77072947146 / 106440.771</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 106440.77072947191,
+    &quot;bounds&quot;: [
+      [
+        -18,
+        -18,
+        0
+      ],
+      [
+        145,
+        75,
+        33
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 106440.77072947189,
+        &quot;bounds&quot;: [
+          [
+            -17.999999999999996,
+            -18.00000000000006,
+            -6.439293542825908e-15
+          ],
+          [
+            145.0,
+            75.0,
+            33.00000000000001
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 106440.77072947189,
+    &quot;bounds&quot;: [
+      [
+        -17.999999999999996,
+        -18.00000000000006,
+        -6.439293542825908e-15
+      ],
+      [
+        145.0,
+        75.0,
+        33.00000000000001
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 106440.77072947033,
+  &quot;step_fixed_volume&quot;: 106440.77072946992,
+  &quot;step_integration_error&quot;: 7.020678387329889e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Actual native feature pattern targets</h3>
+<pre><code class="language-json">{
+  &quot;expected&quot;: [
+    1,
+    1
+  ],
+  &quot;patterns&quot;: [
+    {
+      &quot;command&quot;: &quot;rectangular_pattern&quot;,
+      &quot;features&quot;: [
+        &quot;F16&quot;
+      ],
+      &quot;bodies&quot;: []
+    },
+    {
+      &quot;command&quot;: &quot;rectangular_pattern&quot;,
+      &quot;features&quot;: [
+        &quot;F20&quot;
+      ],
+      &quot;bodies&quot;: []
+    }
+  ],
+  &quot;errors&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">106440.77072947189 / 106440.771</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rail_bolt_diameter_mm = 9 mm · <a href="mitcad/edit-01.png">picture</a></td>
+<td style="text-align: right;">106302.3207412281 / 106302.321</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rail_bolt_diameter_mm = 8.5 mm · <a href="mitcad/edit-02.png">picture</a></td>
+<td style="text-align: right;">106440.77072947189 / 106440.771</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>screwdriver_clearance_diameter_mm = 19 mm · <a href="mitcad/edit-03.png">picture</a></td>
+<td style="text-align: right;">105626.84690477977 / 105626.847</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>screwdriver_clearance_diameter_mm = 18 mm · <a href="mitcad/edit-04.png">picture</a></td>
+<td style="text-align: right;">106440.77072947189 / 106440.771</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>mft_screw_diameter_mm = 9 mm · <a href="mitcad/edit-05.png">picture</a></td>
+<td style="text-align: right;">106406.28389611706 / 106406.284</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>mft_screw_diameter_mm = 8.5 mm · <a href="mitcad/edit-06.png">picture</a></td>
+<td style="text-align: right;">106440.77072947189 / 106440.771</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>screw_seat_thickness_mm = 4.5 mm · <a href="mitcad/edit-07.png">picture</a></td>
+<td style="text-align: right;">106341.9087356543 / 106341.909</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>screw_seat_thickness_mm = 5 mm · <a href="mitcad/edit-08.png">picture</a></td>
+<td style="text-align: right;">106440.77072947189 / 106440.771</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p></main></html>

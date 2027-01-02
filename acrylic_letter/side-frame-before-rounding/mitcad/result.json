@@ -1,0 +1,185 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 9578.34935008605,
+        "bounds": [
+          [
+            -37.2,
+            -28.0,
+            -3.2
+          ],
+          [
+            37.2,
+            28.0,
+            15.0
+          ]
+        ]
+      }
+    ],
+    "volume": 9578.34935008605,
+    "bounds": [
+      [
+        -37.2,
+        -28.0,
+        -3.2
+      ],
+      [
+        37.2,
+        28.0,
+        15.0
+      ]
+    ]
+  },
+  "step_volume": 9578.34935008631,
+  "step_fixed_volume": 9578.349350086317,
+  "step_integration_error": 3.8064789415719685e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        0,
+        0,
+        11.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        0,
+        11.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        22,
+        11.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10,
+        10,
+        11.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -32,
+        10,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32,
+        -10,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -32,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        32,
+        20,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        0,
+        5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        35.5,
+        0,
+        11
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        35.5,
+        0,
+        14.4
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        36.9,
+        10,
+        7.3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        38,
+        0,
+        11
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.446,
+  "edits": [],
+  "initial_errors": [],
+  "status": "passed",
+  "case": "acrylic_letter/side-frame-before-rounding",
+  "description": "Original hooked X-frame and side guide cuts, intermediate immediately before final all-edge rounding.",
+  "origin": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp",
+  "expected": {
+    "volume": 9578.349350086162,
+    "bounds": [
+      [
+        -37.2,
+        -28,
+        -3.2
+      ],
+      [
+        37.2,
+        28,
+        15
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

@@ -1,0 +1,102 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 5005.0,
+        "bounds": [
+          [
+            -10.0,
+            -10.0,
+            -5.0
+          ],
+          [
+            15.0,
+            10.0,
+            15.0
+          ]
+        ]
+      }
+    ],
+    "volume": 5005.0,
+    "bounds": [
+      [
+        -10.0,
+        -10.0,
+        -5.0
+      ],
+      [
+        15.0,
+        10.0,
+        15.0
+      ]
+    ]
+  },
+  "step_volume": 5005.0,
+  "step_fixed_volume": 5004.999999999999,
+  "step_integration_error": 3.4416913763379883e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        4.9,
+        0,
+        5.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        4,
+        0,
+        5.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        5.1,
+        0,
+        5.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        4.9,
+        0,
+        6.1
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.107,
+  "status": "passed",
+  "case": "regression/join-root-chamfer",
+  "description": "Add material at the selected concave root, not the opposite edge.",
+  "origin": "CBPF tests/integration/forge/test_boolean_join_edges_native.py",
+  "expected": {
+    "volume": 5005.0,
+    "bounds": [
+      [
+        -10,
+        -10,
+        -5
+      ],
+      [
+        15,
+        10,
+        15
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

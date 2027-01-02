@@ -1,0 +1,462 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 18349.876140340515,
+        "bounds": [
+          [
+            -35.0,
+            -25.0,
+            -4.0
+          ],
+          [
+            35.0,
+            25.0,
+            34.0
+          ]
+        ]
+      }
+    ],
+    "volume": 18349.876140340515,
+    "bounds": [
+      [
+        -35.0,
+        -25.0,
+        -4.0
+      ],
+      [
+        35.0,
+        25.0,
+        34.0
+      ]
+    ]
+  },
+  "step_volume": 18349.876140340497,
+  "step_fixed_volume": 18349.876140340493,
+  "step_integration_error": 6.498033692619225e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        0,
+        0,
+        3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        9,
+        3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        11,
+        3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        15,
+        3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        18,
+        0,
+        3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        22,
+        0,
+        3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        32,
+        0,
+        3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        0,
+        15
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        9,
+        15
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        11,
+        15
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        19,
+        15
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        18,
+        0,
+        15
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        22,
+        0,
+        15
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        27,
+        0,
+        15
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        32,
+        0,
+        15
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        0,
+        27
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        15,
+        27
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        19,
+        27
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        18,
+        0,
+        27
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        22,
+        0,
+        27
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        27,
+        0,
+        27
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        32,
+        0,
+        27
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -32,
+        -22,
+        -2
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -29.5,
+        -22,
+        -2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -32,
+        22,
+        -2
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -29.5,
+        22,
+        -2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32,
+        -22,
+        -2
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        29.5,
+        -22,
+        -2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32,
+        22,
+        -2
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        29.5,
+        22,
+        -2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        -2
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        22,
+        -2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32,
+        0,
+        -2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -22,
+        -12,
+        32
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -19.5,
+        -12,
+        32
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -22,
+        12,
+        32
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -19.5,
+        12,
+        32
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        22,
+        -12,
+        32
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        19.5,
+        -12,
+        32
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        22,
+        12,
+        32
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        19.5,
+        12,
+        32
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        32
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        12,
+        32
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        22,
+        0,
+        32
+      ],
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "seconds": 0.422,
+  "status": "passed",
+  "case": "composite_models/flanged-duct",
+  "description": "Hollow loft joined to two flanges with independent bolt grids.",
+  "origin": "New composite verification model",
+  "expected": {
+    "volume": 18349.876140340508,
+    "bounds": [
+      [
+        -35,
+        -25,
+        -4
+      ],
+      [
+        35,
+        25,
+        34
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

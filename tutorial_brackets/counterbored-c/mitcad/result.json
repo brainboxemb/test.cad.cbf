@@ -1,0 +1,34 @@
+{
+  "problem": "model.py, line 57: hole needs one flat face, such as plate.top.",
+  "exception": "InvalidModelError",
+  "stage": "build",
+  "cbf_error": true,
+  "traceback": null,
+  "seconds": 0.005,
+  "status": "failed",
+  "case": "tutorial_brackets/counterbored-c",
+  "description": "Slotted base, open C section, mirrored corner cut and through counterbore.",
+  "origin": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/ce6771a19ff73393581e48b8b827acb6c64c45a0/models/basic/counterbored_c_bracket/verify/verification.md",
+  "expected": {
+    "volume": 1713669.080356144,
+    "bounds": [
+      [
+        -142.0,
+        -72,
+        0
+      ],
+      [
+        142.0,
+        72,
+        120
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": [
+    "ASSERT FAILED: {'problem': 'model.py, line 57: hole needs one flat face, such as plate.top.', 'exception': 'InvalidModelError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.005}"
+  ]
+}

@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>counterbored-c</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>counterbored-c</h1>
+<p>Slotted base, open C section, mirrored corner cut and through counterbore.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/blob/ce6771a19ff73393581e48b8b827acb6c64c45a0/models/basic/counterbored_c_bracket/verify/verification.md</p>
+<pre><code class="language-python">&quot;&quot;&quot;Counterbored C-bracket, with the original negative-Y opening.&quot;&quot;&quot;
+
+from cbf import Axis, Circle, Counterbore, Outline, Parameter, Plane, Rectangle, Sketch, Slot
+
+ear_radius_mm = Parameter(42)
+mount_pitch_mm = Parameter(200)
+mount_from_rear_mm = Parameter(72)
+mount_diameter_mm = Parameter(42)
+ear_thickness_mm = Parameter(32)
+depth_mm = Parameter(144)
+height_mm = Parameter(120)
+slot_depth_mm = Parameter(96)
+lower_jaw_height_mm = Parameter(48)
+upper_jaw_thickness_mm = Parameter(32)
+width_mm = Parameter(116)
+rear_bevel_depth_mm = Parameter(20)
+rear_bevel_height_mm = Parameter(30)
+front_width_mm = Parameter(66)
+front_bevel_depth_mm = Parameter(35)
+bore_from_front_mm = Parameter(42)
+bore_diameter_mm = Parameter(32)
+counterbore_diameter_mm = Parameter(54)
+counterbore_depth_mm = Parameter(22)
+
+center_y = depth_mm / 2 - mount_from_rear_mm
+with Sketch(Plane.XY) as plate:
+    hole = Circle(d=mount_diameter_mm).at(x=mount_pitch_mm / 2, y=center_y)
+    Slot(mount_pitch_mm + 2 * ear_radius_mm, 2 * ear_radius_mm).at(y=center_y) - hole - hole.mirror(Axis.Y)
+body = plate.extrude(ear_thickness_mm)
+
+# Name the top edge of the outer rectangle so the later native hole has a face.
+front = -depth_mm / 2
+rear = depth_mm / 2
+gap = height_mm - lower_jaw_height_mm - upper_jaw_thickness_mm
+with Sketch(Plane.YZ) as section:
+    outer = (Outline(front, 0).line_to(rear, 0)
+             .line_to(rear, height_mm)
+             .line_to(front, height_mm, name=&quot;upper&quot;)
+             .close())
+    outer - Rectangle(slot_depth_mm, gap).at(
+        x=front + slot_depth_mm / 2, y=lower_jaw_height_mm + gap / 2)
+jaws = section.extrude(width_mm, centered=True)
+body = body + jaws
+
+# CBF 0.4 has equal-distance chamfer only. Preserve the unequal bevel
+# geometry with a triangular cutting sketch rather than change the target.
+with Sketch(Plane.YZ) as rear_bevel:
+    (Outline(rear, height_mm).line_to(rear - rear_bevel_depth_mm, height_mm)
+     .line_to(rear, height_mm - rear_bevel_height_mm).close())
+body = body - rear_bevel.extrude(width_mm, centered=True)
+
+with Sketch(Plane.XY) as corners:
+    triangle = (Outline(width_mm / 2, front + front_bevel_depth_mm)
+                .line_to(width_mm / 2, front).line_to(front_width_mm / 2, front).close())
+    triangle.mirror(Axis.Y)
+body = body - corners.extrude(-upper_jaw_thickness_mm).move(z=height_mm)
+model = body.hole(jaws.face(&quot;upper&quot;), d=bore_diameter_mm,
+                  at=(0, front + bore_from_front_mm),
+                  head=Counterbore(counterbore_diameter_mm, depth=counterbore_depth_mm))
+</code></pre>
+<h2>solidcraft: DOCUMENTED / OPEN</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p>Finding: <a href="../../findings.html">QF-015-SC</a> · documented · raw result: failed</p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 1713669.080356144,
+    &quot;bounds&quot;: [
+      [
+        -142.0,
+        -72,
+        0
+      ],
+      [
+        142.0,
+        72,
+        120
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: null,
+  &quot;step_volume&quot;: null,
+  &quot;step_fixed_volume&quot;: null,
+  &quot;step_integration_error&quot;: null,
+  &quot;problem&quot;: &quot;model.py, line 57: hole needs one flat face, such as plate.top.&quot;,
+  &quot;assertions&quot;: [
+    &quot;ASSERT FAILED: {'problem': 'model.py, line 57: hole needs one flat face, such as plate.top.', 'exception': 'InvalidModelError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.011}&quot;
+  ]
+}
+</code></pre>
+<h2>mitcad: DOCUMENTED / OPEN</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p>Finding: <a href="../../findings.html">QF-015-MC</a> · documented · raw result: failed</p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 1713669.080356144,
+    &quot;bounds&quot;: [
+      [
+        -142.0,
+        -72,
+        0
+      ],
+      [
+        142.0,
+        72,
+        120
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: null,
+  &quot;step_volume&quot;: null,
+  &quot;step_fixed_volume&quot;: null,
+  &quot;step_integration_error&quot;: null,
+  &quot;problem&quot;: &quot;model.py, line 57: hole needs one flat face, such as plate.top.&quot;,
+  &quot;assertions&quot;: [
+    &quot;ASSERT FAILED: {'problem': 'model.py, line 57: hole needs one flat face, such as plate.top.', 'exception': 'InvalidModelError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.005}&quot;
+  ]
+}
+</code></pre></main></html>

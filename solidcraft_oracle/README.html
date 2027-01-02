@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SolidCraft upstream regressions</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../index.html">Overview</a> · <a href="../cases.html">All cases</a></nav><main><h1>Solidcraft upstream regressions</h1>
+<p>8 cases · SolidCraft: 8 passed · MitCAD: 8 passed.</p>
+<p>Selected upstream oracle and bug-reproduction geometries, independent checks and diagnostic controls.</p>
+<p>4 design groups. Expand variants to see all individual results.</p>
+<section class="design-group">
+<h2>Coincident cylinder union</h2>
+<p>Oracle 38: coincident walls and overlapping extents.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="coaxial-extrudes/README.html"><strong>coaxial-extrudes</strong></a><p>Upstream SolidCraft regression with independent material targets.</p></td><td><strong class="result-pass">PASS</strong><br><a href="coaxial-extrudes/README.html"><img src="coaxial-extrudes/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="coaxial-extrudes/README.html"><img src="coaxial-extrudes/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="coaxial-cylinders/README.html"><strong>coaxial-cylinders</strong></a><p>Upstream SolidCraft regression with independent material targets.</p></td><td><strong class="result-pass">PASS</strong><br><a href="coaxial-cylinders/README.html"><img src="coaxial-cylinders/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="coaxial-cylinders/README.html"><img src="coaxial-cylinders/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Overlapping hole patterns</h2>
+<p>Oracle 42: interacting rectangular and circular cut patterns.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="overlapping-features/README.html"><strong>overlapping-features</strong></a><p>Upstream SolidCraft regression with independent material targets.</p></td><td><strong class="result-pass">PASS</strong><br><a href="overlapping-features/README.html"><img src="overlapping-features/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="overlapping-features/README.html"><img src="overlapping-features/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="overlapping-explicit/README.html"><strong>overlapping-explicit</strong></a><p>Upstream SolidCraft regression with independent material targets.</p></td><td><strong class="result-pass">PASS</strong><br><a href="overlapping-explicit/README.html"><img src="overlapping-explicit/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="overlapping-explicit/README.html"><img src="overlapping-explicit/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Chamfer followed by top fillet</h2>
+<p>Oracle 34: all eight edges, including generated bevel faces.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="chamfer-then-fillet/README.html"><strong>chamfer-then-fillet</strong></a><p>Upstream SolidCraft regression with independent material targets.</p></td><td><strong class="result-pass">PASS</strong><br><a href="chamfer-then-fillet/README.html"><img src="chamfer-then-fillet/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="chamfer-then-fillet/README.html"><img src="chamfer-then-fillet/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="octagonal-then-fillet/README.html"><strong>octagonal-then-fillet</strong></a><p>Upstream SolidCraft regression with independent material targets.</p></td><td><strong class="result-pass">PASS</strong><br><a href="octagonal-then-fillet/README.html"><img src="octagonal-then-fillet/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="octagonal-then-fillet/README.html"><img src="octagonal-then-fillet/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Rounded lid with flush ribs</h2>
+<p>Issue 616: joins flush with window, skirt and plate.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="lid-ribs-explicit/README.html"><strong>lid-ribs-explicit</strong></a><p>Upstream SolidCraft regression with independent material targets.</p></td><td><strong class="result-pass">PASS</strong><br><a href="lid-ribs-explicit/README.html"><img src="lid-ribs-explicit/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="lid-ribs-explicit/README.html"><img src="lid-ribs-explicit/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="lid-ribs-patterned/README.html"><strong>lid-ribs-patterned</strong></a><p>Upstream SolidCraft regression with independent material targets.</p></td><td><strong class="result-pass">PASS</strong><br><a href="lid-ribs-patterned/README.html"><img src="lid-ribs-patterned/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="lid-ribs-patterned/README.html"><img src="lid-ribs-patterned/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section></main></html>

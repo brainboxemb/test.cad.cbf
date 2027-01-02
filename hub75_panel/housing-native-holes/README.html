@@ -1,0 +1,4872 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>housing-native-holes</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>housing-native-holes</h1>
+<p>Complete fixed housing with original ordered supports and bore geometry.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/hub75_panel/</p>
+<pre><code class="language-python">&quot;&quot;&quot;Fixed measured HUB75 panel, housing-native-holes construction.&quot;&quot;&quot;
+from math import atan, degrees, sqrt
+
+from cbf import (Anchor, Box, Component, Counterbore, Cylinder, Outline,
+                 Plane, Sketch, TaperedBox, this)
+
+WIDTH = 159.7
+HEIGHT = 319.71
+DEPTH = 14.5
+FRONT = 2
+INSET = 1.25
+SIDE_SCALE = 0.998125
+END_SCALE = 0.999094
+MOUNTS = [(x,y) for x in (-72,72) for y in (-152,0,152)]
+BOSSES = [(-72,-141),(72,-141),(72,11),(-72,-11),(-72,141),(72,141)]
+
+
+def cylinder(d,h,x,y,z):
+    &quot;&quot;&quot;Cylinder with its lower end at the measured panel datum.&quot;&quot;&quot;
+    return Cylinder(d=d,h=h,anchor=Anchor.BOTTOM).at(x=x,y=y,z=z)
+
+
+def polygon(points):
+    &quot;&quot;&quot;Draw a closed measured outline inside the current sketch.&quot;&quot;&quot;
+    path = Outline(*points[0])
+    for point in points[1:]:
+        path.line_to(*point)
+    path.close()
+
+
+def bay(bottom,top):
+    &quot;&quot;&quot;One exact electronics bay with four arcs and two central notches.&quot;&quot;&quot;
+    radius = 5*WIDTH/160
+    inner = WIDTH/2-12.5*SIDE_SCALE
+    t = inner-radius
+    n = 15*WIDTH/160
+    d = 3*HEIGHT/320
+    q = radius/sqrt(2)
+    (Outline(-t,bottom).line_to(-n-d,bottom).line_to(-n,bottom-d)
+     .line_to(n,bottom-d).line_to(n+d,bottom).line_to(t,bottom)
+     .arc_to(inner,bottom+radius,through=(t+q,bottom+radius-q))
+     .line_to(inner,top-radius).arc_to(t,top,through=(t+q,top-radius+q))
+     .line_to(n+d,top).line_to(n,top+d).line_to(-n,top+d)
+     .line_to(-n-d,top).line_to(-t,top)
+     .arc_to(-inner,top-radius,through=(-t-q,top-radius+q))
+     .line_to(-inner,bottom+radius)
+     .arc_to(-t,bottom,through=(-t-q,bottom+radius-q)).close())
+
+
+def build_housing():
+    &quot;&quot;&quot;Preserve the original relief, join, recess and drill order.&quot;&quot;&quot;
+    front = Box(WIDTH,HEIGHT,FRONT,anchor=Anchor.BOTTOM)
+    upper = Box(WIDTH,HEIGHT,DEPTH-FRONT,anchor=Anchor.BOTTOM)
+    upper = upper.draft(degrees(atan(INSET/(DEPTH-FRONT))),this.side,
+                        fixed=this.bottom).move(z=FRONT)
+    body = front+upper
+    end = 10.75*END_SCALE
+    bar = 10*END_SCALE
+    half = HEIGHT/2
+    with Sketch(Plane.XY.offset(DEPTH)) as bays:
+        for bottom,top in ((-half+end,-half/2-bar),(-half/2+bar,-bar),
+                           (bar,half/2-bar),(half/2+bar,half-end)):
+            bay(bottom,top)
+    body = body-bays.extrude(FRONT-DEPTH)
+    tubes = []
+    for x,y in MOUNTS:
+        body = body.hole(upper.top,d=10,at=(x,y),depth=0.8)
+        tube = cylinder(8.5,13,x,y,FRONT)
+        body = body+tube
+        tubes.append(tube)
+    for x,y in BOSSES:
+        boss = cylinder(14,12.5,x,y,FRONT)
+        body = body+boss
+        body = body.hole(boss.top,d=2.5,depth=12.5,head=Counterbore(10,depth=2.5))
+    for x,y in ((75,110),(-75,-110)):
+        body = body+cylinder(3,3,x,y,DEPTH)
+    for tube in tubes:
+        body = body.hole(tube.top,d=3,depth=13)
+    # Retain the source's side trims after all overlapping supports.
+    for sign in (-1,1):
+        with Sketch(Plane.XZ) as trim:
+            polygon([(sign*WIDTH/2,FRONT),(sign*(WIDTH/2-INSET),DEPTH),
+                     (sign*(WIDTH/2+5),DEPTH),(sign*(WIDTH/2+5),FRONT)])
+        body = body-trim.extrude(HEIGHT+2,centered=True)
+    return body
+
+
+def add_details():
+    &quot;&quot;&quot;Three separate connector envelopes and four printed direction marks.&quot;&quot;&quot;
+    for y in (-113.5,113.5):
+        connector = Box(27.9,9.5,10.64,anchor=Anchor.BOTTOM).at(y=y,z=2.63)
+        recess = Box(21.762,5.89,0.8,anchor=Anchor.BOTTOM).at(y=y,z=12.87)
+        connector-recess
+    Box(13,20,7,anchor=Anchor.BOTTOM).at(
+        x=WIDTH*(0.5-53/160),y=HEIGHT*(128/320-0.5),z=3)
+    low = (10.75*END_SCALE+HEIGHT/4-10*END_SCALE)/2-HEIGHT/2
+    right = WIDTH/2-12.5*SIDE_SCALE-21
+    down = [(-1.68,7.56),(1.68,7.56),(1.68,-2.1),(4.2,-2.1),
+            (0,-7.56),(-4.2,-2.1),(-1.68,-2.1)]
+    arrow = [(-9,-2),(-9,2),(2.5,2),(2.5,5),(9,0),(2.5,-5),(2.5,-2)]
+    for points,x,y in ((down,-38,113.5),(down,-38,low),
+                       (arrow,right,HEIGHT/8),(arrow,right,low)):
+        with Sketch(Plane.XY.offset(FRONT)) as mark:
+            polygon([(a+x,b+y) for a,b in points])
+        mark.extrude(0.1)
+
+with Component(&quot;Hub75Panel&quot;,color=&quot;#B8B8B8&quot;) as model:
+    build_housing()
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 321824.066089855,
+    &quot;bounds&quot;: [
+      [
+        -79.85,
+        -159.855,
+        0
+      ],
+      [
+        79.85,
+        159.855,
+        17.5
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 321824.0660898555,
+        &quot;bounds&quot;: [
+          [
+            -79.85,
+            -159.855,
+            0.0
+          ],
+          [
+            79.85,
+            159.855,
+            17.5
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 321824.0660898555,
+    &quot;bounds&quot;: [
+      [
+        -79.85,
+        -159.855,
+        0.0
+      ],
+      [
+        79.85,
+        159.855,
+        17.5
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 321824.0660898556,
+  &quot;step_fixed_volume&quot;: 321824.06608985574,
+  &quot;step_integration_error&quot;: 2.306962328954786e-15,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native save and reopen</h3>
+<pre><code class="language-json">[
+  {
+    &quot;state&quot;: &quot;nominal-reopened&quot;,
+    &quot;file&quot;: &quot;nominal-reopened.sc&quot;,
+    &quot;bytes&quot;: 1539629,
+    &quot;measured&quot;: {
+      &quot;solids&quot;: 1,
+      &quot;parts&quot;: [
+        {
+          &quot;volume&quot;: 321824.0660898555,
+          &quot;bounds&quot;: [
+            [
+              -79.85,
+              -159.855,
+              0.0
+            ],
+            [
+              79.85,
+              159.855,
+              17.5
+            ]
+          ]
+        }
+      ],
+      &quot;volume&quot;: 321824.0660898555,
+      &quot;bounds&quot;: [
+        [
+          -79.85,
+          -159.855,
+          0.0
+        ],
+        [
+          79.85,
+          159.855,
+          17.5
+        ]
+      ]
+    },
+    &quot;step_volume&quot;: 321824.0660898556,
+    &quot;step_fixed_volume&quot;: 321824.06608985574,
+    &quot;step_integration_error&quot;: 2.306962328954786e-15,
+    &quot;step_solids&quot;: 1,
+    &quot;points&quot;: [
+      {
+        &quot;point&quot;: [
+          -72,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -152,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -152,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -68.2,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          -152,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          -152,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          0,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          0,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          0,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          0,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          0,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -68.2,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          0,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          0,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          152,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          152,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          152,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -68.2,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          152,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          152,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -152,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -152,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          75.8,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          -152,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          -152,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          0,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          0,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          0,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          0,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          0,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          75.8,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          0,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          0,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          152,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          152,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          152,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          75.8,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          152,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          152,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -141,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          -141,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -77.1,
+          -141,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -141,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          -141,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          66.9,
+          -141,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          11,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          11,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          11,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          11,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          11,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          11,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          11,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          11,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          66.9,
+          11,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          11,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -11,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          -11,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          -11,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -11,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          -11,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          -11,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -11,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          -11,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -77.1,
+          -11,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          -11,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          141,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          141,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -77.1,
+          141,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          141,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          141,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          66.9,
+          141,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -120,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -120,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          60,
+          -120,
+          13
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70,
+          -120,
+          9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -40,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -40,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          60,
+          -40,
+          13
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70,
+          -40,
+          9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          40,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          40,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          60,
+          40,
+          13
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70,
+          40,
+          9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          120,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          120,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          60,
+          120,
+          13
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70,
+          120,
+          9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -80,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -71.5,
+          10
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          25,
+          -71.5,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          8.5,
+          10
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          25,
+          8.5,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          80,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          88.5,
+          10
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          25,
+          88.5,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          75,
+          110,
+          17.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          75,
+          110,
+          17.6
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          76.6,
+          110,
+          16
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -75,
+          -110,
+          17.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -75,
+          -110,
+          17.6
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.4,
+          -110,
+          16
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -79.65,
+          50,
+          1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -79.95,
+          50,
+          1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -78.8,
+          50,
+          14.4
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -78.4,
+          50,
+          14.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -159.65,
+          1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -159.95,
+          1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -158.8,
+          14.4
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -158.4,
+          14.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          79.65,
+          50,
+          1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          79.95,
+          50,
+          1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          78.8,
+          50,
+          14.4
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          78.4,
+          50,
+          14.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          159.65,
+          1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          159.95,
+          1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          158.8,
+          14.4
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          158.4,
+          14.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      }
+    ],
+    &quot;cylindrical_walls&quot;: [
+      {
+        &quot;expected&quot;: [
+          -72,
+          -152,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000096,
+        &quot;centers_and_radii&quot;: [
+          [
+            -71.99999999999999,
+            -152.0,
+            1.4999999999999876
+          ]
+        ]
+      },
+      {
+        &quot;expected&quot;: [
+          -72,
+          0,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000103,
+        &quot;centers_and_radii&quot;: [
+          [
+            -72.0,
+            5.329070518200751e-15,
+            1.4999999999999898
+          ]
+        ]
+      },
+      {
+        &quot;expected&quot;: [
+          -72,
+          152,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000096,
+        &quot;centers_and_radii&quot;: [
+          [
+            -71.99999999999999,
+            152.0,
+            1.4999999999999876
+          ]
+        ]
+      },
+      {
+        &quot;expected&quot;: [
+          72,
+          -152,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000096,
+        &quot;centers_and_radii&quot;: [
+          [
+            72.00000000000001,
+            -152.0,
+            1.4999999999999876
+          ]
+        ]
+      },
+      {
+        &quot;expected&quot;: [
+          72,
+          0,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000103,
+        &quot;centers_and_radii&quot;: [
+          [
+            72.0,
+            5.329070518200751e-15,
+            1.4999999999999898
+          ]
+        ]
+      },
+      {
+        &quot;expected&quot;: [
+          72,
+          152,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000096,
+        &quot;centers_and_radii&quot;: [
+          [
+            72.00000000000001,
+            152.0,
+            1.4999999999999876
+          ]
+        ]
+      }
+    ],
+    &quot;wall_errors&quot;: [],
+    &quot;errors&quot;: [],
+    &quot;native_structure&quot;: {
+      &quot;format&quot;: &quot;solidcraft/107&quot;,
+      &quot;root_id&quot;: 0,
+      &quot;components&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;name&quot;: &quot;Hub75Panel&quot;
+        }
+      ],
+      &quot;occurrences&quot;: [
+        {
+          &quot;id&quot;: 2,
+          &quot;component&quot;: 1,
+          &quot;parent&quot;: 0,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        }
+      ],
+      &quot;parameters&quot;: [],
+      &quot;features&quot;: [
+        {
+          &quot;id&quot;: 3,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;box&quot;
+        },
+        {
+          &quot;id&quot;: 4,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;box&quot;
+        },
+        {
+          &quot;id&quot;: 5,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;draft&quot;
+        },
+        {
+          &quot;id&quot;: 6,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 7,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 8,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 9,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 10,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 11,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 12,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 13,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 14,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 15,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 16,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 17,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 18,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 19,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 20,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 21,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 22,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 23,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 24,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 25,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 26,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 27,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 28,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 29,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 30,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 31,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 32,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 33,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 34,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 35,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 36,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 37,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 38,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 39,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 40,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 41,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 42,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 43,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 44,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 45,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 46,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 47,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 48,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 49,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 50,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 51,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 52,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 53,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 54,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 55,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 56,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 57,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: 58,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 59,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 60,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 61,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 62,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 63,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 64,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 65,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 66,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 67,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 68,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 69,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 70,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: 71,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 72,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 73,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 74,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;extrude&quot;
+        }
+      ]
+    }
+  }
+]
+</code></pre>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 321824.066089855,
+    &quot;bounds&quot;: [
+      [
+        -79.85,
+        -159.855,
+        0
+      ],
+      [
+        79.85,
+        159.855,
+        17.5
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 321824.0660898571,
+        &quot;bounds&quot;: [
+          [
+            -79.85,
+            -159.855,
+            0.0
+          ],
+          [
+            79.85000000000001,
+            159.855,
+            17.5
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 321824.0660898571,
+    &quot;bounds&quot;: [
+      [
+        -79.85,
+        -159.855,
+        0.0
+      ],
+      [
+        79.85000000000001,
+        159.855,
+        17.5
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 321824.06608991825,
+  &quot;step_fixed_volume&quot;: 321824.0660899054,
+  &quot;step_integration_error&quot;: 2.6386824023994014e-15,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native save and reopen</h3>
+<pre><code class="language-json">[
+  {
+    &quot;state&quot;: &quot;nominal-reopened&quot;,
+    &quot;file&quot;: &quot;nominal-reopened.mitcad&quot;,
+    &quot;bytes&quot;: 79628,
+    &quot;measured&quot;: {
+      &quot;solids&quot;: 1,
+      &quot;parts&quot;: [
+        {
+          &quot;volume&quot;: 321824.0660898571,
+          &quot;bounds&quot;: [
+            [
+              -79.85,
+              -159.855,
+              0.0
+            ],
+            [
+              79.85000000000001,
+              159.855,
+              17.5
+            ]
+          ]
+        }
+      ],
+      &quot;volume&quot;: 321824.0660898571,
+      &quot;bounds&quot;: [
+        [
+          -79.85,
+          -159.855,
+          0.0
+        ],
+        [
+          79.85000000000001,
+          159.855,
+          17.5
+        ]
+      ]
+    },
+    &quot;step_volume&quot;: 321824.06608991825,
+    &quot;step_fixed_volume&quot;: 321824.0660899054,
+    &quot;step_integration_error&quot;: 2.6386824023994014e-15,
+    &quot;step_solids&quot;: 1,
+    &quot;points&quot;: [
+      {
+        &quot;point&quot;: [
+          -72,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -152,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -152,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -68.2,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          -152,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          -152,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          0,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          0,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          0,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          0,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          0,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -68.2,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          0,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          0,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          152,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.6,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -70.4,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          152,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          152,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -68.2,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          152,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -67.5,
+          152,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          -152,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          -152,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -152,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -152,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          75.8,
+          -152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          -152,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          -152,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          0,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          0,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          0,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          0,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          0,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          0,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          75.8,
+          0,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          0,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          0,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          152,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          152,
+          8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          152,
+          8
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.4,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          73.6,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          152,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          152,
+          15.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          75.8,
+          152,
+          14.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          152,
+          14.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          76.5,
+          152,
+          13.6
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -141,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          -141,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -77.1,
+          -141,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          -141,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          -141,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          -141,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          66.9,
+          -141,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          -141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          11,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          11,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          11,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          11,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          11,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          11,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          11,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          11,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          66.9,
+          11,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          11,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -11,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          -11,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          -11,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -11,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          -11,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          -11,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          -11,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          -11,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -77.1,
+          -11,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          -11,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.15,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.35,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -72,
+          141,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          141,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -77.1,
+          141,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -76.9,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          141,
+          2.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.85,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70.65,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          72,
+          141,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          141,
+          12.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          66.9,
+          141,
+          12.1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          67.1,
+          141,
+          11.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -120,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -120,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          60,
+          -120,
+          13
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70,
+          -120,
+          9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -40,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -40,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          60,
+          -40,
+          13
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70,
+          -40,
+          9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          40,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          40,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          60,
+          40,
+          13
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70,
+          40,
+          9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          120,
+          1.9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          120,
+          2.1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          60,
+          120,
+          13
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          70,
+          120,
+          9
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -80,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -71.5,
+          10
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          25,
+          -71.5,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          8.5,
+          10
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          25,
+          8.5,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          80,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          88.5,
+          10
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          25,
+          88.5,
+          10
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          75,
+          110,
+          17.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          75,
+          110,
+          17.6
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          76.6,
+          110,
+          16
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -75,
+          -110,
+          17.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -75,
+          -110,
+          17.6
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -73.4,
+          -110,
+          16
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -79.65,
+          50,
+          1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -79.95,
+          50,
+          1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -78.8,
+          50,
+          14.4
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          -78.4,
+          50,
+          14.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -159.65,
+          1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -159.95,
+          1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -158.8,
+          14.4
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          -158.4,
+          14.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          79.65,
+          50,
+          1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          79.95,
+          50,
+          1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          78.8,
+          50,
+          14.4
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          78.4,
+          50,
+          14.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          159.65,
+          1
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          159.95,
+          1
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          158.8,
+          14.4
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          158.4,
+          14.4
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      }
+    ],
+    &quot;cylindrical_walls&quot;: [
+      {
+        &quot;expected&quot;: [
+          -72,
+          -152,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000193,
+        &quot;centers_and_radii&quot;: [
+          [
+            -72.0,
+            -152.0,
+            1.5
+          ]
+        ]
+      },
+      {
+        &quot;expected&quot;: [
+          -72,
+          0,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000193,
+        &quot;centers_and_radii&quot;: [
+          [
+            -72.0,
+            0.0,
+            1.5
+          ]
+        ]
+      },
+      {
+        &quot;expected&quot;: [
+          -72,
+          152,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000193,
+        &quot;centers_and_radii&quot;: [
+          [
+            -72.0,
+            152.0,
+            1.5
+          ]
+        ]
+      },
+      {
+        &quot;expected&quot;: [
+          72,
+          -152,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000193,
+        &quot;centers_and_radii&quot;: [
+          [
+            72.0,
+            -152.0,
+            1.5
+          ]
+        ]
+      },
+      {
+        &quot;expected&quot;: [
+          72,
+          0,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000193,
+        &quot;centers_and_radii&quot;: [
+          [
+            72.0,
+            0.0,
+            1.5
+          ]
+        ]
+      },
+      {
+        &quot;expected&quot;: [
+          72,
+          152,
+          1.5,
+          2,
+          15
+        ],
+        &quot;faces&quot;: 1,
+        &quot;expected_area_mm2&quot;: 122.52211349000193,
+        &quot;z_interval_mm&quot;: [
+          2.0,
+          15.0
+        ],
+        &quot;area_mm2&quot;: 122.52211349000193,
+        &quot;centers_and_radii&quot;: [
+          [
+            72.0,
+            152.0,
+            1.5
+          ]
+        ]
+      }
+    ],
+    &quot;wall_errors&quot;: [],
+    &quot;errors&quot;: [],
+    &quot;native_structure&quot;: {
+      &quot;format&quot;: &quot;mitcad&quot;,
+      &quot;root_id&quot;: &quot;C0&quot;,
+      &quot;components&quot;: [
+        {
+          &quot;id&quot;: &quot;C2&quot;,
+          &quot;name&quot;: &quot;Hub75Panel&quot;
+        }
+      ],
+      &quot;occurrences&quot;: [
+        {
+          &quot;id&quot;: &quot;O2&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;parent&quot;: &quot;C0&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      &quot;parameters&quot;: [],
+      &quot;features&quot;: [
+        {
+          &quot;id&quot;: &quot;F1&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;box&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F2&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;box&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F3&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;draft&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F4&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F5&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F6&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F7&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F8&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F9&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F10&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F11&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F12&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F13&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F14&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F15&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F16&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F17&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F18&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F19&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F20&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F21&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F22&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F23&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F24&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F25&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F26&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F27&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F28&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F29&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F30&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F31&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F32&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F33&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F34&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F35&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F36&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F37&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F38&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F39&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F40&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F41&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F42&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F43&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F44&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F45&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F46&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F47&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F48&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F49&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F50&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F51&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F52&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F53&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F54&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F55&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;cylinder&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F56&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F57&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F58&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F59&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F60&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F61&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F62&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F63&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F64&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F65&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F66&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F67&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F68&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;hole&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F69&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F70&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F71&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F72&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        }
+      ]
+    }
+  }
+]
+</code></pre></main></html>

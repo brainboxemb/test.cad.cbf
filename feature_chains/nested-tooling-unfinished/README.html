@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>nested-tooling-unfinished</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>nested-tooling-unfinished</h1>
+<p>Stop before selecting bottom rims of the nested pattern.</p>
+<p>Source: https://github.com/brainboxemb/lib.py.cad.cbf/pull/61</p>
+<pre><code class="language-python">&quot;&quot;&quot;The nested pattern before the final bottom-rim selection.&quot;&quot;&quot;
+from cbf import Box, Cylinder, Edges, Linear
+
+plate = Box(100, 80, 12)
+hole = Cylinder(d=8, h=20).move(x=-35, y=-25)
+finished = (plate - hole).chamfer(1, Edges.between(plate.top, hole.side))
+row = finished.pattern([hole, finished], Linear(4, x=20, skip=[1]))
+model = row.pattern(row, Linear(3, y=25, skip=[1]))
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 92299.20385407122,
+    &quot;bounds&quot;: [
+      [
+        -50,
+        -40,
+        -6
+      ],
+      [
+        50,
+        40,
+        6
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 92299.2038540712,
+        &quot;bounds&quot;: [
+          [
+            -50.0,
+            -40.0,
+            -6.0
+          ],
+          [
+            50.0,
+            40.0,
+            6.000000000000045
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 92299.2038540712,
+    &quot;bounds&quot;: [
+      [
+        -50.0,
+        -40.0,
+        -6.0
+      ],
+      [
+        50.0,
+        40.0,
+        6.000000000000045
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 92299.20385407122,
+  &quot;step_fixed_volume&quot;: 92299.20385407121,
+  &quot;step_integration_error&quot;: 2.1768019234899868e-15,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Actual native feature pattern targets</h3>
+<pre><code class="language-json">{
+  &quot;expected&quot;: [
+    2,
+    null
+  ],
+  &quot;patterns&quot;: [
+    {
+      &quot;command&quot;: &quot;solid.pattern.rectangular&quot;,
+      &quot;features&quot;: [
+        &quot;Cut 1&quot;,
+        &quot;Chamfer 1&quot;
+      ],
+      &quot;bodies&quot;: []
+    },
+    {
+      &quot;command&quot;: &quot;solid.pattern.rectangular&quot;,
+      &quot;features&quot;: [
+        &quot;Cut 1&quot;,
+        &quot;Chamfer 1&quot;,
+        &quot;Pattern 1&quot;
+      ],
+      &quot;bodies&quot;: []
+    }
+  ],
+  &quot;errors&quot;: []
+}
+</code></pre>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 92299.20385407122,
+    &quot;bounds&quot;: [
+      [
+        -50,
+        -40,
+        -6
+      ],
+      [
+        50,
+        40,
+        6
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 92299.20385407117,
+        &quot;bounds&quot;: [
+          [
+            -50.0,
+            -40.0,
+            -6.0
+          ],
+          [
+            50.0,
+            40.0,
+            6.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 92299.20385407117,
+    &quot;bounds&quot;: [
+      [
+        -50.0,
+        -40.0,
+        -6.0
+      ],
+      [
+        50.0,
+        40.0,
+        6.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 92299.20385407102,
+  &quot;step_fixed_volume&quot;: 92299.20385407105,
+  &quot;step_integration_error&quot;: 1.39937266508964e-15,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Actual native feature pattern targets</h3>
+<pre><code class="language-json">{
+  &quot;expected&quot;: [
+    2,
+    null
+  ],
+  &quot;patterns&quot;: [
+    {
+      &quot;command&quot;: &quot;rectangular_pattern&quot;,
+      &quot;features&quot;: [
+        &quot;F2&quot;,
+        &quot;F3&quot;
+      ],
+      &quot;bodies&quot;: []
+    },
+    {
+      &quot;command&quot;: &quot;rectangular_pattern&quot;,
+      &quot;features&quot;: [
+        &quot;F2&quot;,
+        &quot;F3&quot;,
+        &quot;F4&quot;
+      ],
+      &quot;bodies&quot;: []
+    }
+  ],
+  &quot;errors&quot;: []
+}
+</code></pre></main></html>

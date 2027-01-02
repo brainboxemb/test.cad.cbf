@@ -1,0 +1,265 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>housing-original</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>housing-original</h1>
+<p>Complete printed part with original or normal-offset dovetail section.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/</p>
+<pre><code class="language-python">&quot;&quot;&quot;Complete catalog housing; original section geometry.&quot;&quot;&quot;
+from cbf import (Axis, Box, Component, Cylinder, Dovetail, Edges, Linear, Outline,
+                 Parameter, Plane, Rectangle, Rectangular, Sketch, Slot, cadmath)
+gap_mm = Parameter(140)
+drop_mm = Parameter(120)
+bracket_width_mm = Parameter(18)
+
+def polygon(points, radii=None):
+    &quot;&quot;&quot;Draw a closed profile, with radii assigned to its vertices.&quot;&quot;&quot;
+    radii = radii or {}
+    path = Outline(*points[0])
+    for i, point in enumerate(points[1:], 1):
+        path.line_to(*point, radius=radii.get(i))
+    path.close(radius=radii.get(0))
+
+
+def opening(x, z, width, height, thickness):
+    &quot;&quot;&quot;Cut a rounded opening through the complete support thickness.&quot;&quot;&quot;
+    with Sketch(Plane.XZ) as profile:
+        Rectangle(width, height, radius=4).at(x=x, y=z)
+    return profile.extrude(thickness+2, centered=True)
+
+def cheek():
+    &quot;&quot;&quot;The original 6 mm cheek, guide slot and six patterned windows.&quot;&quot;&quot;
+    thickness = bracket_width_mm/3
+    with Sketch(Plane.XZ) as outline:
+        polygon([(5,-drop_mm+2),(gap_mm-39,-drop_mm+2),
+                 (gap_mm-24,-16),(5,-16)],{1:2})
+    plate = outline.extrude(thickness,centered=True)
+    with Sketch(Plane.XZ) as profile:
+        Slot((17.5**2+70**2)**0.5+8.5,8.5).rotate(cadmath.atan(4)).at(x=gap_mm-47.25,y=-71)
+    plate = plate-profile.extrude(thickness+2,centered=True)
+    cutter = opening(24,-100,16,18,thickness)
+    return (plate-cutter).pattern(cutter,Rectangular(2,3,x=32,z=32))
+
+
+def bevel_wall(plate):
+    &quot;&quot;&quot;Two original 1 mm corner reliefs at the wall contact.&quot;&quot;&quot;
+    for z, direction in ((-16,-1),(-drop_mm+2,1)):
+        with Sketch(Plane.XZ) as profile:
+            polygon([(5,z),(6,z),(5,z+direction)])
+        plate = plate-profile.extrude(8*bracket_width_mm/3+4,centered=True)
+    return plate
+
+def build_housing():
+    &quot;&quot;&quot;Original B1 wall bridge and three short keys, then wall pad recesses.&quot;&quot;&quot;
+    plate = cheek()
+    thickness = bracket_width_mm/3
+    space = 2*thickness+0.6
+    mating = thickness/2+space
+    plate = plate+Box(5,space+0.5,drop_mm-18).at(
+        x=7.5,y=thickness/2+(space-0.5)/2,z=(-drop_mm+2-16)/2)
+    for z in (-108,-76,-44):
+        with Sketch(Plane.XY.offset(z)) as profile:
+            polygon([(7.3,mating-0.5),(9.7,mating-0.5),(9.7,mating),
+                     (10.6,mating+3),(6.4,mating+3),(7.3,mating)],{3:0.35,4:0.35})
+        key = profile.extrude(22)
+        plate = plate+key
+    plate = bevel_wall(plate)
+    pocket = Cylinder(d=8.4,h=1.5,axis=Axis.X).at(x=5.25,y=thickness+0.3,z=-100)
+    return (plate-pocket).pattern(pocket,Linear(3,z=32))
+
+model = build_housing()
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 56332.3397076,
+    &quot;bounds&quot;: [
+      [
+        5,
+        -3,
+        -118
+      ],
+      [
+        116,
+        18.6,
+        -16
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 56332.33970762913,
+        &quot;bounds&quot;: [
+          [
+            5.0,
+            -3.0,
+            -118.0
+          ],
+          [
+            116.0,
+            18.6,
+            -16.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 56332.33970762913,
+    &quot;bounds&quot;: [
+      [
+        5.0,
+        -3.0,
+        -118.0
+      ],
+      [
+        116.0,
+        18.6,
+        -16.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 56332.33970762914,
+  &quot;step_fixed_volume&quot;: 56332.33970762914,
+  &quot;step_integration_error&quot;: 4.3308139912511566e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">56332.33970762913 / 56332.340</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>gap_mm = 145 mm · <a href="solidcraft/edit-01.png">picture</a></td>
+<td style="text-align: right;">59392.33970762915 / 59392.340</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>gap_mm = 140 mm · <a href="solidcraft/edit-02.png">picture</a></td>
+<td style="text-align: right;">56332.33970762913 / 56332.340</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 56332.3397076,
+    &quot;bounds&quot;: [
+      [
+        5,
+        -3,
+        -118
+      ],
+      [
+        116,
+        18.6,
+        -16
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 56332.33970762914,
+        &quot;bounds&quot;: [
+          [
+            5.0,
+            -3.0000000000000036,
+            -118.0
+          ],
+          [
+            116.0,
+            18.6,
+            -16.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 56332.33970762914,
+    &quot;bounds&quot;: [
+      [
+        5.0,
+        -3.0000000000000036,
+        -118.0
+      ],
+      [
+        116.0,
+        18.6,
+        -16.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 56332.339707621424,
+  &quot;step_fixed_volume&quot;: 56332.339707621315,
+  &quot;step_integration_error&quot;: 4.2937197529366733e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">56332.33970762914 / 56332.340</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>gap_mm = 145 mm · <a href="mitcad/edit-01.png">picture</a></td>
+<td style="text-align: right;">59392.33970762914 / 59392.340</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>gap_mm = 140 mm · <a href="mitcad/edit-02.png">picture</a></td>
+<td style="text-align: right;">56332.33970762914 / 56332.340</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p></main></html>

@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MFT Flex Bench Dog</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../index.html">Overview</a> · <a href="../cases.html">All cases</a></nav><main><h1>Mft flex bench dog</h1>
+<p>7 cases · SolidCraft: 6 passed · MitCAD: 6 passed.</p>
+<p>Original catalog dog and experimental rounded slot termination.</p>
+<p>3 design groups. Expand variants to see all individual results.</p>
+<section class="design-group">
+<h2>Original Flex Bench Dog</h2>
+<p>Original flat roof, rounded XY cross and logo, parameter edits and Free/Installed.</p>
+<p>3 scenarios · SolidCraft 2/3 passed · MitCAD 2/3 passed.</p>
+<p class="open-cases">Non-passing scenarios: <a href="flat-revolved/README.html">flat-revolved (DOCUMENTED / OPEN / DOCUMENTED / OPEN)</a></p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="flat/README.html"><strong>flat</strong></a><p>Original catalog baseline, native collar/entry/head chamfers and rounded XY cross.</p></td><td><strong class="result-pass">PASS</strong><br><a href="flat/README.html"><img src="flat/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="flat/README.html"><img src="flat/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 2 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="flat-revolved/README.html"><strong>flat-revolved</strong></a><p>Same original geometry via a revolved stem; Free/Installed native configuration rows.</p></td><td><strong class="result-review">DOCUMENTED / OPEN</strong><small>No picture recorded</small></td><td><strong class="result-review">DOCUMENTED / OPEN</strong><small>No picture recorded</small></td></tr>
+<tr><td><a href="flat-revolved-direct/README.html"><strong>flat-revolved-direct</strong></a><p>Free/Installed directly edited in the native design, separate from the configuration-table case.</p></td><td><strong class="result-pass">PASS</strong><br><a href="flat-revolved-direct/README.html"><img src="flat-revolved-direct/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="flat-revolved-direct/README.html"><img src="flat-revolved-direct/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Rounded slot roof</h2>
+<p>Compare rounded cutter with selective fillet after the cut; unchanged 4 mm root.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="rounded-tool/README.html"><strong>rounded-tool</strong></a><p>Experimental continuous R0.5 slot roof; unchanged 4 mm root and XY corner rounds.</p></td><td><strong class="result-pass">PASS</strong><br><a href="rounded-tool/README.html"><img src="rounded-tool/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="rounded-tool/README.html"><img src="rounded-tool/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="rounded-after-cut/README.html"><strong>rounded-after-cut</strong></a><p>Experimental continuous R0.5 slot roof; unchanged 4 mm root and XY corner rounds.</p></td><td><strong class="result-pass">PASS</strong><br><a href="rounded-after-cut/README.html"><img src="rounded-after-cut/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="rounded-after-cut/README.html"><img src="rounded-after-cut/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Semicircular slot mouths</h2>
+<p>True semicircle in two vertical sketches; separate candidate with a center intersection.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="arched-slot/README.html"><strong>arched-slot</strong></a><p>Experimental full semicircular mouths, two vertical arcs with original XY cross below the spring line.</p></td><td><strong class="result-pass">PASS</strong><br><a href="arched-slot/README.html"><img src="arched-slot/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="arched-slot/README.html"><img src="arched-slot/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="arched-revolved-direct/README.html"><strong>arched-revolved-direct</strong></a><p>Free/Installed directly edited in the native design, separate from the configuration-table case.</p></td><td><strong class="result-pass">PASS</strong><br><a href="arched-revolved-direct/README.html"><img src="arched-revolved-direct/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="arched-revolved-direct/README.html"><img src="arched-revolved-direct/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section></main></html>

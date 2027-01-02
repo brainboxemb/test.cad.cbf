@@ -1,0 +1,449 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>basic</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>basic</h1>
+<p>Original fixed upright clearance envelope.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/hub75_panel/</p>
+<pre><code class="language-python">&quot;&quot;&quot;Original fixed Basic envelope in the upright cabinet frame.&quot;&quot;&quot;
+from cbf import Anchor, Box, Component
+
+with Component(&quot;Hub75Panel&quot;,color=&quot;#242B32&quot;) as panel:
+    Box(159.7,319.71,14.5,anchor=Anchor.BOTTOM)
+
+model = panel.rotate(x=90).at(y=7.25,z=159.855)
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 740336.4615,
+    &quot;bounds&quot;: [
+      [
+        -79.85,
+        -7.25,
+        0
+      ],
+      [
+        79.85,
+        7.25,
+        319.71
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 740336.4615,
+        &quot;bounds&quot;: [
+          [
+            -79.85,
+            -7.25,
+            0.0
+          ],
+          [
+            79.85,
+            7.25,
+            319.71
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 740336.4615,
+    &quot;bounds&quot;: [
+      [
+        -79.85,
+        -7.25,
+        0.0
+      ],
+      [
+        79.85,
+        7.25,
+        319.71
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 740336.4614999999,
+  &quot;step_fixed_volume&quot;: 740336.4614999999,
+  &quot;step_integration_error&quot;: 2.137569690784297e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native save and reopen</h3>
+<pre><code class="language-json">[
+  {
+    &quot;state&quot;: &quot;nominal-reopened&quot;,
+    &quot;file&quot;: &quot;nominal-reopened.sc&quot;,
+    &quot;bytes&quot;: 14109,
+    &quot;measured&quot;: {
+      &quot;solids&quot;: 1,
+      &quot;parts&quot;: [
+        {
+          &quot;volume&quot;: 740336.4615,
+          &quot;bounds&quot;: [
+            [
+              -79.85,
+              -7.25,
+              0.0
+            ],
+            [
+              79.85,
+              7.25,
+              319.71
+            ]
+          ]
+        }
+      ],
+      &quot;volume&quot;: 740336.4615,
+      &quot;bounds&quot;: [
+        [
+          -79.85,
+          -7.25,
+          0.0
+        ],
+        [
+          79.85,
+          7.25,
+          319.71
+        ]
+      ]
+    },
+    &quot;step_volume&quot;: 740336.4614999999,
+    &quot;step_fixed_volume&quot;: 740336.4614999999,
+    &quot;step_integration_error&quot;: 2.137569690784297e-16,
+    &quot;step_solids&quot;: 1,
+    &quot;points&quot;: [
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          159.855
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          79.8,
+          0,
+          159
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          79.9,
+          0,
+          159
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          7.2,
+          159
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          7.3,
+          159
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          319.8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;native_structure&quot;: {
+      &quot;format&quot;: &quot;solidcraft/107&quot;,
+      &quot;root_id&quot;: 0,
+      &quot;components&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;name&quot;: &quot;Hub75Panel&quot;
+        }
+      ],
+      &quot;occurrences&quot;: [
+        {
+          &quot;id&quot;: 2,
+          &quot;component&quot;: 1,
+          &quot;parent&quot;: 0,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              7.25
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              159.855
+            ]
+          ]
+        }
+      ],
+      &quot;parameters&quot;: [],
+      &quot;features&quot;: [
+        {
+          &quot;id&quot;: 3,
+          &quot;component&quot;: 1,
+          &quot;type&quot;: &quot;box&quot;
+        }
+      ]
+    }
+  }
+]
+</code></pre>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 740336.4615,
+    &quot;bounds&quot;: [
+      [
+        -79.85,
+        -7.25,
+        0
+      ],
+      [
+        79.85,
+        7.25,
+        319.71
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 740336.4615,
+        &quot;bounds&quot;: [
+          [
+            -79.85,
+            -7.25,
+            0.0
+          ],
+          [
+            79.85,
+            7.25,
+            319.71
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 740336.4615,
+    &quot;bounds&quot;: [
+      [
+        -79.85,
+        -7.25,
+        0.0
+      ],
+      [
+        79.85,
+        7.25,
+        319.71
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 740336.4614999999,
+  &quot;step_fixed_volume&quot;: 740336.4614999999,
+  &quot;step_integration_error&quot;: 1.472850012587602e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native save and reopen</h3>
+<pre><code class="language-json">[
+  {
+    &quot;state&quot;: &quot;nominal-reopened&quot;,
+    &quot;file&quot;: &quot;nominal-reopened.mitcad&quot;,
+    &quot;bytes&quot;: 2293,
+    &quot;measured&quot;: {
+      &quot;solids&quot;: 1,
+      &quot;parts&quot;: [
+        {
+          &quot;volume&quot;: 740336.4615,
+          &quot;bounds&quot;: [
+            [
+              -79.85,
+              -7.25,
+              0.0
+            ],
+            [
+              79.85,
+              7.25,
+              319.71
+            ]
+          ]
+        }
+      ],
+      &quot;volume&quot;: 740336.4615,
+      &quot;bounds&quot;: [
+        [
+          -79.85,
+          -7.25,
+          0.0
+        ],
+        [
+          79.85,
+          7.25,
+          319.71
+        ]
+      ]
+    },
+    &quot;step_volume&quot;: 740336.4614999999,
+    &quot;step_fixed_volume&quot;: 740336.4614999999,
+    &quot;step_integration_error&quot;: 1.472850012587602e-16,
+    &quot;step_solids&quot;: 1,
+    &quot;points&quot;: [
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          159.855
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          79.8,
+          0,
+          159
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          79.9,
+          0,
+          159
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          7.2,
+          159
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          7.3,
+          159
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          319.8
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;native_structure&quot;: {
+      &quot;format&quot;: &quot;mitcad&quot;,
+      &quot;root_id&quot;: &quot;C0&quot;,
+      &quot;components&quot;: [
+        {
+          &quot;id&quot;: &quot;C2&quot;,
+          &quot;name&quot;: &quot;Hub75Panel&quot;
+        }
+      ],
+      &quot;occurrences&quot;: [
+        {
+          &quot;id&quot;: &quot;O2&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;parent&quot;: &quot;C0&quot;,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              7.25
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              159.855
+            ]
+          ]
+        }
+      ],
+      &quot;parameters&quot;: [],
+      &quot;features&quot;: [
+        {
+          &quot;id&quot;: &quot;F1&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;type&quot;: &quot;box&quot;
+        }
+      ]
+    }
+  }
+]
+</code></pre></main></html>

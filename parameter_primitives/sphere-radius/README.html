@@ -1,0 +1,216 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sphere-radius</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>sphere-radius</h1>
+<p>radius must update geometry and return to its initial value.</p>
+<p>Source: https://github.com/brainboxemb/lib.py.cad.cbf/issues/83</p>
+<pre><code class="language-python">from cbf import Parameter, Sphere
+
+radius = Parameter(10)
+model = Sphere(r=radius).move(x=12)
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 4188.790204786391,
+    &quot;bounds&quot;: [
+      [
+        2,
+        -10,
+        -10
+      ],
+      [
+        22,
+        10,
+        10
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 4188.790204786392,
+        &quot;bounds&quot;: [
+          [
+            1.999999999999993,
+            -10.000000000000004,
+            -10.000000000000002
+          ],
+          [
+            22.0,
+            10.000000000000004,
+            10.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 4188.790204786392,
+    &quot;bounds&quot;: [
+      [
+        1.999999999999993,
+        -10.000000000000004,
+        -10.000000000000002
+      ],
+      [
+        22.0,
+        10.000000000000004,
+        10.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 4188.790204786388,
+  &quot;step_fixed_volume&quot;: 4188.790204786392,
+  &quot;step_integration_error&quot;: 8.526512829121208e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">4188.790204786392 / 4188.790</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>radius = 14 mm · <a href="solidcraft/edit-01.png">picture</a></td>
+<td style="text-align: right;">11494.040321933857 / 11494.040</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>radius = 7 mm · <a href="solidcraft/edit-02.png">picture</a></td>
+<td style="text-align: right;">1436.755040241732 / 1436.755</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>radius = 10 mm · <a href="solidcraft/edit-03.png">picture</a></td>
+<td style="text-align: right;">4188.790204786392 / 4188.790</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 4188.790204786391,
+    &quot;bounds&quot;: [
+      [
+        2,
+        -10,
+        -10
+      ],
+      [
+        22,
+        10,
+        10
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 4188.790204786393,
+        &quot;bounds&quot;: [
+          [
+            2.0,
+            -10.0,
+            -10.0
+          ],
+          [
+            22.0,
+            10.0,
+            10.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 4188.790204786393,
+    &quot;bounds&quot;: [
+      [
+        2.0,
+        -10.0,
+        -10.0
+      ],
+      [
+        22.0,
+        10.0,
+        10.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 4188.790204786388,
+  &quot;step_fixed_volume&quot;: 4188.790204786392,
+  &quot;step_integration_error&quot;: 8.526512829121208e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">4188.790204786393 / 4188.790</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>radius = 14 mm · <a href="mitcad/edit-01.png">picture</a></td>
+<td style="text-align: right;">11494.040321933857 / 11494.040</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>radius = 7 mm · <a href="mitcad/edit-02.png">picture</a></td>
+<td style="text-align: right;">1436.7550402417319 / 1436.755</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>radius = 10 mm · <a href="mitcad/edit-03.png">picture</a></td>
+<td style="text-align: right;">4188.790204786393 / 4188.790</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p></main></html>

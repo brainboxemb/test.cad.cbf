@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Through-cut patterns</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../index.html">Overview</a> · <a href="../cases.html">All cases</a></nav><main><h1>Through-cut patterns</h1>
+<p>20 cases · SolidCraft: 20 passed · MitCAD: 16 passed.</p>
+<p>Test the native pattern and expanded-cut paths.</p>
+<p>6 design groups. Expand variants to see all individual results.</p>
+<section class="design-group">
+<h2>Plate with hole grid</h2>
+<p>Native and nested grids, skipped places and chamfered rims.</p>
+<p>6 scenarios · SolidCraft 6/6 passed · MitCAD 6/6 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="nested-chamfer/README.html"><strong>nested-chamfer</strong></a><p>Every retained hole is cut; skipped positions remain solid. Only the retained top rims receive a 1 mm chamfer.</p></td><td><strong class="result-pass">PASS</strong><br><a href="nested-chamfer/README.html"><img src="nested-chamfer/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="nested-chamfer/README.html"><img src="nested-chamfer/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 5 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="grid/README.html"><strong>grid</strong></a><p>Every retained hole is cut; skipped positions remain solid.</p></td><td><strong class="result-pass">PASS</strong><br><a href="grid/README.html"><img src="grid/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="grid/README.html"><img src="grid/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="grid-skip/README.html"><strong>grid-skip</strong></a><p>Every retained hole is cut; skipped positions remain solid.</p></td><td><strong class="result-pass">PASS</strong><br><a href="grid-skip/README.html"><img src="grid-skip/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="grid-skip/README.html"><img src="grid-skip/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="nested/README.html"><strong>nested</strong></a><p>Every retained hole is cut; skipped positions remain solid.</p></td><td><strong class="result-pass">PASS</strong><br><a href="nested/README.html"><img src="nested/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="nested/README.html"><img src="nested/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="nested-skip/README.html"><strong>nested-skip</strong></a><p>Every retained hole is cut; skipped positions remain solid.</p></td><td><strong class="result-pass">PASS</strong><br><a href="nested-skip/README.html"><img src="nested-skip/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="nested-skip/README.html"><img src="nested-skip/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="nested-skip-chamfer/README.html"><strong>nested-skip-chamfer</strong></a><p>Every retained hole is cut; skipped positions remain solid. Only the retained top rims receive a 1 mm chamfer.</p></td><td><strong class="result-pass">PASS</strong><br><a href="nested-skip-chamfer/README.html"><img src="nested-skip-chamfer/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="nested-skip-chamfer/README.html"><img src="nested-skip-chamfer/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Mirrored rows</h2>
+<p>Nested face-based mirror, single-row control, free plane, independently placed cuts and finite cutters. All use independently specified hole locations.</p>
+<p>5 scenarios · SolidCraft 5/5 passed · MitCAD 2/5 passed.</p>
+<p class="open-cases">Non-passing scenarios: <a href="mirrored-rows/README.html">mirrored-rows (PASS / UNEXPECTED PASS)</a>, <a href="mirrored-rows-plane/README.html">mirrored-rows-plane (PASS / UNEXPECTED PASS)</a>, <a href="mirrored-rows-single/README.html">mirrored-rows-single (PASS / UNEXPECTED PASS)</a></p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="mirrored-rows/README.html"><strong>mirrored-rows</strong></a><p>Two nested rows and their mirror must cut all twelve distinct locations.</p></td><td><strong class="result-pass">PASS</strong><br><a href="mirrored-rows/README.html"><img src="mirrored-rows/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-review">UNEXPECTED PASS</strong><br><a href="mirrored-rows/README.html"><img src="mirrored-rows/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 4 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="mirrored-rows-explicit/README.html"><strong>mirrored-rows-explicit</strong></a><p>Independent right-hand cuts, same hole locations, without a mirror.</p></td><td><strong class="result-pass">PASS</strong><br><a href="mirrored-rows-explicit/README.html"><img src="mirrored-rows-explicit/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="mirrored-rows-explicit/README.html"><img src="mirrored-rows-explicit/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="mirrored-rows-finite/README.html"><strong>mirrored-rows-finite</strong></a><p>Repeat the same mirror and nested pattern using finite cutter bodies.</p></td><td><strong class="result-pass">PASS</strong><br><a href="mirrored-rows-finite/README.html"><img src="mirrored-rows-finite/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="mirrored-rows-finite/README.html"><img src="mirrored-rows-finite/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="mirrored-rows-plane/README.html"><strong>mirrored-rows-plane</strong></a><p>Does a free two-sided sketch plane avoid the mirrored face direction problem?</p></td><td><strong class="result-pass">PASS</strong><br><a href="mirrored-rows-plane/README.html"><img src="mirrored-rows-plane/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-review">UNEXPECTED PASS</strong><br><a href="mirrored-rows-plane/README.html"><img src="mirrored-rows-plane/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="mirrored-rows-single/README.html"><strong>mirrored-rows-single</strong></a><p>Does a single through-cut row mirror correctly?</p></td><td><strong class="result-pass">PASS</strong><br><a href="mirrored-rows-single/README.html"><img src="mirrored-rows-single/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-review">UNEXPECTED PASS</strong><br><a href="mirrored-rows-single/README.html"><img src="mirrored-rows-single/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Stacked plates</h2>
+<p>Face-based and free-plane through cuts.</p>
+<p>3 scenarios · SolidCraft 3/3 passed · MitCAD 3/3 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="stack-plane/README.html"><strong>stack-plane</strong></a><p>Three cuts reach the intended plate or both plates, without filling the gap.</p></td><td><strong class="result-pass">PASS</strong><br><a href="stack-plane/README.html"><img src="stack-plane/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="stack-plane/README.html"><img src="stack-plane/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 2 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="stack-lower-face/README.html"><strong>stack-lower-face</strong></a><p>Three cuts reach the intended plate or both plates, without filling the gap.</p></td><td><strong class="result-pass">PASS</strong><br><a href="stack-lower-face/README.html"><img src="stack-lower-face/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="stack-lower-face/README.html"><img src="stack-lower-face/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="stack-upper-face/README.html"><strong>stack-upper-face</strong></a><p>Three cuts reach the intended plate or both plates, without filling the gap.</p></td><td><strong class="result-pass">PASS</strong><br><a href="stack-upper-face/README.html"><img src="stack-upper-face/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="stack-upper-face/README.html"><img src="stack-upper-face/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Cross-drilled block</h2>
+<p>Round and square perpendicular cuts.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="cross-circle/README.html"><strong>cross-circle</strong></a><p>A copy turned off the sketch plane cuts the full 40 mm width, not the first 20 mm depth.</p></td><td><strong class="result-pass">PASS</strong><br><a href="cross-circle/README.html"><img src="cross-circle/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="cross-circle/README.html"><img src="cross-circle/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="cross-square/README.html"><strong>cross-square</strong></a><p>A copy turned off the sketch plane cuts the full 40 mm width, not the first 20 mm depth.</p></td><td><strong class="result-pass">PASS</strong><br><a href="cross-square/README.html"><img src="cross-square/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="cross-square/README.html"><img src="cross-square/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Editable plate thickness</h2>
+<p>Fixed cutter compared with through-all.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="thickness-through/README.html"><strong>thickness-through</strong></a><p>Change the plate thickness in CAD; compare a through cut with a fixed 10 mm cutter.</p></td><td><strong class="result-pass">PASS</strong><br><a href="thickness-through/README.html"><img src="thickness-through/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="thickness-through/README.html"><img src="thickness-through/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="thickness-fixed/README.html"><strong>thickness-fixed</strong></a><p>Change the plate thickness in CAD; compare a through cut with a fixed 10 mm cutter.</p></td><td><strong class="result-pass">PASS</strong><br><a href="thickness-fixed/README.html"><img src="thickness-fixed/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="thickness-fixed/README.html"><img src="thickness-fixed/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Asymmetric mirrored through-cut</h2>
+<p>Reflect an L-shaped opening and compare with its independently drawn world coordinates.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 1/2 passed.</p>
+<p class="open-cases">Non-passing scenarios: <a href="asymmetric-mirror/README.html">asymmetric-mirror (PASS / UNEXPECTED PASS)</a></p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="asymmetric-explicit/README.html"><strong>asymmetric-explicit</strong></a><p>The reflected L-shaped opening preserves its Y coordinates and handedness.</p></td><td><strong class="result-pass">PASS</strong><br><a href="asymmetric-explicit/README.html"><img src="asymmetric-explicit/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="asymmetric-explicit/README.html"><img src="asymmetric-explicit/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="asymmetric-mirror/README.html"><strong>asymmetric-mirror</strong></a><p>The reflected L-shaped opening preserves its Y coordinates and handedness.</p></td><td><strong class="result-pass">PASS</strong><br><a href="asymmetric-mirror/README.html"><img src="asymmetric-mirror/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-review">UNEXPECTED PASS</strong><br><a href="asymmetric-mirror/README.html"><img src="asymmetric-mirror/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section></main></html>

@@ -1,0 +1,1632 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Assembly motion</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="./index.html">Overview</a> · <a href="./cases.html">All cases</a></nav><main><h1>Assembly motion</h1>
+<p>Independent checks on the exported nominal assembly. A sampled path is not a continuous clearance proof. Continuous checks use a verified containing section prism or rectangular envelope. The bound includes any material outside the initial envelope. Original clearance limit 1e-7 mm³; positive stop must exceed 0.01 mm³.</p>
+<p>Wood and acrylic are absent from insertion steps where the original assembly procedure installs them afterwards. Parameter edits and static interference remain in the CAD scenario reports.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Backend</th>
+<th>Result</th>
+<th style="text-align: right;">Checks passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="acrylic_letter/side-assembly/README.html">acrylic_letter/side-assembly</a></td>
+<td>mitcad</td>
+<td>passed</td>
+<td style="text-align: right;">41/41</td>
+</tr>
+<tr>
+<td><a href="acrylic_letter/side-assembly/README.html">acrylic_letter/side-assembly</a></td>
+<td>solidcraft</td>
+<td>passed</td>
+<td style="text-align: right;">41/41</td>
+</tr>
+<tr>
+<td><a href="acrylic_letter/top-assembly/README.html">acrylic_letter/top-assembly</a></td>
+<td>mitcad</td>
+<td>blocked</td>
+<td style="text-align: right;">0/0</td>
+</tr>
+<tr>
+<td><a href="acrylic_letter/top-assembly/README.html">acrylic_letter/top-assembly</a></td>
+<td>solidcraft</td>
+<td>passed</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+<tr>
+<td><a href="acrylic_letter/top-assembly-loft-pattern/README.html">acrylic_letter/top-assembly-loft-pattern</a></td>
+<td>mitcad</td>
+<td>passed</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+<tr>
+<td><a href="acrylic_letter/top-assembly-loft-pattern/README.html">acrylic_letter/top-assembly-loft-pattern</a></td>
+<td>solidcraft</td>
+<td>passed</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+<tr>
+<td><a href="acrylic_letter/vertical-assembly/README.html">acrylic_letter/vertical-assembly</a></td>
+<td>mitcad</td>
+<td>passed</td>
+<td style="text-align: right;">67/67</td>
+</tr>
+<tr>
+<td><a href="acrylic_letter/vertical-assembly/README.html">acrylic_letter/vertical-assembly</a></td>
+<td>solidcraft</td>
+<td>passed</td>
+<td style="text-align: right;">67/67</td>
+</tr>
+</tbody>
+</table>
+<h2>acrylic_letter/side-assembly — mitcad</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Volume (mm³)</th>
+<th>Required</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right Jaw [0.0, 56, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 56, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 56, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 56, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 48, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 48, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 48, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 48, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 40, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 40, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 40, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 40, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 32, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 32, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 32, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 32, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 24, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 24, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 24, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 24, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 16, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 16, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 16, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 16, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 8, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 8, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 8, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 8, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 1, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 1, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 1, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 1, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 0, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 0, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw inside initial envelope</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw continuous envelope against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw continuous envelope against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw continuous envelope against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw continuous envelope against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>acrylic_letter/side-assembly — solidcraft</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Volume (mm³)</th>
+<th>Required</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right Jaw [0.0, 56, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 56, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 56, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 56, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 48, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 48, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 48, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 48, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 40, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 40, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 40, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 40, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 32, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 32, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 32, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 32, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 24, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 24, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 24, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 24, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 16, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 16, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 16, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 16, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 8, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 8, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 8, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 8, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 1, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 1, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 1, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 1, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 0, 0.0] against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 0, 0.0] against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0.0, 0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw inside initial envelope</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw continuous envelope against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw continuous envelope against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw continuous envelope against Acrylic Character</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw continuous envelope against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>acrylic_letter/top-assembly — mitcad</h2>
+<p>STEP export missing</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Volume (mm³)</th>
+<th>Required</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>acrylic_letter/top-assembly — solidcraft</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Volume (mm³)</th>
+<th>Required</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right Jaw [-10, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-8, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-6, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-4, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-2, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-1, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.5, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>acrylic_letter/top-assembly-loft-pattern — mitcad</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Volume (mm³)</th>
+<th>Required</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right Jaw [-10, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-8, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-6, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-4, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-2, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-1, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.5, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>acrylic_letter/top-assembly-loft-pattern — solidcraft</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Volume (mm³)</th>
+<th>Required</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right Jaw [-10, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-8, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-6, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-4, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-2, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-1, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.5, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0, 0.0, 0.0] against Base Frame</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>acrylic_letter/vertical-assembly — mitcad</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Volume (mm³)</th>
+<th>Required</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right Jaw [-10.1, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-10.1, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-10.1, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-10.1, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-8, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-8, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-8, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-8, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-6, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-6, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-6, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-6, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-4, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-4, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-4, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-4, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-2, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-2, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-2, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-2, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-1, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-1, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-1, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-1, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.5, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.5, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.5, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.5, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.2, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.2, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.2, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.2, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 10] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 10] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 6] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 6] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 3] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 3] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 1] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 1] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 0.5] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 0.5] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge inside initial envelope</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge continuous envelope against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge continuous envelope against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge continuous envelope against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat inside initial envelope</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat continuous envelope against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat continuous envelope against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat continuous envelope against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat continuous envelope against Right Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat continuous envelope against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character inside initial envelope</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character continuous envelope against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character continuous envelope against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character continuous envelope against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character continuous envelope against Right Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character continuous envelope against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw restrained by Wooden Slat at (-0.5, 0, 0)</td>
+<td style="text-align: right;">40.4540747</td>
+<td>&gt; 0.01</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw restrained by Right Rail at (0.5, 0, 0)</td>
+<td style="text-align: right;">10.8535776</td>
+<td>&gt; 0.01</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw restrained by Right Rail at (0, 0, 1)</td>
+<td style="text-align: right;">32.1658097</td>
+<td>&gt; 0.01</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2>acrylic_letter/vertical-assembly — solidcraft</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Volume (mm³)</th>
+<th>Required</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right Jaw [-10.1, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-10.1, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-10.1, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-10.1, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-8, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-8, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-8, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-8, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-6, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-6, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-6, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-6, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-4, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-4, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-4, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-4, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-2, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-2, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-2, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-2, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-1, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-1, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-1, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-1, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.5, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.5, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.5, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.5, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.2, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.2, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.2, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [-0.2, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0, 0.0, 0.0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0, 0.0, 0.0] against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0, 0.0, 0.0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw [0, 0.0, 0.0] against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 10] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 10] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 6] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 6] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 3] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 3] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 1] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 1] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 0.5] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 0.5] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 0] against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge [0.0, 0.0, 0] against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge inside initial envelope</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge continuous envelope against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge continuous envelope against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Center Bridge continuous envelope against Wooden Slat</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat inside initial envelope</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat continuous envelope against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat continuous envelope against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat continuous envelope against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat continuous envelope against Right Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Wooden Slat continuous envelope against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character inside initial envelope</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character continuous envelope against Right Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character continuous envelope against Left Rail</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character continuous envelope against Center Bridge</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character continuous envelope against Right Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Acrylic Character continuous envelope against Left Jaw</td>
+<td style="text-align: right;">0</td>
+<td>&lt;= 1e-07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw restrained by Wooden Slat at (-0.5, 0, 0)</td>
+<td style="text-align: right;">40.4540747</td>
+<td>&gt; 0.01</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw restrained by Right Rail at (0.5, 0, 0)</td>
+<td style="text-align: right;">10.853567</td>
+<td>&gt; 0.01</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Right Jaw restrained by Right Rail at (0, 0, 1)</td>
+<td style="text-align: right;">32.1658112</td>
+<td>&gt; 0.01</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table></main></html>

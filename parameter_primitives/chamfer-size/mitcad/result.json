@@ -1,0 +1,1584 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 11820.0,
+        "bounds": [
+          [
+            -20.0,
+            -15.0,
+            -5.0
+          ],
+          [
+            20.0,
+            15.000000000000002,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 11820.0,
+    "bounds": [
+      [
+        -20.0,
+        -15.0,
+        -5.0
+      ],
+      [
+        20.0,
+        15.000000000000002,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 11820.000000000002,
+  "step_fixed_volume": 11820.0,
+  "step_integration_error": 2.1316282072803e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -19.8,
+        -14.8,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -18.8,
+        -13.6,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -17.7,
+        -12.9,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -16.2,
+        -11.6,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -13.9,
+        -9.8,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -19.8,
+        14.8,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -18.8,
+        13.6,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -17.7,
+        12.9,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -16.2,
+        11.6,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -13.9,
+        9.8,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.8,
+        -14.8,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        18.8,
+        -13.6,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        17.7,
+        -12.9,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16.2,
+        -11.6,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13.9,
+        -9.8,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.8,
+        14.8,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        18.8,
+        13.6,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        17.7,
+        12.9,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16.2,
+        11.6,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13.9,
+        9.8,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        21,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.103,
+  "edits": [
+    {
+      "expected": {
+        "name": "bevel",
+        "value": "6 mm",
+        "volume": 11280,
+        "bounds": [
+          [
+            -20,
+            -15,
+            -5
+          ],
+          [
+            20,
+            15,
+            5
+          ]
+        ],
+        "probes": [
+          [
+            [
+              -19.8,
+              -14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -18.8,
+              -13.6,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -17.7,
+              -12.9,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -16.2,
+              -11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -13.9,
+              -9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -19.8,
+              14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -18.8,
+              13.6,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -17.7,
+              12.9,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -16.2,
+              11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -13.9,
+              9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              19.8,
+              -14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              18.8,
+              -13.6,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              17.7,
+              -12.9,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              16.2,
+              -11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              13.9,
+              -9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              19.8,
+              14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              18.8,
+              13.6,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              17.7,
+              12.9,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              16.2,
+              11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              13.9,
+              9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              21,
+              0,
+              0
+            ],
+            false
+          ]
+        ],
+        "solids": 1,
+        "tolerance": 0.02,
+        "operation": "parameter",
+        "parts": []
+      },
+      "measured": {
+        "solids": 1,
+        "parts": [
+          {
+            "volume": 11280.0,
+            "bounds": [
+              [
+                -20.0,
+                -15.0,
+                -5.0
+              ],
+              [
+                20.000000000000004,
+                15.000000000000004,
+                5.000000000000001
+              ]
+            ]
+          }
+        ],
+        "volume": 11280.0,
+        "bounds": [
+          [
+            -20.0,
+            -15.0,
+            -5.0
+          ],
+          [
+            20.000000000000004,
+            15.000000000000004,
+            5.000000000000001
+          ]
+        ]
+      },
+      "step_volume": 11280.000000000002,
+      "step_fixed_volume": 11280.0,
+      "step_integration_error": 2.1316282072802997e-16,
+      "step_solids": 1,
+      "points": [
+        {
+          "point": [
+            -19.8,
+            -14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -18.8,
+            -13.6,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -17.7,
+            -12.9,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -16.2,
+            -11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -13.9,
+            -9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -19.8,
+            14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -18.8,
+            13.6,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -17.7,
+            12.9,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -16.2,
+            11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -13.9,
+            9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            19.8,
+            -14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            18.8,
+            -13.6,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            17.7,
+            -12.9,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            16.2,
+            -11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            13.9,
+            -9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            19.8,
+            14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            18.8,
+            13.6,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            17.7,
+            12.9,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            16.2,
+            11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            13.9,
+            9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            21,
+            0,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "expected": {
+        "name": "bevel",
+        "value": "1 mm",
+        "volume": 11980,
+        "bounds": [
+          [
+            -20,
+            -15,
+            -5
+          ],
+          [
+            20,
+            15,
+            5
+          ]
+        ],
+        "probes": [
+          [
+            [
+              -19.8,
+              -14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -18.8,
+              -13.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -17.7,
+              -12.9,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -16.2,
+              -11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -13.9,
+              -9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -19.8,
+              14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -18.8,
+              13.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -17.7,
+              12.9,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -16.2,
+              11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -13.9,
+              9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              19.8,
+              -14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              18.8,
+              -13.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              17.7,
+              -12.9,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              16.2,
+              -11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              13.9,
+              -9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              19.8,
+              14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              18.8,
+              13.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              17.7,
+              12.9,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              16.2,
+              11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              13.9,
+              9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              21,
+              0,
+              0
+            ],
+            false
+          ]
+        ],
+        "solids": 1,
+        "tolerance": 0.02,
+        "operation": "parameter",
+        "parts": []
+      },
+      "measured": {
+        "solids": 1,
+        "parts": [
+          {
+            "volume": 11980.000000000004,
+            "bounds": [
+              [
+                -20.0,
+                -15.0,
+                -5.0
+              ],
+              [
+                20.0,
+                15.0,
+                5.0
+              ]
+            ]
+          }
+        ],
+        "volume": 11980.000000000004,
+        "bounds": [
+          [
+            -20.0,
+            -15.0,
+            -5.0
+          ],
+          [
+            20.0,
+            15.0,
+            5.0
+          ]
+        ]
+      },
+      "step_volume": 11980.000000000004,
+      "step_fixed_volume": 11980.0,
+      "step_integration_error": 2.1316282072803e-16,
+      "step_solids": 1,
+      "points": [
+        {
+          "point": [
+            -19.8,
+            -14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -18.8,
+            -13.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -17.7,
+            -12.9,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -16.2,
+            -11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -13.9,
+            -9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -19.8,
+            14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -18.8,
+            13.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -17.7,
+            12.9,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -16.2,
+            11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -13.9,
+            9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            19.8,
+            -14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            18.8,
+            -13.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            17.7,
+            -12.9,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            16.2,
+            -11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            13.9,
+            -9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            19.8,
+            14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            18.8,
+            13.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            17.7,
+            12.9,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            16.2,
+            11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            13.9,
+            9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            21,
+            0,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "expected": {
+        "name": "bevel",
+        "value": "3 mm",
+        "volume": 11820,
+        "bounds": [
+          [
+            -20,
+            -15,
+            -5
+          ],
+          [
+            20,
+            15,
+            5
+          ]
+        ],
+        "probes": [
+          [
+            [
+              -19.8,
+              -14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -18.8,
+              -13.6,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -17.7,
+              -12.9,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -16.2,
+              -11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -13.9,
+              -9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -19.8,
+              14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -18.8,
+              13.6,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              -17.7,
+              12.9,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -16.2,
+              11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              -13.9,
+              9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              19.8,
+              -14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              18.8,
+              -13.6,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              17.7,
+              -12.9,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              16.2,
+              -11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              13.9,
+              -9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              19.8,
+              14.8,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              18.8,
+              13.6,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              17.7,
+              12.9,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              16.2,
+              11.6,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              13.9,
+              9.8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              21,
+              0,
+              0
+            ],
+            false
+          ]
+        ],
+        "solids": 1,
+        "tolerance": 0.02,
+        "operation": "parameter",
+        "parts": []
+      },
+      "measured": {
+        "solids": 1,
+        "parts": [
+          {
+            "volume": 11820.0,
+            "bounds": [
+              [
+                -20.0,
+                -15.0,
+                -5.0
+              ],
+              [
+                20.0,
+                15.000000000000002,
+                5.0
+              ]
+            ]
+          }
+        ],
+        "volume": 11820.0,
+        "bounds": [
+          [
+            -20.0,
+            -15.0,
+            -5.0
+          ],
+          [
+            20.0,
+            15.000000000000002,
+            5.0
+          ]
+        ]
+      },
+      "step_volume": 11820.000000000002,
+      "step_fixed_volume": 11820.0,
+      "step_integration_error": 2.1316282072803e-16,
+      "step_solids": 1,
+      "points": [
+        {
+          "point": [
+            -19.8,
+            -14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -18.8,
+            -13.6,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -17.7,
+            -12.9,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -16.2,
+            -11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -13.9,
+            -9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -19.8,
+            14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -18.8,
+            13.6,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            -17.7,
+            12.9,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -16.2,
+            11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -13.9,
+            9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            19.8,
+            -14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            18.8,
+            -13.6,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            17.7,
+            -12.9,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            16.2,
+            -11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            13.9,
+            -9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            19.8,
+            14.8,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            18.8,
+            13.6,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            17.7,
+            12.9,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            16.2,
+            11.6,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            13.9,
+            9.8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            21,
+            0,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "initial_errors": [],
+  "status": "passed",
+  "case": "parameter_primitives/chamfer-size",
+  "description": "bevel must update geometry and return to its initial value.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/83",
+  "expected": {
+    "volume": 11820,
+    "bounds": [
+      [
+        -20,
+        -15,
+        -5
+      ],
+      [
+        20,
+        15,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

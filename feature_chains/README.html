@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Native feature chains</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../index.html">Overview</a> · <a href="../cases.html">All cases</a></nav><main><h1>Native feature chains</h1>
+<p>14 cases · SolidCraft: 14 passed · MitCAD: 11 passed.</p>
+<p>Practical parts that use the feature-step API and live parameter changes.</p>
+<p>5 design groups. Expand variants to see all individual results.</p>
+<section class="design-group">
+<h2>Counterbored flange</h2>
+<p>Three-step circular bolt pattern, editable count and separately rebuilt six-hole reference.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="counterbored-flange/README.html"><strong>counterbored-flange</strong></a><p>Repeat all three bolt steps; changing count must move all bores and entrances.</p></td><td><strong class="result-pass">PASS</strong><br><a href="counterbored-flange/README.html"><img src="counterbored-flange/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="counterbored-flange/README.html"><img src="counterbored-flange/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="counterbored-flange-fresh-six/README.html"><strong>counterbored-flange-fresh-six</strong></a><p>Fresh six-hole flange, built with separate cuts and chamfers.</p></td><td><strong class="result-pass">PASS</strong><br><a href="counterbored-flange-fresh-six/README.html"><img src="counterbored-flange-fresh-six/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="counterbored-flange-fresh-six/README.html"><img src="counterbored-flange-fresh-six/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Pin-fin heatsink</h2>
+<p>Joined pins and root fillets in an editable grid; separately joined four-row reference.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="pin-fin-heatsink/README.html"><strong>pin-fin-heatsink</strong></a><p>Repeat joined pins and root fillets; growing the grid must add finished pins.</p></td><td><strong class="result-pass">PASS</strong><br><a href="pin-fin-heatsink/README.html"><img src="pin-fin-heatsink/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="pin-fin-heatsink/README.html"><img src="pin-fin-heatsink/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="pin-fin-heatsink-fresh-four/README.html"><strong>pin-fin-heatsink-fresh-four</strong></a><p>Fresh four-row heatsink, with every pin joined and finished independently.</p></td><td><strong class="result-pass">PASS</strong><br><a href="pin-fin-heatsink-fresh-four/README.html"><img src="pin-fin-heatsink-fresh-four/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="pin-fin-heatsink-fresh-four/README.html"><img src="pin-fin-heatsink-fresh-four/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Nested tooling plate</h2>
+<p>Nested and single-row feature patterns, explicit-cut controls, and selection before or after finishing.</p>
+<p>6 scenarios · SolidCraft 6/6 passed · MitCAD 4/6 passed.</p>
+<p class="open-cases">Non-passing scenarios: <a href="nested-tooling-plate/README.html">nested-tooling-plate (PASS / UNEXPECTED PASS)</a>, <a href="nested-tooling-row-before/README.html">nested-tooling-row-before (PASS / UNEXPECTED PASS)</a></p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="nested-tooling-plate/README.html"><strong>nested-tooling-plate</strong></a><p>Repeat a finished row, preserve suppression and select all bottom rims.</p></td><td><strong class="result-pass">PASS</strong><br><a href="nested-tooling-plate/README.html"><img src="nested-tooling-plate/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-review">UNEXPECTED PASS</strong><br><a href="nested-tooling-plate/README.html"><img src="nested-tooling-plate/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 5 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="nested-tooling-explicit/README.html"><strong>nested-tooling-explicit</strong></a><p>Six separate holes and finishes, no pattern.</p></td><td><strong class="result-pass">PASS</strong><br><a href="nested-tooling-explicit/README.html"><img src="nested-tooling-explicit/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="nested-tooling-explicit/README.html"><img src="nested-tooling-explicit/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="nested-tooling-row-after/README.html"><strong>nested-tooling-row-after</strong></a><p>Repeat only the cut; select both rims afterwards.</p></td><td><strong class="result-pass">PASS</strong><br><a href="nested-tooling-row-after/README.html"><img src="nested-tooling-row-after/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="nested-tooling-row-after/README.html"><img src="nested-tooling-row-after/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="nested-tooling-row-before/README.html"><strong>nested-tooling-row-before</strong></a><p>Repeat the first top chamfer, then select bottom rims.</p></td><td><strong class="result-pass">PASS</strong><br><a href="nested-tooling-row-before/README.html"><img src="nested-tooling-row-before/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-review">UNEXPECTED PASS</strong><br><a href="nested-tooling-row-before/README.html"><img src="nested-tooling-row-before/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="nested-tooling-row-explicit/README.html"><strong>nested-tooling-row-explicit</strong></a><p>Three separate holes and finishes, no pattern.</p></td><td><strong class="result-pass">PASS</strong><br><a href="nested-tooling-row-explicit/README.html"><img src="nested-tooling-row-explicit/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="nested-tooling-row-explicit/README.html"><img src="nested-tooling-row-explicit/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="nested-tooling-unfinished/README.html"><strong>nested-tooling-unfinished</strong></a><p>Stop before selecting bottom rims of the nested pattern.</p></td><td><strong class="result-pass">PASS</strong><br><a href="nested-tooling-unfinished/README.html"><img src="nested-tooling-unfinished/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="nested-tooling-unfinished/README.html"><img src="nested-tooling-unfinished/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Bored mounting posts</h2>
+<p>Compare compound-tool fallback, explicit pattern and separate join/cut steps.</p>
+<p>3 scenarios · SolidCraft 3/3 passed · MitCAD 2/3 passed.</p>
+<p class="open-cases">Non-passing scenarios: <a href="mounting-posts-explicit-tool/README.html">mounting-posts-explicit-tool (PASS / DOCUMENTED / OPEN)</a></p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="mounting-posts-steps/README.html"><strong>mounting-posts-steps</strong></a><p>Join and cut steps should repeat together rather than copy a composite tool.</p></td><td><strong class="result-pass">PASS</strong><br><a href="mounting-posts-steps/README.html"><img src="mounting-posts-steps/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="mounting-posts-steps/README.html"><img src="mounting-posts-steps/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 2 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="mounting-posts-body-tool/README.html"><strong>mounting-posts-body-tool</strong></a><p>A hollow tool uses the supported fixed-count fallback.</p></td><td><strong class="result-pass">PASS</strong><br><a href="mounting-posts-body-tool/README.html"><img src="mounting-posts-body-tool/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="mounting-posts-body-tool/README.html"><img src="mounting-posts-body-tool/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="mounting-posts-explicit-tool/README.html"><strong>mounting-posts-explicit-tool</strong></a><p>Explicit feature repetition of a hollow tool; documented MitCAD limit.</p></td><td><strong class="result-pass">PASS</strong><br><a href="mounting-posts-explicit-tool/README.html"><img src="mounting-posts-explicit-tool/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-review">DOCUMENTED / OPEN</strong><small>No picture recorded</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Rounded rim</h2>
+<p>New native rounded rectangle followed by an editable perimeter chamfer.</p>
+<p>1 scenarios · SolidCraft 1/1 passed · MitCAD 1/1 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="rounded-rim/README.html"><strong>rounded-rim</strong></a><p>Radius changes must preserve the native rounded rectangle and selected upper rim.</p></td><td><strong class="result-pass">PASS</strong><br><a href="rounded-rim/README.html"><img src="rounded-rim/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="rounded-rim/README.html"><img src="rounded-rim/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</section></main></html>

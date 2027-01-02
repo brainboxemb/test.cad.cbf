@@ -1,0 +1,122 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 139.5661637210909,
+        "bounds": [
+          [
+            -4.041451884327001,
+            -2.5000000000000004,
+            -3.5000000000000004
+          ],
+          [
+            4.041451884327,
+            2.5,
+            3.5
+          ]
+        ]
+      }
+    ],
+    "volume": 139.5661637210909,
+    "bounds": [
+      [
+        -4.041451884327001,
+        -2.5000000000000004,
+        -3.5000000000000004
+      ],
+      [
+        4.041451884327,
+        2.5,
+        3.5
+      ]
+    ]
+  },
+  "step_volume": 139.56616372109096,
+  "step_fixed_volume": 139.56616372109093,
+  "step_integration_error": 3.669650254437804e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        2.2,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        3.9,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        3.4
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        3.6
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        3,
+        2.6,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.169,
+  "edits": [],
+  "initial_errors": [],
+  "status": "passed",
+  "case": "bathroom_shelf/guide-nut",
+  "description": "Original guide hardware envelope.",
+  "origin": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/",
+  "expected": {
+    "volume": 139.56616372109337,
+    "bounds": [
+      [
+        -4.041451884327381,
+        -2.5,
+        -3.5
+      ],
+      [
+        4.041451884327381,
+        2.5,
+        3.5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

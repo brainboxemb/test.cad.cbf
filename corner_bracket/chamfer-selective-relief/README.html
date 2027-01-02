@@ -1,0 +1,339 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>chamfer-selective-relief</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>chamfer-selective-relief</h1>
+<p>Diagnostic alternative: choose only original face pairs for print relief, not the entire mounting-face perimeter. Full catalog target remains unchanged.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/cbpf/corner_bracket.py</p>
+<pre><code class="language-python">&quot;&quot;&quot;Diagnostic chamfer bracket: exclude inner junctions from print relief.&quot;&quot;&quot;
+from cbf import Axis, Edges, Linear, Outline, Parameter, Plane, Sketch
+
+arm_width_mm = Parameter(24)
+arm_height_mm = Parameter(12)
+horizontal_arm_length_mm = Parameter(60)
+vertical_arm_length_mm = Parameter(60)
+outer_corner_chamfer_mm = Parameter(6)
+arm_end_chamfer_mm = Parameter(3)
+side_edge_chamfer_mm = Parameter(2)
+elephant_foot_relief_mm = Parameter(0.6)
+inner_corner_size_mm = Parameter(4)
+material_thickness_mm = Parameter(12)
+bolt_offset_mm = Parameter(12)
+bolt_spacing_mm = Parameter(18)
+bolt_y_offset_mm = Parameter(0)
+bolt_diameter_mm = Parameter(5)
+bolt_clearance_mm = Parameter(0.4)
+head_diameter_mm = Parameter(10)
+head_clearance_mm = Parameter(0.4)
+head_recess_mm = Parameter(1)
+bolt_hole_edge_relief_mm = Parameter(0.2)
+
+w = arm_height_mm
+h = horizontal_arm_length_mm
+v = vertical_arm_length_mm
+outer = outer_corner_chamfer_mm
+end = arm_end_chamfer_mm
+r = inner_corner_size_mm
+
+# Put the three long-edge bevels in the outline, preserving their named faces.
+# The original CBPF selects the faces made by individual chamfer features;
+# CBF cannot yet address those features directly (upstream #78).
+with Sketch(Plane.XZ) as profile:
+    path = (
+        Outline(r, 0).line_to(h, 0, name=&quot;inner_horizontal&quot;)
+        .line_to(h, w - end, name=&quot;horizontal_tip&quot;)
+        .line_to(h - end, w, name=&quot;horizontal_end_bevel&quot;)
+        .line_to(-w + outer, w, name=&quot;outer_horizontal&quot;)
+        .line_to(-w, w - outer, name=&quot;outer_corner_bevel&quot;)
+        .line_to(-w, -v + end, name=&quot;outer_vertical&quot;)
+        .line_to(-w + end, -v, name=&quot;vertical_end_bevel&quot;)
+        .line_to(0, -v, name=&quot;vertical_tip&quot;)
+    )
+    path.line_to(0, -r, name=&quot;inner_vertical&quot;).close(name=&quot;inner_corner&quot;)
+
+body = profile.extrude(arm_width_mm, centered=True)
+
+# Structural bevels on both broad faces, not on the mounting faces.
+outer_faces = (
+    &quot;horizontal_tip&quot;, &quot;horizontal_end_bevel&quot;, &quot;outer_horizontal&quot;,
+    &quot;outer_corner_bevel&quot;, &quot;outer_vertical&quot;, &quot;vertical_end_bevel&quot;, &quot;vertical_tip&quot;,
+)
+body = body.chamfer(
+    side_edge_chamfer_mm,
+    *(Edges.between(body.face(name), cap)
+      for name in outer_faces for cap in (body.top, body.bottom)),
+)
+
+# Select the mounting-face perimeter, including both arm tips and junctions
+# against the main bevel. A named profile corner is included explicitly;
+# the native R4 alternative requests continuation along its tangent chain.
+body = body.chamfer(
+    elephant_foot_relief_mm,
+    *(Edges.between(body.face(name), cap)
+      for name in (&quot;inner_horizontal&quot;, &quot;inner_vertical&quot;)
+      for cap in (body.top, body.bottom)),
+    Edges.between(body.face(&quot;inner_horizontal&quot;), body.face(&quot;horizontal_tip&quot;)),
+    Edges.between(body.face(&quot;inner_vertical&quot;), body.face(&quot;vertical_tip&quot;)),
+    Edges.between(body.face(&quot;inner_corner&quot;), body.top),
+    Edges.between(body.face(&quot;inner_corner&quot;), body.bottom),
+    tangent_chain=False,
+)
+
+# Sketch the complete axial screw-seat section at its own origin.
+# A local revolve followed by placement replaces CBPF's offset AxisLine.
+first = material_thickness_mm + bolt_offset_mm
+bore = (bolt_diameter_mm + bolt_clearance_mm) / 2
+head = (head_diameter_mm + head_clearance_mm) / 2
+edge = bolt_hole_edge_relief_mm
+top = w - head_recess_mm
+lower = top - (head - bore)
+
+
+def seat_tool():
+    with Sketch(Plane.XZ) as seat:
+        (
+            Outline(0, 0).line_to(bore + edge, 0)
+            .line_to(bore + edge, edge).line_to(bore, edge)
+            .line_to(bore, lower).line_to(head, top)
+            .line_to(head, w - edge).line_to(head + edge, w - edge)
+            .line_to(head + edge, w).line_to(0, w).close()
+        )
+    return seat.revolve(Axis.Y)
+
+
+horizontal = seat_tool().move(x=first, y=bolt_y_offset_mm)
+body = body - horizontal
+body = body.pattern(horizontal, Linear(2, x=bolt_spacing_mm))
+
+vertical = seat_tool().rotate(y=-90).move(y=bolt_y_offset_mm, z=-first)
+body = body - vertical
+model = body.pattern(vertical, Linear(2, z=-bolt_spacing_mm))
+</code></pre>
+<h2>solidcraft: FAIL</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 35246.19666124541,
+    &quot;bounds&quot;: [
+      [
+        -12,
+        -12.0,
+        -60
+      ],
+      [
+        60,
+        12.0,
+        12
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 35247.70654176331,
+        &quot;bounds&quot;: [
+          [
+            -12.0,
+            -12.000000000000004,
+            -60.0
+          ],
+          [
+            60.0,
+            12.0,
+            12.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 35247.70654176331,
+    &quot;bounds&quot;: [
+      [
+        -12.0,
+        -12.000000000000004,
+        -60.0
+      ],
+      [
+        60.0,
+        12.0,
+        12.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 35247.706541763335,
+  &quot;step_fixed_volume&quot;: 35247.70654176333,
+  &quot;step_integration_error&quot;: 6.217905546826946e-15,
+  &quot;problem&quot;: &quot;as built: native volume: 35247.706542, expected 35246.196661; STEP volume: 35247.706542, expected 35246.196661&quot;,
+  &quot;assertions&quot;: [
+    &quot;ASSERT FAILED: as built: native volume: 35247.706542, expected 35246.196661; STEP volume: 35247.706542, expected 35246.196661&quot;
+  ]
+}
+</code></pre>
+<h3>Actual native feature pattern targets</h3>
+<pre><code class="language-json">{
+  &quot;expected&quot;: [
+    1,
+    1
+  ],
+  &quot;patterns&quot;: [
+    {
+      &quot;command&quot;: &quot;solid.pattern.rectangular&quot;,
+      &quot;features&quot;: [
+        &quot;Cut 1&quot;
+      ],
+      &quot;bodies&quot;: []
+    },
+    {
+      &quot;command&quot;: &quot;solid.pattern.rectangular&quot;,
+      &quot;features&quot;: [
+        &quot;Cut 2&quot;
+      ],
+      &quot;bodies&quot;: []
+    }
+  ],
+  &quot;errors&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">35247.70654176331 / 35246.197</td>
+<td>native volume: 35247.706542, expected 35246.196661; STEP volume: 35247.706542, expected 35246.196661</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h2>mitcad: FAIL</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 35246.19666124541,
+    &quot;bounds&quot;: [
+      [
+        -12,
+        -12.0,
+        -60
+      ],
+      [
+        60,
+        12.0,
+        12
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 35247.706541763306,
+        &quot;bounds&quot;: [
+          [
+            -12.0,
+            -12.000000000000004,
+            -60.00000000000001
+          ],
+          [
+            60.0,
+            12.000000000000002,
+            12.000000000000004
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 35247.706541763306,
+    &quot;bounds&quot;: [
+      [
+        -12.0,
+        -12.000000000000004,
+        -60.00000000000001
+      ],
+      [
+        60.0,
+        12.000000000000002,
+        12.000000000000004
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 35247.706541761065,
+  &quot;step_fixed_volume&quot;: 35247.70654176101,
+  &quot;step_integration_error&quot;: 3.911874429074889e-15,
+  &quot;problem&quot;: &quot;as built: native volume: 35247.706542, expected 35246.196661; STEP volume: 35247.706542, expected 35246.196661&quot;,
+  &quot;assertions&quot;: [
+    &quot;ASSERT FAILED: as built: native volume: 35247.706542, expected 35246.196661; STEP volume: 35247.706542, expected 35246.196661&quot;
+  ]
+}
+</code></pre>
+<h3>Actual native feature pattern targets</h3>
+<pre><code class="language-json">{
+  &quot;expected&quot;: [
+    1,
+    1
+  ],
+  &quot;patterns&quot;: [
+    {
+      &quot;command&quot;: &quot;rectangular_pattern&quot;,
+      &quot;features&quot;: [
+        &quot;F8&quot;
+      ],
+      &quot;bodies&quot;: []
+    },
+    {
+      &quot;command&quot;: &quot;rectangular_pattern&quot;,
+      &quot;features&quot;: [
+        &quot;F12&quot;
+      ],
+      &quot;bodies&quot;: []
+    }
+  ],
+  &quot;errors&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">35247.706541763306 / 35246.197</td>
+<td>native volume: 35247.706542, expected 35246.196661; STEP volume: 35247.706542, expected 35246.196661</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p></main></html>

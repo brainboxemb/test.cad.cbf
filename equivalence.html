@@ -1,0 +1,1377 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Whole-shape comparisons</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="./index.html">Overview</a> · <a href="./cases.html">All cases</a></nav><main><h1>Whole-shape comparisons</h1>
+<p>Independent OpenCascade boolean differences in both directions. Equal means the sum of material present in only one export is within its stated tolerance. This does not replace the analytic expectations or prove identical CAD history.</p>
+<p>Blocked means a STEP export is missing; error means the independent comparison failed. Neither counts as a pass. Raw CAD scenario results are unchanged.</p>
+<table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Left</th>
+<th>Right</th>
+<th>Result</th>
+<th style="text-align: right;">Left only (mm³)</th>
+<th style="text-align: right;">Right only (mm³)</th>
+<th style="text-align: right;">Tolerance (mm³)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>finished-row-pattern-vs-explicit</td>
+<td><a href="feature_chains/nested-tooling-row-before/README.html">solidcraft: model.step</a></td>
+<td><a href="feature_chains/nested-tooling-row-explicit/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>finished-row-pattern-vs-explicit</td>
+<td><a href="feature_chains/nested-tooling-row-before/README.html">mitcad: model.step</a></td>
+<td><a href="feature_chains/nested-tooling-row-explicit/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>cut-row-pattern-vs-explicit</td>
+<td><a href="feature_chains/nested-tooling-row-after/README.html">solidcraft: model.step</a></td>
+<td><a href="feature_chains/nested-tooling-row-explicit/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>cut-row-pattern-vs-explicit</td>
+<td><a href="feature_chains/nested-tooling-row-after/README.html">mitcad: model.step</a></td>
+<td><a href="feature_chains/nested-tooling-row-explicit/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>nested-pattern-vs-explicit</td>
+<td><a href="feature_chains/nested-tooling-plate/README.html">solidcraft: model.step</a></td>
+<td><a href="feature_chains/nested-tooling-explicit/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>nested-pattern-vs-explicit</td>
+<td><a href="feature_chains/nested-tooling-plate/README.html">mitcad: model.step</a></td>
+<td><a href="feature_chains/nested-tooling-explicit/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>mirrored-rows-vs-explicit</td>
+<td><a href="through_patterns/mirrored-rows/README.html">solidcraft: model.step</a></td>
+<td><a href="through_patterns/mirrored-rows-explicit/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>mirrored-rows-vs-explicit</td>
+<td><a href="through_patterns/mirrored-rows/README.html">mitcad: model.step</a></td>
+<td><a href="through_patterns/mirrored-rows-explicit/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>mirrored-finite-vs-explicit</td>
+<td><a href="through_patterns/mirrored-rows-finite/README.html">solidcraft: model.step</a></td>
+<td><a href="through_patterns/mirrored-rows-explicit/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>mirrored-finite-vs-explicit</td>
+<td><a href="through_patterns/mirrored-rows-finite/README.html">mitcad: model.step</a></td>
+<td><a href="through_patterns/mirrored-rows-explicit/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>asymmetric-mirror-vs-explicit</td>
+<td><a href="through_patterns/asymmetric-mirror/README.html">solidcraft: model.step</a></td>
+<td><a href="through_patterns/asymmetric-explicit/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>asymmetric-mirror-vs-explicit</td>
+<td><a href="through_patterns/asymmetric-mirror/README.html">mitcad: model.step</a></td>
+<td><a href="through_patterns/asymmetric-explicit/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>edited-six-bolt-flange-vs-fresh</td>
+<td><a href="feature_chains/counterbored-flange/README.html">solidcraft: edit-01.step</a></td>
+<td><a href="feature_chains/counterbored-flange-fresh-six/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>edited-six-bolt-flange-vs-fresh</td>
+<td><a href="feature_chains/counterbored-flange/README.html">mitcad: edit-01.step</a></td>
+<td><a href="feature_chains/counterbored-flange-fresh-six/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>flange-return-to-start</td>
+<td><a href="feature_chains/counterbored-flange/README.html">solidcraft: edit-04.step</a></td>
+<td><a href="feature_chains/counterbored-flange/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>flange-return-to-start</td>
+<td><a href="feature_chains/counterbored-flange/README.html">mitcad: edit-04.step</a></td>
+<td><a href="feature_chains/counterbored-flange/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>edited-four-row-heatsink-vs-fresh</td>
+<td><a href="feature_chains/pin-fin-heatsink/README.html">solidcraft: edit-01.step</a></td>
+<td><a href="feature_chains/pin-fin-heatsink-fresh-four/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>edited-four-row-heatsink-vs-fresh</td>
+<td><a href="feature_chains/pin-fin-heatsink/README.html">mitcad: edit-01.step</a></td>
+<td><a href="feature_chains/pin-fin-heatsink-fresh-four/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>heatsink-return-to-start</td>
+<td><a href="feature_chains/pin-fin-heatsink/README.html">solidcraft: edit-03.step</a></td>
+<td><a href="feature_chains/pin-fin-heatsink/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>heatsink-return-to-start</td>
+<td><a href="feature_chains/pin-fin-heatsink/README.html">mitcad: edit-03.step</a></td>
+<td><a href="feature_chains/pin-fin-heatsink/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>flange-cross-backend</td>
+<td><a href="feature_chains/counterbored-flange/README.html">solidcraft: edit-01.step</a></td>
+<td><a href="feature_chains/counterbored-flange/README.html">mitcad: edit-01.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>heatsink-cross-backend</td>
+<td><a href="feature_chains/pin-fin-heatsink/README.html">solidcraft: edit-01.step</a></td>
+<td><a href="feature_chains/pin-fin-heatsink/README.html">mitcad: edit-01.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>corner-bracket-fillet-production-reference</td>
+<td><a href="corner_bracket/fillet/README.html">solidcraft: model.step</a></td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step">Retained production STEP</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>corner-bracket-fillet-production-reference</td>
+<td><a href="corner_bracket/fillet/README.html">mitcad: model.step</a></td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step">Retained production STEP</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>corner-bracket-fillet-outline-production-reference</td>
+<td><a href="corner_bracket/fillet-outline/README.html">solidcraft: model.step</a></td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step">Retained production STEP</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>corner-bracket-fillet-outline-production-reference</td>
+<td><a href="corner_bracket/fillet-outline/README.html">mitcad: model.step</a></td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step">Retained production STEP</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>flex-bench-dog-flat-reference</td>
+<td><a href="flex_bench_dog/flat/README.html">solidcraft: model.step</a></td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step">Retained production STEP</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>flex-bench-dog-flat-reference</td>
+<td><a href="flex_bench_dog/flat/README.html">mitcad: model.step</a></td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step">Retained production STEP</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>flex-bench-dog-flat-revolved-reference</td>
+<td><a href="flex_bench_dog/flat-revolved/README.html">solidcraft: model.step</a></td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step">Retained production STEP</a></td>
+<td>blocked</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>flex-bench-dog-flat-revolved-reference</td>
+<td><a href="flex_bench_dog/flat-revolved/README.html">mitcad: model.step</a></td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step">Retained production STEP</a></td>
+<td>blocked</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>flex-bench-dog-rounded-before-vs-after</td>
+<td><a href="flex_bench_dog/rounded-tool/README.html">solidcraft: model.step</a></td>
+<td><a href="flex_bench_dog/rounded-after-cut/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>flex-bench-dog-rounded-before-vs-after</td>
+<td><a href="flex_bench_dog/rounded-tool/README.html">mitcad: model.step</a></td>
+<td><a href="flex_bench_dog/rounded-after-cut/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-cross-backend</td>
+<td><a href="mft_rail/insert/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/insert/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-sharp-cross-backend</td>
+<td><a href="mft_rail/insert-sharp/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/insert-sharp/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-corner-front-cross-backend</td>
+<td><a href="mft_rail/corner-front/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/corner-front/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-corner-rear-cross-backend</td>
+<td><a href="mft_rail/corner-rear/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/corner-rear/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-support-front-cross-backend</td>
+<td><a href="mft_rail/support-front/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/support-front/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-support-rear-cross-backend</td>
+<td><a href="mft_rail/support-rear/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/support-rear/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-mirror-vs-explicit</td>
+<td><a href="mft_rail/insert-mirrored/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/insert/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-mirror-vs-explicit</td>
+<td><a href="mft_rail/insert-mirrored/README.html">mitcad: model.step</a></td>
+<td><a href="mft_rail/insert/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-return-to-start</td>
+<td><a href="mft_rail/insert/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/insert/README.html">solidcraft: edit-06.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-return-to-start</td>
+<td><a href="mft_rail/insert/README.html">mitcad: model.step</a></td>
+<td><a href="mft_rail/insert/README.html">mitcad: edit-06.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-sharp-return-to-start</td>
+<td><a href="mft_rail/insert-sharp/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/insert-sharp/README.html">solidcraft: edit-04.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-sharp-return-to-start</td>
+<td><a href="mft_rail/insert-sharp/README.html">mitcad: model.step</a></td>
+<td><a href="mft_rail/insert-sharp/README.html">mitcad: edit-04.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-corner-front-return-to-start</td>
+<td><a href="mft_rail/corner-front/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/corner-front/README.html">solidcraft: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-corner-front-return-to-start</td>
+<td><a href="mft_rail/corner-front/README.html">mitcad: model.step</a></td>
+<td><a href="mft_rail/corner-front/README.html">mitcad: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-corner-rear-return-to-start</td>
+<td><a href="mft_rail/corner-rear/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/corner-rear/README.html">solidcraft: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-corner-rear-return-to-start</td>
+<td><a href="mft_rail/corner-rear/README.html">mitcad: model.step</a></td>
+<td><a href="mft_rail/corner-rear/README.html">mitcad: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-support-front-return-to-start</td>
+<td><a href="mft_rail/support-front/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/support-front/README.html">solidcraft: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-support-front-return-to-start</td>
+<td><a href="mft_rail/support-front/README.html">mitcad: model.step</a></td>
+<td><a href="mft_rail/support-front/README.html">mitcad: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-support-rear-return-to-start</td>
+<td><a href="mft_rail/support-rear/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/support-rear/README.html">solidcraft: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-support-rear-return-to-start</td>
+<td><a href="mft_rail/support-rear/README.html">mitcad: model.step</a></td>
+<td><a href="mft_rail/support-rear/README.html">mitcad: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-mirrored-return-to-start</td>
+<td><a href="mft_rail/insert-mirrored/README.html">solidcraft: model.step</a></td>
+<td><a href="mft_rail/insert-mirrored/README.html">solidcraft: edit-06.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-mirrored-return-to-start</td>
+<td><a href="mft_rail/insert-mirrored/README.html">mitcad: model.step</a></td>
+<td><a href="mft_rail/insert-mirrored/README.html">mitcad: edit-06.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-production-reference</td>
+<td><a href="mft_rail/insert/README.html">solidcraft: model.step</a></td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/reference/parts/rail_corner_insert/production-reference.step">Retained production STEP</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>mft-insert-production-reference</td>
+<td><a href="mft_rail/insert/README.html">mitcad: model.step</a></td>
+<td><a href="https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/reference/parts/rail_corner_insert/production-reference.step">Retained production STEP</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>shelf-tray-original-cross-backend</td>
+<td><a href="bathroom_shelf/tray-original/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/tray-original/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-support-original-cross-backend</td>
+<td><a href="bathroom_shelf/support-original/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/support-original/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-housing-original-cross-backend</td>
+<td><a href="bathroom_shelf/housing-original/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/housing-original/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-cover-original-cross-backend</td>
+<td><a href="bathroom_shelf/cover-original/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/cover-original/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-tray-api-cross-backend</td>
+<td><a href="bathroom_shelf/tray-api/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/tray-api/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-support-api-cross-backend</td>
+<td><a href="bathroom_shelf/support-api/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/support-api/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-housing-api-cross-backend</td>
+<td><a href="bathroom_shelf/housing-api/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/housing-api/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-cover-api-cross-backend</td>
+<td><a href="bathroom_shelf/cover-api/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/cover-api/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-guide-bolt-cross-backend</td>
+<td><a href="bathroom_shelf/guide-bolt/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/guide-bolt/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-guide-sleeve-cross-backend</td>
+<td><a href="bathroom_shelf/guide-sleeve/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/guide-sleeve/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-guide-washer-cross-backend</td>
+<td><a href="bathroom_shelf/guide-washer/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/guide-washer/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-guide-nut-cross-backend</td>
+<td><a href="bathroom_shelf/guide-nut/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/guide-nut/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-tray-original-return-to-start</td>
+<td><a href="bathroom_shelf/tray-original/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/tray-original/README.html">solidcraft: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-tray-original-return-to-start</td>
+<td><a href="bathroom_shelf/tray-original/README.html">mitcad: model.step</a></td>
+<td><a href="bathroom_shelf/tray-original/README.html">mitcad: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-support-original-return-to-start</td>
+<td><a href="bathroom_shelf/support-original/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/support-original/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-support-original-return-to-start</td>
+<td><a href="bathroom_shelf/support-original/README.html">mitcad: model.step</a></td>
+<td><a href="bathroom_shelf/support-original/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-housing-original-return-to-start</td>
+<td><a href="bathroom_shelf/housing-original/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/housing-original/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-housing-original-return-to-start</td>
+<td><a href="bathroom_shelf/housing-original/README.html">mitcad: model.step</a></td>
+<td><a href="bathroom_shelf/housing-original/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-cover-original-return-to-start</td>
+<td><a href="bathroom_shelf/cover-original/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/cover-original/README.html">solidcraft: edit-04.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-cover-original-return-to-start</td>
+<td><a href="bathroom_shelf/cover-original/README.html">mitcad: model.step</a></td>
+<td><a href="bathroom_shelf/cover-original/README.html">mitcad: edit-04.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-tray-api-return-to-start</td>
+<td><a href="bathroom_shelf/tray-api/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/tray-api/README.html">solidcraft: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-tray-api-return-to-start</td>
+<td><a href="bathroom_shelf/tray-api/README.html">mitcad: model.step</a></td>
+<td><a href="bathroom_shelf/tray-api/README.html">mitcad: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-support-api-return-to-start</td>
+<td><a href="bathroom_shelf/support-api/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/support-api/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-support-api-return-to-start</td>
+<td><a href="bathroom_shelf/support-api/README.html">mitcad: model.step</a></td>
+<td><a href="bathroom_shelf/support-api/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-housing-api-return-to-start</td>
+<td><a href="bathroom_shelf/housing-api/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/housing-api/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-housing-api-return-to-start</td>
+<td><a href="bathroom_shelf/housing-api/README.html">mitcad: model.step</a></td>
+<td><a href="bathroom_shelf/housing-api/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-cover-api-return-to-start</td>
+<td><a href="bathroom_shelf/cover-api/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/cover-api/README.html">solidcraft: edit-04.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-cover-api-return-to-start</td>
+<td><a href="bathroom_shelf/cover-api/README.html">mitcad: model.step</a></td>
+<td><a href="bathroom_shelf/cover-api/README.html">mitcad: edit-04.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-guide-sleeve-return-to-start</td>
+<td><a href="bathroom_shelf/guide-sleeve/README.html">solidcraft: model.step</a></td>
+<td><a href="bathroom_shelf/guide-sleeve/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>shelf-guide-sleeve-return-to-start</td>
+<td><a href="bathroom_shelf/guide-sleeve/README.html">mitcad: model.step</a></td>
+<td><a href="bathroom_shelf/guide-sleeve/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>hub75-basic-cross-backend</td>
+<td><a href="hub75_panel/basic/README.html">solidcraft: model.step</a></td>
+<td><a href="hub75_panel/basic/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+<tr>
+<td>hub75-housing-cross-backend</td>
+<td><a href="hub75_panel/housing/README.html">solidcraft: model.step</a></td>
+<td><a href="hub75_panel/housing/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>hub75-housing-native-holes-cross-backend</td>
+<td><a href="hub75_panel/housing-native-holes/README.html">solidcraft: model.step</a></td>
+<td><a href="hub75_panel/housing-native-holes/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>hub75-housing-native-hole-vs-cut</td>
+<td><a href="hub75_panel/housing-native-holes/README.html">solidcraft: model.step</a></td>
+<td><a href="hub75_panel/housing/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>hub75-housing-native-hole-vs-cut</td>
+<td><a href="hub75_panel/housing-native-holes/README.html">mitcad: model.step</a></td>
+<td><a href="hub75_panel/housing/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-coaxial-extrudes-cross-backend</td>
+<td><a href="solidcraft_oracle/coaxial-extrudes/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/coaxial-extrudes/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-coaxial-extrudes-restore</td>
+<td><a href="solidcraft_oracle/coaxial-extrudes/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/coaxial-extrudes/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-coaxial-extrudes-restore</td>
+<td><a href="solidcraft_oracle/coaxial-extrudes/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/coaxial-extrudes/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-coaxial-cylinders-cross-backend</td>
+<td><a href="solidcraft_oracle/coaxial-cylinders/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/coaxial-cylinders/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-coaxial-cylinders-restore</td>
+<td><a href="solidcraft_oracle/coaxial-cylinders/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/coaxial-cylinders/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-coaxial-cylinders-restore</td>
+<td><a href="solidcraft_oracle/coaxial-cylinders/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/coaxial-cylinders/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-overlapping-features-cross-backend</td>
+<td><a href="solidcraft_oracle/overlapping-features/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/overlapping-features/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-overlapping-features-restore</td>
+<td><a href="solidcraft_oracle/overlapping-features/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/overlapping-features/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-overlapping-features-restore</td>
+<td><a href="solidcraft_oracle/overlapping-features/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/overlapping-features/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-overlapping-explicit-cross-backend</td>
+<td><a href="solidcraft_oracle/overlapping-explicit/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/overlapping-explicit/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-overlapping-explicit-restore</td>
+<td><a href="solidcraft_oracle/overlapping-explicit/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/overlapping-explicit/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-overlapping-explicit-restore</td>
+<td><a href="solidcraft_oracle/overlapping-explicit/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/overlapping-explicit/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-chamfer-then-fillet-cross-backend</td>
+<td><a href="solidcraft_oracle/chamfer-then-fillet/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/chamfer-then-fillet/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-chamfer-then-fillet-restore</td>
+<td><a href="solidcraft_oracle/chamfer-then-fillet/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/chamfer-then-fillet/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-chamfer-then-fillet-restore</td>
+<td><a href="solidcraft_oracle/chamfer-then-fillet/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/chamfer-then-fillet/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-octagonal-then-fillet-cross-backend</td>
+<td><a href="solidcraft_oracle/octagonal-then-fillet/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/octagonal-then-fillet/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-octagonal-then-fillet-restore</td>
+<td><a href="solidcraft_oracle/octagonal-then-fillet/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/octagonal-then-fillet/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-octagonal-then-fillet-restore</td>
+<td><a href="solidcraft_oracle/octagonal-then-fillet/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/octagonal-then-fillet/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-lid-ribs-explicit-cross-backend</td>
+<td><a href="solidcraft_oracle/lid-ribs-explicit/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/lid-ribs-explicit/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-lid-ribs-explicit-restore</td>
+<td><a href="solidcraft_oracle/lid-ribs-explicit/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/lid-ribs-explicit/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-lid-ribs-explicit-restore</td>
+<td><a href="solidcraft_oracle/lid-ribs-explicit/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/lid-ribs-explicit/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-lid-ribs-patterned-cross-backend</td>
+<td><a href="solidcraft_oracle/lid-ribs-patterned/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/lid-ribs-patterned/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-lid-ribs-patterned-restore</td>
+<td><a href="solidcraft_oracle/lid-ribs-patterned/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/lid-ribs-patterned/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-lid-ribs-patterned-restore</td>
+<td><a href="solidcraft_oracle/lid-ribs-patterned/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/lid-ribs-patterned/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-coaxial-extrudes-control</td>
+<td><a href="solidcraft_oracle/coaxial-extrudes/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/coaxial-cylinders/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-coaxial-extrudes-control</td>
+<td><a href="solidcraft_oracle/coaxial-extrudes/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/coaxial-cylinders/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-overlapping-features-control</td>
+<td><a href="solidcraft_oracle/overlapping-features/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/overlapping-explicit/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-overlapping-features-control</td>
+<td><a href="solidcraft_oracle/overlapping-features/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/overlapping-explicit/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-chamfer-then-fillet-control</td>
+<td><a href="solidcraft_oracle/chamfer-then-fillet/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/octagonal-then-fillet/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-chamfer-then-fillet-control</td>
+<td><a href="solidcraft_oracle/chamfer-then-fillet/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/octagonal-then-fillet/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-lid-ribs-explicit-control</td>
+<td><a href="solidcraft_oracle/lid-ribs-explicit/README.html">solidcraft: model.step</a></td>
+<td><a href="solidcraft_oracle/lid-ribs-patterned/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>sc-oracle-lid-ribs-explicit-control</td>
+<td><a href="solidcraft_oracle/lid-ribs-explicit/README.html">mitcad: model.step</a></td>
+<td><a href="solidcraft_oracle/lid-ribs-patterned/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>guide-base-original-cross-backend</td>
+<td><a href="guide_rail_square/base-original-fixed/README.html">solidcraft: model.step</a></td>
+<td><a href="guide_rail_square/base-original-fixed/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>guide-base-original-restore</td>
+<td><a href="guide_rail_square/base-original-fixed/README.html">solidcraft: model.step</a></td>
+<td><a href="guide_rail_square/base-original-fixed/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>guide-base-original-restore</td>
+<td><a href="guide_rail_square/base-original-fixed/README.html">mitcad: model.step</a></td>
+<td><a href="guide_rail_square/base-original-fixed/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>guide-jaw-original-cross-backend</td>
+<td><a href="guide_rail_square/jaw-original-fixed/README.html">solidcraft: model.step</a></td>
+<td><a href="guide_rail_square/jaw-original-fixed/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">6.29266e-05</td>
+<td style="text-align: right;">3.52169e-06</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>guide-base-api-cross-backend</td>
+<td><a href="guide_rail_square/base-api-fixed/README.html">solidcraft: model.step</a></td>
+<td><a href="guide_rail_square/base-api-fixed/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>guide-base-api-restore</td>
+<td><a href="guide_rail_square/base-api-fixed/README.html">solidcraft: model.step</a></td>
+<td><a href="guide_rail_square/base-api-fixed/README.html">solidcraft: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>guide-base-api-restore</td>
+<td><a href="guide_rail_square/base-api-fixed/README.html">mitcad: model.step</a></td>
+<td><a href="guide_rail_square/base-api-fixed/README.html">mitcad: edit-02.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>guide-jaw-api-cross-backend</td>
+<td><a href="guide_rail_square/jaw-api-fixed/README.html">solidcraft: model.step</a></td>
+<td><a href="guide_rail_square/jaw-api-fixed/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td>pocket-floor-vs-outer-face</td>
+<td><a href="upstream_regressions/pocket-floor-hole/README.html">solidcraft: model.step</a></td>
+<td><a href="upstream_regressions/pocket-floor-control/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>pocket-floor-vs-outer-face</td>
+<td><a href="upstream_regressions/pocket-floor-hole/README.html">mitcad: model.step</a></td>
+<td><a href="upstream_regressions/pocket-floor-control/README.html">mitcad: model.step</a></td>
+<td>blocked</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>configuration-anchor-vs-parameter</td>
+<td><a href="upstream_regressions/configuration-anchor/README.html">solidcraft: model.step</a></td>
+<td><a href="upstream_regressions/parameter-anchor-control/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>configuration-anchor-vs-parameter</td>
+<td><a href="upstream_regressions/configuration-anchor/README.html">mitcad: model.step</a></td>
+<td><a href="upstream_regressions/parameter-anchor-control/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>configuration-anchor-return</td>
+<td><a href="upstream_regressions/configuration-anchor/README.html">solidcraft: model.step</a></td>
+<td><a href="upstream_regressions/configuration-anchor/README.html">solidcraft: edit-04.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>configuration-anchor-return</td>
+<td><a href="upstream_regressions/configuration-anchor/README.html">mitcad: model.step</a></td>
+<td><a href="upstream_regressions/configuration-anchor/README.html">mitcad: edit-04.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>parameter-anchor-return</td>
+<td><a href="upstream_regressions/parameter-anchor-control/README.html">solidcraft: model.step</a></td>
+<td><a href="upstream_regressions/parameter-anchor-control/README.html">solidcraft: edit-04.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>parameter-anchor-return</td>
+<td><a href="upstream_regressions/parameter-anchor-control/README.html">mitcad: model.step</a></td>
+<td><a href="upstream_regressions/parameter-anchor-control/README.html">mitcad: edit-04.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>scaled-stock-vs-direct-dimensions</td>
+<td><a href="api_geometry/scale-before-hole/README.html">solidcraft: model.step</a></td>
+<td><a href="api_geometry/scale-before-control/README.html">solidcraft: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>scaled-stock-vs-direct-dimensions</td>
+<td><a href="api_geometry/scale-before-hole/README.html">mitcad: model.step</a></td>
+<td><a href="api_geometry/scale-before-control/README.html">mitcad: model.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>native-countersink-return</td>
+<td><a href="api_geometry/native-countersink/README.html">solidcraft: model.step</a></td>
+<td><a href="api_geometry/native-countersink/README.html">solidcraft: edit-05.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>native-countersink-return</td>
+<td><a href="api_geometry/native-countersink/README.html">mitcad: model.step</a></td>
+<td><a href="api_geometry/native-countersink/README.html">mitcad: edit-05.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>native-counterbore-return</td>
+<td><a href="api_geometry/native-counterbore/README.html">solidcraft: model.step</a></td>
+<td><a href="api_geometry/native-counterbore/README.html">solidcraft: edit-06.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>native-counterbore-return</td>
+<td><a href="api_geometry/native-counterbore/README.html">mitcad: model.step</a></td>
+<td><a href="api_geometry/native-counterbore/README.html">mitcad: edit-06.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>native-drill-point-return</td>
+<td><a href="api_geometry/native-drill-point/README.html">solidcraft: model.step</a></td>
+<td><a href="api_geometry/native-drill-point/README.html">solidcraft: edit-05.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>native-drill-point-return</td>
+<td><a href="api_geometry/native-drill-point/README.html">mitcad: model.step</a></td>
+<td><a href="api_geometry/native-drill-point/README.html">mitcad: edit-05.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>printer-compensation-return</td>
+<td><a href="api_geometry/printer-compensation/README.html">solidcraft: model.step</a></td>
+<td><a href="api_geometry/printer-compensation/README.html">solidcraft: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>printer-compensation-return</td>
+<td><a href="api_geometry/printer-compensation/README.html">mitcad: model.step</a></td>
+<td><a href="api_geometry/printer-compensation/README.html">mitcad: edit-08.step</a></td>
+<td>equal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+</tbody>
+</table></main></html>

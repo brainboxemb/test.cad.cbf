@@ -1,0 +1,4941 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vertical-assembly-reopen</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>vertical-assembly-reopen</h1>
+<p>Save and reopen the complete assembly, edit one original parameter in the reopened document, then save and reopen the changed assembly.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp</p>
+<pre><code class="language-python">&quot;&quot;&quot;Original seven-solid inward-insertion clamp with linked rail and jaw occurrences.&quot;&quot;&quot;
+from cbf import Box, Component, Edges, Outline, Parameter, Plane, Rectangle, Sketch, Text
+
+side_wall_mm = Parameter(5)
+fillet_radius_mm = Parameter(0.2)
+dovetail_side_clearance_mm = Parameter(0.24)
+
+def build_rail():
+    mouth = 30.2 + side_wall_mm
+
+    def outline(points):
+        &quot;&quot;&quot;Draw a closed planar polygon in the current sketch.&quot;&quot;&quot;
+        path = Outline(*points[0])
+        for point in points[1:]:
+            path.line_to(*point)
+        path.close()
+
+
+    with Sketch(Plane.XZ) as profile:
+        outline([(mouth,-3.2),(27,-3.2),(26,-1.7),(26,-0.2),(30.2,-0.2),
+                 (30.2,10),(24,10),(24,13),(30.2,13),(30.2,13.5),(mouth,13.5)])
+    blank = profile.extrude(56, centered=True)
+
+    with Sketch(Plane.XY.offset(-4.2)) as openings:
+        Rectangle(90,12)
+        Rectangle(90,18).at(y=-23)
+        Rectangle(90,18).at(y=23)
+    pads = openings.extrude(6)
+    rail = blank - pads
+
+    # The inner entry stops 1 mm short of the outer rail wall.
+    with Sketch(Plane.YZ.offset(23)) as entries:
+        for y in (-20,0,20):
+            outline([(y-5.88,4.8),(y+5.88,4.8),(y+2,14.5),(y-2,14.5)])
+    entry = entries.extrude(mouth-1-23)
+    rail = rail - entry
+
+    # A second slot exposes the tooth above the small lower stop.
+    half = 2.4 + (13.5-6.2)*0.4
+    with Sketch(Plane.YZ.offset(mouth-1)) as outer_slots:
+        for y in (-20,0,20):
+            outline([(y-half,6.2),(y+half,6.2),(y+2,14.5),(y-2,14.5)])
+    visible = outer_slots.extrude(2)
+    rail = rail - visible
+
+    with Sketch(Plane.XY.offset(9.8)) as bridge_slots:
+        for y in (-10,10):
+            outline([(23.6,y-3.2),(29,y-4.76),(29,y+4.76),(23.6,y+3.2)])
+    bridge_tool = bridge_slots.extrude(3.4)
+    rail = rail - bridge_tool
+
+    # Collect all surviving source-face boundaries in one native fillet.
+    return rail.fillet(
+        fillet_radius_mm,
+        Edges.around(blank.side), Edges.around(blank.top), Edges.around(blank.bottom),
+        Edges.around(pads.side), Edges.around(pads.top),
+        Edges.around(entry.side), Edges.around(entry.top),
+        Edges.around(visible.side), Edges.around(bridge_tool.side),
+    )
+
+def build_jaw():
+    mouth = 30.2 + side_wall_mm
+    neck = 2.4 - dovetail_side_clearance_mm
+    foot = neck + 8.5*0.4
+    top = neck - 0.7*0.4
+
+    def outline(points):
+        &quot;&quot;&quot;Draw a closed planar polygon in the current sketch.&quot;&quot;&quot;
+        path = Outline(*points[0])
+        for point in points[1:]:
+            path.line_to(*point)
+        path.close()
+
+
+    with Sketch(Plane.XZ) as profile:
+        outline([(30.2,13.7),(mouth,13.7),(mouth,18.2),(28,18.2),
+                 (28,16.2),(30.2,16.2)])
+    blank = profile.extrude(54, centered=True)
+    jaw = blank
+    teeth = []
+    for y in (-20,0,20):
+        with Sketch(Plane.YZ.offset(30.2)) as tooth_profile:
+            outline([(y-foot,5),(y+foot,5),(y+top,14.2),(y-top,14.2)])
+        tooth = tooth_profile.extrude(side_wall_mm)
+        teeth.append(tooth)
+        jaw = jaw + tooth
+
+    with Sketch(Plane.XZ) as notch:
+        outline([(mouth-1.2,4),(mouth+1,4),(mouth+1,6.4),(mouth-1.2,6.4)])
+    notch_tool = notch.extrude(58, centered=True)
+    jaw = jaw - notch_tool
+
+    return jaw.fillet(
+        fillet_radius_mm,
+        Edges.around(blank.side), Edges.around(blank.top), Edges.around(blank.bottom),
+        *(Edges.around(tooth.side) for tooth in teeth),
+        Edges.around(notch_tool.side),
+    )
+
+def build_bridge():
+    def outline(points):
+        &quot;&quot;&quot;Draw a closed planar polygon in the current sketch.&quot;&quot;&quot;
+        path = Outline(*points[0])
+        for point in points[1:]:
+            path.line_to(*point)
+        path.close()
+
+
+    tip = 3 * 2**0.5
+    quadrant = [(tip,0),(10,7),(23.8,7),(28.8,5.5),(28.8,14.5),
+                (23.8,13),(10,13),(0,tip)]
+    upper = quadrant + [(-x,y) for x,y in reversed(quadrant[:-1])]
+    points = upper + [(x,-y) for x,y in reversed(upper[1:-1])]
+
+    with Sketch(Plane.XY.offset(10)) as profile:
+        outline(points)
+    bridge = profile.extrude(3)
+    return bridge.fillet(fillet_radius_mm, Edges.around(bridge.side),
+                          Edges.around(bridge.top), Edges.around(bridge.bottom))
+
+with Component(&quot;Vertical Side Dovetail Clamp&quot;) as model:
+    with Component(&quot;Rail&quot;, color=&quot;#50545B&quot;) as rail:
+        build_rail()
+    rail.copy().rotate(z=180)
+    with Component(&quot;Center Bridge&quot;, color=&quot;#737A82&quot;):
+        build_bridge()
+    with Component(&quot;Jaw&quot;, color=&quot;#287CBA&quot;) as jaw:
+        build_jaw()
+    jaw.copy().rotate(z=180)
+    with Component(&quot;Wooden Slat&quot;, color=&quot;#C79B65&quot;):
+        Box(60,100,10).at(z=5)
+    with Component(&quot;Acrylic Character&quot;, color=&quot;#D8E9F0&quot;):
+        with Sketch(Plane.XY.offset(13)) as profile:
+            Text(&quot;H&quot;,height=60,font=&quot;DejaVu Sans&quot;,bold=True).rotate(90)
+        profile.extrude(3)
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 79925.44122922997,
+    &quot;bounds&quot;: [
+      [
+        -35.2,
+        -50,
+        -3.2
+      ],
+      [
+        35.2,
+        50,
+        18.2
+      ]
+    ],
+    &quot;solids&quot;: 7,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: [
+      {
+        &quot;name&quot;: &quot;Right Rail&quot;,
+        &quot;volume&quot;: 3268.7691881040464,
+        &quot;bounds&quot;: [
+          [
+            24,
+            -28,
+            -3.2
+          ],
+          [
+            35.2,
+            28,
+            13.5
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Left Rail&quot;,
+        &quot;volume&quot;: 3268.7691881040464,
+        &quot;bounds&quot;: [
+          [
+            -35.2,
+            -28,
+            -3.2
+          ],
+          [
+            -24,
+            28,
+            13.5
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Center Bridge&quot;,
+        &quot;volume&quot;: 2231.2980102630822,
+        &quot;bounds&quot;: [
+          [
+            -28.8,
+            -14.431193869821788,
+            10
+          ],
+          [
+            28.8,
+            14.431193869821788,
+            13
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Right Jaw&quot;,
+        &quot;volume&quot;: 2392.8860397745066,
+        &quot;bounds&quot;: [
+          [
+            28,
+            -27,
+            5
+          ],
+          [
+            35.2,
+            27,
+            18.2
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Left Jaw&quot;,
+        &quot;volume&quot;: 2392.8860397745066,
+        &quot;bounds&quot;: [
+          [
+            -35.2,
+            -27,
+            5
+          ],
+          [
+            -28,
+            27,
+            18.2
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Wooden Slat&quot;,
+        &quot;volume&quot;: 60000,
+        &quot;bounds&quot;: [
+          [
+            -30,
+            -50,
+            0
+          ],
+          [
+            30,
+            50,
+            10
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Acrylic Character&quot;,
+        &quot;volume&quot;: 6370.832763209781,
+        &quot;bounds&quot;: [
+          [
+            -30,
+            -26.885465505693237,
+            13
+          ],
+          [
+            30,
+            26.885465505693237,
+            16
+          ]
+        ]
+      }
+    ]
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 7,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 3268.7690973547133,
+        &quot;bounds&quot;: [
+          [
+            24.0,
+            -28.000000000000004,
+            -3.2000000000000006
+          ],
+          [
+            35.20000000000001,
+            28.0,
+            13.500000000000004
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 3268.7690973547133,
+        &quot;bounds&quot;: [
+          [
+            -35.20000000000001,
+            -28.0,
+            -3.2000000000000006
+          ],
+          [
+            -24.0,
+            28.000000000000004,
+            13.500000000000004
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2231.2980102423617,
+        &quot;bounds&quot;: [
+          [
+            -28.8,
+            -14.43119386982179,
+            9.999999999999998
+          ],
+          [
+            28.8,
+            14.43119386982179,
+            13.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2392.885972610915,
+        &quot;bounds&quot;: [
+          [
+            28.0,
+            -27.0,
+            4.999999999999997
+          ],
+          [
+            35.20000000000001,
+            27.0,
+            18.200000000000003
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2392.885972610915,
+        &quot;bounds&quot;: [
+          [
+            -35.20000000000001,
+            -27.0,
+            4.999999999999997
+          ],
+          [
+            -28.0,
+            27.0,
+            18.200000000000003
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 60000.0,
+        &quot;bounds&quot;: [
+          [
+            -30.0,
+            -50.0,
+            0.0
+          ],
+          [
+            30.0,
+            50.0,
+            10.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 6370.832763209783,
+        &quot;bounds&quot;: [
+          [
+            -30.000000000000004,
+            -26.885465505693233,
+            13.0
+          ],
+          [
+            30.0,
+            26.885465505693244,
+            16.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 79925.4409133834,
+    &quot;bounds&quot;: [
+      [
+        -35.20000000000001,
+        -50.0,
+        -3.2000000000000006
+      ],
+      [
+        35.20000000000001,
+        50.0,
+        18.200000000000003
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 79925.44085397235,
+  &quot;step_fixed_volume&quot;: 79925.43967877958,
+  &quot;step_integration_error&quot;: 6.897920844460934e-10,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Individual assembly solids and interference</h3>
+<pre><code class="language-json">{
+  &quot;expected&quot;: [
+    {
+      &quot;name&quot;: &quot;Right Rail&quot;,
+      &quot;volume&quot;: 3268.7691881040464,
+      &quot;bounds&quot;: [
+        [
+          24,
+          -28,
+          -3.2
+        ],
+        [
+          35.2,
+          28,
+          13.5
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Left Rail&quot;,
+      &quot;volume&quot;: 3268.7691881040464,
+      &quot;bounds&quot;: [
+        [
+          -35.2,
+          -28,
+          -3.2
+        ],
+        [
+          -24,
+          28,
+          13.5
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Center Bridge&quot;,
+      &quot;volume&quot;: 2231.2980102630822,
+      &quot;bounds&quot;: [
+        [
+          -28.8,
+          -14.431193869821788,
+          10
+        ],
+        [
+          28.8,
+          14.431193869821788,
+          13
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Right Jaw&quot;,
+      &quot;volume&quot;: 2392.8860397745066,
+      &quot;bounds&quot;: [
+        [
+          28,
+          -27,
+          5
+        ],
+        [
+          35.2,
+          27,
+          18.2
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Left Jaw&quot;,
+      &quot;volume&quot;: 2392.8860397745066,
+      &quot;bounds&quot;: [
+        [
+          -35.2,
+          -27,
+          5
+        ],
+        [
+          -28,
+          27,
+          18.2
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Wooden Slat&quot;,
+      &quot;volume&quot;: 60000,
+      &quot;bounds&quot;: [
+        [
+          -30,
+          -50,
+          0
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Acrylic Character&quot;,
+      &quot;volume&quot;: 6370.832763209781,
+      &quot;bounds&quot;: [
+        [
+          -30,
+          -26.885465505693237,
+          13
+        ],
+        [
+          30,
+          26.885465505693237,
+          16
+        ]
+      ]
+    }
+  ],
+  &quot;native&quot;: [
+    {
+      &quot;volume&quot;: 3268.7690973547133,
+      &quot;bounds&quot;: [
+        [
+          24.0,
+          -28.000000000000004,
+          -3.2000000000000006
+        ],
+        [
+          35.20000000000001,
+          28.0,
+          13.500000000000004
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 3268.7690973547133,
+      &quot;bounds&quot;: [
+        [
+          -35.20000000000001,
+          -28.0,
+          -3.2000000000000006
+        ],
+        [
+          -24.0,
+          28.000000000000004,
+          13.500000000000004
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2231.2980102423617,
+      &quot;bounds&quot;: [
+        [
+          -28.8,
+          -14.43119386982179,
+          9.999999999999998
+        ],
+        [
+          28.8,
+          14.43119386982179,
+          13.0
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2392.885972610915,
+      &quot;bounds&quot;: [
+        [
+          28.0,
+          -27.0,
+          4.999999999999997
+        ],
+        [
+          35.20000000000001,
+          27.0,
+          18.200000000000003
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2392.885972610915,
+      &quot;bounds&quot;: [
+        [
+          -35.20000000000001,
+          -27.0,
+          4.999999999999997
+        ],
+        [
+          -28.0,
+          27.0,
+          18.200000000000003
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 60000.0,
+      &quot;bounds&quot;: [
+        [
+          -30.0,
+          -50.0,
+          0.0
+        ],
+        [
+          30.0,
+          50.0,
+          10.0
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 6370.832763209783,
+      &quot;bounds&quot;: [
+        [
+          -30.000000000000004,
+          -26.885465505693233,
+          13.0
+        ],
+        [
+          30.0,
+          26.885465505693244,
+          16.0
+        ]
+      ]
+    }
+  ],
+  &quot;step&quot;: [
+    {
+      &quot;volume&quot;: 3268.7690626107365,
+      &quot;bounds&quot;: [
+        [
+          23.99999989999998,
+          -28.000000100000012,
+          -3.200000100000002
+        ],
+        [
+          35.200000100000025,
+          28.000000100000015,
+          13.500000100000005
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 3268.7690626107365,
+      &quot;bounds&quot;: [
+        [
+          -35.200000100000025,
+          -28.000000100000015,
+          -3.200000100000002
+        ],
+        [
+          -23.99999989999998,
+          28.000000100000012,
+          13.500000100000005
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2231.2980102423685,
+      &quot;bounds&quot;: [
+        [
+          -28.80000010000001,
+          -14.431193969821793,
+          9.999999899999995
+        ],
+        [
+          28.80000010000001,
+          14.431193969821793,
+          13.000000100000003
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2392.8859776493664,
+      &quot;bounds&quot;: [
+        [
+          27.999999899999988,
+          -27.00000010000001,
+          4.999999899999998
+        ],
+        [
+          35.200000100000025,
+          27.00000010000001,
+          18.20000010000001
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2392.8859776493664,
+      &quot;bounds&quot;: [
+        [
+          -35.200000100000025,
+          -27.00000010000001,
+          4.999999899999998
+        ],
+        [
+          -27.999999899999988,
+          27.00000010000001,
+          18.20000010000001
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 60000.0,
+      &quot;bounds&quot;: [
+        [
+          -30.0,
+          -50.0,
+          0.0
+        ],
+        [
+          30.0,
+          50.0,
+          10.0
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 6370.832763209781,
+      &quot;bounds&quot;: [
+        [
+          -30.000000000000004,
+          -26.885465505693233,
+          13.0
+        ],
+        [
+          30.0,
+          26.885465505693244,
+          16.0
+        ]
+      ]
+    }
+  ],
+  &quot;overlaps&quot;: [
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 2,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 3,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 4,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 5,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 6,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 2,
+      &quot;second&quot;: 3,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 2,
+      &quot;second&quot;: 4,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 2,
+      &quot;second&quot;: 5,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 2,
+      &quot;second&quot;: 6,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 2,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 3,
+      &quot;second&quot;: 4,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 3,
+      &quot;second&quot;: 5,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 3,
+      &quot;second&quot;: 6,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 3,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 4,
+      &quot;second&quot;: 5,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 4,
+      &quot;second&quot;: 6,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 4,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 5,
+      &quot;second&quot;: 6,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 5,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 6,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    }
+  ]
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">79925.4409133834 / 79925.441</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>side_wall_mm = 6 mm · <a href="solidcraft/edit-01.png">picture</a></td>
+<td style="text-align: right;">81848.29556941727 / 81848.296</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h3>Native save and reopen</h3>
+<pre><code class="language-json">[
+  {
+    &quot;state&quot;: &quot;nominal-reopened&quot;,
+    &quot;file&quot;: &quot;nominal-reopened.sc&quot;,
+    &quot;bytes&quot;: 602479,
+    &quot;measured&quot;: {
+      &quot;solids&quot;: 7,
+      &quot;parts&quot;: [
+        {
+          &quot;volume&quot;: 3268.7690973547133,
+          &quot;bounds&quot;: [
+            [
+              24.0,
+              -28.000000000000004,
+              -3.2000000000000006
+            ],
+            [
+              35.20000000000001,
+              28.0,
+              13.500000000000004
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 3268.7690973547133,
+          &quot;bounds&quot;: [
+            [
+              -35.20000000000001,
+              -28.0,
+              -3.2000000000000006
+            ],
+            [
+              -24.0,
+              28.000000000000004,
+              13.500000000000004
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2231.2980102423617,
+          &quot;bounds&quot;: [
+            [
+              -28.8,
+              -14.43119386982179,
+              9.999999999999998
+            ],
+            [
+              28.8,
+              14.43119386982179,
+              13.0
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2392.885972610915,
+          &quot;bounds&quot;: [
+            [
+              28.0,
+              -27.0,
+              4.999999999999997
+            ],
+            [
+              35.20000000000001,
+              27.0,
+              18.200000000000003
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2392.885972610915,
+          &quot;bounds&quot;: [
+            [
+              -35.20000000000001,
+              -27.0,
+              4.999999999999997
+            ],
+            [
+              -28.0,
+              27.0,
+              18.200000000000003
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 60000.0,
+          &quot;bounds&quot;: [
+            [
+              -30.0,
+              -50.0,
+              0.0
+            ],
+            [
+              30.0,
+              50.0,
+              10.0
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 6370.832763209783,
+          &quot;bounds&quot;: [
+            [
+              -30.000000000000004,
+              -26.885465505693233,
+              13.0
+            ],
+            [
+              30.0,
+              26.885465505693244,
+              16.0
+            ]
+          ]
+        }
+      ],
+      &quot;volume&quot;: 79925.4409133834,
+      &quot;bounds&quot;: [
+        [
+          -35.20000000000001,
+          -50.0,
+          -3.2000000000000006
+        ],
+        [
+          35.20000000000001,
+          50.0,
+          18.200000000000003
+        ]
+      ]
+    },
+    &quot;step_volume&quot;: 79925.44085397235,
+    &quot;step_fixed_volume&quot;: 79925.43967877958,
+    &quot;step_integration_error&quot;: 6.897920844460934e-10,
+    &quot;step_solids&quot;: 7,
+    &quot;points&quot;: [
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          14.5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          11.5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          29,
+          0,
+          17
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -29,
+          0,
+          17
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          17
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          51,
+          5
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      }
+    ],
+    &quot;step_parts&quot;: [
+      {
+        &quot;volume&quot;: 3268.7690626107365,
+        &quot;bounds&quot;: [
+          [
+            23.99999989999998,
+            -28.000000100000012,
+            -3.200000100000002
+          ],
+          [
+            35.200000100000025,
+            28.000000100000015,
+            13.500000100000005
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 3268.7690626107365,
+        &quot;bounds&quot;: [
+          [
+            -35.200000100000025,
+            -28.000000100000015,
+            -3.200000100000002
+          ],
+          [
+            -23.99999989999998,
+            28.000000100000012,
+            13.500000100000005
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2231.2980102423685,
+        &quot;bounds&quot;: [
+          [
+            -28.80000010000001,
+            -14.431193969821793,
+            9.999999899999995
+          ],
+          [
+            28.80000010000001,
+            14.431193969821793,
+            13.000000100000003
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2392.8859776493664,
+        &quot;bounds&quot;: [
+          [
+            27.999999899999988,
+            -27.00000010000001,
+            4.999999899999998
+          ],
+          [
+            35.200000100000025,
+            27.00000010000001,
+            18.20000010000001
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2392.8859776493664,
+        &quot;bounds&quot;: [
+          [
+            -35.200000100000025,
+            -27.00000010000001,
+            4.999999899999998
+          ],
+          [
+            -27.999999899999988,
+            27.00000010000001,
+            18.20000010000001
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 60000.0,
+        &quot;bounds&quot;: [
+          [
+            -30.0,
+            -50.0,
+            0.0
+          ],
+          [
+            30.0,
+            50.0,
+            10.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 6370.832763209781,
+        &quot;bounds&quot;: [
+          [
+            -30.000000000000004,
+            -26.885465505693233,
+            13.0
+          ],
+          [
+            30.0,
+            26.885465505693244,
+            16.0
+          ]
+        ]
+      }
+    ],
+    &quot;overlaps&quot;: [
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 2,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 3,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 3,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 5,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 5,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 6,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;native_structure&quot;: {
+      &quot;format&quot;: &quot;solidcraft/107&quot;,
+      &quot;root_id&quot;: 0,
+      &quot;components&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;name&quot;: &quot;Vertical Side Dovetail Clamp&quot;
+        },
+        {
+          &quot;id&quot;: 3,
+          &quot;name&quot;: &quot;Rail&quot;
+        },
+        {
+          &quot;id&quot;: 18,
+          &quot;name&quot;: &quot;Center Bridge&quot;
+        },
+        {
+          &quot;id&quot;: 23,
+          &quot;name&quot;: &quot;Jaw&quot;
+        },
+        {
+          &quot;id&quot;: 39,
+          &quot;name&quot;: &quot;Wooden Slat&quot;
+        },
+        {
+          &quot;id&quot;: 42,
+          &quot;name&quot;: &quot;Acrylic Character&quot;
+        }
+      ],
+      &quot;occurrences&quot;: [
+        {
+          &quot;id&quot;: 2,
+          &quot;component&quot;: 1,
+          &quot;parent&quot;: 0,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 4,
+          &quot;component&quot;: 3,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 17,
+          &quot;component&quot;: 3,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 19,
+          &quot;component&quot;: 18,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 24,
+          &quot;component&quot;: 23,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 38,
+          &quot;component&quot;: 23,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 40,
+          &quot;component&quot;: 39,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 43,
+          &quot;component&quot;: 42,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        }
+      ],
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;side_wall_mm&quot;,
+          &quot;expression&quot;: &quot;5 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        },
+        {
+          &quot;name&quot;: &quot;fillet_radius_mm&quot;,
+          &quot;expression&quot;: &quot;0.2 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        },
+        {
+          &quot;name&quot;: &quot;dovetail_side_clearance_mm&quot;,
+          &quot;expression&quot;: &quot;0.24 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        }
+      ],
+      &quot;features&quot;: [
+        {
+          &quot;id&quot;: 5,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 6,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 7,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 8,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 9,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 10,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 11,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 12,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 13,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 14,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 15,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 16,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: 20,
+          &quot;component&quot;: 18,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 21,
+          &quot;component&quot;: 18,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 22,
+          &quot;component&quot;: 18,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: 25,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 26,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 27,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 28,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 29,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 30,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 31,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 32,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 33,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 34,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 35,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 36,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 37,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: 41,
+          &quot;component&quot;: 39,
+          &quot;type&quot;: &quot;box&quot;
+        },
+        {
+          &quot;id&quot;: 44,
+          &quot;component&quot;: 42,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 45,
+          &quot;component&quot;: 42,
+          &quot;type&quot;: &quot;extrude&quot;
+        }
+      ]
+    }
+  },
+  {
+    &quot;state&quot;: &quot;edited-reopened&quot;,
+    &quot;file&quot;: &quot;edited-reopened.sc&quot;,
+    &quot;bytes&quot;: 619859,
+    &quot;measured&quot;: {
+      &quot;solids&quot;: 7,
+      &quot;parts&quot;: [
+        {
+          &quot;volume&quot;: 3787.826761276137,
+          &quot;bounds&quot;: [
+            [
+              24.0,
+              -28.000000000000004,
+              -3.2
+            ],
+            [
+              36.2,
+              28.0,
+              13.500000000000004
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 3787.826761276137,
+          &quot;bounds&quot;: [
+            [
+              -36.2,
+              -28.0,
+              -3.2
+            ],
+            [
+              -24.0,
+              28.000000000000004,
+              13.500000000000004
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2231.2980102423617,
+          &quot;bounds&quot;: [
+            [
+              -28.8,
+              -14.43119386982179,
+              9.999999999999998
+            ],
+            [
+              28.8,
+              14.43119386982179,
+              13.0
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2835.2556367064294,
+          &quot;bounds&quot;: [
+            [
+              28.0,
+              -27.0,
+              4.999999999999997
+            ],
+            [
+              36.20000000000001,
+              27.0,
+              18.200000000000003
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2835.2556367064294,
+          &quot;bounds&quot;: [
+            [
+              -36.20000000000001,
+              -27.0,
+              4.999999999999997
+            ],
+            [
+              -28.0,
+              27.0,
+              18.200000000000003
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 60000.0,
+          &quot;bounds&quot;: [
+            [
+              -30.0,
+              -50.0,
+              0.0
+            ],
+            [
+              30.0,
+              50.0,
+              10.0
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 6370.832763209783,
+          &quot;bounds&quot;: [
+            [
+              -30.000000000000004,
+              -26.885465505693233,
+              13.0
+            ],
+            [
+              30.0,
+              26.885465505693244,
+              16.0
+            ]
+          ]
+        }
+      ],
+      &quot;volume&quot;: 81848.29556941727,
+      &quot;bounds&quot;: [
+        [
+          -36.20000000000001,
+          -50.0,
+          -3.2
+        ],
+        [
+          36.20000000000001,
+          50.0,
+          18.200000000000003
+        ]
+      ]
+    },
+    &quot;step_volume&quot;: 81848.29552523135,
+    &quot;step_fixed_volume&quot;: 81848.29543077225,
+    &quot;step_integration_error&quot;: 8.941444493753829e-10,
+    &quot;step_solids&quot;: 7,
+    &quot;points&quot;: [
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          14.5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          11.5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          29,
+          0,
+          17
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -29,
+          0,
+          17
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          17
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          51,
+          5
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      }
+    ],
+    &quot;step_parts&quot;: [
+      {
+        &quot;volume&quot;: 3787.826734782791,
+        &quot;bounds&quot;: [
+          [
+            23.99999989999998,
+            -28.000000100000012,
+            -3.200000100000002
+          ],
+          [
+            36.20000010000002,
+            28.000000100000015,
+            13.500000100000005
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 3787.826734782791,
+        &quot;bounds&quot;: [
+          [
+            -36.20000010000002,
+            -28.000000100000015,
+            -3.200000100000002
+          ],
+          [
+            -23.99999989999998,
+            28.000000100000012,
+            13.500000100000005
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2231.2980102423685,
+        &quot;bounds&quot;: [
+          [
+            -28.80000010000001,
+            -14.431193969821793,
+            9.999999899999995
+          ],
+          [
+            28.80000010000001,
+            14.431193969821793,
+            13.000000100000003
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2835.2556411068135,
+        &quot;bounds&quot;: [
+          [
+            27.999999899999988,
+            -27.00000010000001,
+            4.999999899999998
+          ],
+          [
+            36.200000100000025,
+            27.00000010000001,
+            18.20000010000001
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2835.2556411068135,
+        &quot;bounds&quot;: [
+          [
+            -36.200000100000025,
+            -27.00000010000001,
+            4.999999899999998
+          ],
+          [
+            -27.999999899999988,
+            27.00000010000001,
+            18.20000010000001
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 60000.0,
+        &quot;bounds&quot;: [
+          [
+            -30.0,
+            -50.0,
+            0.0
+          ],
+          [
+            30.0,
+            50.0,
+            10.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 6370.832763209781,
+        &quot;bounds&quot;: [
+          [
+            -30.000000000000004,
+            -26.885465505693233,
+            13.0
+          ],
+          [
+            30.0,
+            26.885465505693244,
+            16.0
+          ]
+        ]
+      }
+    ],
+    &quot;overlaps&quot;: [
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 2,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 3,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 3,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 5,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 5,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 6,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;native_structure&quot;: {
+      &quot;format&quot;: &quot;solidcraft/107&quot;,
+      &quot;root_id&quot;: 0,
+      &quot;components&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;name&quot;: &quot;Vertical Side Dovetail Clamp&quot;
+        },
+        {
+          &quot;id&quot;: 3,
+          &quot;name&quot;: &quot;Rail&quot;
+        },
+        {
+          &quot;id&quot;: 18,
+          &quot;name&quot;: &quot;Center Bridge&quot;
+        },
+        {
+          &quot;id&quot;: 23,
+          &quot;name&quot;: &quot;Jaw&quot;
+        },
+        {
+          &quot;id&quot;: 39,
+          &quot;name&quot;: &quot;Wooden Slat&quot;
+        },
+        {
+          &quot;id&quot;: 42,
+          &quot;name&quot;: &quot;Acrylic Character&quot;
+        }
+      ],
+      &quot;occurrences&quot;: [
+        {
+          &quot;id&quot;: 2,
+          &quot;component&quot;: 1,
+          &quot;parent&quot;: 0,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 4,
+          &quot;component&quot;: 3,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 17,
+          &quot;component&quot;: 3,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 19,
+          &quot;component&quot;: 18,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 24,
+          &quot;component&quot;: 23,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 38,
+          &quot;component&quot;: 23,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 40,
+          &quot;component&quot;: 39,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: 43,
+          &quot;component&quot;: 42,
+          &quot;parent&quot;: 1,
+          &quot;transform&quot;: [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        }
+      ],
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;side_wall_mm&quot;,
+          &quot;expression&quot;: &quot;6 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        },
+        {
+          &quot;name&quot;: &quot;fillet_radius_mm&quot;,
+          &quot;expression&quot;: &quot;0.2 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        },
+        {
+          &quot;name&quot;: &quot;dovetail_side_clearance_mm&quot;,
+          &quot;expression&quot;: &quot;0.24 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        }
+      ],
+      &quot;features&quot;: [
+        {
+          &quot;id&quot;: 5,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 6,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 7,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 8,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 9,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 10,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 11,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 12,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 13,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 14,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 15,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 16,
+          &quot;component&quot;: 3,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: 20,
+          &quot;component&quot;: 18,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 21,
+          &quot;component&quot;: 18,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 22,
+          &quot;component&quot;: 18,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: 25,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 26,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 27,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 28,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 29,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 30,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 31,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 32,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 33,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 34,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 35,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: 36,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: 37,
+          &quot;component&quot;: 23,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: 41,
+          &quot;component&quot;: 39,
+          &quot;type&quot;: &quot;box&quot;
+        },
+        {
+          &quot;id&quot;: 44,
+          &quot;component&quot;: 42,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: 45,
+          &quot;component&quot;: 42,
+          &quot;type&quot;: &quot;extrude&quot;
+        }
+      ]
+    }
+  }
+]
+</code></pre>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 79925.44122922997,
+    &quot;bounds&quot;: [
+      [
+        -35.2,
+        -50,
+        -3.2
+      ],
+      [
+        35.2,
+        50,
+        18.2
+      ]
+    ],
+    &quot;solids&quot;: 7,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: [
+      {
+        &quot;name&quot;: &quot;Right Rail&quot;,
+        &quot;volume&quot;: 3268.7691881040464,
+        &quot;bounds&quot;: [
+          [
+            24,
+            -28,
+            -3.2
+          ],
+          [
+            35.2,
+            28,
+            13.5
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Left Rail&quot;,
+        &quot;volume&quot;: 3268.7691881040464,
+        &quot;bounds&quot;: [
+          [
+            -35.2,
+            -28,
+            -3.2
+          ],
+          [
+            -24,
+            28,
+            13.5
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Center Bridge&quot;,
+        &quot;volume&quot;: 2231.2980102630822,
+        &quot;bounds&quot;: [
+          [
+            -28.8,
+            -14.431193869821788,
+            10
+          ],
+          [
+            28.8,
+            14.431193869821788,
+            13
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Right Jaw&quot;,
+        &quot;volume&quot;: 2392.8860397745066,
+        &quot;bounds&quot;: [
+          [
+            28,
+            -27,
+            5
+          ],
+          [
+            35.2,
+            27,
+            18.2
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Left Jaw&quot;,
+        &quot;volume&quot;: 2392.8860397745066,
+        &quot;bounds&quot;: [
+          [
+            -35.2,
+            -27,
+            5
+          ],
+          [
+            -28,
+            27,
+            18.2
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Wooden Slat&quot;,
+        &quot;volume&quot;: 60000,
+        &quot;bounds&quot;: [
+          [
+            -30,
+            -50,
+            0
+          ],
+          [
+            30,
+            50,
+            10
+          ]
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Acrylic Character&quot;,
+        &quot;volume&quot;: 6370.832763209781,
+        &quot;bounds&quot;: [
+          [
+            -30,
+            -26.885465505693237,
+            13
+          ],
+          [
+            30,
+            26.885465505693237,
+            16
+          ]
+        ]
+      }
+    ]
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 7,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 3268.769098655144,
+        &quot;bounds&quot;: [
+          [
+            24.0,
+            -28.0,
+            -3.2
+          ],
+          [
+            35.2,
+            28.0,
+            13.5
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 3268.769098655144,
+        &quot;bounds&quot;: [
+          [
+            -35.2,
+            -28.0,
+            -3.2
+          ],
+          [
+            -24.0,
+            28.0,
+            13.5
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2231.2980102423667,
+        &quot;bounds&quot;: [
+          [
+            -28.8,
+            -14.431193869821788,
+            10.0
+          ],
+          [
+            28.8,
+            14.431193869821788,
+            13.0000001
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2392.8859730453223,
+        &quot;bounds&quot;: [
+          [
+            28.0,
+            -27.0,
+            4.999999999999999
+          ],
+          [
+            35.2,
+            27.0,
+            18.2
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2392.8859730453223,
+        &quot;bounds&quot;: [
+          [
+            -35.2,
+            -27.0,
+            4.999999999999999
+          ],
+          [
+            -28.0,
+            27.0,
+            18.2
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 60000.0,
+        &quot;bounds&quot;: [
+          [
+            -30.0,
+            -50.0,
+            0.0
+          ],
+          [
+            30.0,
+            50.0,
+            10.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 6370.832763209784,
+        &quot;bounds&quot;: [
+          [
+            -30.0,
+            -26.885465505693237,
+            13.0
+          ],
+          [
+            30.0,
+            26.885465505693244,
+            16.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 79925.44091685308,
+    &quot;bounds&quot;: [
+      [
+        -35.2,
+        -50.0,
+        -3.2
+      ],
+      [
+        35.2,
+        50.0,
+        18.2
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 79925.44091685423,
+  &quot;step_fixed_volume&quot;: 79925.44091685418,
+  &quot;step_integration_error&quot;: 4.678940627065659e-15,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Individual assembly solids and interference</h3>
+<pre><code class="language-json">{
+  &quot;expected&quot;: [
+    {
+      &quot;name&quot;: &quot;Right Rail&quot;,
+      &quot;volume&quot;: 3268.7691881040464,
+      &quot;bounds&quot;: [
+        [
+          24,
+          -28,
+          -3.2
+        ],
+        [
+          35.2,
+          28,
+          13.5
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Left Rail&quot;,
+      &quot;volume&quot;: 3268.7691881040464,
+      &quot;bounds&quot;: [
+        [
+          -35.2,
+          -28,
+          -3.2
+        ],
+        [
+          -24,
+          28,
+          13.5
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Center Bridge&quot;,
+      &quot;volume&quot;: 2231.2980102630822,
+      &quot;bounds&quot;: [
+        [
+          -28.8,
+          -14.431193869821788,
+          10
+        ],
+        [
+          28.8,
+          14.431193869821788,
+          13
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Right Jaw&quot;,
+      &quot;volume&quot;: 2392.8860397745066,
+      &quot;bounds&quot;: [
+        [
+          28,
+          -27,
+          5
+        ],
+        [
+          35.2,
+          27,
+          18.2
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Left Jaw&quot;,
+      &quot;volume&quot;: 2392.8860397745066,
+      &quot;bounds&quot;: [
+        [
+          -35.2,
+          -27,
+          5
+        ],
+        [
+          -28,
+          27,
+          18.2
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Wooden Slat&quot;,
+      &quot;volume&quot;: 60000,
+      &quot;bounds&quot;: [
+        [
+          -30,
+          -50,
+          0
+        ],
+        [
+          30,
+          50,
+          10
+        ]
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Acrylic Character&quot;,
+      &quot;volume&quot;: 6370.832763209781,
+      &quot;bounds&quot;: [
+        [
+          -30,
+          -26.885465505693237,
+          13
+        ],
+        [
+          30,
+          26.885465505693237,
+          16
+        ]
+      ]
+    }
+  ],
+  &quot;native&quot;: [
+    {
+      &quot;volume&quot;: 3268.769098655144,
+      &quot;bounds&quot;: [
+        [
+          24.0,
+          -28.0,
+          -3.2
+        ],
+        [
+          35.2,
+          28.0,
+          13.5
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 3268.769098655144,
+      &quot;bounds&quot;: [
+        [
+          -35.2,
+          -28.0,
+          -3.2
+        ],
+        [
+          -24.0,
+          28.0,
+          13.5
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2231.2980102423667,
+      &quot;bounds&quot;: [
+        [
+          -28.8,
+          -14.431193869821788,
+          10.0
+        ],
+        [
+          28.8,
+          14.431193869821788,
+          13.0000001
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2392.8859730453223,
+      &quot;bounds&quot;: [
+        [
+          28.0,
+          -27.0,
+          4.999999999999999
+        ],
+        [
+          35.2,
+          27.0,
+          18.2
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2392.8859730453223,
+      &quot;bounds&quot;: [
+        [
+          -35.2,
+          -27.0,
+          4.999999999999999
+        ],
+        [
+          -28.0,
+          27.0,
+          18.2
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 60000.0,
+      &quot;bounds&quot;: [
+        [
+          -30.0,
+          -50.0,
+          0.0
+        ],
+        [
+          30.0,
+          50.0,
+          10.0
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 6370.832763209784,
+      &quot;bounds&quot;: [
+        [
+          -30.0,
+          -26.885465505693237,
+          13.0
+        ],
+        [
+          30.0,
+          26.885465505693244,
+          16.0
+        ]
+      ]
+    }
+  ],
+  &quot;step&quot;: [
+    {
+      &quot;volume&quot;: 3268.769098655224,
+      &quot;bounds&quot;: [
+        [
+          24.0,
+          -28.0,
+          -3.2
+        ],
+        [
+          35.2,
+          28.0,
+          13.5
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 3268.769098655224,
+      &quot;bounds&quot;: [
+        [
+          -35.2,
+          -28.0,
+          -3.2
+        ],
+        [
+          -24.0,
+          28.0,
+          13.5
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2231.2980102431484,
+      &quot;bounds&quot;: [
+        [
+          -28.8,
+          -14.43119386982,
+          9.9999999
+        ],
+        [
+          28.8,
+          14.431193869822,
+          13.0000001
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2392.8859730453737,
+      &quot;bounds&quot;: [
+        [
+          28.0,
+          -27.0,
+          5.0
+        ],
+        [
+          35.2,
+          27.0,
+          18.2
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 2392.8859730453737,
+      &quot;bounds&quot;: [
+        [
+          -35.2,
+          -27.0,
+          5.0
+        ],
+        [
+          -28.0,
+          27.0,
+          18.2
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 60000.0,
+      &quot;bounds&quot;: [
+        [
+          -30.0,
+          -50.0,
+          0.0
+        ],
+        [
+          30.0,
+          50.0,
+          10.0
+        ]
+      ]
+    },
+    {
+      &quot;volume&quot;: 6370.832763209896,
+      &quot;bounds&quot;: [
+        [
+          -30.0,
+          -26.88546550569,
+          13.0
+        ],
+        [
+          30.0,
+          26.885465505693,
+          16.0
+        ]
+      ]
+    }
+  ],
+  &quot;overlaps&quot;: [
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 2,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 3,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 4,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 5,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 6,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 1,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 2,
+      &quot;second&quot;: 3,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 2,
+      &quot;second&quot;: 4,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 2,
+      &quot;second&quot;: 5,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 2,
+      &quot;second&quot;: 6,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 2,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 3,
+      &quot;second&quot;: 4,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 3,
+      &quot;second&quot;: 5,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 3,
+      &quot;second&quot;: 6,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 3,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 4,
+      &quot;second&quot;: 5,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 4,
+      &quot;second&quot;: 6,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 4,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 5,
+      &quot;second&quot;: 6,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 5,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    },
+    {
+      &quot;first&quot;: 6,
+      &quot;second&quot;: 7,
+      &quot;volume&quot;: 0.0
+    }
+  ]
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">79925.44091685308 / 79925.441</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>side_wall_mm = 6 mm · <a href="mitcad/edit-01.png">picture</a></td>
+<td style="text-align: right;">81848.29557166426 / 81848.296</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h3>Native save and reopen</h3>
+<pre><code class="language-json">[
+  {
+    &quot;state&quot;: &quot;nominal-reopened&quot;,
+    &quot;file&quot;: &quot;nominal-reopened.mitcad&quot;,
+    &quot;bytes&quot;: 138098,
+    &quot;measured&quot;: {
+      &quot;solids&quot;: 7,
+      &quot;parts&quot;: [
+        {
+          &quot;volume&quot;: 3268.769098655144,
+          &quot;bounds&quot;: [
+            [
+              24.0,
+              -28.0,
+              -3.2
+            ],
+            [
+              35.2,
+              28.0,
+              13.5
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 3268.769098655144,
+          &quot;bounds&quot;: [
+            [
+              -35.2,
+              -28.0,
+              -3.2
+            ],
+            [
+              -24.0,
+              28.0,
+              13.5
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2231.2980102423667,
+          &quot;bounds&quot;: [
+            [
+              -28.8,
+              -14.431193869821788,
+              10.0
+            ],
+            [
+              28.8,
+              14.431193869821788,
+              13.0000001
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2392.8859730453223,
+          &quot;bounds&quot;: [
+            [
+              28.0,
+              -27.0,
+              4.999999999999999
+            ],
+            [
+              35.2,
+              27.0,
+              18.2
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2392.8859730453223,
+          &quot;bounds&quot;: [
+            [
+              -35.2,
+              -27.0,
+              4.999999999999999
+            ],
+            [
+              -28.0,
+              27.0,
+              18.2
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 60000.0,
+          &quot;bounds&quot;: [
+            [
+              -30.0,
+              -50.0,
+              0.0
+            ],
+            [
+              30.0,
+              50.0,
+              10.0
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 6370.832763209784,
+          &quot;bounds&quot;: [
+            [
+              -30.0,
+              -26.885465505693237,
+              13.0
+            ],
+            [
+              30.0,
+              26.885465505693244,
+              16.0
+            ]
+          ]
+        }
+      ],
+      &quot;volume&quot;: 79925.44091685308,
+      &quot;bounds&quot;: [
+        [
+          -35.2,
+          -50.0,
+          -3.2
+        ],
+        [
+          35.2,
+          50.0,
+          18.2
+        ]
+      ]
+    },
+    &quot;step_volume&quot;: 79925.44091685423,
+    &quot;step_fixed_volume&quot;: 79925.44091685418,
+    &quot;step_integration_error&quot;: 4.678940627065659e-15,
+    &quot;step_solids&quot;: 7,
+    &quot;points&quot;: [
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          14.5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          11.5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          29,
+          0,
+          17
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -29,
+          0,
+          17
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          17
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          51,
+          5
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      }
+    ],
+    &quot;step_parts&quot;: [
+      {
+        &quot;volume&quot;: 3268.769098655224,
+        &quot;bounds&quot;: [
+          [
+            24.0,
+            -28.0,
+            -3.2
+          ],
+          [
+            35.2,
+            28.0,
+            13.5
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 3268.769098655224,
+        &quot;bounds&quot;: [
+          [
+            -35.2,
+            -28.0,
+            -3.2
+          ],
+          [
+            -24.0,
+            28.0,
+            13.5
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2231.2980102431484,
+        &quot;bounds&quot;: [
+          [
+            -28.8,
+            -14.43119386982,
+            9.9999999
+          ],
+          [
+            28.8,
+            14.431193869822,
+            13.0000001
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2392.8859730453737,
+        &quot;bounds&quot;: [
+          [
+            28.0,
+            -27.0,
+            5.0
+          ],
+          [
+            35.2,
+            27.0,
+            18.2
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2392.8859730453737,
+        &quot;bounds&quot;: [
+          [
+            -35.2,
+            -27.0,
+            5.0
+          ],
+          [
+            -28.0,
+            27.0,
+            18.2
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 60000.0,
+        &quot;bounds&quot;: [
+          [
+            -30.0,
+            -50.0,
+            0.0
+          ],
+          [
+            30.0,
+            50.0,
+            10.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 6370.832763209896,
+        &quot;bounds&quot;: [
+          [
+            -30.0,
+            -26.88546550569,
+            13.0
+          ],
+          [
+            30.0,
+            26.885465505693,
+            16.0
+          ]
+        ]
+      }
+    ],
+    &quot;overlaps&quot;: [
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 2,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 3,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 3,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 5,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 5,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 6,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;native_structure&quot;: {
+      &quot;format&quot;: &quot;mitcad&quot;,
+      &quot;root_id&quot;: &quot;C0&quot;,
+      &quot;components&quot;: [
+        {
+          &quot;id&quot;: &quot;C2&quot;,
+          &quot;name&quot;: &quot;Vertical Side Dovetail Clamp&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C3&quot;,
+          &quot;name&quot;: &quot;Rail&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C4&quot;,
+          &quot;name&quot;: &quot;Center Bridge&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C5&quot;,
+          &quot;name&quot;: &quot;Jaw&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C6&quot;,
+          &quot;name&quot;: &quot;Wooden Slat&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C7&quot;,
+          &quot;name&quot;: &quot;Acrylic Character&quot;
+        }
+      ],
+      &quot;occurrences&quot;: [
+        {
+          &quot;id&quot;: &quot;O2&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;parent&quot;: &quot;C0&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O3&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O4&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O5&quot;,
+          &quot;component&quot;: &quot;C4&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O6&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O7&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O8&quot;,
+          &quot;component&quot;: &quot;C6&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O9&quot;,
+          &quot;component&quot;: &quot;C7&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;side_wall_mm&quot;,
+          &quot;expression&quot;: &quot;5 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        },
+        {
+          &quot;name&quot;: &quot;fillet_radius_mm&quot;,
+          &quot;expression&quot;: &quot;0.2 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        },
+        {
+          &quot;name&quot;: &quot;dovetail_side_clearance_mm&quot;,
+          &quot;expression&quot;: &quot;0.24 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        }
+      ],
+      &quot;features&quot;: [
+        {
+          &quot;id&quot;: &quot;F1&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F2&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F3&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F4&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F100004&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F5&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F6&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F100006&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F7&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;construction_plane&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F8&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F9&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F100009&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F10&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F11&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F100011&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F12&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F13&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F14&quot;,
+          &quot;component&quot;: &quot;C4&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F15&quot;,
+          &quot;component&quot;: &quot;C4&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F16&quot;,
+          &quot;component&quot;: &quot;C4&quot;,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F17&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F18&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F19&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F20&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F21&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F22&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F23&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F24&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F25&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F26&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F27&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F28&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F29&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F30&quot;,
+          &quot;component&quot;: &quot;C6&quot;,
+          &quot;type&quot;: &quot;box&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F31&quot;,
+          &quot;component&quot;: &quot;C7&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F32&quot;,
+          &quot;component&quot;: &quot;C7&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        }
+      ]
+    }
+  },
+  {
+    &quot;state&quot;: &quot;edited-reopened&quot;,
+    &quot;file&quot;: &quot;edited-reopened.mitcad&quot;,
+    &quot;bytes&quot;: 138098,
+    &quot;measured&quot;: {
+      &quot;solids&quot;: 7,
+      &quot;parts&quot;: [
+        {
+          &quot;volume&quot;: 3787.8267623447778,
+          &quot;bounds&quot;: [
+            [
+              24.0,
+              -28.0,
+              -3.2
+            ],
+            [
+              36.2,
+              28.0,
+              13.5
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 3787.8267623447778,
+          &quot;bounds&quot;: [
+            [
+              -36.2,
+              -28.0,
+              -3.2
+            ],
+            [
+              -24.0,
+              28.0,
+              13.5
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2231.2980102423667,
+          &quot;bounds&quot;: [
+            [
+              -28.8,
+              -14.431193869821788,
+              10.0
+            ],
+            [
+              28.8,
+              14.431193869821788,
+              13.0000001
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2835.2556367612783,
+          &quot;bounds&quot;: [
+            [
+              28.0,
+              -27.0,
+              4.999999999999999
+            ],
+            [
+              36.2,
+              27.0,
+              18.2
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 2835.2556367612783,
+          &quot;bounds&quot;: [
+            [
+              -36.2,
+              -27.0,
+              4.999999999999999
+            ],
+            [
+              -28.0,
+              27.0,
+              18.2
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 60000.0,
+          &quot;bounds&quot;: [
+            [
+              -30.0,
+              -50.0,
+              0.0
+            ],
+            [
+              30.0,
+              50.0,
+              10.0
+            ]
+          ]
+        },
+        {
+          &quot;volume&quot;: 6370.832763209784,
+          &quot;bounds&quot;: [
+            [
+              -30.0,
+              -26.885465505693237,
+              13.0
+            ],
+            [
+              30.0,
+              26.885465505693244,
+              16.0
+            ]
+          ]
+        }
+      ],
+      &quot;volume&quot;: 81848.29557166426,
+      &quot;bounds&quot;: [
+        [
+          -36.2,
+          -50.0,
+          -3.2
+        ],
+        [
+          36.2,
+          50.0,
+          18.2
+        ]
+      ]
+    },
+    &quot;step_volume&quot;: 81848.29557166544,
+    &quot;step_fixed_volume&quot;: 81848.29557166537,
+    &quot;step_integration_error&quot;: 6.681307860543044e-15,
+    &quot;step_solids&quot;: 7,
+    &quot;points&quot;: [
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          14.5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          11.5
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          29,
+          0,
+          17
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          -29,
+          0,
+          17
+        ],
+        &quot;expected&quot;: true,
+        &quot;actual&quot;: true
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          0,
+          17
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      },
+      {
+        &quot;point&quot;: [
+          0,
+          51,
+          5
+        ],
+        &quot;expected&quot;: false,
+        &quot;actual&quot;: false
+      }
+    ],
+    &quot;step_parts&quot;: [
+      {
+        &quot;volume&quot;: 3787.826762344856,
+        &quot;bounds&quot;: [
+          [
+            24.0,
+            -28.0,
+            -3.2
+          ],
+          [
+            36.2,
+            28.0,
+            13.5
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 3787.826762344856,
+        &quot;bounds&quot;: [
+          [
+            -36.2,
+            -28.0,
+            -3.2
+          ],
+          [
+            -24.0,
+            28.0,
+            13.5
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2231.2980102431484,
+        &quot;bounds&quot;: [
+          [
+            -28.8,
+            -14.43119386982,
+            9.9999999
+          ],
+          [
+            28.8,
+            14.431193869822,
+            13.0000001
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2835.2556367613374,
+        &quot;bounds&quot;: [
+          [
+            28.0,
+            -27.0,
+            5.0
+          ],
+          [
+            36.2,
+            27.0,
+            18.2
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 2835.2556367613374,
+        &quot;bounds&quot;: [
+          [
+            -36.2,
+            -27.0,
+            5.0
+          ],
+          [
+            -28.0,
+            27.0,
+            18.2
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 60000.0,
+        &quot;bounds&quot;: [
+          [
+            -30.0,
+            -50.0,
+            0.0
+          ],
+          [
+            30.0,
+            50.0,
+            10.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 6370.832763209896,
+        &quot;bounds&quot;: [
+          [
+            -30.0,
+            -26.88546550569,
+            13.0
+          ],
+          [
+            30.0,
+            26.885465505693,
+            16.0
+          ]
+        ]
+      }
+    ],
+    &quot;overlaps&quot;: [
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 2,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 3,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 1,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 3,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 2,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 4,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 3,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 5,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 4,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 5,
+        &quot;second&quot;: 6,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 5,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      },
+      {
+        &quot;first&quot;: 6,
+        &quot;second&quot;: 7,
+        &quot;volume&quot;: 0.0
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;native_structure&quot;: {
+      &quot;format&quot;: &quot;mitcad&quot;,
+      &quot;root_id&quot;: &quot;C0&quot;,
+      &quot;components&quot;: [
+        {
+          &quot;id&quot;: &quot;C2&quot;,
+          &quot;name&quot;: &quot;Vertical Side Dovetail Clamp&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C3&quot;,
+          &quot;name&quot;: &quot;Rail&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C4&quot;,
+          &quot;name&quot;: &quot;Center Bridge&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C5&quot;,
+          &quot;name&quot;: &quot;Jaw&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C6&quot;,
+          &quot;name&quot;: &quot;Wooden Slat&quot;
+        },
+        {
+          &quot;id&quot;: &quot;C7&quot;,
+          &quot;name&quot;: &quot;Acrylic Character&quot;
+        }
+      ],
+      &quot;occurrences&quot;: [
+        {
+          &quot;id&quot;: &quot;O2&quot;,
+          &quot;component&quot;: &quot;C2&quot;,
+          &quot;parent&quot;: &quot;C0&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O3&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O4&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O5&quot;,
+          &quot;component&quot;: &quot;C4&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O6&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O7&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O8&quot;,
+          &quot;component&quot;: &quot;C6&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          &quot;id&quot;: &quot;O9&quot;,
+          &quot;component&quot;: &quot;C7&quot;,
+          &quot;parent&quot;: &quot;C2&quot;,
+          &quot;transform&quot;: [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      &quot;parameters&quot;: [
+        {
+          &quot;name&quot;: &quot;side_wall_mm&quot;,
+          &quot;expression&quot;: &quot;6 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        },
+        {
+          &quot;name&quot;: &quot;fillet_radius_mm&quot;,
+          &quot;expression&quot;: &quot;0.2 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        },
+        {
+          &quot;name&quot;: &quot;dovetail_side_clearance_mm&quot;,
+          &quot;expression&quot;: &quot;0.24 mm&quot;,
+          &quot;unit&quot;: &quot;mm&quot;
+        }
+      ],
+      &quot;features&quot;: [
+        {
+          &quot;id&quot;: &quot;F1&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F2&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F3&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F4&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F100004&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F5&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F6&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F100006&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F7&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;construction_plane&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F8&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F9&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F100009&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F10&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F11&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F100011&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F12&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F13&quot;,
+          &quot;component&quot;: &quot;C3&quot;,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F14&quot;,
+          &quot;component&quot;: &quot;C4&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F15&quot;,
+          &quot;component&quot;: &quot;C4&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F16&quot;,
+          &quot;component&quot;: &quot;C4&quot;,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F17&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F18&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F19&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F20&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F21&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F22&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F23&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F24&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F25&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F26&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F27&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F28&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;combine&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F29&quot;,
+          &quot;component&quot;: &quot;C5&quot;,
+          &quot;type&quot;: &quot;fillet&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F30&quot;,
+          &quot;component&quot;: &quot;C6&quot;,
+          &quot;type&quot;: &quot;box&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F31&quot;,
+          &quot;component&quot;: &quot;C7&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        {
+          &quot;id&quot;: &quot;F32&quot;,
+          &quot;component&quot;: &quot;C7&quot;,
+          &quot;type&quot;: &quot;extrude&quot;
+        }
+      ]
+    }
+  }
+]
+</code></pre></main></html>

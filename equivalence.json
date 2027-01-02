@@ -1,0 +1,3020 @@
+[
+  {
+    "id": "finished-row-pattern-vs-explicit",
+    "left": {
+      "case": "feature_chains/nested-tooling-row-before",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/nested-tooling-row-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "finished-row-pattern-vs-explicit",
+    "left": {
+      "case": "feature_chains/nested-tooling-row-before",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/nested-tooling-row-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "cut-row-pattern-vs-explicit",
+    "left": {
+      "case": "feature_chains/nested-tooling-row-after",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/nested-tooling-row-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "cut-row-pattern-vs-explicit",
+    "left": {
+      "case": "feature_chains/nested-tooling-row-after",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/nested-tooling-row-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "nested-pattern-vs-explicit",
+    "left": {
+      "case": "feature_chains/nested-tooling-plate",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/nested-tooling-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "nested-pattern-vs-explicit",
+    "left": {
+      "case": "feature_chains/nested-tooling-plate",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/nested-tooling-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mirrored-rows-vs-explicit",
+    "left": {
+      "case": "through_patterns/mirrored-rows",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "through_patterns/mirrored-rows-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mirrored-rows-vs-explicit",
+    "left": {
+      "case": "through_patterns/mirrored-rows",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "through_patterns/mirrored-rows-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mirrored-finite-vs-explicit",
+    "left": {
+      "case": "through_patterns/mirrored-rows-finite",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "through_patterns/mirrored-rows-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mirrored-finite-vs-explicit",
+    "left": {
+      "case": "through_patterns/mirrored-rows-finite",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "through_patterns/mirrored-rows-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "asymmetric-mirror-vs-explicit",
+    "left": {
+      "case": "through_patterns/asymmetric-mirror",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "through_patterns/asymmetric-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "asymmetric-mirror-vs-explicit",
+    "left": {
+      "case": "through_patterns/asymmetric-mirror",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "through_patterns/asymmetric-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "edited-six-bolt-flange-vs-fresh",
+    "left": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "edit-01.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/counterbored-flange-fresh-six",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "edited-six-bolt-flange-vs-fresh",
+    "left": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "edit-01.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/counterbored-flange-fresh-six",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "flange-return-to-start",
+    "left": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "edit-04.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "flange-return-to-start",
+    "left": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "edit-04.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "edited-four-row-heatsink-vs-fresh",
+    "left": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "edit-01.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/pin-fin-heatsink-fresh-four",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "edited-four-row-heatsink-vs-fresh",
+    "left": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "edit-01.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/pin-fin-heatsink-fresh-four",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "heatsink-return-to-start",
+    "left": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "edit-03.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "heatsink-return-to-start",
+    "left": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "edit-03.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "flange-cross-backend",
+    "left": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "edit-01.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/counterbored-flange",
+      "file": "edit-01.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "heatsink-cross-backend",
+    "left": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "edit-01.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "feature_chains/pin-fin-heatsink",
+      "file": "edit-01.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "corner-bracket-fillet-production-reference",
+    "left": {
+      "case": "corner_bracket/fillet",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "reference": "cases/corner_bracket/reference/production-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step",
+      "backend": "reference",
+      "file": "production-reference.step",
+      "raw_status": "retained_reference"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "corner-bracket-fillet-production-reference",
+    "left": {
+      "case": "corner_bracket/fillet",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "reference": "cases/corner_bracket/reference/production-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step",
+      "backend": "reference",
+      "file": "production-reference.step",
+      "raw_status": "retained_reference"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "corner-bracket-fillet-outline-production-reference",
+    "left": {
+      "case": "corner_bracket/fillet-outline",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "reference": "cases/corner_bracket/reference/production-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step",
+      "backend": "reference",
+      "file": "production-reference.step",
+      "raw_status": "retained_reference"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "corner-bracket-fillet-outline-production-reference",
+    "left": {
+      "case": "corner_bracket/fillet-outline",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "reference": "cases/corner_bracket/reference/production-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/corner_bracket/reference/production-reference.step",
+      "backend": "reference",
+      "file": "production-reference.step",
+      "raw_status": "retained_reference"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "flex-bench-dog-flat-reference",
+    "left": {
+      "case": "flex_bench_dog/flat",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "reference": "cases/flex_bench_dog/reference/regular-logo-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step",
+      "backend": "reference",
+      "file": "regular-logo-reference.step",
+      "raw_status": "retained_reference"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "flex-bench-dog-flat-reference",
+    "left": {
+      "case": "flex_bench_dog/flat",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "reference": "cases/flex_bench_dog/reference/regular-logo-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step",
+      "backend": "reference",
+      "file": "regular-logo-reference.step",
+      "raw_status": "retained_reference"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "flex-bench-dog-flat-revolved-reference",
+    "left": {
+      "case": "flex_bench_dog/flat-revolved",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "failed"
+    },
+    "right": {
+      "reference": "cases/flex_bench_dog/reference/regular-logo-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step",
+      "backend": "reference",
+      "file": "regular-logo-reference.step",
+      "raw_status": "retained_reference"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "blocked",
+    "problem": "STEP export missing",
+    "missing": [
+      {
+        "case": "flex_bench_dog/flat-revolved",
+        "file": "model.step",
+        "backend": "solidcraft",
+        "raw_status": "failed"
+      }
+    ]
+  },
+  {
+    "id": "flex-bench-dog-flat-revolved-reference",
+    "left": {
+      "case": "flex_bench_dog/flat-revolved",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "failed"
+    },
+    "right": {
+      "reference": "cases/flex_bench_dog/reference/regular-logo-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/flex_bench_dog/reference/regular-logo-reference.step",
+      "backend": "reference",
+      "file": "regular-logo-reference.step",
+      "raw_status": "retained_reference"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "blocked",
+    "problem": "STEP export missing",
+    "missing": [
+      {
+        "case": "flex_bench_dog/flat-revolved",
+        "file": "model.step",
+        "backend": "mitcad",
+        "raw_status": "failed"
+      }
+    ]
+  },
+  {
+    "id": "flex-bench-dog-rounded-before-vs-after",
+    "left": {
+      "case": "flex_bench_dog/rounded-tool",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "flex_bench_dog/rounded-after-cut",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "flex-bench-dog-rounded-before-vs-after",
+    "left": {
+      "case": "flex_bench_dog/rounded-tool",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "flex_bench_dog/rounded-after-cut",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-cross-backend",
+    "left": {
+      "case": "mft_rail/insert",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/insert",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-sharp-cross-backend",
+    "left": {
+      "case": "mft_rail/insert-sharp",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/insert-sharp",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-corner-front-cross-backend",
+    "left": {
+      "case": "mft_rail/corner-front",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/corner-front",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-corner-rear-cross-backend",
+    "left": {
+      "case": "mft_rail/corner-rear",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/corner-rear",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-support-front-cross-backend",
+    "left": {
+      "case": "mft_rail/support-front",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/support-front",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-support-rear-cross-backend",
+    "left": {
+      "case": "mft_rail/support-rear",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/support-rear",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-mirror-vs-explicit",
+    "left": {
+      "case": "mft_rail/insert-mirrored",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/insert",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-mirror-vs-explicit",
+    "left": {
+      "case": "mft_rail/insert-mirrored",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/insert",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-return-to-start",
+    "left": {
+      "case": "mft_rail/insert",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/insert",
+      "file": "edit-06.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-return-to-start",
+    "left": {
+      "case": "mft_rail/insert",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/insert",
+      "file": "edit-06.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-sharp-return-to-start",
+    "left": {
+      "case": "mft_rail/insert-sharp",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/insert-sharp",
+      "file": "edit-04.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-sharp-return-to-start",
+    "left": {
+      "case": "mft_rail/insert-sharp",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/insert-sharp",
+      "file": "edit-04.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-corner-front-return-to-start",
+    "left": {
+      "case": "mft_rail/corner-front",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/corner-front",
+      "file": "edit-08.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-corner-front-return-to-start",
+    "left": {
+      "case": "mft_rail/corner-front",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/corner-front",
+      "file": "edit-08.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-corner-rear-return-to-start",
+    "left": {
+      "case": "mft_rail/corner-rear",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/corner-rear",
+      "file": "edit-08.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-corner-rear-return-to-start",
+    "left": {
+      "case": "mft_rail/corner-rear",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/corner-rear",
+      "file": "edit-08.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-support-front-return-to-start",
+    "left": {
+      "case": "mft_rail/support-front",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/support-front",
+      "file": "edit-08.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-support-front-return-to-start",
+    "left": {
+      "case": "mft_rail/support-front",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/support-front",
+      "file": "edit-08.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-support-rear-return-to-start",
+    "left": {
+      "case": "mft_rail/support-rear",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/support-rear",
+      "file": "edit-08.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-support-rear-return-to-start",
+    "left": {
+      "case": "mft_rail/support-rear",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/support-rear",
+      "file": "edit-08.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-mirrored-return-to-start",
+    "left": {
+      "case": "mft_rail/insert-mirrored",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/insert-mirrored",
+      "file": "edit-06.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-mirrored-return-to-start",
+    "left": {
+      "case": "mft_rail/insert-mirrored",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "mft_rail/insert-mirrored",
+      "file": "edit-06.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-production-reference",
+    "left": {
+      "case": "mft_rail/insert",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "reference": "cases/mft_rail/reference/production-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/reference/parts/rail_corner_insert/production-reference.step",
+      "translation_mm": [
+        0,
+        0,
+        26.8
+      ],
+      "backend": "reference",
+      "file": "production-reference.step",
+      "raw_status": "retained_reference"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "mft-insert-production-reference",
+    "left": {
+      "case": "mft_rail/insert",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "reference": "cases/mft_rail/reference/production-reference.step",
+      "source": "https://github.com/brainboxemb/catalog.cad.cbpf/blob/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/assemblies/simple_mft_assembly/reference/parts/rail_corner_insert/production-reference.step",
+      "translation_mm": [
+        0,
+        0,
+        26.8
+      ],
+      "backend": "reference",
+      "file": "production-reference.step",
+      "raw_status": "retained_reference"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-tray-original-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-support-original-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/support-original",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-original",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-housing-original-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-cover-original-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-tray-api-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-support-api-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/support-api",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-api",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-housing-api-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-cover-api-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-guide-bolt-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/guide-bolt",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-bolt",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-guide-sleeve-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-guide-washer-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/guide-washer",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-washer",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-guide-nut-cross-backend",
+    "left": {
+      "case": "bathroom_shelf/guide-nut",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-nut",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-tray-original-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "edit-08.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-tray-original-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-original",
+      "file": "edit-08.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-support-original-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/support-original",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-original",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-support-original-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/support-original",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-original",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-housing-original-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-housing-original-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-original",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-cover-original-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "edit-04.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-cover-original-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-original",
+      "file": "edit-04.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-tray-api-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "edit-08.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-tray-api-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/tray-api",
+      "file": "edit-08.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-support-api-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/support-api",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-api",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-support-api-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/support-api",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/support-api",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-housing-api-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-housing-api-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/housing-api",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-cover-api-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "edit-04.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-cover-api-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/cover-api",
+      "file": "edit-04.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-guide-sleeve-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "shelf-guide-sleeve-return-to-start",
+    "left": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "bathroom_shelf/guide-sleeve",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.1,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "hub75-basic-cross-backend",
+    "left": {
+      "case": "hub75_panel/basic",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "hub75_panel/basic",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.01,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "hub75-housing-cross-backend",
+    "left": {
+      "case": "hub75_panel/housing",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "hub75_panel/housing",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "hub75-housing-native-holes-cross-backend",
+    "left": {
+      "case": "hub75_panel/housing-native-holes",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "hub75_panel/housing-native-holes",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "hub75-housing-native-hole-vs-cut",
+    "left": {
+      "case": "hub75_panel/housing-native-holes",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "hub75_panel/housing",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "hub75-housing-native-hole-vs-cut",
+    "left": {
+      "case": "hub75_panel/housing-native-holes",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "hub75_panel/housing",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-coaxial-extrudes-cross-backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-coaxial-extrudes-restore",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-coaxial-extrudes-restore",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-coaxial-cylinders-cross-backend",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-coaxial-cylinders-restore",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-coaxial-cylinders-restore",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-overlapping-features-cross-backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-overlapping-features-restore",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-overlapping-features-restore",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-overlapping-explicit-cross-backend",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-overlapping-explicit-restore",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-overlapping-explicit-restore",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-chamfer-then-fillet-cross-backend",
+    "left": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-chamfer-then-fillet-restore",
+    "left": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-chamfer-then-fillet-restore",
+    "left": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-octagonal-then-fillet-cross-backend",
+    "left": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-octagonal-then-fillet-restore",
+    "left": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-octagonal-then-fillet-restore",
+    "left": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-lid-ribs-explicit-cross-backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-lid-ribs-explicit-restore",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-lid-ribs-explicit-restore",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-lid-ribs-patterned-cross-backend",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-lid-ribs-patterned-restore",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-lid-ribs-patterned-restore",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-coaxial-extrudes-control",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-coaxial-extrudes-control",
+    "left": {
+      "case": "solidcraft_oracle/coaxial-extrudes",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/coaxial-cylinders",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-overlapping-features-control",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-overlapping-features-control",
+    "left": {
+      "case": "solidcraft_oracle/overlapping-features",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/overlapping-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-chamfer-then-fillet-control",
+    "left": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-chamfer-then-fillet-control",
+    "left": {
+      "case": "solidcraft_oracle/chamfer-then-fillet",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/octagonal-then-fillet",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-lid-ribs-explicit-control",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "sc-oracle-lid-ribs-explicit-control",
+    "left": {
+      "case": "solidcraft_oracle/lid-ribs-explicit",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "solidcraft_oracle/lid-ribs-patterned",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "guide-base-original-cross-backend",
+    "left": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "guide-base-original-restore",
+    "left": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "guide-base-original-restore",
+    "left": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "guide_rail_square/base-original-fixed",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "guide-jaw-original-cross-backend",
+    "left": {
+      "case": "guide_rail_square/jaw-original-fixed",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "guide_rail_square/jaw-original-fixed",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 6.292662871989444e-05,
+    "right_only_mm3": 3.521693439855766e-06,
+    "difference_mm3": 6.644832215975021e-05
+  },
+  {
+    "id": "guide-base-api-cross-backend",
+    "left": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "guide-base-api-restore",
+    "left": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "edit-02.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "guide-base-api-restore",
+    "left": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "guide_rail_square/base-api-fixed",
+      "file": "edit-02.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "guide-jaw-api-cross-backend",
+    "left": {
+      "case": "guide_rail_square/jaw-api-fixed",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "guide_rail_square/jaw-api-fixed",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.05,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "pocket-floor-vs-outer-face",
+    "left": {
+      "case": "upstream_regressions/pocket-floor-hole",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "upstream_regressions/pocket-floor-control",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "pocket-floor-vs-outer-face",
+    "left": {
+      "case": "upstream_regressions/pocket-floor-hole",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "failed"
+    },
+    "right": {
+      "case": "upstream_regressions/pocket-floor-control",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "blocked",
+    "problem": "STEP export missing",
+    "missing": [
+      {
+        "case": "upstream_regressions/pocket-floor-hole",
+        "file": "model.step",
+        "backend": "mitcad",
+        "raw_status": "failed"
+      }
+    ]
+  },
+  {
+    "id": "configuration-anchor-vs-parameter",
+    "left": {
+      "case": "upstream_regressions/configuration-anchor",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "upstream_regressions/parameter-anchor-control",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "configuration-anchor-vs-parameter",
+    "left": {
+      "case": "upstream_regressions/configuration-anchor",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "upstream_regressions/parameter-anchor-control",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "configuration-anchor-return",
+    "left": {
+      "case": "upstream_regressions/configuration-anchor",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "upstream_regressions/configuration-anchor",
+      "file": "edit-04.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "configuration-anchor-return",
+    "left": {
+      "case": "upstream_regressions/configuration-anchor",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "upstream_regressions/configuration-anchor",
+      "file": "edit-04.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "parameter-anchor-return",
+    "left": {
+      "case": "upstream_regressions/parameter-anchor-control",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "upstream_regressions/parameter-anchor-control",
+      "file": "edit-04.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "parameter-anchor-return",
+    "left": {
+      "case": "upstream_regressions/parameter-anchor-control",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "upstream_regressions/parameter-anchor-control",
+      "file": "edit-04.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "scaled-stock-vs-direct-dimensions",
+    "left": {
+      "case": "api_geometry/scale-before-hole",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "api_geometry/scale-before-control",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "scaled-stock-vs-direct-dimensions",
+    "left": {
+      "case": "api_geometry/scale-before-hole",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "api_geometry/scale-before-control",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "native-countersink-return",
+    "left": {
+      "case": "api_geometry/native-countersink",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "api_geometry/native-countersink",
+      "file": "edit-05.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "native-countersink-return",
+    "left": {
+      "case": "api_geometry/native-countersink",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "api_geometry/native-countersink",
+      "file": "edit-05.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "native-counterbore-return",
+    "left": {
+      "case": "api_geometry/native-counterbore",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "api_geometry/native-counterbore",
+      "file": "edit-06.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "native-counterbore-return",
+    "left": {
+      "case": "api_geometry/native-counterbore",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "api_geometry/native-counterbore",
+      "file": "edit-06.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "native-drill-point-return",
+    "left": {
+      "case": "api_geometry/native-drill-point",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "api_geometry/native-drill-point",
+      "file": "edit-05.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "native-drill-point-return",
+    "left": {
+      "case": "api_geometry/native-drill-point",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "api_geometry/native-drill-point",
+      "file": "edit-05.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "printer-compensation-return",
+    "left": {
+      "case": "api_geometry/printer-compensation",
+      "file": "model.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "api_geometry/printer-compensation",
+      "file": "edit-08.step",
+      "backend": "solidcraft",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  },
+  {
+    "id": "printer-compensation-return",
+    "left": {
+      "case": "api_geometry/printer-compensation",
+      "file": "model.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "right": {
+      "case": "api_geometry/printer-compensation",
+      "file": "edit-08.step",
+      "backend": "mitcad",
+      "raw_status": "passed"
+    },
+    "tolerance_mm3": 0.02,
+    "status": "equal",
+    "left_only_mm3": 0.0,
+    "right_only_mm3": 0.0,
+    "difference_mm3": 0.0
+  }
+]

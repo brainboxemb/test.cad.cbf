@@ -1,0 +1,323 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CBF test results</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="./index.html">Overview</a> · <a href="./cases.html">All cases</a></nav><main><h1>CBF test results</h1>
+<p>CBF revision: <code>eb07861cd96d7564cf861020e3c346ba76b02304</code>
+Suite revision: <code>0227144de4e67cb3c94f1d97b1cf7149dea65d8e</code>
+CAD container tag: <code>v0.3.20</code></p>
+<p><strong>Scope: full — 514/514 registered cases; solidcraft, mitcad.</strong>
+Full suite requested
+Only comparisons with all required cases and backends in scope are evaluated.</p>
+<p>CI success indicates a complete execution and report, not that all CAD tests passed. The results below retain individual failures.</p>
+<p><a href="https://github.com/brainboxemb/test.cad.cbf/actions/runs/53276740983">Actions run and STEP files</a></p>
+<p><a href="cases.html">All cases</a> · <a href="failures.html">Failed and missing cases</a> · <a href="findings.html">Findings and decisions</a> · <a href="capabilities.html">Capability inventory</a> · <a href="native_history_review.html">Native history review</a> · <a href="equivalence.html">Whole-shape comparisons</a> · <a href="motion.html">Assembly motion</a></p>
+<table>
+<thead>
+<tr>
+<th>Backend</th>
+<th style="text-align: right;">Pass</th>
+<th style="text-align: right;">Unexpected fail/error</th>
+<th style="text-align: right;">Documented open</th>
+<th style="text-align: right;">Accepted limitation</th>
+<th style="text-align: right;">Unexpected pass</th>
+<th style="text-align: right;">Not run/other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>solidcraft</td>
+<td style="text-align: right;">492</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>mitcad</td>
+<td style="text-align: right;">482</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Nominal assembly motion (separate from scenario counts): 1 blocked, 7 passed.</p>
+<p>Whole-shape comparisons (separate from scenario counts): 3 blocked, 146 equal.</p>
+<p>CAD sessions (one per backend unless recovery is needed):</p>
+<ul>
+<li>solidcraft: 1 starts, 0 recovery attempts, 915.323 s.</li>
+<li>mitcad: 1 starts, 0 recovery attempts, 765.21 s.</li>
+</ul>
+<p>Documented/open and accepted limitations are not counted as passes. Raw Behave failures remain failures.</p>
+<p><strong>105 design groups · 514 scenarios per backend.</strong>
+A design group is a shared test concept; the scenario count includes its variants.</p>
+<h2>Basic operation verification</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th style="text-align: right;">Design groups</th>
+<th style="text-align: right;">Scenarios</th>
+<th style="text-align: right;">SolidCraft pass</th>
+<th style="text-align: right;">MitCAD pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="combining/README.html">Boolean combinations</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">66</td>
+</tr>
+<tr>
+<td><a href="combining_3d/README.html">Spatial booleans</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td><a href="edges/README.html">Selective edge finishing</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td><a href="topology/README.html">Merged faces</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td><a href="clipped_faces/README.html">Clipped merged faces</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td><a href="patterns/README.html">Mirror and edge selection</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td><a href="split/README.html">Split and cut</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td><a href="sketch_faces/README.html">Named sketch faces</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td><a href="shell/README.html">Shell of joined bodies</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td><a href="multi_region_extrusion/README.html">Complete multi-region extrusion</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><a href="patterned_sketch_extrusion/README.html">Patterned sketch extrusion</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<h2>Native CAD behavior and regressions</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th style="text-align: right;">Design groups</th>
+<th style="text-align: right;">Scenarios</th>
+<th style="text-align: right;">SolidCraft pass</th>
+<th style="text-align: right;">MitCAD pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="regression/README.html">Earlier geometry regressions</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td><a href="parameter_edits/README.html">Native parameter and configuration edits</a></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td><a href="native_history/README.html">Native command history</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><a href="parameter_primitives/README.html">Editable dimensions and operations</a></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td><a href="through_patterns/README.html">Through-cut patterns</a></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td><a href="upstream_regressions/README.html">Upstream CBF issue reproductions</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><a href="api_geometry/README.html">Public API geometry</a></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+<h2>Practical parts and assemblies</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th style="text-align: right;">Design groups</th>
+<th style="text-align: right;">Scenarios</th>
+<th style="text-align: right;">SolidCraft pass</th>
+<th style="text-align: right;">MitCAD pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="worktop/README.html">Worktop</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td><a href="composite_models/README.html">Composite parts and assemblies</a></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><a href="feature_chains/README.html">Native feature chains</a></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td><a href="corner_bracket/README.html">Catalog Corner Bracket</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><a href="acrylic_letter/README.html">Acrylic Letter Clamp</a></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td><a href="flex_bench_dog/README.html">MFT Flex Bench Dog</a></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><a href="mft_rail/README.html">MFT rail corner insert and brackets</a></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><a href="bathroom_shelf/README.html">Bathroom Gap Shelf</a></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td><a href="hub75_panel/README.html">HUB75 Panel</a></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><a href="solidcraft_oracle/README.html">SolidCraft upstream regressions</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td><a href="guide_rail_square/README.html">Guide Rail Square</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td><a href="tutorial_brackets/README.html">Actual tutorial brackets</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></main></html>

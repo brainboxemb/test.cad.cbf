@@ -1,0 +1,1761 @@
+[
+  {
+    "case": "acrylic_letter/side-assembly",
+    "backend": "mitcad",
+    "variant": "side",
+    "state": "nominal",
+    "raw_status": "passed",
+    "status": "passed",
+    "checks": [
+      {
+        "check": "Right Jaw [0.0, 56, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 56, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 56, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 56, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 48, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 48, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 48, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 48, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 40, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 40, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 40, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 40, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 32, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 32, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 32, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 32, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 24, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 24, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 24, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 24, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 16, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 16, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 16, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 16, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 8, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 8, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 8, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 8, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 1, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 1, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 1, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 1, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 0, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 0, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw inside initial envelope",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw continuous envelope against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw continuous envelope against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw continuous envelope against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw continuous envelope against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "case": "acrylic_letter/side-assembly",
+    "backend": "solidcraft",
+    "variant": "side",
+    "state": "nominal",
+    "raw_status": "passed",
+    "status": "passed",
+    "checks": [
+      {
+        "check": "Right Jaw [0.0, 56, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 56, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 56, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 56, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 48, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 48, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 48, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 48, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 40, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 40, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 40, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 40, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 32, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 32, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 32, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 32, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 24, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 24, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 24, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 24, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 16, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 16, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 16, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 16, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 8, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 8, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 8, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 8, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 1, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 1, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 1, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 1, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 0, 0.0] against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 0, 0.0] against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0.0, 0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw inside initial envelope",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw continuous envelope against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw continuous envelope against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw continuous envelope against Acrylic Character",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw continuous envelope against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "case": "acrylic_letter/top-assembly",
+    "backend": "mitcad",
+    "variant": "top",
+    "state": "nominal",
+    "raw_status": "failed",
+    "status": "blocked",
+    "problem": "STEP export missing"
+  },
+  {
+    "case": "acrylic_letter/top-assembly",
+    "backend": "solidcraft",
+    "variant": "top",
+    "state": "nominal",
+    "raw_status": "passed",
+    "status": "passed",
+    "checks": [
+      {
+        "check": "Right Jaw [-10, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-8, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-6, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-4, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-2, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-1, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.5, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "case": "acrylic_letter/top-assembly-loft-pattern",
+    "backend": "mitcad",
+    "variant": "top",
+    "state": "nominal",
+    "raw_status": "passed",
+    "status": "passed",
+    "checks": [
+      {
+        "check": "Right Jaw [-10, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-8, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-6, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-4, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-2, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-1, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.5, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "case": "acrylic_letter/top-assembly-loft-pattern",
+    "backend": "solidcraft",
+    "variant": "top",
+    "state": "nominal",
+    "raw_status": "passed",
+    "status": "passed",
+    "checks": [
+      {
+        "check": "Right Jaw [-10, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-8, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-6, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-4, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-2, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-1, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.5, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0, 0.0, 0.0] against Base Frame",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "case": "acrylic_letter/vertical-assembly",
+    "backend": "mitcad",
+    "variant": "vertical",
+    "state": "nominal",
+    "raw_status": "passed",
+    "status": "passed",
+    "checks": [
+      {
+        "check": "Right Jaw [-10.1, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-10.1, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-10.1, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-10.1, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-8, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-8, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-8, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-8, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-6, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-6, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-6, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-6, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-4, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-4, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-4, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-4, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-2, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-2, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-2, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-2, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-1, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-1, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-1, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-1, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.5, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.5, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.5, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.5, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.2, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.2, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.2, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.2, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 10] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 10] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 6] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 6] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 3] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 3] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 1] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 1] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 0.5] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 0.5] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge inside initial envelope",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge continuous envelope against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge continuous envelope against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge continuous envelope against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat inside initial envelope",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat continuous envelope against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat continuous envelope against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat continuous envelope against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat continuous envelope against Right Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat continuous envelope against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character inside initial envelope",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character continuous envelope against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character continuous envelope against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character continuous envelope against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character continuous envelope against Right Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character continuous envelope against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw restrained by Wooden Slat at (-0.5, 0, 0)",
+        "volume_mm3": 40.45407465170231,
+        "relation": ">",
+        "limit_mm3": 0.01,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw restrained by Right Rail at (0.5, 0, 0)",
+        "volume_mm3": 10.853577617982152,
+        "relation": ">",
+        "limit_mm3": 0.01,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw restrained by Right Rail at (0, 0, 1)",
+        "volume_mm3": 32.1658096599089,
+        "relation": ">",
+        "limit_mm3": 0.01,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "case": "acrylic_letter/vertical-assembly",
+    "backend": "solidcraft",
+    "variant": "vertical",
+    "state": "nominal",
+    "raw_status": "passed",
+    "status": "passed",
+    "checks": [
+      {
+        "check": "Right Jaw [-10.1, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-10.1, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-10.1, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-10.1, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-8, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-8, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-8, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-8, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-6, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-6, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-6, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-6, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-4, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-4, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-4, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-4, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-2, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-2, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-2, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-2, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-1, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-1, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-1, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-1, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.5, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.5, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.5, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.5, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.2, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.2, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.2, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [-0.2, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0, 0.0, 0.0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0, 0.0, 0.0] against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0, 0.0, 0.0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw [0, 0.0, 0.0] against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 10] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 10] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 6] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 6] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 3] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 3] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 1] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 1] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 0.5] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 0.5] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 0] against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge [0.0, 0.0, 0] against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge inside initial envelope",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge continuous envelope against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge continuous envelope against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Center Bridge continuous envelope against Wooden Slat",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat inside initial envelope",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat continuous envelope against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat continuous envelope against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat continuous envelope against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat continuous envelope against Right Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Wooden Slat continuous envelope against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character inside initial envelope",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character continuous envelope against Right Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character continuous envelope against Left Rail",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character continuous envelope against Center Bridge",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character continuous envelope against Right Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Acrylic Character continuous envelope against Left Jaw",
+        "volume_mm3": 0.0,
+        "relation": "<=",
+        "limit_mm3": 1e-07,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw restrained by Wooden Slat at (-0.5, 0, 0)",
+        "volume_mm3": 40.45407465170739,
+        "relation": ">",
+        "limit_mm3": 0.01,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw restrained by Right Rail at (0.5, 0, 0)",
+        "volume_mm3": 10.853567023077279,
+        "relation": ">",
+        "limit_mm3": 0.01,
+        "passed": true
+      },
+      {
+        "check": "Right Jaw restrained by Right Rail at (0, 0, 1)",
+        "volume_mm3": 32.16581117051888,
+        "relation": ">",
+        "limit_mm3": 0.01,
+        "passed": true
+      }
+    ]
+  }
+]

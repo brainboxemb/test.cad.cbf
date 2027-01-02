@@ -1,0 +1,216 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>overlapping-explicit</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>overlapping-explicit</h1>
+<p>Upstream SolidCraft regression with independent material targets.</p>
+<p>Source: https://github.com/tangency-labs/solidcraft/tree/90264cb2467e117663a5d322ad27c3f5b7319b68/tests/oracle/42-overlapping-patterns</p>
+<pre><code class="language-python">&quot;&quot;&quot;Upstream SolidCraft regression: overlapping explicit.&quot;&quot;&quot;
+from math import cos,pi,sin
+from cbf import Anchor, Box, Cylinder, Parameter
+
+ring_radius_mm = Parameter(25)
+plate = Box(100,100,5,anchor=Anchor.BOTTOM)
+for i in range(5):
+    for j in range(5):
+        plate = plate-Cylinder(d=10,h=7).at(x=-30+15*i,y=-30+15*j,z=2.5)
+for i in range(8):
+    angle = i*pi/4
+    plate = plate-Cylinder(d=10,h=7).at(
+        x=ring_radius_mm*cos(angle),y=ring_radius_mm*sin(angle),z=2.5)
+model = plate
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 38487.06363385071,
+    &quot;bounds&quot;: [
+      [
+        -50,
+        -50,
+        0
+      ],
+      [
+        50,
+        50,
+        5
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 38487.06363384776,
+        &quot;bounds&quot;: [
+          [
+            -50.0,
+            -50.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            5.000000000000001
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 38487.06363384776,
+    &quot;bounds&quot;: [
+      [
+        -50.0,
+        -50.0,
+        0.0
+      ],
+      [
+        50.0,
+        50.0,
+        5.000000000000001
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 38487.06363384778,
+  &quot;step_fixed_volume&quot;: 38487.06363384776,
+  &quot;step_integration_error&quot;: 6.068904866151965e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">38487.06363384776 / 38487.064</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ring_radius_mm = 26 mm · <a href="solidcraft/edit-01.png">picture</a></td>
+<td style="text-align: right;">38484.97401354696 / 38484.974</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ring_radius_mm = 25 mm · <a href="solidcraft/edit-02.png">picture</a></td>
+<td style="text-align: right;">38487.06363384776 / 38487.064</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 38487.06363385071,
+    &quot;bounds&quot;: [
+      [
+        -50,
+        -50,
+        0
+      ],
+      [
+        50,
+        50,
+        5
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 38487.06363384778,
+        &quot;bounds&quot;: [
+          [
+            -50.0,
+            -50.0,
+            -1e-07
+          ],
+          [
+            50.0,
+            50.0,
+            5.0000001
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 38487.06363384778,
+    &quot;bounds&quot;: [
+      [
+        -50.0,
+        -50.0,
+        -1e-07
+      ],
+      [
+        50.0,
+        50.0,
+        5.0000001
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 38487.06363384829,
+  &quot;step_fixed_volume&quot;: 38487.063633848295,
+  &quot;step_integration_error&quot;: 4.3791803650675325e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">38487.06363384778 / 38487.064</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ring_radius_mm = 26 mm · <a href="mitcad/edit-01.png">picture</a></td>
+<td style="text-align: right;">38484.97401354702 / 38484.974</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ring_radius_mm = 25 mm · <a href="mitcad/edit-02.png">picture</a></td>
+<td style="text-align: right;">38487.06363384778 / 38487.064</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p></main></html>

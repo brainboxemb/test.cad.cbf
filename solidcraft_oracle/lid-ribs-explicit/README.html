@@ -1,0 +1,224 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>lid-ribs-explicit</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>lid-ribs-explicit</h1>
+<p>Upstream SolidCraft regression with independent material targets.</p>
+<p>Source: https://github.com/tangency-labs/solidcraft/tree/90264cb2467e117663a5d322ad27c3f5b7319b68/examples/regressions/lid_ribs_flush_with_window.json</p>
+<pre><code class="language-python">&quot;&quot;&quot;Upstream SolidCraft regression: lid ribs explicit.&quot;&quot;&quot;
+from cbf import Anchor, Axis, Box, Edges, Linear, Parameter, Plane, Rectangle, Sketch
+
+rib_height_mm = Parameter(11.7)
+
+def box(x,y,z,length,width,height):
+    &quot;&quot;&quot;Make a box at the lower corner used in the original regression.&quot;&quot;&quot;
+    return Box(length,width,height,anchor=Anchor.BOTTOM).at(
+        x=x+length/2,y=y+width/2,z=z)
+
+stock = box(100,0,0,76.8,89.3,2.4)
+lid = stock.fillet(3,Edges.along(Axis.Z,of=stock))
+with Sketch(Plane.XY.offset(2.4)) as skirt:
+    Rectangle(71.5,84).at(x=138.4,y=44.65) - Rectangle(68.5,81).at(x=138.4,y=44.65)
+lid = lid+skirt.extrude(3)
+lid = lid-box(104.4,5.4,-1,68,61,8)
+lid = lid-box(116.4,72,-1,44,10,8)
+lid = lid-box(127.4,84,2.4,22,6,4)
+for x in (102.8,172.4):
+    for y in (14,48):
+        lid = lid+box(x,y,2.4,1.6,6,rib_height_mm)
+model = lid
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 7055.614401317539,
+    &quot;bounds&quot;: [
+      [
+        100,
+        0,
+        0
+      ],
+      [
+        176.8,
+        89.3,
+        14.1
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 7055.614401317538,
+        &quot;bounds&quot;: [
+          [
+            100.0,
+            0.0,
+            0.0
+          ],
+          [
+            176.8,
+            89.3,
+            14.1
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 7055.614401317538,
+    &quot;bounds&quot;: [
+      [
+        100.0,
+        0.0,
+        0.0
+      ],
+      [
+        176.8,
+        89.3,
+        14.1
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 7055.61440131754,
+  &quot;step_fixed_volume&quot;: 7055.614401317538,
+  &quot;step_integration_error&quot;: 1.6597616709056329e-15,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">7055.614401317538 / 7055.614</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rib_height_mm = 13 mm · <a href="solidcraft/edit-01.png">picture</a></td>
+<td style="text-align: right;">7105.534401317534 / 7105.534</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rib_height_mm = 11.7 mm · <a href="solidcraft/edit-02.png">picture</a></td>
+<td style="text-align: right;">7055.614401317538 / 7055.614</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 7055.614401317539,
+    &quot;bounds&quot;: [
+      [
+        100,
+        0,
+        0
+      ],
+      [
+        176.8,
+        89.3,
+        14.1
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 7055.614401317542,
+        &quot;bounds&quot;: [
+          [
+            100.0,
+            -4.440892098500626e-16,
+            0.0
+          ],
+          [
+            176.8,
+            89.3,
+            14.1
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 7055.614401317542,
+    &quot;bounds&quot;: [
+      [
+        100.0,
+        -4.440892098500626e-16,
+        0.0
+      ],
+      [
+        176.8,
+        89.3,
+        14.1
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 7055.614401317583,
+  &quot;step_fixed_volume&quot;: 7055.614401317588,
+  &quot;step_integration_error&quot;: 2.9982791474424317e-15,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">7055.614401317542 / 7055.614</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rib_height_mm = 13 mm · <a href="mitcad/edit-01.png">picture</a></td>
+<td style="text-align: right;">7105.53440131754 / 7105.534</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rib_height_mm = 11.7 mm · <a href="mitcad/edit-02.png">picture</a></td>
+<td style="text-align: right;">7055.614401317542 / 7055.614</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p></main></html>

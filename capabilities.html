@@ -1,0 +1,378 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Capability inventory</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="./index.html">Overview</a> · <a href="./cases.html">All cases</a></nav><main><h1>Capability inventory</h1>
+<p>Source-linked snapshot, not an execution result or an acceptance decision. Open requests may already be implemented in later revisions. Not assessed means unknown, not unsupported.</p>
+<p>Inventory source revision: <code>cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc</code>.</p>
+<p><strong>Review required:</strong> inventory source revision differs from this build.</p>
+<h2>Not implemented according to the pinned documentation</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Capability</th>
+<th>SolidCraft</th>
+<th>MitCAD</th>
+<th>External coverage</th>
+<th>Source / note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAP-001</td>
+<td>Edges produced by a fillet/chamfer, and all edges at once</td>
+<td>not_implemented</td>
+<td>not_implemented</td>
+<td><a href="corner_bracket/sharp-selective-relief/README.html">corner_bracket/sharp-selective-relief</a> — linked passes SC 0/1, MC 0/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md">Source</a> — Original CBPF generated-edge relief is not directly expressible. This case is a partial port, not a direct test of the missing selector; #78 remains open.</td>
+</tr>
+</tbody>
+</table>
+<h2>Documented backend differences, refusals and limitations</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Capability</th>
+<th>SolidCraft</th>
+<th>MitCAD</th>
+<th>External coverage</th>
+<th>Source / note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAP-002</td>
+<td>Selective fillet without tangent-chain propagation</td>
+<td>documented_supported</td>
+<td>cad_limitation</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md">Source</a> — MitCAD always follows tangent chains; CBF refuses a choice that would change additional edges.</td>
+</tr>
+<tr>
+<td>CAP-003</td>
+<td>Merged face reference after its sample is removed</td>
+<td>documented_limitation</td>
+<td>documented_supported</td>
+<td><a href="clipped_faces/README.html">clipped_faces/</a> — linked passes SC 15/16, MC 16/16</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md">Source</a> — QF-001 demonstrates a SolidCraft adapter limitation; no acceptance decision.</td>
+</tr>
+<tr>
+<td>CAP-004</td>
+<td>Face attribution for a tool touching stock without cutting</td>
+<td>documented_difference</td>
+<td>documented_difference</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md">Source</a> — SolidCraft attributes the touching face to the tool; MitCAD does not.</td>
+</tr>
+<tr>
+<td>CAP-005</td>
+<td>Shell where only part of the stock can fit the wall</td>
+<td>documented_difference</td>
+<td>documented_difference</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/shell.md">Source</a> — SolidCraft refuses; MitCAD may leave that portion solid.</td>
+</tr>
+<tr>
+<td>CAP-006</td>
+<td>Continue after a completely empty operand</td>
+<td>documented_refusal</td>
+<td>documented_refusal</td>
+<td><a href="combining/layout-4-sequence-05/README.html">combining/layout-4-sequence-05</a> — linked passes SC 1/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/combining.md">Source</a> — CBF intentionally refuses continued use; tested as a negative outcome, not a missing feature.</td>
+</tr>
+<tr>
+<td>CAP-007</td>
+<td>Same native body count after a final disjoint cut or intersection</td>
+<td>documented_difference</td>
+<td>documented_difference</td>
+<td><a href="combining_3d/README.html">combining_3d/</a> — linked passes SC 48/48, MC 48/48</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/combining.md">Source</a> — Material is compared; native body grouping can differ.</td>
+</tr>
+<tr>
+<td>CAP-035</td>
+<td>Invariant anchored placement across configurations</td>
+<td>documented_supported</td>
+<td>documented_supported</td>
+<td><a href="upstream_regressions/configuration-anchor/README.html">upstream_regressions/configuration-anchor</a> — linked passes SC 1/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/97">Source</a> — Original configuration anchor passes SolidCraft and is refused in MitCAD in run 52988451631; the direct parameter control passes both. Both CAD engines pass the unchanged scenario at v0.3.1 in run 53120340558; MitCAD original/control and return-to-start STEP comparisons are equal.</td>
+</tr>
+</tbody>
+</table>
+<h2>Open upstream requests (implementation not independently established)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Capability</th>
+<th>SolidCraft</th>
+<th>MitCAD</th>
+<th>External coverage</th>
+<th>Source / note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAP-008</td>
+<td>Applied-feature pattern, rather than repeating the cutter</td>
+<td>open_request</td>
+<td>open_request</td>
+<td><a href="parameter_edits/solid-pattern-count/README.html">parameter_edits/solid-pattern-count</a> — linked passes SC 1/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/60">Source</a> — Issue #60: shape-pattern count cannot follow a parameter; the proposed Feature API is not implemented. Native command plan audited separately in native_history/.</td>
+</tr>
+<tr>
+<td>CAP-009</td>
+<td>Inside-face selection on a combined hollow solid</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/65">Source</a> — Open upstream request; distinct from shelling through a named outer face.</td>
+</tr>
+<tr>
+<td>CAP-010</td>
+<td>Outside shell or individual wall thickness</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/66">Source</a> — Open upstream request.</td>
+</tr>
+<tr>
+<td>CAP-011</td>
+<td>Scale about a point other than the solid origin</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/68">Source</a> — Open upstream request.</td>
+</tr>
+<tr>
+<td>CAP-012</td>
+<td>Curved slot along an arc</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/69">Source</a> — Open upstream request.</td>
+</tr>
+<tr>
+<td>CAP-013</td>
+<td>Draft relative to an intermediate plane</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/70">Source</a> — Open upstream request.</td>
+</tr>
+<tr>
+<td>CAP-014</td>
+<td>Loft to a point or through more than two sketches</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/71">Source</a> — Open upstream request.</td>
+</tr>
+<tr>
+<td>CAP-015</td>
+<td>Cut, repeat or mirror a component as a tool</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/72">Source</a> — Open upstream request.</td>
+</tr>
+<tr>
+<td>CAP-016</td>
+<td>Thread shorter than hole, left-hand or imperial thread</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/75">Source</a> — Open upstream request.</td>
+</tr>
+<tr>
+<td>CAP-017</td>
+<td>Sketch patterns with skipped positions or nested patterns</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/76">Source</a> — Open upstream request; distinct from solid patterns.</td>
+</tr>
+<tr>
+<td>CAP-018</td>
+<td>Parameter-driven rotation, per-axis scale and polygon side count</td>
+<td>open_request</td>
+<td>open_request</td>
+<td><a href="guide_rail_square/base-original/README.html">guide_rail_square/base-original</a> — linked passes SC 0/1, MC 0/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/77">Source</a> — Parameter-linked rotation refusal independently reproduced in the complete guide square; scaling and polygon count remain untested.</td>
+</tr>
+<tr>
+<td>CAP-019</td>
+<td>Gloss, transparency, face color and material strength</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/73">Source</a> — Open upstream request.</td>
+</tr>
+<tr>
+<td>CAP-020</td>
+<td>Screw head selection by standard name</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/74">Source</a> — Open upstream request.</td>
+</tr>
+<tr>
+<td>CAP-021</td>
+<td>Text mirror, character spacing and text along a curve</td>
+<td>open_request</td>
+<td>open_request</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/64">Source</a> — Open upstream request.</td>
+</tr>
+<tr>
+<td>CAP-022</td>
+<td>Identical text geometry between CAD programs</td>
+<td>open_request</td>
+<td>open_request</td>
+<td><a href="acrylic_letter/letter-h/README.html">acrylic_letter/letter-h</a> — linked passes SC 1/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/63">Source</a> — A named DejaVu Sans bold H has independent geometry in both programs; default-font enclosed glyphs, fallback and additional font families remain untested here.</td>
+</tr>
+<tr>
+<td>CAP-023</td>
+<td>Parameterized sketch corner adjacent to an arc</td>
+<td>open_request</td>
+<td>not_assessed</td>
+<td><a href="parameter_edits/arc-rounded-parameter/README.html">parameter_edits/arc-rounded-parameter</a> — linked passes SC 0/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/59">Source</a> — Issue #59: parameterized line/arc corner, with literal and solid-fillet controls in the same family. Attribution and decision pending.</td>
+</tr>
+<tr>
+<td>CAP-024</td>
+<td>Sketch corner flips when switching sizes</td>
+<td>open_request</td>
+<td>not_assessed</td>
+<td><a href="parameter_edits/configuration-rounded-corner/README.html">parameter_edits/configuration-rounded-corner</a> — linked passes SC 0/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/58">Source</a> — Issue #58: repeat Medium/Small configurations, with a solid-fillet control. The documented developer decision is not owner approval.</td>
+</tr>
+<tr>
+<td>CAP-025</td>
+<td>Sketch corner geometry when radius changes</td>
+<td>open_request</td>
+<td>not_assessed</td>
+<td><a href="parameter_edits/rectangle-radius/README.html">parameter_edits/rectangle-radius</a> — linked passes SC 1/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/57">Source</a> — Issue #57 reproductions include native radius edits in both backends; exact cause and decision remain open.</td>
+</tr>
+<tr>
+<td>CAP-029</td>
+<td>Native rounded rectangle command instead of loose lines and fillets</td>
+<td>open_request</td>
+<td>open_request</td>
+<td><a href="native_history/rounded-rectangle/README.html">native_history/rounded-rectangle</a> — linked passes SC 1/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/57">Source</a> — SolidCraft proposal applies to axis-aligned rounded rectangles; MitCAD native rounded command has its own parameter issue.</td>
+</tr>
+<tr>
+<td>CAP-030</td>
+<td>Circular sketch pattern placement after radius edit</td>
+<td>open_request</td>
+<td>open_request</td>
+<td><a href="parameter_edits/circular-sketch-six/README.html">parameter_edits/circular-sketch-six</a> — linked passes SC 0/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/80">Source</a> — Reported SolidCraft wrong geometry with unchanged volume; test every hole center.</td>
+</tr>
+<tr>
+<td>CAP-031</td>
+<td>Ellipse axes cross during parameter edits</td>
+<td>open_request</td>
+<td>open_request</td>
+<td><a href="parameter_edits/ellipse-major-crosses/README.html">parameter_edits/ellipse-major-crosses</a> — linked passes SC 0/1, MC 0/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/81">Source</a> — Reported wrong geometry in both CAD programs; test both axes.</td>
+</tr>
+<tr>
+<td>CAP-032</td>
+<td>Native feature mirror and direct sequential cuts</td>
+<td>open_request</td>
+<td>open_request</td>
+<td><a href="native_history/mirrored-cut/README.html">native_history/mirrored-cut</a> — linked passes SC 1/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/82">Source</a> — History proposal, not a geometric defect or an accepted design decision.</td>
+</tr>
+<tr>
+<td>CAP-033</td>
+<td>Native parameter change and return coverage</td>
+<td>open_request</td>
+<td>open_request</td>
+<td><a href="parameter_edits/README.html">parameter_edits/</a> — linked passes SC 11/17, MC 15/17</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/83">Source</a> — 17 original edit scenarios plus 12 primitive, finish and placement scenarios; subsequent practical families add native edits and reopen. Text and other public API combinations remain gaps.</td>
+</tr>
+<tr>
+<td>CAP-034</td>
+<td>Native through hole in a cut pocket floor</td>
+<td>not_assessed</td>
+<td>open_request</td>
+<td><a href="upstream_regressions/pocket-floor-hole/README.html">upstream_regressions/pocket-floor-hole</a> — linked passes SC 1/1, MC 0/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/90">Source</a> — Original floor reference passes SolidCraft and fails MitCAD in run 52988451631; the outer-face control passes both.</td>
+</tr>
+<tr>
+<td>CAP-036</td>
+<td>Mirrored through cuts</td>
+<td>not_assessed</td>
+<td>open_request</td>
+<td><a href="through_patterns/asymmetric-mirror/README.html">through_patterns/asymmetric-mirror</a> — linked passes SC 1/1, MC 0/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/98">Source</a> — MitCAD refuses a mirrored through cut; explicitly reflected outline passes.</td>
+</tr>
+<tr>
+<td>CAP-037</td>
+<td>Repeat drafted features</td>
+<td>not_assessed</td>
+<td>open_request</td>
+<td><a href="acrylic_letter/top-jaw/README.html">acrylic_letter/top-jaw</a> — linked passes SC 1/1, MC 0/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/issues/101">Source</a> — MitCAD refuses the original draft and pattern route; independent loft controls pass.</td>
+</tr>
+</tbody>
+</table>
+<h2>External test coverage gaps (not a missing-feature claim)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Capability</th>
+<th>SolidCraft</th>
+<th>MitCAD</th>
+<th>External coverage</th>
+<th>Source / note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAP-026</td>
+<td>Saved native model parameter edits and reopen</td>
+<td>not_assessed</td>
+<td>not_assessed</td>
+<td><a href="acrylic_letter/side-assembly-reopen/README.html">acrylic_letter/side-assembly-reopen</a> — linked passes SC 1/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/parameters.md">Source</a> — Nominal native reopen and the first parameter edit are checked; other reopen cases exist for acrylic clamps and Corner Bracket. This does not cover every native file operation.</td>
+</tr>
+<tr>
+<td>CAP-027</td>
+<td>Loft named faces after booleans</td>
+<td>not_assessed</td>
+<td>not_assessed</td>
+<td>not_tested</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/edges.md">Source</a> — Coverage gap in this external suite.</td>
+</tr>
+<tr>
+<td>CAP-028</td>
+<td>Linked component placements and native editability</td>
+<td>not_assessed</td>
+<td>not_assessed</td>
+<td><a href="acrylic_letter/side-assembly-reopen/README.html">acrylic_letter/side-assembly-reopen</a> — linked passes SC 1/1, MC 1/1</td>
+<td><a href="https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/components.md">Source</a> — Native definitions, shared occurrences, placements, parameters and ownership are checked in the saved side assembly before and after the first edit. Other component operations remain gaps.</td>
+</tr>
+</tbody>
+</table></main></html>

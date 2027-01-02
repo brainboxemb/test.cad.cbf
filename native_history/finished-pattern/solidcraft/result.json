@@ -1,0 +1,258 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 38827.13874265979,
+        "bounds": [
+          [
+            -50.0,
+            -20.0,
+            -5.0
+          ],
+          [
+            50.0,
+            20.0,
+            5.000000000000034
+          ]
+        ]
+      }
+    ],
+    "volume": 38827.13874265979,
+    "bounds": [
+      [
+        -50.0,
+        -20.0,
+        -5.0
+      ],
+      [
+        50.0,
+        20.0,
+        5.000000000000034
+      ]
+    ]
+  },
+  "step_volume": 38827.13874265981,
+  "step_fixed_volume": 38827.13874265981,
+  "step_integration_error": 0.011569052783803465,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -30,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -26.8,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -26.8,
+        0,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -10,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.8,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -6.8,
+        0,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13.2,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        13.2,
+        0,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        30,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        33.2,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        33.2,
+        0,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        10,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        10,
+        7
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.344,
+  "history": {
+    "target": "feature_pattern",
+    "status": "matches_proposal",
+    "expected_matches": 1,
+    "matches": [
+      "solid.pattern.rectangular"
+    ],
+    "commands": [
+      {
+        "command": "solid.cylinder",
+        "type": "solid.cylinder",
+        "targets_features": false,
+        "params": {
+          "diameter": 6.0,
+          "height": 20.0,
+          "base": [
+            -30.0,
+            0.0,
+            -10.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "operation": "new",
+          "body_name": "Body2"
+        }
+      },
+      {
+        "command": "solid.combine",
+        "type": "solid.combine",
+        "targets_features": false,
+        "params": {
+          "operation": "cut",
+          "target": "Body1",
+          "tools": [
+            "Body2"
+          ],
+          "keep_tools": false,
+          "name": "Cut 1"
+        }
+      },
+      {
+        "command": "solid.pattern.rectangular",
+        "type": "solid.pattern.rectangular",
+        "targets_features": true,
+        "params": {
+          "dir1": [
+            20.0,
+            0.0,
+            0.0
+          ],
+          "count1": 4,
+          "spacing1": 20.0,
+          "features": [
+            "Cut 1"
+          ],
+          "participants": [
+            "Body1"
+          ],
+          "name": "Pattern 1"
+        }
+      }
+    ]
+  },
+  "status": "passed",
+  "case": "native_history/finished-pattern",
+  "description": "Check material and inspect whether the translator repeats operations or bodies.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/60",
+  "expected": {
+    "volume": 38827.13874265981,
+    "bounds": [
+      [
+        -50,
+        -20,
+        -5
+      ],
+      [
+        50,
+        20,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

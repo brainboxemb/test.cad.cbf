@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>mft-corner-support</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>mft-corner-support</h1>
+<p>Two frame windows with chamfered upper rims and two orthogonal bolt rows.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/tree/main/models/assemblies/simple_mft_assembly</p>
+<pre><code class="language-python">&quot;&quot;&quot;Open-frame corner bracket with two perpendicular fixing walls.&quot;&quot;&quot;
+from cbf import Axis, Box, Cylinder, Edges, Linear, Outline, Plane, Sketch
+
+with Sketch(Plane.XY) as profile:
+    Outline(0, 0).right(80).up(20).left(40).up(60).left(40).close()
+
+frame = profile.extrude(24)
+foot_x = Box(80, 12, 6).move(x=40, y=-6, z=3)
+foot_y = Box(12, 80, 6).move(x=-6, y=40, z=3)
+windows = Box(24, 20, 30).move(x=20, y=34, z=12).pattern(Linear(2, y=26))
+side_hole = Cylinder(d=8, h=12, axis=Axis.X).move(x=4, y=34, z=14)
+front_hole = Cylinder(d=8, h=24, axis=Axis.Y).move(x=55, y=10, z=14)
+part = frame + foot_x + foot_y - windows
+part = part - side_hole.pattern(Linear(2, y=26)) - front_hole.pattern(Linear(2, x=15))
+model = part.chamfer(1, Edges.between(frame.top, windows.side))
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 81574.46631571688,
+    &quot;bounds&quot;: [
+      [
+        -12,
+        -12,
+        0
+      ],
+      [
+        80,
+        80,
+        24
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 81574.46631571687,
+        &quot;bounds&quot;: [
+          [
+            -12.0,
+            -12.0,
+            0.0
+          ],
+          [
+            80.0,
+            80.0,
+            24.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 81574.46631571687,
+    &quot;bounds&quot;: [
+      [
+        -12.0,
+        -12.0,
+        0.0
+      ],
+      [
+        80.0,
+        80.0,
+        24.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 81574.46631571688,
+  &quot;step_fixed_volume&quot;: 81574.46631571694,
+  &quot;step_integration_error&quot;: 2.953345219049389e-15,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 81574.46631571688,
+    &quot;bounds&quot;: [
+      [
+        -12,
+        -12,
+        0
+      ],
+      [
+        80,
+        80,
+        24
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 81574.46631571687,
+        &quot;bounds&quot;: [
+          [
+            -12.0,
+            -12.0,
+            0.0
+          ],
+          [
+            80.0,
+            80.0,
+            24.000000000000004
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 81574.46631571687,
+    &quot;bounds&quot;: [
+      [
+        -12.0,
+        -12.0,
+        0.0
+      ],
+      [
+        80.0,
+        80.0,
+        24.000000000000004
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 81574.4663157169,
+  &quot;step_fixed_volume&quot;: 81574.46631571594,
+  &quot;step_integration_error&quot;: 5.671581513574634e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre></main></html>

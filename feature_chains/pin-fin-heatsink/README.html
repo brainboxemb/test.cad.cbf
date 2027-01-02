@@ -1,0 +1,257 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pin-fin-heatsink</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>pin-fin-heatsink</h1>
+<p>Repeat joined pins and root fillets; growing the grid must add finished pins.</p>
+<p>Source: https://github.com/brainboxemb/lib.py.cad.cbf/pull/61</p>
+<pre><code class="language-python">&quot;&quot;&quot;Repeated joined pins with root fillets, including changes to grid row count.&quot;&quot;&quot;
+from cbf import Box, Cylinder, Edges, Parameter, Rectangular, Type
+
+rows = Parameter(3, Type.COUNT)
+base = Box(80, 60, 6)
+pin = Cylinder(d=6, h=20).move(x=-24, y=-21, z=11)
+joined = base + pin
+rounded = joined.fillet(1, Edges.between(base.top, pin.side))
+model = rounded.pattern([pin, rounded], Rectangular(4, rows, x=16, y=14))
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 34959.412137082676,
+    &quot;bounds&quot;: [
+      [
+        -40,
+        -30,
+        -3
+      ],
+      [
+        40,
+        30,
+        21
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 34959.41213708266,
+        &quot;bounds&quot;: [
+          [
+            -40.0,
+            -30.0,
+            -3.0
+          ],
+          [
+            40.0,
+            30.0,
+            21.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 34959.41213708266,
+    &quot;bounds&quot;: [
+      [
+        -40.0,
+        -30.0,
+        -3.0
+      ],
+      [
+        40.0,
+        30.0,
+        21.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 34959.412137082654,
+  &quot;step_fixed_volume&quot;: 34959.41213439889,
+  &quot;step_integration_error&quot;: 1.3538532194507615e-12,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Actual native feature pattern targets</h3>
+<pre><code class="language-json">{
+  &quot;expected&quot;: [
+    2
+  ],
+  &quot;patterns&quot;: [
+    {
+      &quot;command&quot;: &quot;solid.pattern.rectangular&quot;,
+      &quot;features&quot;: [
+        &quot;Join 1&quot;,
+        &quot;Fillet 1&quot;
+      ],
+      &quot;bodies&quot;: []
+    }
+  ],
+  &quot;errors&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">34959.41213708266 / 34959.412</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rows = 4 · <a href="solidcraft/edit-01.png">picture</a></td>
+<td style="text-align: right;">37012.549516110215 / 37012.550</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rows = 2 · <a href="solidcraft/edit-02.png">picture</a></td>
+<td style="text-align: right;">32906.27475805511 / 32906.275</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rows = 3 · <a href="solidcraft/edit-03.png">picture</a></td>
+<td style="text-align: right;">34959.41213708266 / 34959.412</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 34959.412137082676,
+    &quot;bounds&quot;: [
+      [
+        -40,
+        -30,
+        -3
+      ],
+      [
+        40,
+        30,
+        21
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 34959.412137082734,
+        &quot;bounds&quot;: [
+          [
+            -40.0,
+            -30.0,
+            -3.0
+          ],
+          [
+            40.0,
+            30.0,
+            21.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 34959.412137082734,
+    &quot;bounds&quot;: [
+      [
+        -40.0,
+        -30.0,
+        -3.0
+      ],
+      [
+        40.0,
+        30.0,
+        21.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 34959.41213708268,
+  &quot;step_fixed_volume&quot;: 34959.41213708265,
+  &quot;step_integration_error&quot;: 6.512455872512046e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Actual native feature pattern targets</h3>
+<pre><code class="language-json">{
+  &quot;expected&quot;: [
+    2
+  ],
+  &quot;patterns&quot;: [
+    {
+      &quot;command&quot;: &quot;rectangular_pattern&quot;,
+      &quot;features&quot;: [
+        &quot;F2&quot;,
+        &quot;F3&quot;
+      ],
+      &quot;bodies&quot;: []
+    }
+  ],
+  &quot;errors&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">34959.412137082734 / 34959.412</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rows = 4 · <a href="mitcad/edit-01.png">picture</a></td>
+<td style="text-align: right;">37012.54951611024 / 37012.550</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rows = 2 · <a href="mitcad/edit-02.png">picture</a></td>
+<td style="text-align: right;">32906.27475805512 / 32906.275</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>rows = 3 · <a href="mitcad/edit-03.png">picture</a></td>
+<td style="text-align: right;">34959.412137082734 / 34959.412</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p></main></html>

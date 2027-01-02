@@ -1,0 +1,1284 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 24666.666666666668,
+        "bounds": [
+          [
+            -25.0000001,
+            -20.0000001,
+            -10.0000001
+          ],
+          [
+            25.0000001,
+            20.0000001,
+            10.0000001
+          ]
+        ]
+      }
+    ],
+    "volume": 24666.666666666668,
+    "bounds": [
+      [
+        -25.0000001,
+        -20.0000001,
+        -10.0000001
+      ],
+      [
+        25.0000001,
+        20.0000001,
+        10.0000001
+      ]
+    ]
+  },
+  "step_volume": 24666.666666666668,
+  "step_fixed_volume": 24666.66666666667,
+  "step_integration_error": 5.329070518200751e-17,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        0,
+        0,
+        -8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        0,
+        -8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        0,
+        8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        17,
+        -8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        17,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        17,
+        8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14,
+        0,
+        -8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14,
+        0,
+        8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        12,
+        -8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        12,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        12,
+        8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        8,
+        -8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        8,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        8,
+        8
+      ],
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "seconds": 0.107,
+  "edits": [
+    {
+      "expected": {
+        "name": "top_width",
+        "value": "32 mm",
+        "volume": 29066.666666666664,
+        "bounds": [
+          [
+            -25,
+            -20,
+            -10
+          ],
+          [
+            25,
+            20,
+            10
+          ]
+        ],
+        "probes": [
+          [
+            [
+              0,
+              0,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              0,
+              8
+            ],
+            true
+          ],
+          [
+            [
+              20,
+              0,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              20,
+              0,
+              8
+            ],
+            false
+          ],
+          [
+            [
+              0,
+              17,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              17,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              17,
+              8
+            ],
+            false
+          ],
+          [
+            [
+              14,
+              0,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              14,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              14,
+              0,
+              8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              12,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              12,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              12,
+              8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              8,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              8,
+              8
+            ],
+            true
+          ]
+        ],
+        "solids": 1,
+        "tolerance": 0.02,
+        "operation": "parameter",
+        "parts": []
+      },
+      "measured": {
+        "solids": 1,
+        "parts": [
+          {
+            "volume": 29066.666666666668,
+            "bounds": [
+              [
+                -25.0000001,
+                -20.0000001,
+                -10.0000001
+              ],
+              [
+                25.0000001,
+                20.0000001,
+                10.0000001
+              ]
+            ]
+          }
+        ],
+        "volume": 29066.666666666668,
+        "bounds": [
+          [
+            -25.0000001,
+            -20.0000001,
+            -10.0000001
+          ],
+          [
+            25.0000001,
+            20.0000001,
+            10.0000001
+          ]
+        ]
+      },
+      "step_volume": 29066.666666666668,
+      "step_fixed_volume": 29066.666666666664,
+      "step_integration_error": 1.8947806286936001e-16,
+      "step_solids": 1,
+      "points": [
+        {
+          "point": [
+            0,
+            0,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            20,
+            0,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            20,
+            0,
+            8
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            0,
+            17,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            17,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            17,
+            8
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            14,
+            0,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            14,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            14,
+            0,
+            8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            12,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            12,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            12,
+            8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            8,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            8,
+            8
+          ],
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "expected": {
+        "name": "top_width",
+        "value": "12 mm",
+        "volume": 21733.333333333336,
+        "bounds": [
+          [
+            -25,
+            -20,
+            -10
+          ],
+          [
+            25,
+            20,
+            10
+          ]
+        ],
+        "probes": [
+          [
+            [
+              0,
+              0,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              0,
+              8
+            ],
+            true
+          ],
+          [
+            [
+              20,
+              0,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              20,
+              0,
+              8
+            ],
+            false
+          ],
+          [
+            [
+              0,
+              17,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              17,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              0,
+              17,
+              8
+            ],
+            false
+          ],
+          [
+            [
+              14,
+              0,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              14,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              14,
+              0,
+              8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              12,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              12,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              12,
+              8
+            ],
+            false
+          ],
+          [
+            [
+              0,
+              8,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              8,
+              8
+            ],
+            false
+          ]
+        ],
+        "solids": 1,
+        "tolerance": 0.02,
+        "operation": "parameter",
+        "parts": []
+      },
+      "measured": {
+        "solids": 1,
+        "parts": [
+          {
+            "volume": 21733.333333333336,
+            "bounds": [
+              [
+                -25.0000001,
+                -20.0000001,
+                -10.0000001
+              ],
+              [
+                25.0000001,
+                20.0000001,
+                10.0000001
+              ]
+            ]
+          }
+        ],
+        "volume": 21733.333333333336,
+        "bounds": [
+          [
+            -25.0000001,
+            -20.0000001,
+            -10.0000001
+          ],
+          [
+            25.0000001,
+            20.0000001,
+            10.0000001
+          ]
+        ]
+      },
+      "step_volume": 21733.333333333336,
+      "step_fixed_volume": 21733.333333333336,
+      "step_integration_error": 1.4210854715202002e-16,
+      "step_solids": 1,
+      "points": [
+        {
+          "point": [
+            0,
+            0,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            20,
+            0,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            20,
+            0,
+            8
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            0,
+            17,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            17,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            0,
+            17,
+            8
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            14,
+            0,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            14,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            14,
+            0,
+            8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            12,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            12,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            12,
+            8
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            0,
+            8,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            8,
+            8
+          ],
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "expected": {
+        "name": "top_width",
+        "value": "20 mm",
+        "volume": 24666.666666666664,
+        "bounds": [
+          [
+            -25,
+            -20,
+            -10
+          ],
+          [
+            25,
+            20,
+            10
+          ]
+        ],
+        "probes": [
+          [
+            [
+              0,
+              0,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              0,
+              8
+            ],
+            true
+          ],
+          [
+            [
+              20,
+              0,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              20,
+              0,
+              8
+            ],
+            false
+          ],
+          [
+            [
+              0,
+              17,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              17,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              0,
+              17,
+              8
+            ],
+            false
+          ],
+          [
+            [
+              14,
+              0,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              14,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              14,
+              0,
+              8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              12,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              12,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              12,
+              8
+            ],
+            false
+          ],
+          [
+            [
+              0,
+              8,
+              -8
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              8,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              8,
+              8
+            ],
+            true
+          ]
+        ],
+        "solids": 1,
+        "tolerance": 0.02,
+        "operation": "parameter",
+        "parts": []
+      },
+      "measured": {
+        "solids": 1,
+        "parts": [
+          {
+            "volume": 24666.666666666668,
+            "bounds": [
+              [
+                -25.0000001,
+                -20.0000001,
+                -10.0000001
+              ],
+              [
+                25.0000001,
+                20.0000001,
+                10.0000001
+              ]
+            ]
+          }
+        ],
+        "volume": 24666.666666666668,
+        "bounds": [
+          [
+            -25.0000001,
+            -20.0000001,
+            -10.0000001
+          ],
+          [
+            25.0000001,
+            20.0000001,
+            10.0000001
+          ]
+        ]
+      },
+      "step_volume": 24666.666666666668,
+      "step_fixed_volume": 24666.66666666667,
+      "step_integration_error": 5.329070518200751e-17,
+      "step_solids": 1,
+      "points": [
+        {
+          "point": [
+            0,
+            0,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            20,
+            0,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            20,
+            0,
+            8
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            0,
+            17,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            17,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            0,
+            17,
+            8
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            14,
+            0,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            14,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            14,
+            0,
+            8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            12,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            12,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            12,
+            8
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            0,
+            8,
+            -8
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            8,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            8,
+            8
+          ],
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "initial_errors": [],
+  "status": "passed",
+  "case": "parameter_primitives/tapered-box-top",
+  "description": "top_width must update geometry and return to its initial value.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/83",
+  "expected": {
+    "volume": 24666.666666666664,
+    "bounds": [
+      [
+        -25,
+        -20,
+        -10
+      ],
+      [
+        25,
+        20,
+        10
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

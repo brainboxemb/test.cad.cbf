@@ -1,0 +1,295 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vertical-jaw</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>vertical-jaw</h1>
+<p>Original three inward teeth and lower-stop notch, all final rounds and native clearance edits.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp</p>
+<pre><code class="language-python">&quot;&quot;&quot;Original three-tooth retaining jaw with the lower-stop notch and final rounds.&quot;&quot;&quot;
+from cbf import Edges, Outline, Parameter, Plane, Sketch
+
+side_wall_mm = Parameter(5)
+fillet_radius_mm = Parameter(0.2)
+dovetail_side_clearance_mm = Parameter(0.24)
+mouth = 30.2 + side_wall_mm
+neck = 2.4 - dovetail_side_clearance_mm
+foot = neck + 8.5*0.4
+top = neck - 0.7*0.4
+
+def outline(points):
+    &quot;&quot;&quot;Draw a closed planar polygon in the current sketch.&quot;&quot;&quot;
+    path = Outline(*points[0])
+    for point in points[1:]:
+        path.line_to(*point)
+    path.close()
+
+
+with Sketch(Plane.XZ) as profile:
+    outline([(30.2,13.7),(mouth,13.7),(mouth,18.2),(28,18.2),
+             (28,16.2),(30.2,16.2)])
+blank = profile.extrude(54, centered=True)
+jaw = blank
+teeth = []
+for y in (-20,0,20):
+    with Sketch(Plane.YZ.offset(30.2)) as tooth_profile:
+        outline([(y-foot,5),(y+foot,5),(y+top,14.2),(y-top,14.2)])
+    tooth = tooth_profile.extrude(side_wall_mm)
+    teeth.append(tooth)
+    jaw = jaw + tooth
+
+with Sketch(Plane.XZ) as notch:
+    outline([(mouth-1.2,4),(mouth+1,4),(mouth+1,6.4),(mouth-1.2,6.4)])
+notch_tool = notch.extrude(58, centered=True)
+jaw = jaw - notch_tool
+
+model = jaw.fillet(
+    fillet_radius_mm,
+    Edges.around(blank.side), Edges.around(blank.top), Edges.around(blank.bottom),
+    *(Edges.around(tooth.side) for tooth in teeth),
+    Edges.around(notch_tool.side),
+)
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 2392.8860397745066,
+    &quot;bounds&quot;: [
+      [
+        28,
+        -27,
+        5
+      ],
+      [
+        35.2,
+        27,
+        18.2
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 2392.885972610915,
+        &quot;bounds&quot;: [
+          [
+            28.0,
+            -27.0,
+            4.999999999999997
+          ],
+          [
+            35.20000000000001,
+            27.0,
+            18.200000000000003
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 2392.885972610915,
+    &quot;bounds&quot;: [
+      [
+        28.0,
+        -27.0,
+        4.999999999999997
+      ],
+      [
+        35.20000000000001,
+        27.0,
+        18.200000000000003
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 2392.8859776493664,
+  &quot;step_fixed_volume&quot;: 2392.885955968155,
+  &quot;step_integration_error&quot;: 5.836379276709741e-10,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">2392.885972610915 / 2392.886</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>side_wall_mm = 6 mm · <a href="solidcraft/edit-01.png">picture</a></td>
+<td style="text-align: right;">2835.2556367064294 / 2835.256</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>side_wall_mm = 5 mm · <a href="solidcraft/edit-02.png">picture</a></td>
+<td style="text-align: right;">2392.885972610915 / 2392.886</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>fillet_radius_mm = 0.15 mm · <a href="solidcraft/edit-03.png">picture</a></td>
+<td style="text-align: right;">2394.4127540535296 / 2394.413</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>fillet_radius_mm = 0.2 mm · <a href="solidcraft/edit-04.png">picture</a></td>
+<td style="text-align: right;">2392.885972610915 / 2392.886</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_side_clearance_mm = 0.16 mm · <a href="solidcraft/edit-05.png">picture</a></td>
+<td style="text-align: right;">2412.959572620818 / 2412.960</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_side_clearance_mm = 0.32 mm · <a href="solidcraft/edit-06.png">picture</a></td>
+<td style="text-align: right;">2372.8123724154943 / 2372.812</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_side_clearance_mm = 0.24 mm · <a href="solidcraft/edit-07.png">picture</a></td>
+<td style="text-align: right;">2392.885972610915 / 2392.886</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 2392.8860397745066,
+    &quot;bounds&quot;: [
+      [
+        28,
+        -27,
+        5
+      ],
+      [
+        35.2,
+        27,
+        18.2
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 2392.8859730453223,
+        &quot;bounds&quot;: [
+          [
+            28.0,
+            -27.0,
+            4.999999999999999
+          ],
+          [
+            35.2,
+            27.0,
+            18.2
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 2392.8859730453223,
+    &quot;bounds&quot;: [
+      [
+        28.0,
+        -27.0,
+        4.999999999999999
+      ],
+      [
+        35.2,
+        27.0,
+        18.2
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 2392.8859730453737,
+  &quot;step_fixed_volume&quot;: 2392.8859730453682,
+  &quot;step_integration_error&quot;: 9.089542042561013e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">2392.8859730453223 / 2392.886</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>side_wall_mm = 6 mm · <a href="mitcad/edit-01.png">picture</a></td>
+<td style="text-align: right;">2835.2556367612783 / 2835.256</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>side_wall_mm = 5 mm · <a href="mitcad/edit-02.png">picture</a></td>
+<td style="text-align: right;">2392.8859730453223 / 2392.886</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>fillet_radius_mm = 0.15 mm · <a href="mitcad/edit-03.png">picture</a></td>
+<td style="text-align: right;">2394.412753511919 / 2394.413</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>fillet_radius_mm = 0.2 mm · <a href="mitcad/edit-04.png">picture</a></td>
+<td style="text-align: right;">2392.8859730453223 / 2392.886</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_side_clearance_mm = 0.16 mm · <a href="mitcad/edit-05.png">picture</a></td>
+<td style="text-align: right;">2412.95957304218 / 2412.960</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_side_clearance_mm = 0.32 mm · <a href="mitcad/edit-06.png">picture</a></td>
+<td style="text-align: right;">2372.8123730484613 / 2372.812</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_side_clearance_mm = 0.24 mm · <a href="mitcad/edit-07.png">picture</a></td>
+<td style="text-align: right;">2392.8859730453223 / 2392.886</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p></main></html>

@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Upstream CBF issue reproductions</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../index.html">Overview</a> · <a href="../cases.html">All cases</a></nav><main><h1>Upstream cbf issue reproductions</h1>
+<p>4 cases · SolidCraft: 4 passed · MitCAD: 3 passed.</p>
+<p>Small API reproductions with independent geometric controls.</p>
+<p>2 design groups. Expand variants to see all individual results.</p>
+<section class="design-group">
+<h2>Hole in a pocket floor</h2>
+<p>Original floor reference and outer-face control.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 1/2 passed.</p>
+<p class="open-cases">Non-passing scenarios: <a href="pocket-floor-hole/README.html">pocket-floor-hole (PASS / DOCUMENTED / OPEN)</a></p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="pocket-floor-hole/README.html"><strong>pocket-floor-hole</strong></a><p>A through bore at the pocket center must leave the same material.</p></td><td><strong class="result-pass">PASS</strong><br><a href="pocket-floor-hole/README.html"><img src="pocket-floor-hole/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-review">DOCUMENTED / OPEN</strong><small>No picture recorded</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="pocket-floor-control/README.html"><strong>pocket-floor-control</strong></a><p>A through bore at the pocket center must leave the same material.</p></td><td><strong class="result-pass">PASS</strong><br><a href="pocket-floor-control/README.html"><img src="pocket-floor-control/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="pocket-floor-control/README.html"><img src="pocket-floor-control/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Invariant front anchor</h2>
+<p>Repeated configuration and direct parameter changes.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="configuration-anchor/README.html"><strong>configuration-anchor</strong></a><p>Switch Small and Medium without moving the anchored front.</p></td><td><strong class="result-pass">PASS</strong><br><a href="configuration-anchor/README.html"><img src="configuration-anchor/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="configuration-anchor/README.html"><img src="configuration-anchor/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="parameter-anchor-control/README.html"><strong>parameter-anchor-control</strong></a><p>Change the same anchored box using ordinary native parameter edits.</p></td><td><strong class="result-pass">PASS</strong><br><a href="parameter-anchor-control/README.html"><img src="parameter-anchor-control/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="parameter-anchor-control/README.html"><img src="parameter-anchor-control/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section></main></html>

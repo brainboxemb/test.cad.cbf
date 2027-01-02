@@ -1,0 +1,1225 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 44607.07993412305,
+        "bounds": [
+          [
+            -40.0,
+            -30.0,
+            -5.000000000000002
+          ],
+          [
+            40.0,
+            30.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 44607.07993412305,
+    "bounds": [
+      [
+        -40.0,
+        -30.0,
+        -5.000000000000002
+      ],
+      [
+        40.0,
+        30.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 44607.07993412306,
+  "step_fixed_volume": 44607.07993412305,
+  "step_integration_error": 7.539092578283934e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -28,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -24.6,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -24.6,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -23.8,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -28,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -24.6,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -24.6,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -23.8,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -16,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -12.6,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -12.6,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -11.8,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -16,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -12.6,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -12.6,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -11.8,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -4,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0.20000000000000018,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -4,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0.20000000000000018,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        4,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        8.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        4,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        8.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        19.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        19.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        28,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        31.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        31.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        28,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        31.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        31.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        25,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        41,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.34,
+  "native_commands": [
+    {
+      "name": "file.new",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.box",
+      "params": {
+        "length": 80.0,
+        "width": 60.0,
+        "height": 10.0,
+        "corner": [
+          -40.0,
+          -30.0,
+          -5.0
+        ],
+        "operation": "new",
+        "body_name": "Body1"
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "negative",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "negative",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            24.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "negative",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0.0,
+            28.0,
+            0.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "negative",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            12.0,
+            28.0,
+            0.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "negative",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            24.0,
+            28.0,
+            0.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "negative",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "positive",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            -12.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "positive",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            -24.0,
+            0.0,
+            0.0
+          ],
+          "x_dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "positive",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0.0,
+            28.0,
+            0.0
+          ],
+          "x_dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "positive",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            -12.0,
+            28.0,
+            0.0
+          ],
+          "x_dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "positive",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            -24.0,
+            28.0,
+            0.0
+          ],
+          "x_dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": true,
+        "direction": "positive",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ]
+      },
+      "error": null,
+      "response": {}
+    }
+  ],
+  "status": "passed",
+  "case": "through_patterns/mirrored-rows-plane",
+  "description": "Does a free two-sided sketch plane avoid the mirrored face direction problem?",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/through.md",
+  "expected": {
+    "volume": 44607.07993412302,
+    "bounds": [
+      [
+        -40,
+        -30,
+        -5
+      ],
+      [
+        40,
+        30,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

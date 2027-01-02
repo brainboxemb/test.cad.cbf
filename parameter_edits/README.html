@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Native parameter and configuration edits</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../index.html">Overview</a> · <a href="../cases.html">All cases</a></nav><main><h1>Native parameter and configuration edits</h1>
+<p>17 cases · SolidCraft: 11 passed · MitCAD: 15 passed.</p>
+<p>Reproduce upstream issues and compare controls.</p>
+<p>8 design groups. Expand variants to see all individual results.</p>
+<section class="design-group">
+<h2>Rounded rectangles</h2>
+<p>Radius, rotation and linked dimensions.</p>
+<p>3 scenarios · SolidCraft 3/3 passed · MitCAD 3/3 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="rectangle-radius/README.html"><strong>rectangle-radius</strong></a><p>Change only the corner radius; the stock dimensions must stay fixed.</p></td><td><strong class="result-pass">PASS</strong><br><a href="rectangle-radius/README.html"><img src="rectangle-radius/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="rectangle-radius/README.html"><img src="rectangle-radius/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 2 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="rectangle-linked-size/README.html"><strong>rectangle-linked-size</strong></a><p>All dimensions follow one size; return to the initial shape.</p></td><td><strong class="result-pass">PASS</strong><br><a href="rectangle-linked-size/README.html"><img src="rectangle-linked-size/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="rectangle-linked-size/README.html"><img src="rectangle-linked-size/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="rectangle-radius-rotated/README.html"><strong>rectangle-radius-rotated</strong></a><p>Change only the corner radius; the stock dimensions must stay fixed.</p></td><td><strong class="result-pass">PASS</strong><br><a href="rectangle-radius-rotated/README.html"><img src="rectangle-radius-rotated/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="rectangle-radius-rotated/README.html"><img src="rectangle-radius-rotated/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Rounded outlines</h2>
+<p>Convex and concave corners.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="outline-radius/README.html"><strong>outline-radius</strong></a><p>Change only the corner radius; the stock dimensions must stay fixed.</p></td><td><strong class="result-pass">PASS</strong><br><a href="outline-radius/README.html"><img src="outline-radius/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="outline-radius/README.html"><img src="outline-radius/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="outline-concave-radius/README.html"><strong>outline-concave-radius</strong></a><p>Vary an internal corner radius without moving the straight edges.</p></td><td><strong class="result-pass">PASS</strong><br><a href="outline-concave-radius/README.html"><img src="outline-concave-radius/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="outline-concave-radius/README.html"><img src="outline-concave-radius/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Configurable corner bracket</h2>
+<p>Sketch rounding and solid fillet control.</p>
+<p>2 scenarios · SolidCraft 1/2 passed · MitCAD 2/2 passed.</p>
+<p class="open-cases">Non-passing scenarios: <a href="configuration-rounded-corner/README.html">configuration-rounded-corner (FAIL / PASS)</a></p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="configuration-solid-fillet/README.html"><strong>configuration-solid-fillet</strong></a><p>Switch Medium and Small repeatedly in the same design; every corner must return.</p></td><td><strong class="result-pass">PASS</strong><br><a href="configuration-solid-fillet/README.html"><img src="configuration-solid-fillet/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="configuration-solid-fillet/README.html"><img src="configuration-solid-fillet/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="configuration-rounded-corner/README.html"><strong>configuration-rounded-corner</strong></a><p>Switch Medium and Small repeatedly in the same design; every corner must return.</p></td><td><strong class="result-fail">FAIL</strong><br><a href="configuration-rounded-corner/README.html"><img src="configuration-rounded-corner/solidcraft/edit-02.png" alt="solidcraft: After configuration = Medium" loading="lazy"></a><small>After configuration = Medium</small></td><td><strong class="result-pass">PASS</strong><br><a href="configuration-rounded-corner/README.html"><img src="configuration-rounded-corner/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Arc-to-line corner</h2>
+<p>Literal, parameterized and solid fillet control.</p>
+<p>3 scenarios · SolidCraft 2/3 passed · MitCAD 3/3 passed.</p>
+<p class="open-cases">Non-passing scenarios: <a href="arc-rounded-parameter/README.html">arc-rounded-parameter (DOCUMENTED / OPEN / PASS)</a></p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="arc-rounded-literal/README.html"><strong>arc-rounded-literal</strong></a><p>Control: the same rounded arc with no parameter.</p></td><td><strong class="result-pass">PASS</strong><br><a href="arc-rounded-literal/README.html"><img src="arc-rounded-literal/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="arc-rounded-literal/README.html"><img src="arc-rounded-literal/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 2 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="arc-rounded-parameter/README.html"><strong>arc-rounded-parameter</strong></a><p>Round a line-to-arc corner; compare sketch and solid fillet strategies.</p></td><td><strong class="result-review">DOCUMENTED / OPEN</strong><small>No picture recorded</small></td><td><strong class="result-pass">PASS</strong><br><a href="arc-rounded-parameter/README.html"><img src="arc-rounded-parameter/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+<tr><td><a href="arc-rounded-solid/README.html"><strong>arc-rounded-solid</strong></a><p>Round a line-to-arc corner; compare sketch and solid fillet strategies.</p></td><td><strong class="result-pass">PASS</strong><br><a href="arc-rounded-solid/README.html"><img src="arc-rounded-solid/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="arc-rounded-solid/README.html"><img src="arc-rounded-solid/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Editable ellipse</h2>
+<p>Swap each axis across the other.</p>
+<p>2 scenarios · SolidCraft 0/2 passed · MitCAD 0/2 passed.</p>
+<p class="open-cases">Non-passing scenarios: <a href="ellipse-major-crosses/README.html">ellipse-major-crosses (FAIL / FAIL)</a>, <a href="ellipse-minor-crosses/README.html">ellipse-minor-crosses (FAIL / FAIL)</a></p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="ellipse-major-crosses/README.html"><strong>ellipse-major-crosses</strong></a><p>The horizontal axis crosses the vertical axis and back.</p></td><td><strong class="result-fail">FAIL</strong><br><a href="ellipse-major-crosses/README.html"><img src="ellipse-major-crosses/solidcraft/edit-02.png" alt="solidcraft: After a = 10 mm" loading="lazy"></a><small>After a = 10 mm</small></td><td><strong class="result-fail">FAIL</strong><br><a href="ellipse-major-crosses/README.html"><img src="ellipse-major-crosses/mitcad/edit-02.png" alt="mitcad: After a = 10 mm" loading="lazy"></a><small>After a = 10 mm</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="ellipse-minor-crosses/README.html"><strong>ellipse-minor-crosses</strong></a><p>The vertical axis grows past the horizontal axis and back.</p></td><td><strong class="result-fail">FAIL</strong><br><a href="ellipse-minor-crosses/README.html"><img src="ellipse-minor-crosses/solidcraft/edit-02.png" alt="solidcraft: After b = 60 mm" loading="lazy"></a><small>After b = 60 mm</small></td><td><strong class="result-fail">FAIL</strong><br><a href="ellipse-minor-crosses/README.html"><img src="ellipse-minor-crosses/mitcad/edit-02.png" alt="mitcad: After b = 60 mm" loading="lazy"></a><small>After b = 60 mm</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Circular sketch holes</h2>
+<p>Six and eight holes follow radius changes.</p>
+<p>2 scenarios · SolidCraft 0/2 passed · MitCAD 2/2 passed.</p>
+<p class="open-cases">Non-passing scenarios: <a href="circular-sketch-eight/README.html">circular-sketch-eight (FAIL / PASS)</a>, <a href="circular-sketch-six/README.html">circular-sketch-six (FAIL / PASS)</a></p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="circular-sketch-six/README.html"><strong>circular-sketch-six</strong></a><p>All hole centers must follow the edited pattern radius.</p></td><td><strong class="result-fail">FAIL</strong><br><a href="circular-sketch-six/README.html"><img src="circular-sketch-six/solidcraft/edit-01.png" alt="solidcraft: After a = 35 mm" loading="lazy"></a><small>After a = 35 mm</small></td><td><strong class="result-pass">PASS</strong><br><a href="circular-sketch-six/README.html"><img src="circular-sketch-six/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="circular-sketch-eight/README.html"><strong>circular-sketch-eight</strong></a><p>All hole centers must follow the edited pattern radius.</p></td><td><strong class="result-fail">FAIL</strong><br><a href="circular-sketch-eight/README.html"><img src="circular-sketch-eight/solidcraft/edit-01.png" alt="solidcraft: After a = 35 mm" loading="lazy"></a><small>After a = 35 mm</small></td><td><strong class="result-pass">PASS</strong><br><a href="circular-sketch-eight/README.html"><img src="circular-sketch-eight/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Editable pattern count</h2>
+<p>Ordinary and through-cut count links.</p>
+<p>2 scenarios · SolidCraft 2/2 passed · MitCAD 2/2 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="through-pattern-count/README.html"><strong>through-pattern-count</strong></a><p>Control: a native through-cut feature pattern should retain its count link.</p></td><td><strong class="result-pass">PASS</strong><br><a href="through-pattern-count/README.html"><img src="through-pattern-count/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="through-pattern-count/README.html"><img src="through-pattern-count/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+<details><summary>Show 1 other scenarios and pictures</summary>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="solid-pattern-count/README.html"><strong>solid-pattern-count</strong></a><p>Changing a solid cut pattern count must add or remove holes.</p></td><td><strong class="result-pass">PASS</strong><br><a href="solid-pattern-count/README.html"><img src="solid-pattern-count/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="solid-pattern-count/README.html"><img src="solid-pattern-count/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</details>
+</section>
+<section class="design-group">
+<h2>Editable cylinder</h2>
+<p>Change radius and placement.</p>
+<p>1 scenarios · SolidCraft 1/1 passed · MitCAD 1/1 passed.</p>
+<table class="family-overview"><thead><tr><th>Case and expected result</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="cylinder-radius-position/README.html"><strong>cylinder-radius-position</strong></a><p>Radius and center of a primitive must retain their links.</p></td><td><strong class="result-pass">PASS</strong><br><a href="cylinder-radius-position/README.html"><img src="cylinder-radius-position/solidcraft/picture.png" alt="solidcraft: As built" loading="lazy"></a><small>As built</small></td><td><strong class="result-pass">PASS</strong><br><a href="cylinder-radius-position/README.html"><img src="cylinder-radius-position/mitcad/picture.png" alt="mitcad: As built" loading="lazy"></a><small>As built</small></td></tr>
+</tbody></table>
+</section></main></html>

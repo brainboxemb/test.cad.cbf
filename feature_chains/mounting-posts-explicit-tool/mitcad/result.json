@@ -1,0 +1,43 @@
+{
+  "problem": "/__w/test.cad.cbf/test.cad.cbf/cases/feature_chains/mounting-posts-explicit-tool/model.py:9: MitCAD cannot repeat the step of /__w/test.cad.cbf/test.cad.cbf/cases/feature_chains/mounting-posts-explicit-tool/model.py:8, because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps.",
+  "exception": "NotSupportedError",
+  "stage": "build",
+  "cbf_error": true,
+  "traceback": null,
+  "seconds": 0.003,
+  "feature_plan": {
+    "expected": [
+      1
+    ],
+    "patterns": [],
+    "errors": [
+      "Native pattern count: 0, expected 1"
+    ]
+  },
+  "status": "failed",
+  "case": "feature_chains/mounting-posts-explicit-tool",
+  "description": "Explicit feature repetition of a hollow tool; documented MitCAD limit.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/pull/61",
+  "expected": {
+    "volume": 18886.194309326223,
+    "bounds": [
+      [
+        -40,
+        -15,
+        -3
+      ],
+      [
+        40,
+        15,
+        15
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": [
+    "ASSERT FAILED: {'problem': '/__w/test.cad.cbf/test.cad.cbf/cases/feature_chains/mounting-posts-explicit-tool/model.py:9: MitCAD cannot repeat the step of /__w/test.cad.cbf/test.cad.cbf/cases/feature_chains/mounting-posts-explicit-tool/model.py:8, because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps.', 'exception': 'NotSupportedError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.003}"
+  ]
+}

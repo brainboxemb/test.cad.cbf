@@ -1,0 +1,246 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 39151.76998353075,
+        "bounds": [
+          [
+            -50.0,
+            -20.0,
+            -5.0
+          ],
+          [
+            50.0,
+            20.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 39151.76998353075,
+    "bounds": [
+      [
+        -50.0,
+        -20.0,
+        -5.0
+      ],
+      [
+        50.0,
+        20.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 39151.76998353077,
+  "step_fixed_volume": 39151.76998353076,
+  "step_integration_error": 3.7695462891419597e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -30,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -26.8,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -26.8,
+        0,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        3.2,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        3.2,
+        0,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        30,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        33.2,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        33.2,
+        0,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        10,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        10,
+        7
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.145,
+  "history": {
+    "target": "direct_cuts",
+    "status": "matches_proposal",
+    "expected_matches": 3,
+    "matches": [
+      "solid.cylinder",
+      "solid.cylinder",
+      "solid.cylinder"
+    ],
+    "commands": [
+      {
+        "command": "solid.cylinder",
+        "type": "solid.cylinder",
+        "targets_features": false,
+        "params": {
+          "diameter": 6.0,
+          "height": 20.0,
+          "base": [
+            -30.0,
+            0.0,
+            -10.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "operation": "cut",
+          "targets": [
+            "Body1"
+          ]
+        }
+      },
+      {
+        "command": "solid.cylinder",
+        "type": "solid.cylinder",
+        "targets_features": false,
+        "params": {
+          "diameter": 6.0,
+          "height": 20.0,
+          "base": [
+            0.0,
+            0.0,
+            -10.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "operation": "cut",
+          "targets": [
+            "Body1"
+          ]
+        }
+      },
+      {
+        "command": "solid.cylinder",
+        "type": "solid.cylinder",
+        "targets_features": false,
+        "params": {
+          "diameter": 6.0,
+          "height": 20.0,
+          "base": [
+            30.0,
+            0.0,
+            -10.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "operation": "cut",
+          "targets": [
+            "Body1"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "passed",
+  "case": "native_history/three-cuts",
+  "description": "Check material and inspect whether the translator repeats operations or bodies.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/82",
+  "expected": {
+    "volume": 39151.76998353076,
+    "bounds": [
+      [
+        -50,
+        -20,
+        -5
+      ],
+      [
+        50,
+        20,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

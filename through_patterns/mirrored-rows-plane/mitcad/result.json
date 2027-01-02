@@ -1,0 +1,1525 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 44607.079934122994,
+        "bounds": [
+          [
+            -40.0,
+            -30.0,
+            -5.0
+          ],
+          [
+            40.0,
+            30.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 44607.079934122994,
+    "bounds": [
+      [
+        -40.0,
+        -30.0,
+        -5.0
+      ],
+      [
+        40.0,
+        30.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 44607.07993412306,
+  "step_fixed_volume": 44607.07993412305,
+  "step_integration_error": 3.7695462891419474e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -28,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -24.6,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -24.6,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -23.8,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -28,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -24.6,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -24.6,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -23.8,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -16,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -12.6,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -12.6,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -11.8,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -16,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -12.6,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -12.6,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -11.8,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -4,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0.20000000000000018,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -4,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0.20000000000000018,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        4,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        8.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        4,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        8.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        19.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        19.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        28,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        31.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        31.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        28,
+        14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        31.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        31.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        25,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        41,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.278,
+  "native_commands": [
+    {
+      "name": "document_close",
+      "params": {
+        "document": "D498",
+        "discard": true
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "document_create",
+      "params": {},
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F1",
+        "def": {
+          "type": "box",
+          "plane": {
+            "origin": [
+              0.0,
+              0.0,
+              -5.0
+            ],
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "corner": [
+            -40.0,
+            -30.0
+          ],
+          "length": 80.0,
+          "width": 60.0,
+          "height": 10.0,
+          "symmetric": false,
+          "operation": "new_body",
+          "participants": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F2",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                -28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F3",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F2",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F4",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              12.0,
+              0.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                -28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F5",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F4",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F6",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              24.0,
+              0.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                -28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F7",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F6",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F8",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              0.0,
+              28.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                -28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F9",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F8",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F10",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              12.0,
+              28.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                -28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F11",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F10",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F12",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              24.0,
+              28.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                -28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F13",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F12",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F14",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F15",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F14",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F16",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              -12.0,
+              0.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F17",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F16",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F18",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              -24.0,
+              0.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F19",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F18",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F20",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              0.0,
+              28.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F21",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F20",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F22",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              -12.0,
+              28.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F23",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F22",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F24",
+        "def": {
+          "type": "sketch",
+          "plane": "xy",
+          "frame": {
+            "origin": [
+              -24.0,
+              28.0,
+              0.0
+            ],
+            "x_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y_axis": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "entities": [
+            {
+              "id": "p1",
+              "type": "point",
+              "at": [
+                28.0,
+                -14.0
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "circle",
+              "center": "p1",
+              "radius": 3.0
+            }
+          ],
+          "constraints": [],
+          "dimensions": []
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    },
+    {
+      "name": "add_feature",
+      "params": {
+        "uid": "F25",
+        "def": {
+          "type": "extrude",
+          "extent": {
+            "type": "through_all",
+            "both_sides": true
+          },
+          "flip": true,
+          "profiles": [
+            {
+              "sketch": "F24",
+              "region": "r{c2}"
+            }
+          ],
+          "operation": "cut",
+          "participants": [
+            "F1.b0"
+          ]
+        }
+      },
+      "error": null,
+      "response": {
+        "applied": true,
+        "failed_features": []
+      }
+    }
+  ],
+  "status": "passed",
+  "case": "through_patterns/mirrored-rows-plane",
+  "description": "Does a free two-sided sketch plane avoid the mirrored face direction problem?",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/through.md",
+  "expected": {
+    "volume": 44607.07993412302,
+    "bounds": [
+      [
+        -40,
+        -30,
+        -5
+      ],
+      [
+        40,
+        30,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

@@ -1,0 +1,230 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>top-frame</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>top-frame</h1>
+<p>Original top dovetail with native draft and count-dependent features.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp</p>
+<pre><code class="language-python">&quot;&quot;&quot;Original top dovetail: native draft, feature patterns and final land cuts.&quot;&quot;&quot;
+from cbf import Box, Component, Edges, Linear, Outline, Parameter, Plane, Rectangle, Sketch, Text, Type, cadmath
+
+dovetail_count = Parameter(3, Type.COUNT)
+dovetail_draft_ratio = Parameter(0.1, Type.RATIO)
+dovetail_edge_land_mm = Parameter(0.5)
+
+def outline(points, radius=None, names=None):
+    &quot;&quot;&quot;Draw a closed section; optionally round each vertex in the sketch.&quot;&quot;&quot;
+    path = Outline(*points[0])
+    names = names or [None] * len(points)
+    for point, name in zip(points[1:], names[:-1]):
+        path.line_to(*point, radius=radius, name=name)
+    path.close(radius=radius, name=names[-1])
+
+def build_frame():
+    &quot;&quot;&quot;Round the hooked blank, open the X and cut both rows of drafted sockets.&quot;&quot;&quot;
+    left = [(-33.2,-3.2),(-27,-3.2),(-26,-1.7),(-26,-0.2),
+            (-30.2,-0.2),(-30.2,2.7),(-30,3.2),(-30,4.7),
+            (-30.2,5.2),(-30.2,10)]
+    points = left + [(-x,z) for x,z in reversed(left)] + [(33.2,13),(-33.2,13)]
+    with Sketch(Plane.XZ) as profile:
+        outline(points)
+    blank = profile.extrude(56, centered=True)
+    body = blank.fillet(0.2, Edges.around(blank.side),
+                        Edges.around(blank.top), Edges.around(blank.bottom))
+
+    tip = 3 * 2**0.5
+    side = [(tip,0),(10,-7),(24,-7),(24,7),(10,7)]
+    end = [(0,tip),(10,13),(24,13),(24,29),(-24,29),(-24,13),(-10,13)]
+    with Sketch(Plane.XY.offset(10)) as openings:
+        for points in (side,[(-x,y) for x,y in reversed(side)],
+                       end,[(x,-y) for x,y in reversed(end)]):
+            outline(points, radius=0.2)
+    body = body - openings.extrude(4)
+    with Sketch(Plane.XY.offset(-4.2)) as pads:
+        Rectangle(70,12)
+        Rectangle(70,18).at(y=-23)
+        Rectangle(70,18).at(y=23)
+    body = body - pads.extrude(11.2)
+
+    # The outer cap is fixed; only the two sloping flanks receive draft.
+    # A negative angle widens the socket toward the inside.
+    with Sketch(Plane.YZ.offset(34.2)) as profile:
+        outline([(-24.15,9.9),(-15.85,9.9),(-17.9,14),(-22.1,14)],
+                names=(&quot;floor&quot;,&quot;right_flank&quot;,&quot;roof&quot;,&quot;left_flank&quot;))
+    seed = profile.extrude(-12.2)
+    socket = seed.draft(-cadmath.atan(dovetail_draft_ratio),
+                        [seed.face(&quot;right_flank&quot;),seed.face(&quot;left_flank&quot;)],
+                        fixed=seed.bottom)
+    layout = Linear(dovetail_count, y=40/(dovetail_count-1))
+    body = (body - socket).pattern(socket, layout)
+    reflected = socket.mirror(Plane.YZ)
+    body = (body - reflected).pattern(reflected, layout)
+
+    # The top relief is a separate cut with a vertical land.
+    a = 2.1 + (1 + dovetail_edge_land_mm)*0.5
+    b = a + 12.2*dovetail_draft_ratio*1.25**0.5
+    right = [(34.2,-20-a),(34.2,-20+a),(22,-20+b),(22,-20-b)]
+    with Sketch(Plane.XY.offset(13-dovetail_edge_land_mm)) as profile:
+        outline(right)
+        outline([(-x,y) for x,y in reversed(right)])
+    relief = profile.extrude(1+dovetail_edge_land_mm)
+    return (body - relief).pattern(relief, layout)
+
+model = build_frame()
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 5930.500476294751,
+    &quot;bounds&quot;: [
+      [
+        -33.2,
+        -28,
+        -3.2
+      ],
+      [
+        33.2,
+        28,
+        13
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 1,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 5930.50047627031,
+        &quot;bounds&quot;: [
+          [
+            -33.2,
+            -28.000000000000014,
+            -3.2
+          ],
+          [
+            33.2,
+            28.0,
+            13.000000000000002
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 5930.50047627031,
+    &quot;bounds&quot;: [
+      [
+        -33.2,
+        -28.000000000000014,
+        -3.2
+      ],
+      [
+        33.2,
+        28.0,
+        13.000000000000002
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 5930.500476274047,
+  &quot;step_fixed_volume&quot;: 5930.500476469411,
+  &quot;step_integration_error&quot;: 4.741493262813466e-12,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h3>Native parameter changes</h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Native / expected volume (mm³)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As built</td>
+<td style="text-align: right;">5930.50047627031 / 5930.500</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_count = 2 · <a href="solidcraft/edit-01.png">picture</a></td>
+<td style="text-align: right;">6377.086420690084 / 6377.086</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_count = 3 · <a href="solidcraft/edit-02.png">picture</a></td>
+<td style="text-align: right;">5930.50047627031 / 5930.500</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_draft_ratio = 0.11 · <a href="solidcraft/edit-03.png">picture</a></td>
+<td style="text-align: right;">5909.660464810811 / 5909.660</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_draft_ratio = 0.1 · <a href="solidcraft/edit-04.png">picture</a></td>
+<td style="text-align: right;">5930.50047627031 / 5930.500</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_edge_land_mm = 0.6 mm · <a href="solidcraft/edit-05.png">picture</a></td>
+<td style="text-align: right;">5927.469626714417 / 5927.470</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>dovetail_edge_land_mm = 0.5 mm · <a href="solidcraft/edit-06.png">picture</a></td>
+<td style="text-align: right;">5930.50047627031 / 5930.500</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>All local probe coordinates and expected values are in result.json.</p>
+<h2>mitcad: DOCUMENTED / OPEN</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p>Finding: <a href="../../findings.html">QF-007-FRAME</a> · documented · raw result: failed</p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 5930.500476294751,
+    &quot;bounds&quot;: [
+      [
+        -33.2,
+        -28,
+        -3.2
+      ],
+      [
+        33.2,
+        28,
+        13
+      ]
+    ],
+    &quot;solids&quot;: 1,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: null,
+  &quot;step_volume&quot;: null,
+  &quot;step_fixed_volume&quot;: null,
+  &quot;step_integration_error&quot;: null,
+  &quot;problem&quot;: &quot;/__w/test.cad.cbf/test.cad.cbf/cases/acrylic_letter/top-frame/model.py:52: MitCAD cannot repeat the step of /__w/test.cad.cbf/test.cad.cbf/cases/acrylic_letter/top-frame/model.py:52, because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps.&quot;,
+  &quot;assertions&quot;: [
+    &quot;ASSERT FAILED: {'problem': '/__w/test.cad.cbf/test.cad.cbf/cases/acrylic_letter/top-frame/model.py:52: MitCAD cannot repeat the step of /__w/test.cad.cbf/test.cad.cbf/cases/acrylic_letter/top-frame/model.py:52, because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps.', 'exception': 'NotSupportedError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.037}&quot;
+  ]
+}
+</code></pre></main></html>

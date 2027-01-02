@@ -1,0 +1,305 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>mft-frame-assembly</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#24292f}
+a{color:#0969da} nav{margin-bottom:1.5rem} table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border-bottom:1px solid #d0d7de;text-align:left;padding:.45rem;vertical-align:top}
+pre{overflow:auto;background:#f6f8fa;padding:1rem;border-radius:4px} code{font-family:monospace}
+img{max-width:100%;height:auto} h2{margin-top:2rem}
+.family-overview td:first-child{width:44%}
+.family-overview td:not(:first-child){width:28%}
+.family-overview p{margin:.35rem 0}
+.design-group{margin:1.6rem 0;padding:1rem;border:1px solid #d0d7de;border-radius:6px}
+.design-group h2{margin:.2rem 0}
+.design-group details{margin-top:.7rem}
+.design-group summary{cursor:pointer;color:#0969da}
+.open-cases{color:#9a5500}
+.family-overview img{width:180px;max-width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f8fa;border-radius:4px}
+.family-overview small{display:block;color:#57606a}
+.result-pass{color:#176b36}.result-fail{color:#b00020}.result-review{color:#9a5500}
+@media(max-width:600px){body{padding:0 .6rem}.family-overview td,.family-overview th{padding:.3rem;font-size:.85rem}}
+</style><nav><a href="../../index.html">Overview</a> · <a href="../../cases.html">All cases</a></nav><main><h1>mft-frame-assembly</h1>
+<p>Asymmetric T-slot rail geometry and hole stations must rotate with the linked occurrence.</p>
+<p>Source: https://github.com/brainboxemb/catalog.cad.cbpf/tree/main/models/assemblies/simple_mft_assembly</p>
+<pre><code class="language-python">&quot;&quot;&quot;Worktop, handed rail occurrences and two linked cross supports.&quot;&quot;&quot;
+from cbf import Axis, Box, Component, Cylinder, Linear, Outline, Plane, Rectangular, Sketch, component
+
+
+@component
+class Rail:
+    def build(self):
+        # The T-slot is off center. The side bores are not symmetric in Y.
+        with Sketch(Plane.XZ) as section:
+            (
+                Outline(-10, 0).line_to(10, 0).line_to(10, 20)
+                .line_to(5, 20).line_to(5, 17).line_to(8, 17)
+                .line_to(8, 12).line_to(-4, 12).line_to(-4, 17)
+                .line_to(-1, 17).line_to(-1, 20).line_to(-10, 20).close()
+            )
+        rail = section.extrude(100, centered=True)
+        bolt = Cylinder(d=5, h=26, axis=Axis.X).move(y=-32, z=7)
+        return rail - bolt.pattern(Linear(2, y=52))
+
+
+@component
+class CrossSupport:
+    def build(self):
+        beam = Box(70, 10, 6)
+        screw = Cylinder(d=6, h=12).move(x=-25)
+        return beam - screw.pattern(Linear(2, x=50))
+
+
+with Component(&quot;MFT frame&quot;) as model:
+    with Component(&quot;Rails&quot;):
+        first = Rail().at(x=-45)
+        first.copy().rotate(z=180).at(x=45)
+    with Component(&quot;Cross supports&quot;):
+        beam = CrossSupport().at(y=-40, z=13)
+        beam.copy().at(y=40, z=13)
+    with Component(&quot;Worktop&quot;):
+        top = Box(70, 100, 12).move(z=26)
+        hole = Cylinder(d=8, h=20).move(x=-20, y=-36, z=26)
+        top - hole.pattern(Rectangular(3, 4, x=20, y=24))
+</code></pre>
+<h2>solidcraft: PASS</h2>
+<p><a href="solidcraft/result.json">Measurements and probes</a> · <a href="solidcraft/commands.txt">Commands</a></p>
+<p><img alt="solidcraft" src="solidcraft/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 147312.39018615882,
+    &quot;bounds&quot;: [
+      [
+        -55,
+        -50,
+        0
+      ],
+      [
+        55,
+        50,
+        32
+      ]
+    ],
+    &quot;solids&quot;: 5,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 5,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 76761.77052612907,
+        &quot;bounds&quot;: [
+          [
+            -35.0,
+            -50.0,
+            20.0
+          ],
+          [
+            35.0,
+            50.0,
+            32.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 3860.7079934123026,
+        &quot;bounds&quot;: [
+          [
+            -35.0,
+            -45.0,
+            10.0
+          ],
+          [
+            35.0,
+            -35.0,
+            16.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 3860.7079934123026,
+        &quot;bounds&quot;: [
+          [
+            -35.0,
+            35.0,
+            10.0
+          ],
+          [
+            35.0,
+            45.0,
+            16.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 31414.601836602553,
+        &quot;bounds&quot;: [
+          [
+            -55.0,
+            -50.0,
+            0.0
+          ],
+          [
+            -35.0,
+            50.0,
+            20.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 31414.601836602553,
+        &quot;bounds&quot;: [
+          [
+            35.0,
+            -50.0,
+            0.0
+          ],
+          [
+            55.0,
+            50.0,
+            20.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 147312.39018615877,
+    &quot;bounds&quot;: [
+      [
+        -55.0,
+        -50.0,
+        0.0
+      ],
+      [
+        55.0,
+        50.0,
+        32.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 147312.39018615882,
+  &quot;step_fixed_volume&quot;: 147312.39018615888,
+  &quot;step_integration_error&quot;: 6.361109362927044e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre>
+<h2>mitcad: PASS</h2>
+<p><a href="mitcad/result.json">Measurements and probes</a> · <a href="mitcad/commands.txt">Commands</a></p>
+<p><img alt="mitcad" src="mitcad/picture.png" /></p>
+<pre><code class="language-json">{
+  &quot;expected&quot;: {
+    &quot;volume&quot;: 147312.39018615882,
+    &quot;bounds&quot;: [
+      [
+        -55,
+        -50,
+        0
+      ],
+      [
+        55,
+        50,
+        32
+      ]
+    ],
+    &quot;solids&quot;: 5,
+    &quot;error&quot;: null,
+    &quot;parts&quot;: []
+  },
+  &quot;measured&quot;: {
+    &quot;solids&quot;: 5,
+    &quot;parts&quot;: [
+      {
+        &quot;volume&quot;: 31414.60183660257,
+        &quot;bounds&quot;: [
+          [
+            -55.0,
+            -50.0,
+            0.0
+          ],
+          [
+            -35.0,
+            50.0,
+            20.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 31414.60183660257,
+        &quot;bounds&quot;: [
+          [
+            35.0,
+            -50.0,
+            0.0
+          ],
+          [
+            55.0,
+            50.0,
+            20.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 3860.707993412303,
+        &quot;bounds&quot;: [
+          [
+            -35.0,
+            -45.0,
+            10.0
+          ],
+          [
+            35.0,
+            -35.0,
+            16.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 3860.707993412303,
+        &quot;bounds&quot;: [
+          [
+            -35.0,
+            35.0,
+            10.0
+          ],
+          [
+            35.0,
+            45.0,
+            16.0
+          ]
+        ]
+      },
+      {
+        &quot;volume&quot;: 76761.77052612904,
+        &quot;bounds&quot;: [
+          [
+            -35.0,
+            -50.0,
+            20.0
+          ],
+          [
+            35.0,
+            50.0,
+            32.0
+          ]
+        ]
+      }
+    ],
+    &quot;volume&quot;: 147312.3901861588,
+    &quot;bounds&quot;: [
+      [
+        -55.0,
+        -50.0,
+        0.0
+      ],
+      [
+        55.0,
+        50.0,
+        32.0
+      ]
+    ]
+  },
+  &quot;step_volume&quot;: 147312.39018615885,
+  &quot;step_fixed_volume&quot;: 147312.39018615847,
+  &quot;step_integration_error&quot;: 3.76954628914195e-16,
+  &quot;problem&quot;: null,
+  &quot;assertions&quot;: []
+}
+</code></pre></main></html>

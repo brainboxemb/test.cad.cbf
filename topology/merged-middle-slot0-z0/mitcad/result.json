@@ -1,0 +1,120 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 11980.166666666664,
+        "bounds": [
+          [
+            -30.0,
+            -10.000000000000004,
+            -5.0
+          ],
+          [
+            30.0,
+            10.0,
+            5.000000000000003
+          ]
+        ]
+      }
+    ],
+    "volume": 11980.166666666664,
+    "bounds": [
+      [
+        -30.0,
+        -10.000000000000004,
+        -5.0
+      ],
+      [
+        30.0,
+        10.0,
+        5.000000000000003
+      ]
+    ]
+  },
+  "step_volume": 11980.166666666666,
+  "step_fixed_volume": 11980.166666666666,
+  "step_integration_error": 2.243819165558211e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -29.9,
+        0,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        29.9,
+        0,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        9.9,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        20,
+        9.9,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        0,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        0,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "seconds": 0.108,
+  "status": "passed",
+  "case": "topology/merged-middle-slot0-z0",
+  "description": "All surviving pieces of the merged top must be selected.",
+  "origin": "New extended case",
+  "expected": {
+    "volume": 11980.166666666666,
+    "bounds": [
+      [
+        -30,
+        -10,
+        -5
+      ],
+      [
+        30,
+        10,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

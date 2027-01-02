@@ -1,0 +1,363 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 22149.026644707672,
+        "bounds": [
+          [
+            -1.77635683940025e-15,
+            -30.0,
+            -1.7763568394002544e-15
+          ],
+          [
+            40.0,
+            30.0,
+            30.0
+          ]
+        ]
+      }
+    ],
+    "volume": 22149.026644707672,
+    "bounds": [
+      [
+        -1.77635683940025e-15,
+        -30.0,
+        -1.7763568394002544e-15
+      ],
+      [
+        40.0,
+        30.0,
+        30.0
+      ]
+    ]
+  },
+  "step_volume": 22149.026644707687,
+  "step_fixed_volume": 22149.026644707676,
+  "step_integration_error": 3.769546289141954e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        3,
+        -15,
+        20
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        3,
+        -15,
+        24
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        25,
+        -15,
+        3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        29.5,
+        -15,
+        3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        30,
+        -15,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        -15,
+        7
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        6.2,
+        -15,
+        6.2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.8,
+        -15,
+        7.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        2,
+        -15,
+        2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        3,
+        -15,
+        28
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        39,
+        -15,
+        3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        3,
+        15,
+        20
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        3,
+        15,
+        24
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        25,
+        15,
+        3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        29.5,
+        15,
+        3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        30,
+        15,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        15,
+        7
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        6.2,
+        15,
+        6.2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.8,
+        15,
+        7.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        2,
+        15,
+        2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        3,
+        15,
+        28
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        39,
+        15,
+        3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        3,
+        0,
+        20
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        3,
+        0,
+        24
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        25,
+        0,
+        3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        29.5,
+        0,
+        3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        30,
+        0,
+        10
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7,
+        0,
+        7
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        6.2,
+        0,
+        6.2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.8,
+        0,
+        7.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        2,
+        0,
+        2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        3,
+        0,
+        28
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        39,
+        0,
+        3
+      ],
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "seconds": 0.279,
+  "status": "passed",
+  "case": "composite_models/angle-bracket",
+  "description": "Named sketch faces, internal fillet and orthogonal bolt rows.",
+  "origin": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/main/models/basic/bracket",
+  "expected": {
+    "volume": 22149.026644707676,
+    "bounds": [
+      [
+        0,
+        -30,
+        0
+      ],
+      [
+        40,
+        30,
+        30
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

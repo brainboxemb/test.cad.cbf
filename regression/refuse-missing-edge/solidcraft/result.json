@@ -1,0 +1,21 @@
+{
+  "problem": "/__w/test.cad.cbf/test.cad.cbf/cases/regression/refuse-missing-edge/model.py:4: No edge found for Edges.between(Box.top, Box.right).",
+  "exception": "InvalidModelError",
+  "stage": "build",
+  "cbf_error": true,
+  "traceback": null,
+  "seconds": 0.025,
+  "status": "passed",
+  "case": "regression/refuse-missing-edge",
+  "description": "Refuse a removed face instead of selecting another edge.",
+  "origin": "CBF EDGE-01",
+  "expected": {
+    "volume": null,
+    "bounds": null,
+    "solids": null,
+    "error": "No edge found",
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}
