@@ -672,10 +672,10 @@
   },
   {
     "id": "QF-014-MC",
-    "title": "MitCAD cannot mirror an ear containing an integral pin hole",
-    "category": "design_limitation",
+    "title": "CBF refuses grouped mirror of the holed ear on its MitCAD backend",
+    "category": "cbf_backend",
     "decision": "documented",
-    "owner": "CBF MitCAD mirror API",
+    "owner": "CBF, issue #124",
     "case": "tutorial_brackets/inclined-clevis",
     "backend": "mitcad",
     "match": {
@@ -683,10 +683,10 @@
       "exception": "NotSupportedError",
       "problem": "/__w/test.cad.cbf/test.cad.cbf/cases/tutorial_brackets/inclined-clevis/model.py:67: MitCAD cannot repeat the step of /__w/test.cad.cbf/test.cad.cbf/cases/tutorial_brackets/inclined-clevis/model.py:53, because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps."
     },
-    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/v0.4.0/api/solid/placement/mirror.yml",
+    "source": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/124",
     "evidence": "https://github.com/brainboxemb/test.cad.cbf/actions/runs/53267976313",
     "first_revision": "eb07861cd96d7564cf861020e3c346ba76b02304",
-    "decision_note": "Matches the public API limitation. The original construction passes SolidCraft. The separate-pin-cut control will test the suggested construction independently. Not accepted by the owner.",
+    "decision_note": "CBF v0.4.0 raises NotSupportedError in the translator, before issuing the native mirror command. CBF's shared drawing planner deliberately makes a hole as a separate solid cut rather than selecting an inner-loop profile. Its MitCAD backend cannot replay the resulting step as a native feature. CBF's own native probe PROBE-MIRROR-06 demonstrates that MitCAD 0.98.0 refuses mirroring a Combine, but does not test a single native extrusion of an annular profile joined directly to a receiver. Independent native MitCAD 0.98.0 run 53270027085 selected the annular region of two concentric circles, joined it to the plate in one extrusion and mirrored that extrusion successfully, with one body and the expected volumes 33036.725576 and 34073.451151 mm³. This confirms native support for the simpler operation. The original CBF translator refusal is attributable to CBF's chosen construction; native support for all details of the full clevis is not yet demonstrated. The original passes SolidCraft and the separate pin-cut control passes both backends (run 53269167386). Not accepted; CBF issue #124 remains open.",
     "priority": "review"
   },
   {

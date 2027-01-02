@@ -6,11 +6,11 @@ The original models retain the catalog geometry and five independent parameter e
 
 | Model | SolidCraft | MitCAD |
 | --- | --- | --- |
-| Inclined Clevis Bracket | Pass, including edits | Refused: mirroring a joined shape with a hole of its own |
+| Inclined Clevis Bracket | Pass, including edits | CBF refuses the grouped mirror before native execution |
 | Counterbored C-Bracket | Refused: named face for Hole | Same refusal |
 
-[Focused run 53267976313](https://github.com/brainboxemb/test.cad.cbf/actions/runs/53267976313). The clevis refusal matches the documented [mirror limitation](https://github.com/brainboxemb/lib.py.cad.cbf/blob/v0.4.0/api/solid/placement/mirror.yml). [CBF #122](https://github.com/brainboxemb/lib.py.cad.cbf/issues/122) requests Hole placement on a named flat side face.
+[Focused run 53267976313](https://github.com/brainboxemb/test.cad.cbf/actions/runs/53267976313). The clevis refusal matches the restriction documented by [CBF's mirror API](https://github.com/brainboxemb/lib.py.cad.cbf/blob/v0.4.0/api/solid/placement/mirror.yml). This is an observed CBF-backend refusal, not yet a demonstrated MitCAD limitation of the intended native extrusion and mirror. CBF's planner converts the sketch hole into a solid cut; [its native probe](https://github.com/brainboxemb/lib.py.cad.cbf/blob/v0.4.0/probes/mirror_steps_mitcad.py) establishes only that Combine cannot be mirrored. Direct native MitCAD 0.98.0 [run 53270027085](https://github.com/brainboxemb/test.cad.cbf/actions/runs/53270027085) passed an annular Extrude Join and Feature Mirror without a Combine (one body, expected and measured volumes 33036.725576 and 34073.451151 mm³). This proves the simplified intended operation is supported. Track the CBF translation problem in [CBF #124](https://github.com/brainboxemb/lib.py.cad.cbf/issues/124); full native clevis verification is still open. [CBF #122](https://github.com/brainboxemb/lib.py.cad.cbf/issues/122) requests Hole placement on a named flat side face.
 
 ## Separate controls
 
-The clevis control cuts the pin opening after joining the ear, then includes that cut in the mirror group. The C-bracket control replaces the native Hole only with two coaxial cutting sketches. Both use exactly the same geometry and edit expectations as their originals. These are comparison models, not replacements for the original tests. Results pending.
+The clevis control cuts the pin opening after joining the ear, then includes that cut in the mirror group. The C-bracket control replaces the native Hole only with two coaxial cutting sketches. Both use exactly the same geometry and edit expectations as their originals. These are comparison models, not replacements for the original tests. Both controls passed on both backends, including parameter edits, in [run 53269167386](https://github.com/brainboxemb/test.cad.cbf/actions/runs/53269167386).
