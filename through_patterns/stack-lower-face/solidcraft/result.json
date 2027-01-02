@@ -1,0 +1,201 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 57091.06199011846,
+        "bounds": [
+          [
+            -40.0,
+            -30.0,
+            -15.0
+          ],
+          [
+            40.0,
+            30.0,
+            15.0
+          ]
+        ]
+      }
+    ],
+    "volume": 57091.06199011846,
+    "bounds": [
+      [
+        -40.0,
+        -30.0,
+        -15.0
+      ],
+      [
+        40.0,
+        30.0,
+        15.0
+      ]
+    ]
+  },
+  "step_volume": 57091.061990118455,
+  "step_fixed_volume": 57091.061990118455,
+  "step_integration_error": 3.7695462891419415e-16,
+  "step_solids": 2,
+  "points": [
+    {
+      "point": [
+        -20,
+        0,
+        -12
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        4,
+        -12
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        -12
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        4,
+        -12
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        0,
+        -12
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        20,
+        4,
+        -12
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20,
+        0,
+        12
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20,
+        4,
+        12
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        12
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        4,
+        12
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        0,
+        12
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        4,
+        12
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        20,
+        -12
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        20,
+        12
+      ],
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "seconds": 0.217,
+  "status": "passed",
+  "case": "through_patterns/stack-lower-face",
+  "description": "Three cuts reach the intended plate or both plates, without filling the gap.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/through.md",
+  "expected": {
+    "volume": 57091.061990118455,
+    "bounds": [
+      [
+        -40,
+        -30,
+        -15
+      ],
+      [
+        40,
+        30,
+        15
+      ]
+    ],
+    "solids": null,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

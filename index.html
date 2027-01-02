@@ -1,0 +1,615 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>CBF results</title>
+<style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%}td,th{padding:.35rem;border-bottom:1px solid #ccc;text-align:left}.passed{color:#176b36}.failed,.error,.missing{color:#b00020}.documented_failure,.accepted_limitation,.unexpected_pass{color:#9a5500}</style>
+<h1>CBF verification results</h1>
+<p>CI success indicates a complete execution and report, not that all CAD tests passed. The results below retain individual failures.</p>
+<p>CBF revision: eb07861cd96d7564cf861020e3c346ba76b02304</p>
+<p>Scope: full — 514/514 cases; solidcraft, mitcad.</p>
+<p>Suite revision: 0227144de4e67cb3c94f1d97b1cf7149dea65d8e · CAD image: v0.3.20</p>
+<p><a href="failures.md">Failed and missing cases</a> · <a href="findings.md">Findings and decisions</a> · <a href="capabilities.md">Capability inventory</a></p>
+<table><thead><tr><th>Backend</th><th>Passed</th><th>Unexpected failure</th><th>Documented open</th><th>Accepted limitation</th><th>Unexpected pass</th><th>Not run / other</th></tr></thead><tbody>
+<tr><td>solidcraft</td><td>492</td><td>11</td><td>11</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>mitcad</td><td>482</td><td>8</td><td>16</td><td>0</td><td>8</td><td>0</td></tr>
+</tbody></table><p>Documented does not mean accepted. These labels preserve raw Behave failures.</p>
+<h2>Findings and decisions</h2><table><thead><tr><th>Finding</th><th>Classification</th><th>Decision</th><th>Observation</th></tr></thead><tbody>
+<tr><td>QF-001 — Partially clipped merged pocket floor loses its edge reference</td><td>design_limitation</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-002-SC — A solid pattern count cannot follow a parameter</td><td>not_implemented</td><td>documented</td><td>PASS</td></tr>
+<tr><td>QF-002-MC — A solid pattern count cannot follow a parameter</td><td>not_implemented</td><td>documented</td><td>PASS</td></tr>
+<tr><td>QF-003 — Parameterized line-to-arc corner is refused</td><td>design_limitation</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-004 — Mirrored nested through-cut pattern is refused in MitCAD</td><td>cbf_backend</td><td>documented</td><td>UNEXPECTED PASS</td></tr>
+<tr><td>QF-005 — Grid object has no shape attribute after successive patterned cuts</td><td>cbf_backend</td><td>documented</td><td>UNEXPECTED PASS</td></tr>
+<tr><td>QF-005-B — Nested feature pattern fails when selecting the bottom rims</td><td>cbf_backend</td><td>documented</td><td>UNEXPECTED PASS</td></tr>
+<tr><td>QF-006 — Explicit feature pattern of a hollow tool is refused</td><td>design_limitation</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-007-FRAME — MitCAD cannot repeat a drafted top-dovetail tool</td><td>design_limitation</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-007-JAW — MitCAD cannot repeat a drafted top-dovetail tool</td><td>design_limitation</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-007-ASSEMBLY — MitCAD cannot repeat a drafted top-dovetail tool</td><td>design_limitation</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-007-REOPEN — MitCAD cannot repeat a drafted top-dovetail tool</td><td>design_limitation</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-008-SOLIDCRAFT — Flex Bench Dog configuration duplicates a parameter</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-008-MITCAD — Flex Bench Dog configuration duplicates a parameter</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-009 — MitCAD cannot fillet the root of a mirrored retaining lip</td><td>cbf_backend</td><td>documented</td><td>UNEXPECTED PASS</td></tr>
+<tr><td>QF-010-BASE-ORIGINAL — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-010-JAW-ORIGINAL — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-010-PRINTED-ASSEMBLY-ORIGINAL — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-010-BASE-API — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-010-JAW-API — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-010-PRINTED-ASSEMBLY-API — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-010-BASE-ORIGINAL-SC — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-010-JAW-ORIGINAL-SC — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-010-PRINTED-ASSEMBLY-ORIGINAL-SC — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-010-BASE-API-SC — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-010-JAW-API-SC — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-010-PRINTED-ASSEMBLY-API-SC — Guide square diagonal ribs require a linked rotation angle</td><td>cbf_core</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-004-PLANE — Mirrored nested through-cut pattern is refused in MitCAD</td><td>cbf_backend</td><td>documented</td><td>UNEXPECTED PASS</td></tr>
+<tr><td>QF-004-SINGLE — Mirrored nested through-cut pattern is refused in MitCAD</td><td>cbf_backend</td><td>documented</td><td>UNEXPECTED PASS</td></tr>
+<tr><td>QF-004-ASYMMETRIC — Mirrored nested through-cut pattern is refused in MitCAD</td><td>cbf_backend</td><td>documented</td><td>UNEXPECTED PASS</td></tr>
+<tr><td>QF-005-ROW — Nested feature pattern fails when selecting the bottom rims</td><td>cbf_backend</td><td>documented</td><td>UNEXPECTED PASS</td></tr>
+<tr><td>QF-011 — Native hole in the floor of a removed pocket is refused</td><td>unclassified</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-012 — Invariant front anchor is refused as a different configuration shape</td><td>cbf_core</td><td>documented</td><td>PASS</td></tr>
+<tr><td>QF-013-SC — Standalone multi-profile extrusion returns a combined measurement</td><td>unclassified</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-013-MC — Standalone multi-profile extrusion returns a combined measurement</td><td>unclassified</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-014-MC — CBF refuses grouped mirror of the holed ear on its MitCAD backend</td><td>cbf_backend</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-015-SC — Named planar extrusion face is not accepted for Hole</td><td>not_implemented</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+<tr><td>QF-015-MC — Named planar extrusion face is not accepted for Hole</td><td>not_implemented</td><td>documented</td><td>DOCUMENTED / OPEN</td></tr>
+</tbody></table><h2>Capabilities</h2>
+<p>Documented inventory, not additional test passes or failures. Open requests are not verified missing features.</p>
+<p>Inventory source revision differs from this build; review it before drawing conclusions.</p>
+<h3>Not implemented according to the pinned documentation</h3><table><thead><tr><th>Capability</th><th>SolidCraft</th><th>MitCAD</th><th>External coverage</th></tr></thead><tbody>
+<tr><td>Edges produced by a fillet/chamfer, and all edges at once</td><td>not_implemented</td><td>not_implemented</td><td>corner_bracket/sharp-selective-relief</td></tr>
+</tbody></table>
+<h3>Documented backend differences, refusals and limitations</h3><table><thead><tr><th>Capability</th><th>SolidCraft</th><th>MitCAD</th><th>External coverage</th></tr></thead><tbody>
+<tr><td>Selective fillet without tangent-chain propagation</td><td>documented_supported</td><td>cad_limitation</td><td>not_tested</td></tr>
+<tr><td>Merged face reference after its sample is removed</td><td>documented_limitation</td><td>documented_supported</td><td>clipped_faces/</td></tr>
+<tr><td>Face attribution for a tool touching stock without cutting</td><td>documented_difference</td><td>documented_difference</td><td>not_tested</td></tr>
+<tr><td>Shell where only part of the stock can fit the wall</td><td>documented_difference</td><td>documented_difference</td><td>not_tested</td></tr>
+<tr><td>Continue after a completely empty operand</td><td>documented_refusal</td><td>documented_refusal</td><td>combining/layout-4-sequence-05</td></tr>
+<tr><td>Same native body count after a final disjoint cut or intersection</td><td>documented_difference</td><td>documented_difference</td><td>combining_3d/</td></tr>
+<tr><td>Invariant anchored placement across configurations</td><td>documented_supported</td><td>documented_supported</td><td>upstream_regressions/configuration-anchor</td></tr>
+</tbody></table>
+<h3>Open upstream requests (implementation not independently established)</h3><table><thead><tr><th>Capability</th><th>SolidCraft</th><th>MitCAD</th><th>External coverage</th></tr></thead><tbody>
+<tr><td>Applied-feature pattern, rather than repeating the cutter</td><td>open_request</td><td>open_request</td><td>parameter_edits/solid-pattern-count</td></tr>
+<tr><td>Inside-face selection on a combined hollow solid</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Outside shell or individual wall thickness</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Scale about a point other than the solid origin</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Curved slot along an arc</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Draft relative to an intermediate plane</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Loft to a point or through more than two sketches</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Cut, repeat or mirror a component as a tool</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Thread shorter than hole, left-hand or imperial thread</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Sketch patterns with skipped positions or nested patterns</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Parameter-driven rotation, per-axis scale and polygon side count</td><td>open_request</td><td>open_request</td><td>guide_rail_square/base-original</td></tr>
+<tr><td>Gloss, transparency, face color and material strength</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Screw head selection by standard name</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Text mirror, character spacing and text along a curve</td><td>open_request</td><td>open_request</td><td>not_tested</td></tr>
+<tr><td>Identical text geometry between CAD programs</td><td>open_request</td><td>open_request</td><td>acrylic_letter/letter-h</td></tr>
+<tr><td>Parameterized sketch corner adjacent to an arc</td><td>open_request</td><td>not_assessed</td><td>parameter_edits/arc-rounded-parameter</td></tr>
+<tr><td>Sketch corner flips when switching sizes</td><td>open_request</td><td>not_assessed</td><td>parameter_edits/configuration-rounded-corner</td></tr>
+<tr><td>Sketch corner geometry when radius changes</td><td>open_request</td><td>not_assessed</td><td>parameter_edits/rectangle-radius</td></tr>
+<tr><td>Native rounded rectangle command instead of loose lines and fillets</td><td>open_request</td><td>open_request</td><td>native_history/rounded-rectangle</td></tr>
+<tr><td>Circular sketch pattern placement after radius edit</td><td>open_request</td><td>open_request</td><td>parameter_edits/circular-sketch-six</td></tr>
+<tr><td>Ellipse axes cross during parameter edits</td><td>open_request</td><td>open_request</td><td>parameter_edits/ellipse-major-crosses</td></tr>
+<tr><td>Native feature mirror and direct sequential cuts</td><td>open_request</td><td>open_request</td><td>native_history/mirrored-cut</td></tr>
+<tr><td>Native parameter change and return coverage</td><td>open_request</td><td>open_request</td><td>parameter_edits/</td></tr>
+<tr><td>Native through hole in a cut pocket floor</td><td>not_assessed</td><td>open_request</td><td>upstream_regressions/pocket-floor-hole</td></tr>
+<tr><td>Mirrored through cuts</td><td>not_assessed</td><td>open_request</td><td>through_patterns/asymmetric-mirror</td></tr>
+<tr><td>Repeat drafted features</td><td>not_assessed</td><td>open_request</td><td>acrylic_letter/top-jaw</td></tr>
+</tbody></table>
+<h3>External test coverage gaps (not a missing-feature claim)</h3><table><thead><tr><th>Capability</th><th>SolidCraft</th><th>MitCAD</th><th>External coverage</th></tr></thead><tbody>
+<tr><td>Saved native model parameter edits and reopen</td><td>not_assessed</td><td>not_assessed</td><td>acrylic_letter/side-assembly-reopen</td></tr>
+<tr><td>Loft named faces after booleans</td><td>not_assessed</td><td>not_assessed</td><td>not_tested</td></tr>
+<tr><td>Linked component placements and native editability</td><td>not_assessed</td><td>not_assessed</td><td>acrylic_letter/side-assembly-reopen</td></tr>
+</tbody></table>
+<h2>Cases</h2><table><thead><tr><th>Case</th><th>SolidCraft</th><th>MitCAD</th></tr></thead><tbody>
+<tr><td><a href="corner_bracket/chamfer/README.md">corner_bracket/chamfer</a></td><td class="failed">FAIL</td><td class="failed">FAIL</td></tr>
+<tr><td><a href="corner_bracket/chamfer-diameters/README.md">corner_bracket/chamfer-diameters</a></td><td class="failed">FAIL</td><td class="failed">FAIL</td></tr>
+<tr><td><a href="corner_bracket/chamfer-selective-relief/README.md">corner_bracket/chamfer-selective-relief</a></td><td class="failed">FAIL</td><td class="failed">FAIL</td></tr>
+<tr><td><a href="corner_bracket/sharp/README.md">corner_bracket/sharp</a></td><td class="failed">FAIL</td><td class="failed">FAIL</td></tr>
+<tr><td><a href="corner_bracket/sharp-diameters/README.md">corner_bracket/sharp-diameters</a></td><td class="failed">FAIL</td><td class="failed">FAIL</td></tr>
+<tr><td><a href="corner_bracket/sharp-selective-relief/README.md">corner_bracket/sharp-selective-relief</a></td><td class="failed">FAIL</td><td class="failed">FAIL</td></tr>
+<tr><td><a href="parameter_edits/circular-sketch-eight/README.md">parameter_edits/circular-sketch-eight</a></td><td class="failed">FAIL</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/circular-sketch-six/README.md">parameter_edits/circular-sketch-six</a></td><td class="failed">FAIL</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/configuration-rounded-corner/README.md">parameter_edits/configuration-rounded-corner</a></td><td class="failed">FAIL</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/ellipse-major-crosses/README.md">parameter_edits/ellipse-major-crosses</a></td><td class="failed">FAIL</td><td class="failed">FAIL</td></tr>
+<tr><td><a href="parameter_edits/ellipse-minor-crosses/README.md">parameter_edits/ellipse-minor-crosses</a></td><td class="failed">FAIL</td><td class="failed">FAIL</td></tr>
+<tr><td><a href="composite_models/cross-drilled-manifold/README.md">composite_models/cross-drilled-manifold</a></td><td class="passed">PASS</td><td class="unexpected_pass">UNEXPECTED PASS</td></tr>
+<tr><td><a href="feature_chains/nested-tooling-plate/README.md">feature_chains/nested-tooling-plate</a></td><td class="passed">PASS</td><td class="unexpected_pass">UNEXPECTED PASS</td></tr>
+<tr><td><a href="feature_chains/nested-tooling-row-before/README.md">feature_chains/nested-tooling-row-before</a></td><td class="passed">PASS</td><td class="unexpected_pass">UNEXPECTED PASS</td></tr>
+<tr><td><a href="mft_rail/insert-mirrored/README.md">mft_rail/insert-mirrored</a></td><td class="passed">PASS</td><td class="unexpected_pass">UNEXPECTED PASS</td></tr>
+<tr><td><a href="through_patterns/asymmetric-mirror/README.md">through_patterns/asymmetric-mirror</a></td><td class="passed">PASS</td><td class="unexpected_pass">UNEXPECTED PASS</td></tr>
+<tr><td><a href="through_patterns/mirrored-rows/README.md">through_patterns/mirrored-rows</a></td><td class="passed">PASS</td><td class="unexpected_pass">UNEXPECTED PASS</td></tr>
+<tr><td><a href="through_patterns/mirrored-rows-plane/README.md">through_patterns/mirrored-rows-plane</a></td><td class="passed">PASS</td><td class="unexpected_pass">UNEXPECTED PASS</td></tr>
+<tr><td><a href="through_patterns/mirrored-rows-single/README.md">through_patterns/mirrored-rows-single</a></td><td class="passed">PASS</td><td class="unexpected_pass">UNEXPECTED PASS</td></tr>
+<tr><td><a href="acrylic_letter/top-assembly/README.md">acrylic_letter/top-assembly</a></td><td class="passed">PASS</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="acrylic_letter/top-assembly-reopen/README.md">acrylic_letter/top-assembly-reopen</a></td><td class="passed">PASS</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="acrylic_letter/top-frame/README.md">acrylic_letter/top-frame</a></td><td class="passed">PASS</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="acrylic_letter/top-jaw/README.md">acrylic_letter/top-jaw</a></td><td class="passed">PASS</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="clipped_faces/x37-a-first-b/README.md">clipped_faces/x37-a-first-b</a></td><td class="documented_failure">DOCUMENTED / OPEN</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/mounting-posts-explicit-tool/README.md">feature_chains/mounting-posts-explicit-tool</a></td><td class="passed">PASS</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="flex_bench_dog/flat-revolved/README.md">flex_bench_dog/flat-revolved</a></td><td class="documented_failure">DOCUMENTED / OPEN</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="guide_rail_square/base-api/README.md">guide_rail_square/base-api</a></td><td class="documented_failure">DOCUMENTED / OPEN</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="guide_rail_square/base-original/README.md">guide_rail_square/base-original</a></td><td class="documented_failure">DOCUMENTED / OPEN</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="guide_rail_square/jaw-api/README.md">guide_rail_square/jaw-api</a></td><td class="documented_failure">DOCUMENTED / OPEN</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="guide_rail_square/jaw-original/README.md">guide_rail_square/jaw-original</a></td><td class="documented_failure">DOCUMENTED / OPEN</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="guide_rail_square/printed-assembly-api/README.md">guide_rail_square/printed-assembly-api</a></td><td class="documented_failure">DOCUMENTED / OPEN</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="guide_rail_square/printed-assembly-original/README.md">guide_rail_square/printed-assembly-original</a></td><td class="documented_failure">DOCUMENTED / OPEN</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="multi_region_extrusion/standalone/README.md">multi_region_extrusion/standalone</a></td><td class="documented_failure">DOCUMENTED / OPEN</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="parameter_edits/arc-rounded-parameter/README.md">parameter_edits/arc-rounded-parameter</a></td><td class="documented_failure">DOCUMENTED / OPEN</td><td class="passed">PASS</td></tr>
+<tr><td><a href="tutorial_brackets/counterbored-c/README.md">tutorial_brackets/counterbored-c</a></td><td class="documented_failure">DOCUMENTED / OPEN</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="tutorial_brackets/inclined-clevis/README.md">tutorial_brackets/inclined-clevis</a></td><td class="passed">PASS</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="upstream_regressions/pocket-floor-hole/README.md">upstream_regressions/pocket-floor-hole</a></td><td class="passed">PASS</td><td class="documented_failure">DOCUMENTED / OPEN</td></tr>
+<tr><td><a href="acrylic_letter/letter-h/README.md">acrylic_letter/letter-h</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/side-assembly/README.md">acrylic_letter/side-assembly</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/side-assembly-reopen/README.md">acrylic_letter/side-assembly-reopen</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/side-frame/README.md">acrylic_letter/side-frame</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/side-frame-before-rounding/README.md">acrylic_letter/side-frame-before-rounding</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/side-jaw/README.md">acrylic_letter/side-jaw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/top-assembly-loft/README.md">acrylic_letter/top-assembly-loft</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/top-assembly-loft-pattern/README.md">acrylic_letter/top-assembly-loft-pattern</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/top-assembly-loft-pattern-reopen/README.md">acrylic_letter/top-assembly-loft-pattern-reopen</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/top-frame-loft/README.md">acrylic_letter/top-frame-loft</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/top-frame-loft-pattern/README.md">acrylic_letter/top-frame-loft-pattern</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/top-jaw-loft/README.md">acrylic_letter/top-jaw-loft</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/top-jaw-loft-pattern/README.md">acrylic_letter/top-jaw-loft-pattern</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/vertical-assembly/README.md">acrylic_letter/vertical-assembly</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/vertical-assembly-reopen/README.md">acrylic_letter/vertical-assembly-reopen</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/vertical-bridge/README.md">acrylic_letter/vertical-bridge</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/vertical-jaw/README.md">acrylic_letter/vertical-jaw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="acrylic_letter/vertical-rail/README.md">acrylic_letter/vertical-rail</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="api_geometry/native-counterbore/README.md">api_geometry/native-counterbore</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="api_geometry/native-countersink/README.md">api_geometry/native-countersink</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="api_geometry/native-drill-point/README.md">api_geometry/native-drill-point</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="api_geometry/printer-compensation/README.md">api_geometry/printer-compensation</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="api_geometry/scale-after-hole/README.md">api_geometry/scale-after-hole</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="api_geometry/scale-before-control/README.md">api_geometry/scale-before-control</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="api_geometry/scale-before-hole/README.md">api_geometry/scale-before-hole</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/cover-api/README.md">bathroom_shelf/cover-api</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/cover-original/README.md">bathroom_shelf/cover-original</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/full-assembly-api/README.md">bathroom_shelf/full-assembly-api</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/full-assembly-original/README.md">bathroom_shelf/full-assembly-original</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/guide-bolt/README.md">bathroom_shelf/guide-bolt</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/guide-nut/README.md">bathroom_shelf/guide-nut</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/guide-sleeve/README.md">bathroom_shelf/guide-sleeve</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/guide-washer/README.md">bathroom_shelf/guide-washer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/housing-api/README.md">bathroom_shelf/housing-api</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/housing-original/README.md">bathroom_shelf/housing-original</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/printed-assembly-api/README.md">bathroom_shelf/printed-assembly-api</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/printed-assembly-original/README.md">bathroom_shelf/printed-assembly-original</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/support-api/README.md">bathroom_shelf/support-api</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/support-original/README.md">bathroom_shelf/support-original</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/tray-api/README.md">bathroom_shelf/tray-api</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="bathroom_shelf/tray-original/README.md">bathroom_shelf/tray-original</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x28-a-first-a/README.md">clipped_faces/x28-a-first-a</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x28-a-first-b/README.md">clipped_faces/x28-a-first-b</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x28-b-first-a/README.md">clipped_faces/x28-b-first-a</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x28-b-first-b/README.md">clipped_faces/x28-b-first-b</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x31-a-first-a/README.md">clipped_faces/x31-a-first-a</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x31-a-first-b/README.md">clipped_faces/x31-a-first-b</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x31-b-first-a/README.md">clipped_faces/x31-b-first-a</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x31-b-first-b/README.md">clipped_faces/x31-b-first-b</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x34-a-first-a/README.md">clipped_faces/x34-a-first-a</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x34-a-first-b/README.md">clipped_faces/x34-a-first-b</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x34-b-first-a/README.md">clipped_faces/x34-b-first-a</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x34-b-first-b/README.md">clipped_faces/x34-b-first-b</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x37-a-first-a/README.md">clipped_faces/x37-a-first-a</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x37-b-first-a/README.md">clipped_faces/x37-b-first-a</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="clipped_faces/x37-b-first-b/README.md">clipped_faces/x37-b-first-b</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-01/README.md">combining/layout-1-sequence-01</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-02/README.md">combining/layout-1-sequence-02</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-03/README.md">combining/layout-1-sequence-03</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-04/README.md">combining/layout-1-sequence-04</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-05/README.md">combining/layout-1-sequence-05</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-06/README.md">combining/layout-1-sequence-06</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-07/README.md">combining/layout-1-sequence-07</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-08/README.md">combining/layout-1-sequence-08</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-09/README.md">combining/layout-1-sequence-09</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-10/README.md">combining/layout-1-sequence-10</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-11/README.md">combining/layout-1-sequence-11</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-12/README.md">combining/layout-1-sequence-12</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-13/README.md">combining/layout-1-sequence-13</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-14/README.md">combining/layout-1-sequence-14</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-15/README.md">combining/layout-1-sequence-15</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-16/README.md">combining/layout-1-sequence-16</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-1-sequence-17/README.md">combining/layout-1-sequence-17</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-01/README.md">combining/layout-2-sequence-01</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-02/README.md">combining/layout-2-sequence-02</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-03/README.md">combining/layout-2-sequence-03</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-04/README.md">combining/layout-2-sequence-04</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-05/README.md">combining/layout-2-sequence-05</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-06/README.md">combining/layout-2-sequence-06</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-07/README.md">combining/layout-2-sequence-07</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-08/README.md">combining/layout-2-sequence-08</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-09/README.md">combining/layout-2-sequence-09</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-10/README.md">combining/layout-2-sequence-10</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-11/README.md">combining/layout-2-sequence-11</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-12/README.md">combining/layout-2-sequence-12</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-13/README.md">combining/layout-2-sequence-13</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-14/README.md">combining/layout-2-sequence-14</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-15/README.md">combining/layout-2-sequence-15</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-16/README.md">combining/layout-2-sequence-16</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-2-sequence-17/README.md">combining/layout-2-sequence-17</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-01/README.md">combining/layout-3-sequence-01</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-02/README.md">combining/layout-3-sequence-02</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-03/README.md">combining/layout-3-sequence-03</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-04/README.md">combining/layout-3-sequence-04</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-05/README.md">combining/layout-3-sequence-05</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-06/README.md">combining/layout-3-sequence-06</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-07/README.md">combining/layout-3-sequence-07</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-08/README.md">combining/layout-3-sequence-08</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-09/README.md">combining/layout-3-sequence-09</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-10/README.md">combining/layout-3-sequence-10</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-11/README.md">combining/layout-3-sequence-11</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-12/README.md">combining/layout-3-sequence-12</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-13/README.md">combining/layout-3-sequence-13</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-14/README.md">combining/layout-3-sequence-14</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-15/README.md">combining/layout-3-sequence-15</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-16/README.md">combining/layout-3-sequence-16</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-3-sequence-17/README.md">combining/layout-3-sequence-17</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-01/README.md">combining/layout-4-sequence-01</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-02/README.md">combining/layout-4-sequence-02</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-03/README.md">combining/layout-4-sequence-03</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-04/README.md">combining/layout-4-sequence-04</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-05/README.md">combining/layout-4-sequence-05</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-06/README.md">combining/layout-4-sequence-06</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-07/README.md">combining/layout-4-sequence-07</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-09/README.md">combining/layout-4-sequence-09</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-11/README.md">combining/layout-4-sequence-11</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-12/README.md">combining/layout-4-sequence-12</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-13/README.md">combining/layout-4-sequence-13</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-14/README.md">combining/layout-4-sequence-14</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-15/README.md">combining/layout-4-sequence-15</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-16/README.md">combining/layout-4-sequence-16</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining/layout-4-sequence-17/README.md">combining/layout-4-sequence-17</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-01/README.md">combining_3d/layout-1-sequence-01</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-02/README.md">combining_3d/layout-1-sequence-02</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-03/README.md">combining_3d/layout-1-sequence-03</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-04/README.md">combining_3d/layout-1-sequence-04</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-05/README.md">combining_3d/layout-1-sequence-05</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-06/README.md">combining_3d/layout-1-sequence-06</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-07/README.md">combining_3d/layout-1-sequence-07</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-08/README.md">combining_3d/layout-1-sequence-08</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-09/README.md">combining_3d/layout-1-sequence-09</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-10/README.md">combining_3d/layout-1-sequence-10</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-11/README.md">combining_3d/layout-1-sequence-11</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-12/README.md">combining_3d/layout-1-sequence-12</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-13/README.md">combining_3d/layout-1-sequence-13</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-14/README.md">combining_3d/layout-1-sequence-14</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-15/README.md">combining_3d/layout-1-sequence-15</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-1-sequence-16/README.md">combining_3d/layout-1-sequence-16</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-01/README.md">combining_3d/layout-2-sequence-01</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-02/README.md">combining_3d/layout-2-sequence-02</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-03/README.md">combining_3d/layout-2-sequence-03</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-04/README.md">combining_3d/layout-2-sequence-04</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-05/README.md">combining_3d/layout-2-sequence-05</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-06/README.md">combining_3d/layout-2-sequence-06</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-07/README.md">combining_3d/layout-2-sequence-07</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-08/README.md">combining_3d/layout-2-sequence-08</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-09/README.md">combining_3d/layout-2-sequence-09</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-10/README.md">combining_3d/layout-2-sequence-10</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-11/README.md">combining_3d/layout-2-sequence-11</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-12/README.md">combining_3d/layout-2-sequence-12</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-13/README.md">combining_3d/layout-2-sequence-13</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-14/README.md">combining_3d/layout-2-sequence-14</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-15/README.md">combining_3d/layout-2-sequence-15</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-2-sequence-16/README.md">combining_3d/layout-2-sequence-16</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-01/README.md">combining_3d/layout-3-sequence-01</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-02/README.md">combining_3d/layout-3-sequence-02</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-03/README.md">combining_3d/layout-3-sequence-03</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-04/README.md">combining_3d/layout-3-sequence-04</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-05/README.md">combining_3d/layout-3-sequence-05</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-06/README.md">combining_3d/layout-3-sequence-06</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-07/README.md">combining_3d/layout-3-sequence-07</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-08/README.md">combining_3d/layout-3-sequence-08</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-09/README.md">combining_3d/layout-3-sequence-09</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-10/README.md">combining_3d/layout-3-sequence-10</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-11/README.md">combining_3d/layout-3-sequence-11</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-12/README.md">combining_3d/layout-3-sequence-12</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-13/README.md">combining_3d/layout-3-sequence-13</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-14/README.md">combining_3d/layout-3-sequence-14</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-15/README.md">combining_3d/layout-3-sequence-15</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="combining_3d/layout-3-sequence-16/README.md">combining_3d/layout-3-sequence-16</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="composite_models/angle-bracket/README.md">composite_models/angle-bracket</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="composite_models/bolted-flange/README.md">composite_models/bolted-flange</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="composite_models/electronics-enclosure/README.md">composite_models/electronics-enclosure</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="composite_models/fixture-assembly/README.md">composite_models/fixture-assembly</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="composite_models/flanged-duct/README.md">composite_models/flanged-duct</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="composite_models/mft-corner-support/README.md">composite_models/mft-corner-support</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="composite_models/mft-frame-assembly/README.md">composite_models/mft-frame-assembly</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="composite_models/mft-straight-coupler/README.md">composite_models/mft-straight-coupler</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="composite_models/slotted-mounting-link/README.md">composite_models/slotted-mounting-link</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="composite_models/vent-plate/README.md">composite_models/vent-plate</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="corner_bracket/fillet/README.md">corner_bracket/fillet</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="corner_bracket/fillet-diameters/README.md">corner_bracket/fillet-diameters</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="corner_bracket/fillet-outline/README.md">corner_bracket/fillet-outline</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="corner_bracket/native-profile-stage/README.md">corner_bracket/native-profile-stage</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="corner_bracket/seats-only/README.md">corner_bracket/seats-only</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-1-bottom-chamfer-z0/README.md">edges/r3-hole-1-bottom-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-1-bottom-chamfer-z90/README.md">edges/r3-hole-1-bottom-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-1-bottom-fillet-z0/README.md">edges/r3-hole-1-bottom-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-1-bottom-fillet-z90/README.md">edges/r3-hole-1-bottom-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-1-top-chamfer-z0/README.md">edges/r3-hole-1-top-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-1-top-chamfer-z90/README.md">edges/r3-hole-1-top-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-1-top-fillet-z0/README.md">edges/r3-hole-1-top-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-1-top-fillet-z90/README.md">edges/r3-hole-1-top-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-2-bottom-chamfer-z0/README.md">edges/r3-hole-2-bottom-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-2-bottom-chamfer-z90/README.md">edges/r3-hole-2-bottom-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-2-bottom-fillet-z0/README.md">edges/r3-hole-2-bottom-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-2-bottom-fillet-z90/README.md">edges/r3-hole-2-bottom-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-2-top-chamfer-z0/README.md">edges/r3-hole-2-top-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-2-top-chamfer-z90/README.md">edges/r3-hole-2-top-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-2-top-fillet-z0/README.md">edges/r3-hole-2-top-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-2-top-fillet-z90/README.md">edges/r3-hole-2-top-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-3-bottom-chamfer-z0/README.md">edges/r3-hole-3-bottom-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-3-bottom-chamfer-z90/README.md">edges/r3-hole-3-bottom-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-3-bottom-fillet-z0/README.md">edges/r3-hole-3-bottom-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-3-bottom-fillet-z90/README.md">edges/r3-hole-3-bottom-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-3-top-chamfer-z0/README.md">edges/r3-hole-3-top-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-3-top-chamfer-z90/README.md">edges/r3-hole-3-top-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-3-top-fillet-z0/README.md">edges/r3-hole-3-top-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-3-top-fillet-z90/README.md">edges/r3-hole-3-top-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-4-bottom-chamfer-z0/README.md">edges/r3-hole-4-bottom-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-4-bottom-chamfer-z90/README.md">edges/r3-hole-4-bottom-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-4-bottom-fillet-z0/README.md">edges/r3-hole-4-bottom-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-4-bottom-fillet-z90/README.md">edges/r3-hole-4-bottom-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-4-top-chamfer-z0/README.md">edges/r3-hole-4-top-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-4-top-chamfer-z90/README.md">edges/r3-hole-4-top-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-4-top-fillet-z0/README.md">edges/r3-hole-4-top-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r3-hole-4-top-fillet-z90/README.md">edges/r3-hole-4-top-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-1-bottom-chamfer-z0/README.md">edges/r4-hole-1-bottom-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-1-bottom-chamfer-z90/README.md">edges/r4-hole-1-bottom-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-1-bottom-fillet-z0/README.md">edges/r4-hole-1-bottom-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-1-bottom-fillet-z90/README.md">edges/r4-hole-1-bottom-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-1-top-chamfer-z0/README.md">edges/r4-hole-1-top-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-1-top-chamfer-z90/README.md">edges/r4-hole-1-top-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-1-top-fillet-z0/README.md">edges/r4-hole-1-top-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-1-top-fillet-z90/README.md">edges/r4-hole-1-top-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-2-bottom-chamfer-z0/README.md">edges/r4-hole-2-bottom-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-2-bottom-chamfer-z90/README.md">edges/r4-hole-2-bottom-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-2-bottom-fillet-z0/README.md">edges/r4-hole-2-bottom-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-2-bottom-fillet-z90/README.md">edges/r4-hole-2-bottom-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-2-top-chamfer-z0/README.md">edges/r4-hole-2-top-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-2-top-chamfer-z90/README.md">edges/r4-hole-2-top-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-2-top-fillet-z0/README.md">edges/r4-hole-2-top-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-2-top-fillet-z90/README.md">edges/r4-hole-2-top-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-3-bottom-chamfer-z0/README.md">edges/r4-hole-3-bottom-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-3-bottom-chamfer-z90/README.md">edges/r4-hole-3-bottom-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-3-bottom-fillet-z0/README.md">edges/r4-hole-3-bottom-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-3-bottom-fillet-z90/README.md">edges/r4-hole-3-bottom-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-3-top-chamfer-z0/README.md">edges/r4-hole-3-top-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-3-top-chamfer-z90/README.md">edges/r4-hole-3-top-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-3-top-fillet-z0/README.md">edges/r4-hole-3-top-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-3-top-fillet-z90/README.md">edges/r4-hole-3-top-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-4-bottom-chamfer-z0/README.md">edges/r4-hole-4-bottom-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-4-bottom-chamfer-z90/README.md">edges/r4-hole-4-bottom-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-4-bottom-fillet-z0/README.md">edges/r4-hole-4-bottom-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-4-bottom-fillet-z90/README.md">edges/r4-hole-4-bottom-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-4-top-chamfer-z0/README.md">edges/r4-hole-4-top-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-4-top-chamfer-z90/README.md">edges/r4-hole-4-top-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-4-top-fillet-z0/README.md">edges/r4-hole-4-top-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="edges/r4-hole-4-top-fillet-z90/README.md">edges/r4-hole-4-top-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/counterbored-flange/README.md">feature_chains/counterbored-flange</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/counterbored-flange-fresh-six/README.md">feature_chains/counterbored-flange-fresh-six</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/mounting-posts-body-tool/README.md">feature_chains/mounting-posts-body-tool</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/mounting-posts-steps/README.md">feature_chains/mounting-posts-steps</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/nested-tooling-explicit/README.md">feature_chains/nested-tooling-explicit</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/nested-tooling-row-after/README.md">feature_chains/nested-tooling-row-after</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/nested-tooling-row-explicit/README.md">feature_chains/nested-tooling-row-explicit</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/nested-tooling-unfinished/README.md">feature_chains/nested-tooling-unfinished</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/pin-fin-heatsink/README.md">feature_chains/pin-fin-heatsink</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/pin-fin-heatsink-fresh-four/README.md">feature_chains/pin-fin-heatsink-fresh-four</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="feature_chains/rounded-rim/README.md">feature_chains/rounded-rim</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="flex_bench_dog/arched-revolved-direct/README.md">flex_bench_dog/arched-revolved-direct</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="flex_bench_dog/arched-slot/README.md">flex_bench_dog/arched-slot</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="flex_bench_dog/flat/README.md">flex_bench_dog/flat</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="flex_bench_dog/flat-revolved-direct/README.md">flex_bench_dog/flat-revolved-direct</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="flex_bench_dog/rounded-after-cut/README.md">flex_bench_dog/rounded-after-cut</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="flex_bench_dog/rounded-tool/README.md">flex_bench_dog/rounded-tool</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="guide_rail_square/base-api-fixed/README.md">guide_rail_square/base-api-fixed</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="guide_rail_square/base-original-fixed/README.md">guide_rail_square/base-original-fixed</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="guide_rail_square/full-assembly-api-fixed/README.md">guide_rail_square/full-assembly-api-fixed</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="guide_rail_square/full-assembly-original-fixed/README.md">guide_rail_square/full-assembly-original-fixed</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="guide_rail_square/jaw-api-fixed/README.md">guide_rail_square/jaw-api-fixed</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="guide_rail_square/jaw-original-fixed/README.md">guide_rail_square/jaw-original-fixed</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="guide_rail_square/printed-assembly-api-fixed/README.md">guide_rail_square/printed-assembly-api-fixed</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="guide_rail_square/printed-assembly-original-fixed/README.md">guide_rail_square/printed-assembly-original-fixed</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="hub75_panel/basic/README.md">hub75_panel/basic</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="hub75_panel/detailed/README.md">hub75_panel/detailed</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="hub75_panel/detailed-native-holes/README.md">hub75_panel/detailed-native-holes</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="hub75_panel/detailed-tapered/README.md">hub75_panel/detailed-tapered</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="hub75_panel/housing/README.md">hub75_panel/housing</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="hub75_panel/housing-native-holes/README.md">hub75_panel/housing-native-holes</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="mft_rail/corner-front/README.md">mft_rail/corner-front</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="mft_rail/corner-rear/README.md">mft_rail/corner-rear</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="mft_rail/insert/README.md">mft_rail/insert</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="mft_rail/insert-sharp/README.md">mft_rail/insert-sharp</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="mft_rail/support-front/README.md">mft_rail/support-front</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="mft_rail/support-rear/README.md">mft_rail/support-rear</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="multi_region_extrusion/symmetric-cut/README.md">multi_region_extrusion/symmetric-cut</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="multi_region_extrusion/symmetric-join/README.md">multi_region_extrusion/symmetric-join</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="native_history/cut-pattern/README.md">native_history/cut-pattern</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="native_history/finished-pattern/README.md">native_history/finished-pattern</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="native_history/join-pattern/README.md">native_history/join-pattern</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="native_history/mirrored-cut/README.md">native_history/mirrored-cut</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="native_history/rounded-rectangle/README.md">native_history/rounded-rectangle</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="native_history/three-cuts/README.md">native_history/three-cuts</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="native_history/through-pattern/README.md">native_history/through-pattern</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/arc-rounded-literal/README.md">parameter_edits/arc-rounded-literal</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/arc-rounded-solid/README.md">parameter_edits/arc-rounded-solid</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/configuration-solid-fillet/README.md">parameter_edits/configuration-solid-fillet</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/cylinder-radius-position/README.md">parameter_edits/cylinder-radius-position</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/outline-concave-radius/README.md">parameter_edits/outline-concave-radius</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/outline-radius/README.md">parameter_edits/outline-radius</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/rectangle-linked-size/README.md">parameter_edits/rectangle-linked-size</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/rectangle-radius/README.md">parameter_edits/rectangle-radius</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/rectangle-radius-rotated/README.md">parameter_edits/rectangle-radius-rotated</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/solid-pattern-count/README.md">parameter_edits/solid-pattern-count</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_edits/through-pattern-count/README.md">parameter_edits/through-pattern-count</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/blind-hole-size/README.md">parameter_primitives/blind-hole-size</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/chamfer-size/README.md">parameter_primitives/chamfer-size</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/circular-solid-sweep/README.md">parameter_primitives/circular-solid-sweep</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/cone-top-radius/README.md">parameter_primitives/cone-top-radius</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/draft-angle/README.md">parameter_primitives/draft-angle</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/extrude-height/README.md">parameter_primitives/extrude-height</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/fillet-size/README.md">parameter_primitives/fillet-size</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/mirror-plane-offset/README.md">parameter_primitives/mirror-plane-offset</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/sketch-circle-position/README.md">parameter_primitives/sketch-circle-position</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/sphere-radius/README.md">parameter_primitives/sphere-radius</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/tapered-box-top/README.md">parameter_primitives/tapered-box-top</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="parameter_primitives/torus-minor-radius/README.md">parameter_primitives/torus-minor-radius</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterned_sketch_extrusion/symmetric-cut/README.md">patterned_sketch_extrusion/symmetric-cut</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterned_sketch_extrusion/symmetric-join/README.md">patterned_sketch_extrusion/symmetric-join</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row2-image-bottom-z0/README.md">patterns/mirror-row2-image-bottom-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row2-image-bottom-z90/README.md">patterns/mirror-row2-image-bottom-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row2-image-top-z0/README.md">patterns/mirror-row2-image-top-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row2-image-top-z90/README.md">patterns/mirror-row2-image-top-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row2-row-bottom-z0/README.md">patterns/mirror-row2-row-bottom-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row2-row-bottom-z90/README.md">patterns/mirror-row2-row-bottom-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row2-row-top-z0/README.md">patterns/mirror-row2-row-top-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row2-row-top-z90/README.md">patterns/mirror-row2-row-top-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row3-image-bottom-z0/README.md">patterns/mirror-row3-image-bottom-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row3-image-bottom-z90/README.md">patterns/mirror-row3-image-bottom-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row3-image-top-z0/README.md">patterns/mirror-row3-image-top-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row3-image-top-z90/README.md">patterns/mirror-row3-image-top-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row3-row-bottom-z0/README.md">patterns/mirror-row3-row-bottom-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row3-row-bottom-z90/README.md">patterns/mirror-row3-row-bottom-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row3-row-top-z0/README.md">patterns/mirror-row3-row-top-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row3-row-top-z90/README.md">patterns/mirror-row3-row-top-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row4-image-bottom-z0/README.md">patterns/mirror-row4-image-bottom-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row4-image-bottom-z90/README.md">patterns/mirror-row4-image-bottom-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row4-image-top-z0/README.md">patterns/mirror-row4-image-top-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row4-image-top-z90/README.md">patterns/mirror-row4-image-top-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row4-row-bottom-z0/README.md">patterns/mirror-row4-row-bottom-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row4-row-bottom-z90/README.md">patterns/mirror-row4-row-bottom-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row4-row-top-z0/README.md">patterns/mirror-row4-row-top-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="patterns/mirror-row4-row-top-z90/README.md">patterns/mirror-row4-row-top-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/circular-4-d4/README.md">regression/circular-4-d4</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/circular-4-d6/README.md">regression/circular-4-d6</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/circular-6-d4/README.md">regression/circular-6-d4</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/circular-6-d6/README.md">regression/circular-6-d6</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/circular-8-d4/README.md">regression/circular-8-d4</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/circular-8-d6/README.md">regression/circular-8-d6</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/composed-blind-2/README.md">regression/composed-blind-2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/composed-blind-3/README.md">regression/composed-blind-3</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/composed-blind-4/README.md">regression/composed-blind-4</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/join-root-chamfer/README.md">regression/join-root-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/join-root-fillet/README.md">regression/join-root-fillet</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="regression/refuse-missing-edge/README.md">regression/refuse-missing-edge</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/left-t1-holes2/README.md">shell/left-t1-holes2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/left-t1-holes3/README.md">shell/left-t1-holes3</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/left-t2-holes2/README.md">shell/left-t2-holes2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/left-t2-holes3/README.md">shell/left-t2-holes3</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/middle-t1-holes2/README.md">shell/middle-t1-holes2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/middle-t1-holes3/README.md">shell/middle-t1-holes3</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/middle-t2-holes2/README.md">shell/middle-t2-holes2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/middle-t2-holes3/README.md">shell/middle-t2-holes3</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/right-t1-holes2/README.md">shell/right-t1-holes2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/right-t1-holes3/README.md">shell/right-t1-holes3</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/right-t2-holes2/README.md">shell/right-t2-holes2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="shell/right-t2-holes3/README.md">shell/right-t2-holes3</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-ne-chamfer-z0/README.md">sketch_faces/h10-ne-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-ne-chamfer-z90/README.md">sketch_faces/h10-ne-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-ne-fillet-z0/README.md">sketch_faces/h10-ne-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-ne-fillet-z90/README.md">sketch_faces/h10-ne-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-nw-chamfer-z0/README.md">sketch_faces/h10-nw-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-nw-chamfer-z90/README.md">sketch_faces/h10-nw-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-nw-fillet-z0/README.md">sketch_faces/h10-nw-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-nw-fillet-z90/README.md">sketch_faces/h10-nw-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-se-chamfer-z0/README.md">sketch_faces/h10-se-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-se-chamfer-z90/README.md">sketch_faces/h10-se-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-se-fillet-z0/README.md">sketch_faces/h10-se-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-se-fillet-z90/README.md">sketch_faces/h10-se-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-sw-chamfer-z0/README.md">sketch_faces/h10-sw-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-sw-chamfer-z90/README.md">sketch_faces/h10-sw-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-sw-fillet-z0/README.md">sketch_faces/h10-sw-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h10-sw-fillet-z90/README.md">sketch_faces/h10-sw-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-ne-chamfer-z0/README.md">sketch_faces/h5-ne-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-ne-chamfer-z90/README.md">sketch_faces/h5-ne-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-ne-fillet-z0/README.md">sketch_faces/h5-ne-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-ne-fillet-z90/README.md">sketch_faces/h5-ne-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-nw-chamfer-z0/README.md">sketch_faces/h5-nw-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-nw-chamfer-z90/README.md">sketch_faces/h5-nw-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-nw-fillet-z0/README.md">sketch_faces/h5-nw-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-nw-fillet-z90/README.md">sketch_faces/h5-nw-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-se-chamfer-z0/README.md">sketch_faces/h5-se-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-se-chamfer-z90/README.md">sketch_faces/h5-se-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-se-fillet-z0/README.md">sketch_faces/h5-se-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-se-fillet-z90/README.md">sketch_faces/h5-se-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-sw-chamfer-z0/README.md">sketch_faces/h5-sw-chamfer-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-sw-chamfer-z90/README.md">sketch_faces/h5-sw-chamfer-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-sw-fillet-z0/README.md">sketch_faces/h5-sw-fillet-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="sketch_faces/h5-sw-fillet-z90/README.md">sketch_faces/h5-sw-fillet-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="solidcraft_oracle/chamfer-then-fillet/README.md">solidcraft_oracle/chamfer-then-fillet</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="solidcraft_oracle/coaxial-cylinders/README.md">solidcraft_oracle/coaxial-cylinders</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="solidcraft_oracle/coaxial-extrudes/README.md">solidcraft_oracle/coaxial-extrudes</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="solidcraft_oracle/lid-ribs-explicit/README.md">solidcraft_oracle/lid-ribs-explicit</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="solidcraft_oracle/lid-ribs-patterned/README.md">solidcraft_oracle/lid-ribs-patterned</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="solidcraft_oracle/octagonal-then-fillet/README.md">solidcraft_oracle/octagonal-then-fillet</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="solidcraft_oracle/overlapping-explicit/README.md">solidcraft_oracle/overlapping-explicit</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="solidcraft_oracle/overlapping-features/README.md">solidcraft_oracle/overlapping-features</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset0-negative-cut-first-chamfer/README.md">split/offset0-negative-cut-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset0-negative-cut-first-raw/README.md">split/offset0-negative-cut-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset0-negative-split-first-chamfer/README.md">split/offset0-negative-split-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset0-negative-split-first-raw/README.md">split/offset0-negative-split-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset0-positive-cut-first-chamfer/README.md">split/offset0-positive-cut-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset0-positive-cut-first-raw/README.md">split/offset0-positive-cut-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset0-positive-split-first-chamfer/README.md">split/offset0-positive-split-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset0-positive-split-first-raw/README.md">split/offset0-positive-split-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset10-negative-cut-first-chamfer/README.md">split/offset10-negative-cut-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset10-negative-cut-first-raw/README.md">split/offset10-negative-cut-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset10-negative-split-first-chamfer/README.md">split/offset10-negative-split-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset10-negative-split-first-raw/README.md">split/offset10-negative-split-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset10-positive-cut-first-chamfer/README.md">split/offset10-positive-cut-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset10-positive-cut-first-raw/README.md">split/offset10-positive-cut-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset10-positive-split-first-chamfer/README.md">split/offset10-positive-split-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset10-positive-split-first-raw/README.md">split/offset10-positive-split-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset5-negative-cut-first-chamfer/README.md">split/offset5-negative-cut-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset5-negative-cut-first-raw/README.md">split/offset5-negative-cut-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset5-negative-split-first-chamfer/README.md">split/offset5-negative-split-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset5-negative-split-first-raw/README.md">split/offset5-negative-split-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset5-positive-cut-first-chamfer/README.md">split/offset5-positive-cut-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset5-positive-cut-first-raw/README.md">split/offset5-positive-cut-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset5-positive-split-first-chamfer/README.md">split/offset5-positive-split-first-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="split/offset5-positive-split-first-raw/README.md">split/offset5-positive-split-first-raw</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/asymmetric-explicit/README.md">through_patterns/asymmetric-explicit</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/cross-circle/README.md">through_patterns/cross-circle</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/cross-square/README.md">through_patterns/cross-square</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/grid/README.md">through_patterns/grid</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/grid-skip/README.md">through_patterns/grid-skip</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/mirrored-rows-explicit/README.md">through_patterns/mirrored-rows-explicit</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/mirrored-rows-finite/README.md">through_patterns/mirrored-rows-finite</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/nested/README.md">through_patterns/nested</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/nested-chamfer/README.md">through_patterns/nested-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/nested-skip/README.md">through_patterns/nested-skip</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/nested-skip-chamfer/README.md">through_patterns/nested-skip-chamfer</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/stack-lower-face/README.md">through_patterns/stack-lower-face</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/stack-plane/README.md">through_patterns/stack-plane</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/stack-upper-face/README.md">through_patterns/stack-upper-face</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/thickness-fixed/README.md">through_patterns/thickness-fixed</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="through_patterns/thickness-through/README.md">through_patterns/thickness-through</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-left-slot0-z0/README.md">topology/merged-left-slot0-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-left-slot0-z90/README.md">topology/merged-left-slot0-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-left-slot1-z0/README.md">topology/merged-left-slot1-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-left-slot1-z90/README.md">topology/merged-left-slot1-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-middle-slot0-z0/README.md">topology/merged-middle-slot0-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-middle-slot0-z90/README.md">topology/merged-middle-slot0-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-middle-slot1-z0/README.md">topology/merged-middle-slot1-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-middle-slot1-z90/README.md">topology/merged-middle-slot1-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-right-slot0-z0/README.md">topology/merged-right-slot0-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-right-slot0-z90/README.md">topology/merged-right-slot0-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-right-slot1-z0/README.md">topology/merged-right-slot1-z0</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="topology/merged-right-slot1-z90/README.md">topology/merged-right-slot1-z90</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="tutorial_brackets/counterbored-c-control/README.md">tutorial_brackets/counterbored-c-control</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="tutorial_brackets/inclined-clevis-control/README.md">tutorial_brackets/inclined-clevis-control</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="upstream_regressions/configuration-anchor/README.md">upstream_regressions/configuration-anchor</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="upstream_regressions/parameter-anchor-control/README.md">upstream_regressions/parameter-anchor-control</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="upstream_regressions/pocket-floor-control/README.md">upstream_regressions/pocket-floor-control</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h10-b0p5-c2/README.md">worktop/h10-b0p5-c2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h10-b0p5-c4/README.md">worktop/h10-b0p5-c4</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h10-b1-c2/README.md">worktop/h10-b1-c2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h10-b1-c4/README.md">worktop/h10-b1-c4</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h12-b0p5-c2/README.md">worktop/h12-b0p5-c2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h12-b0p5-c4/README.md">worktop/h12-b0p5-c4</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h12-b1-c2/README.md">worktop/h12-b1-c2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h12-b1-c4/README.md">worktop/h12-b1-c4</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h8-b0p5-c2/README.md">worktop/h8-b0p5-c2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h8-b0p5-c4/README.md">worktop/h8-b0p5-c4</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h8-b1-c2/README.md">worktop/h8-b1-c2</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+<tr><td><a href="worktop/h8-b1-c4/README.md">worktop/h8-b1-c4</a></td><td class="passed">PASS</td><td class="passed">PASS</td></tr>
+</tbody></table></html>

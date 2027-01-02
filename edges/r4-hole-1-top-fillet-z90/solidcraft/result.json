@@ -1,0 +1,174 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 21983.68598372055,
+        "bounds": [
+          [
+            -20.000000000000004,
+            -30.0,
+            -5.0
+          ],
+          [
+            20.000000000000004,
+            30.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 21983.68598372055,
+    "bounds": [
+      [
+        -20.000000000000004,
+        -30.0,
+        -5.0
+      ],
+      [
+        20.000000000000004,
+        30.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 21983.68598372055,
+  "step_fixed_volume": 21983.685983789997,
+  "step_integration_error": 2.776855470297158e-12,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        8,
+        -7.85,
+        -4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        8,
+        -7.85,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        8,
+        -12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        8,
+        16.15,
+        -4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        8,
+        16.15,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        8,
+        12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -8,
+        -7.85,
+        -4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -8,
+        -7.85,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -8,
+        -12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -8,
+        16.15,
+        -4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -8,
+        16.15,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -8,
+        12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.342,
+  "status": "passed",
+  "case": "edges/r4-hole-1-top-fillet-z90",
+  "description": "Only the named rim may change; all other rims remain sharp.",
+  "origin": "CBF EDGE-04 extended with local material checks",
+  "expected": {
+    "volume": 21983.685983720556,
+    "bounds": [
+      [
+        -20,
+        -30,
+        -5
+      ],
+      [
+        20,
+        30,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

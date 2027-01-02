@@ -1,0 +1,318 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 46447.53996706139,
+        "bounds": [
+          [
+            -30.0,
+            -20.0,
+            -10.0
+          ],
+          [
+            30.0,
+            20.0,
+            10.0
+          ]
+        ]
+      }
+    ],
+    "volume": 46447.53996706139,
+    "bounds": [
+      [
+        -30.0,
+        -20.0,
+        -10.0
+      ],
+      [
+        30.0,
+        20.0,
+        10.0
+      ]
+    ]
+  },
+  "step_volume": 46447.53996706132,
+  "step_fixed_volume": 46447.53996706404,
+  "step_integration_error": 6.251271930745816e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        12,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        0,
+        8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        15,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        15,
+        8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        2.1,
+        2.1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        2.1,
+        4.2
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        12,
+        4.2,
+        2.1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14.1,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14.1,
+        0,
+        8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14.1,
+        15,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14.1,
+        15,
+        8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        14.1,
+        2.1,
+        2.1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14.1,
+        2.1,
+        4.2
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        14.1,
+        4.2,
+        2.1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15.8,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15.8,
+        0,
+        8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15.8,
+        15,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15.8,
+        15,
+        8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15.8,
+        2.1,
+        2.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15.8,
+        2.1,
+        4.2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15.8,
+        4.2,
+        2.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        17,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        17,
+        0,
+        8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        17,
+        15,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        17,
+        15,
+        8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        17,
+        2.1,
+        2.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        17,
+        2.1,
+        4.2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        17,
+        4.2,
+        2.1
+      ],
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "seconds": 0.147,
+  "status": "passed",
+  "case": "through_patterns/cross-circle",
+  "description": "A copy turned off the sketch plane cuts the full 40 mm width, not the first 20 mm depth.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/through.md",
+  "expected": {
+    "volume": 46447.539967061515,
+    "bounds": [
+      [
+        -30,
+        -20,
+        -10
+      ],
+      [
+        30,
+        20,
+        10
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

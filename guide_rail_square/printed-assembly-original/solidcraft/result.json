@@ -1,0 +1,67 @@
+{
+  "problem": "model.py, line 53: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now.",
+  "exception": "InvalidModelError",
+  "stage": "build",
+  "cbf_error": true,
+  "traceback": null,
+  "seconds": 0.007,
+  "status": "failed",
+  "case": "guide_rail_square/printed-assembly-original",
+  "description": "Two printed solids at Ready, Closed and Open; no reference rail.",
+  "origin": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/guide_rail_square/",
+  "expected": {
+    "volume": 240829.19715935114,
+    "bounds": [
+      [
+        -85.90700786872883,
+        -80,
+        -12
+      ],
+      [
+        100.0,
+        0,
+        12.25
+      ]
+    ],
+    "solids": 2,
+    "error": null,
+    "parts": [
+      {
+        "name": "Square Base",
+        "volume": 152765.84421906146,
+        "bounds": [
+          [
+            -85.90700786872883,
+            -80,
+            -12
+          ],
+          [
+            100.0,
+            0,
+            7.8
+          ]
+        ]
+      },
+      {
+        "name": "Sliding Jaw",
+        "volume": 88063.35294028967,
+        "bounds": [
+          [
+            -85.90700786872883,
+            -80.0,
+            -5
+          ],
+          [
+            0.09299213127116851,
+            0.0,
+            12.25
+          ]
+        ]
+      }
+    ]
+  },
+  "backend": "solidcraft",
+  "assertions": [
+    "ASSERT FAILED: {'problem': 'model.py, line 53: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now.', 'exception': 'InvalidModelError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.007}"
+  ]
+}

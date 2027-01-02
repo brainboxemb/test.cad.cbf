@@ -1,0 +1,34 @@
+{
+  "problem": "/__w/test.cad.cbf/test.cad.cbf/cases/clipped_faces/x37-a-first-b/model.py:7: No edge found for Edges.between(Box.bottom, Box.left).",
+  "exception": "InvalidModelError",
+  "stage": "build",
+  "cbf_error": true,
+  "traceback": null,
+  "seconds": 0.042,
+  "status": "failed",
+  "case": "clipped_faces/x37-a-first-b",
+  "description": "The surviving portion of either merged pocket floor must identify the same edge.",
+  "origin": "CBF ARCH-EDGE-01 and SolidCraft merged-face sampling limitation",
+  "expected": {
+    "volume": 22720,
+    "bounds": [
+      [
+        -30,
+        -20,
+        -5
+      ],
+      [
+        30,
+        20,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": [
+    "ASSERT FAILED: {'problem': '/__w/test.cad.cbf/test.cad.cbf/cases/clipped_faces/x37-a-first-b/model.py:7: No edge found for Edges.between(Box.bottom, Box.left).', 'exception': 'InvalidModelError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.042}"
+  ]
+}

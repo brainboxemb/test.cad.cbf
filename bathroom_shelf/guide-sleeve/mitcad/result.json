@@ -1,0 +1,500 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 235.90690474703786,
+        "bounds": [
+          [
+            -4.0,
+            -3.3,
+            -4.0
+          ],
+          [
+            4.0,
+            3.3,
+            4.0
+          ]
+        ]
+      }
+    ],
+    "volume": 235.90690474703786,
+    "bounds": [
+      [
+        -4.0,
+        -3.3,
+        -4.0
+      ],
+      [
+        4.0,
+        3.3,
+        4.0
+      ]
+    ]
+  },
+  "step_volume": 235.90690474703797,
+  "step_fixed_volume": 235.9069047470432,
+  "step_integration_error": 1.892471813081641e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        2.1,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        2.2,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        3.9,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        4.1,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        3,
+        3.1999999999999997,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        3,
+        3.4,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.111,
+  "edits": [
+    {
+      "expected": {
+        "name": "sleeve_length_mm",
+        "value": "7 mm",
+        "volume": 250.20429291352514,
+        "bounds": [
+          [
+            -4,
+            -3.5,
+            -4
+          ],
+          [
+            4,
+            3.5,
+            4
+          ]
+        ],
+        "probes": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              2.1,
+              0,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              2.2,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              3.9,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              4.1,
+              0,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              3,
+              3.4,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              3,
+              3.6,
+              0
+            ],
+            false
+          ]
+        ],
+        "solids": 1,
+        "tolerance": 0.1,
+        "operation": "parameter",
+        "parts": []
+      },
+      "measured": {
+        "solids": 1,
+        "parts": [
+          {
+            "volume": 250.20429291352497,
+            "bounds": [
+              [
+                -4.0,
+                -3.5,
+                -4.0
+              ],
+              [
+                4.0,
+                3.5,
+                4.0
+              ]
+            ]
+          }
+        ],
+        "volume": 250.20429291352497,
+        "bounds": [
+          [
+            -4.0,
+            -3.5,
+            -4.0
+          ],
+          [
+            4.0,
+            3.5,
+            4.0
+          ]
+        ]
+      },
+      "step_volume": 250.2042929135251,
+      "step_fixed_volume": 250.20429291353068,
+      "step_integration_error": 1.7843305666198326e-16,
+      "step_solids": 1,
+      "points": [
+        {
+          "point": [
+            0,
+            0,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            2.1,
+            0,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            2.2,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            3.9,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            4.1,
+            0,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            3,
+            3.4,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            3,
+            3.6,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "expected": {
+        "name": "sleeve_length_mm",
+        "value": "6.6 mm",
+        "volume": 235.90690474703797,
+        "bounds": [
+          [
+            -4,
+            -3.3,
+            -4
+          ],
+          [
+            4,
+            3.3,
+            4
+          ]
+        ],
+        "probes": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              2.1,
+              0,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              2.2,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              3.9,
+              0,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              4.1,
+              0,
+              0
+            ],
+            false
+          ],
+          [
+            [
+              3,
+              3.1999999999999997,
+              0
+            ],
+            true
+          ],
+          [
+            [
+              3,
+              3.4,
+              0
+            ],
+            false
+          ]
+        ],
+        "solids": 1,
+        "tolerance": 0.1,
+        "operation": "parameter",
+        "parts": []
+      },
+      "measured": {
+        "solids": 1,
+        "parts": [
+          {
+            "volume": 235.90690474703786,
+            "bounds": [
+              [
+                -4.0,
+                -3.3,
+                -4.0
+              ],
+              [
+                4.0,
+                3.3,
+                4.0
+              ]
+            ]
+          }
+        ],
+        "volume": 235.90690474703786,
+        "bounds": [
+          [
+            -4.0,
+            -3.3,
+            -4.0
+          ],
+          [
+            4.0,
+            3.3,
+            4.0
+          ]
+        ]
+      },
+      "step_volume": 235.90690474703797,
+      "step_fixed_volume": 235.9069047470432,
+      "step_integration_error": 1.892471813081641e-16,
+      "step_solids": 1,
+      "points": [
+        {
+          "point": [
+            0,
+            0,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            2.1,
+            0,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            2.2,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            3.9,
+            0,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            4.1,
+            0,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            3,
+            3.1999999999999997,
+            0
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            3,
+            3.4,
+            0
+          ],
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "initial_errors": [],
+  "status": "passed",
+  "case": "bathroom_shelf/guide-sleeve",
+  "description": "Original guide hardware envelope.",
+  "origin": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/bathroom_gap_shelf/",
+  "expected": {
+    "volume": 235.90690474703797,
+    "bounds": [
+      [
+        -4,
+        -3.3,
+        -4
+      ],
+      [
+        4,
+        3.3,
+        4
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

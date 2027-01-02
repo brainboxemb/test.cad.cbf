@@ -1,0 +1,647 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 46303.53996706152,
+        "bounds": [
+          [
+            -40.0,
+            -30.0,
+            -5.0
+          ],
+          [
+            40.0,
+            30.0,
+            5.000000000000002
+          ]
+        ]
+      }
+    ],
+    "volume": 46303.53996706152,
+    "bounds": [
+      [
+        -40.0,
+        -30.0,
+        -5.0
+      ],
+      [
+        40.0,
+        30.0,
+        5.000000000000002
+      ]
+    ]
+  },
+  "step_volume": 46303.53996706152,
+  "step_fixed_volume": 46303.53996706152,
+  "step_integration_error": 5.654319433712924e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -28,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -24.6,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -24.6,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -23.8,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -28,
+        14,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -24.6,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -24.6,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -23.8,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -16,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -12.6,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -12.6,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -11.8,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -16,
+        14,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -12.6,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -12.6,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -11.8,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -4,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0.20000000000000018,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -4,
+        14,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -0.6000000000000001,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0.20000000000000018,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        4,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        7.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        8.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        4,
+        14,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        7.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        8.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        19.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        16,
+        14,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        28,
+        -14,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        31.4,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        31.4,
+        -14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32.2,
+        -14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        28,
+        14,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        31.4,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        31.4,
+        14,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        32.2,
+        14,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        25,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        41,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.196,
+  "native_commands": [
+    {
+      "name": "file.new",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.box",
+      "params": {
+        "length": 80.0,
+        "width": 60.0,
+        "height": 10.0,
+        "corner": [
+          -40.0,
+          -30.0,
+          -5.0
+        ],
+        "operation": "new",
+        "body_name": "Body1"
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "x_dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_dir": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.circle.center",
+      "params": {
+        "center": [
+          -28.0,
+          -14.0
+        ],
+        "diameter": 6.0
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "sketch.finish",
+      "params": {},
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.extrude",
+      "params": {
+        "through_all": true,
+        "through_all2": false,
+        "direction": "negative",
+        "profiles": "all",
+        "operation": "cut",
+        "targets": [
+          "Body1"
+        ],
+        "name": "Opening 1"
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.pattern.rectangular",
+      "params": {
+        "dir1": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "count1": 3,
+        "spacing1": 12.0,
+        "features": [
+          "Opening 1"
+        ],
+        "participants": [
+          "Body1"
+        ],
+        "name": "Pattern 1"
+      },
+      "error": null,
+      "response": {}
+    },
+    {
+      "name": "solid.mirror",
+      "params": {
+        "plane": {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "features": [
+          "Opening 1",
+          "Pattern 1"
+        ],
+        "participants": [
+          "Body1"
+        ],
+        "name": "Mirror 1"
+      },
+      "error": null,
+      "response": {}
+    }
+  ],
+  "status": "passed",
+  "case": "through_patterns/mirrored-rows-single",
+  "description": "Does a single through-cut row mirror correctly?",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/blob/cb2b15fa9f773b11454d6a43e35eeae9f8c9cacc/docs/architecture/through.md",
+  "expected": {
+    "volume": 46303.539967061515,
+    "bounds": [
+      [
+        -40,
+        -30,
+        -5
+      ],
+      [
+        40,
+        30,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

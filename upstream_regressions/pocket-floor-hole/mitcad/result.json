@@ -1,0 +1,34 @@
+{
+  "problem": "/__w/test.cad.cbf/test.cad.cbf/cases/upstream_regressions/pocket-floor-hole/model.py:6: MitCAD model_command: commands[0]: F4 (Hole1) was added but failed: the hole does not cut into any participant body. It stays in the timeline; edit it, or remove it with undo or delete_feature",
+  "exception": "BackendError",
+  "stage": "build",
+  "cbf_error": true,
+  "traceback": null,
+  "seconds": 0.027,
+  "status": "failed",
+  "case": "upstream_regressions/pocket-floor-hole",
+  "description": "A through bore at the pocket center must leave the same material.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/90",
+  "expected": {
+    "volume": 2467.725666117692,
+    "bounds": [
+      [
+        -8,
+        -15,
+        -6
+      ],
+      [
+        8,
+        15,
+        0
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": [
+    "ASSERT FAILED: {'problem': '/__w/test.cad.cbf/test.cad.cbf/cases/upstream_regressions/pocket-floor-hole/model.py:6: MitCAD model_command: commands[0]: F4 (Hole1) was added but failed: the hole does not cut into any participant body. It stays in the timeline; edit it, or remove it with undo or delete_feature', 'exception': 'BackendError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.027}"
+  ]
+}

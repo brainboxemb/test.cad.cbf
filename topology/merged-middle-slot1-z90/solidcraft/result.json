@@ -1,0 +1,165 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 11816.333333333334,
+        "bounds": [
+          [
+            -30.0,
+            -10.0,
+            -5.0
+          ],
+          [
+            -10.0,
+            50.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 11816.333333333334,
+    "bounds": [
+      [
+        -30.0,
+        -10.0,
+        -5.0
+      ],
+      [
+        -10.0,
+        50.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 11816.33333333333,
+  "step_fixed_volume": 11816.333333333328,
+  "step_integration_error": 1.065025487843206e-15,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -20,
+        -9.899999999999999,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        49.9,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -29.9,
+        0,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -29.9,
+        40,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        0,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20,
+        40,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20,
+        17.9,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        22.1,
+        4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        20,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        17,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20,
+        23,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "seconds": 0.199,
+  "status": "passed",
+  "case": "topology/merged-middle-slot1-z90",
+  "description": "All surviving pieces of the merged top must be selected.",
+  "origin": "New extended case",
+  "expected": {
+    "volume": 11816.333333333334,
+    "bounds": [
+      [
+        -30,
+        -10,
+        -5
+      ],
+      [
+        -10,
+        50,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

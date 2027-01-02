@@ -1,0 +1,138 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 31973.82006122008,
+        "bounds": [
+          [
+            -40.0,
+            -20.0,
+            -5.0
+          ],
+          [
+            40.0,
+            20.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 31973.82006122008,
+    "bounds": [
+      [
+        -40.0,
+        -20.0,
+        -5.0
+      ],
+      [
+        40.0,
+        20.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 31973.82006122009,
+  "step_fixed_volume": 31973.82006122009,
+  "step_integration_error": 5.517526508111343e-15,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -24,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -24,
+        0,
+        2.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -22.7,
+        0,
+        3.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -22.7,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -8,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -8,
+        0,
+        2.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -6.7,
+        0,
+        3.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -6.7,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.167,
+  "status": "passed",
+  "case": "regression/composed-blind-2",
+  "description": "Every copy has a tapered floor and uncut stock below.",
+  "origin": "CBPF tests/integration/forge/test_composed_cut_pattern_native.py",
+  "expected": {
+    "volume": 31973.820061220085,
+    "bounds": [
+      [
+        -40,
+        -20,
+        -5
+      ],
+      [
+        40,
+        20,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

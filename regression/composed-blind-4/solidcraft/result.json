@@ -1,0 +1,210 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 31947.640122440163,
+        "bounds": [
+          [
+            -40.0,
+            -20.0,
+            -5.0
+          ],
+          [
+            40.0,
+            20.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 31947.640122440163,
+    "bounds": [
+      [
+        -40.0,
+        -20.0,
+        -5.0
+      ],
+      [
+        40.0,
+        20.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 31947.64012244017,
+  "step_fixed_volume": 31947.640122440167,
+  "step_integration_error": 1.4393547412463592e-15,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -24,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -24,
+        0,
+        2.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -22.7,
+        0,
+        3.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -22.7,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -8,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -8,
+        0,
+        2.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -6.7,
+        0,
+        3.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -6.7,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        8,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        8,
+        0,
+        2.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9.3,
+        0,
+        3.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        9.3,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        24,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        24,
+        0,
+        2.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        25.3,
+        0,
+        3.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        25.3,
+        0,
+        4
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.183,
+  "status": "passed",
+  "case": "regression/composed-blind-4",
+  "description": "Every copy has a tapered floor and uncut stock below.",
+  "origin": "CBPF tests/integration/forge/test_composed_cut_pattern_native.py",
+  "expected": {
+    "volume": 31947.64012244017,
+    "bounds": [
+      [
+        -40,
+        -20,
+        -5
+      ],
+      [
+        40,
+        20,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

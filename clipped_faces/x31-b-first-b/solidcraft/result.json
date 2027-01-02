@@ -1,0 +1,147 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 22540.0,
+        "bounds": [
+          [
+            -30.0,
+            -20.0,
+            -5.0
+          ],
+          [
+            30.0,
+            20.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 22540.0,
+    "bounds": [
+      [
+        -30.0,
+        -20.0,
+        -5.0
+      ],
+      [
+        30.0,
+        20.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 22539.999999999996,
+  "step_fixed_volume": 22539.999999999996,
+  "step_integration_error": 7.065416064076989e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        10.1,
+        0,
+        2.1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.8,
+        0,
+        2.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        10.1,
+        0,
+        3.2
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        20,
+        -9.9,
+        2.1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        20,
+        0,
+        2.1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        20,
+        0,
+        1.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        25.5,
+        15,
+        3
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        25.5,
+        15,
+        1.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        4
+      ],
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "seconds": 0.187,
+  "status": "passed",
+  "case": "clipped_faces/x31-b-first-b",
+  "description": "The surviving portion of either merged pocket floor must identify the same edge.",
+  "origin": "CBF ARCH-EDGE-01 and SolidCraft merged-face sampling limitation",
+  "expected": {
+    "volume": 22540,
+    "bounds": [
+      [
+        -30,
+        -20,
+        -5
+      ],
+      [
+        30,
+        20,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

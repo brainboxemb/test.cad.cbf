@@ -1,0 +1,2122 @@
+{
+  "measured": {
+    "solids": 5,
+    "parts": [
+      {
+        "volume": 5930.500476290074,
+        "bounds": [
+          [
+            -33.200000100000004,
+            -28.0,
+            -3.2
+          ],
+          [
+            33.200000100000004,
+            28.0,
+            13.0000001
+          ]
+        ]
+      },
+      {
+        "volume": 1638.5942976250938,
+        "bounds": [
+          [
+            23.9999999,
+            -27.0,
+            10.1999999
+          ],
+          [
+            33.200000100000004,
+            27.0,
+            18.2
+          ]
+        ]
+      },
+      {
+        "volume": 1638.5942976250938,
+        "bounds": [
+          [
+            -33.200000100000004,
+            -27.0,
+            10.1999999
+          ],
+          [
+            -23.9999999,
+            27.0,
+            18.2
+          ]
+        ]
+      },
+      {
+        "volume": 60000.0,
+        "bounds": [
+          [
+            -30.0,
+            -50.0,
+            0.0
+          ],
+          [
+            30.0,
+            50.0,
+            10.0
+          ]
+        ]
+      },
+      {
+        "volume": 6370.832763209784,
+        "bounds": [
+          [
+            -30.0,
+            -26.885465505693237,
+            13.0
+          ],
+          [
+            30.0,
+            26.885465505693244,
+            16.0
+          ]
+        ]
+      }
+    ],
+    "volume": 75578.52183475005,
+    "bounds": [
+      [
+        -33.200000100000004,
+        -50.0,
+        -3.2
+      ],
+      [
+        33.200000100000004,
+        50.0,
+        18.2
+      ]
+    ]
+  },
+  "step_volume": 75578.52183475024,
+  "step_fixed_volume": 75578.52183481766,
+  "step_integration_error": 7.108384579681058e-16,
+  "step_solids": 5,
+  "points": [
+    {
+      "point": [
+        0,
+        0,
+        5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        14.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        29,
+        0,
+        17
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -29,
+        0,
+        17
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        17
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        51,
+        5
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "step_parts": [
+    {
+      "volume": 5930.50047629011,
+      "bounds": [
+        [
+          -33.200000100000544,
+          -28.0000001,
+          -3.2
+        ],
+        [
+          33.20000010000051,
+          28.0000001,
+          13.0000001
+        ]
+      ]
+    },
+    {
+      "volume": 1638.5942976251142,
+      "bounds": [
+        [
+          23.9999999,
+          -27.0,
+          10.1999999
+        ],
+        [
+          33.200000100000004,
+          27.0,
+          18.2
+        ]
+      ]
+    },
+    {
+      "volume": 1638.5942976251142,
+      "bounds": [
+        [
+          -33.200000100000004,
+          -27.0,
+          10.1999999
+        ],
+        [
+          -23.9999999,
+          27.0,
+          18.2
+        ]
+      ]
+    },
+    {
+      "volume": 60000.0,
+      "bounds": [
+        [
+          -30.0,
+          -50.0,
+          0.0
+        ],
+        [
+          30.0,
+          50.0,
+          10.0
+        ]
+      ]
+    },
+    {
+      "volume": 6370.832763209896,
+      "bounds": [
+        [
+          -30.0,
+          -26.88546550569,
+          13.0
+        ],
+        [
+          30.0,
+          26.885465505693,
+          16.0
+        ]
+      ]
+    }
+  ],
+  "overlaps": [
+    {
+      "first": 1,
+      "second": 2,
+      "volume": 0.0
+    },
+    {
+      "first": 1,
+      "second": 3,
+      "volume": 0.0
+    },
+    {
+      "first": 1,
+      "second": 4,
+      "volume": 0.0
+    },
+    {
+      "first": 1,
+      "second": 5,
+      "volume": 0.0
+    },
+    {
+      "first": 2,
+      "second": 3,
+      "volume": 0.0
+    },
+    {
+      "first": 2,
+      "second": 4,
+      "volume": 0.0
+    },
+    {
+      "first": 2,
+      "second": 5,
+      "volume": 0.0
+    },
+    {
+      "first": 3,
+      "second": 4,
+      "volume": 0.0
+    },
+    {
+      "first": 3,
+      "second": 5,
+      "volume": 0.0
+    },
+    {
+      "first": 4,
+      "second": 5,
+      "volume": 0.0
+    }
+  ],
+  "seconds": 7.249,
+  "persistence": [
+    {
+      "state": "nominal-reopened",
+      "file": "nominal-reopened.mitcad",
+      "bytes": 142296,
+      "measured": {
+        "solids": 5,
+        "parts": [
+          {
+            "volume": 5930.500476290074,
+            "bounds": [
+              [
+                -33.200000100000004,
+                -28.0,
+                -3.2
+              ],
+              [
+                33.200000100000004,
+                28.0,
+                13.0000001
+              ]
+            ]
+          },
+          {
+            "volume": 1638.5942976250938,
+            "bounds": [
+              [
+                23.9999999,
+                -27.0,
+                10.1999999
+              ],
+              [
+                33.200000100000004,
+                27.0,
+                18.2
+              ]
+            ]
+          },
+          {
+            "volume": 1638.5942976250938,
+            "bounds": [
+              [
+                -33.200000100000004,
+                -27.0,
+                10.1999999
+              ],
+              [
+                -23.9999999,
+                27.0,
+                18.2
+              ]
+            ]
+          },
+          {
+            "volume": 60000.0,
+            "bounds": [
+              [
+                -30.0,
+                -50.0,
+                0.0
+              ],
+              [
+                30.0,
+                50.0,
+                10.0
+              ]
+            ]
+          },
+          {
+            "volume": 6370.832763209784,
+            "bounds": [
+              [
+                -30.0,
+                -26.885465505693237,
+                13.0
+              ],
+              [
+                30.0,
+                26.885465505693244,
+                16.0
+              ]
+            ]
+          }
+        ],
+        "volume": 75578.52183475005,
+        "bounds": [
+          [
+            -33.200000100000004,
+            -50.0,
+            -3.2
+          ],
+          [
+            33.200000100000004,
+            50.0,
+            18.2
+          ]
+        ]
+      },
+      "step_volume": 75578.52183475024,
+      "step_fixed_volume": 75578.52183481766,
+      "step_integration_error": 7.108384579681058e-16,
+      "step_solids": 5,
+      "points": [
+        {
+          "point": [
+            0,
+            0,
+            5
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            14.5
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            29,
+            0,
+            17
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -29,
+            0,
+            17
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            17
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            0,
+            51,
+            5
+          ],
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "step_parts": [
+        {
+          "volume": 5930.50047629011,
+          "bounds": [
+            [
+              -33.200000100000544,
+              -28.0000001,
+              -3.2
+            ],
+            [
+              33.20000010000051,
+              28.0000001,
+              13.0000001
+            ]
+          ]
+        },
+        {
+          "volume": 1638.5942976251142,
+          "bounds": [
+            [
+              23.9999999,
+              -27.0,
+              10.1999999
+            ],
+            [
+              33.200000100000004,
+              27.0,
+              18.2
+            ]
+          ]
+        },
+        {
+          "volume": 1638.5942976251142,
+          "bounds": [
+            [
+              -33.200000100000004,
+              -27.0,
+              10.1999999
+            ],
+            [
+              -23.9999999,
+              27.0,
+              18.2
+            ]
+          ]
+        },
+        {
+          "volume": 60000.0,
+          "bounds": [
+            [
+              -30.0,
+              -50.0,
+              0.0
+            ],
+            [
+              30.0,
+              50.0,
+              10.0
+            ]
+          ]
+        },
+        {
+          "volume": 6370.832763209896,
+          "bounds": [
+            [
+              -30.0,
+              -26.88546550569,
+              13.0
+            ],
+            [
+              30.0,
+              26.885465505693,
+              16.0
+            ]
+          ]
+        }
+      ],
+      "overlaps": [
+        {
+          "first": 1,
+          "second": 2,
+          "volume": 0.0
+        },
+        {
+          "first": 1,
+          "second": 3,
+          "volume": 0.0
+        },
+        {
+          "first": 1,
+          "second": 4,
+          "volume": 0.0
+        },
+        {
+          "first": 1,
+          "second": 5,
+          "volume": 0.0
+        },
+        {
+          "first": 2,
+          "second": 3,
+          "volume": 0.0
+        },
+        {
+          "first": 2,
+          "second": 4,
+          "volume": 0.0
+        },
+        {
+          "first": 2,
+          "second": 5,
+          "volume": 0.0
+        },
+        {
+          "first": 3,
+          "second": 4,
+          "volume": 0.0
+        },
+        {
+          "first": 3,
+          "second": 5,
+          "volume": 0.0
+        },
+        {
+          "first": 4,
+          "second": 5,
+          "volume": 0.0
+        }
+      ],
+      "errors": [],
+      "native_structure": {
+        "format": "mitcad",
+        "root_id": "C0",
+        "components": [
+          {
+            "id": "C2",
+            "name": "Top Dovetail Clamp"
+          },
+          {
+            "id": "C3",
+            "name": "Base Frame"
+          },
+          {
+            "id": "C4",
+            "name": "Jaw"
+          },
+          {
+            "id": "C5",
+            "name": "Wooden Slat"
+          },
+          {
+            "id": "C6",
+            "name": "Acrylic Character"
+          }
+        ],
+        "occurrences": [
+          {
+            "id": "O2",
+            "component": "C2",
+            "parent": "C0",
+            "transform": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "O3",
+            "component": "C3",
+            "parent": "C2",
+            "transform": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "O4",
+            "component": "C4",
+            "parent": "C2",
+            "transform": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "O5",
+            "component": "C4",
+            "parent": "C2",
+            "transform": [
+              [
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "id": "O6",
+            "component": "C5",
+            "parent": "C2",
+            "transform": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "O7",
+            "component": "C6",
+            "parent": "C2",
+            "transform": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "dovetail_count",
+            "expression": "3",
+            "unit": ""
+          },
+          {
+            "name": "dovetail_draft_ratio",
+            "expression": "0.1",
+            "unit": ""
+          },
+          {
+            "name": "dovetail_edge_land_mm",
+            "expression": "0.5 mm",
+            "unit": "mm"
+          }
+        ],
+        "features": [
+          {
+            "id": "F1",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F2",
+            "component": "C3",
+            "type": "extrude"
+          },
+          {
+            "id": "F3",
+            "component": "C3",
+            "type": "fillet"
+          },
+          {
+            "id": "F4",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F5",
+            "component": "C3",
+            "type": "extrude"
+          },
+          {
+            "id": "F6",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F7",
+            "component": "C3",
+            "type": "extrude"
+          },
+          {
+            "id": "F8",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F9",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F10",
+            "component": "C3",
+            "type": "loft"
+          },
+          {
+            "id": "F11",
+            "component": "C3",
+            "type": "rectangular_pattern"
+          },
+          {
+            "id": "F12",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F13",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F14",
+            "component": "C3",
+            "type": "loft"
+          },
+          {
+            "id": "F15",
+            "component": "C3",
+            "type": "rectangular_pattern"
+          },
+          {
+            "id": "F16",
+            "component": "C3",
+            "type": "construction_plane"
+          },
+          {
+            "id": "F17",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F18",
+            "component": "C3",
+            "type": "extrude"
+          },
+          {
+            "id": "F19",
+            "component": "C3",
+            "type": "rectangular_pattern"
+          },
+          {
+            "id": "F20",
+            "component": "C4",
+            "type": "sketch"
+          },
+          {
+            "id": "F21",
+            "component": "C4",
+            "type": "extrude"
+          },
+          {
+            "id": "F22",
+            "component": "C4",
+            "type": "fillet"
+          },
+          {
+            "id": "F23",
+            "component": "C4",
+            "type": "sketch"
+          },
+          {
+            "id": "F24",
+            "component": "C4",
+            "type": "sketch"
+          },
+          {
+            "id": "F25",
+            "component": "C4",
+            "type": "loft"
+          },
+          {
+            "id": "F26",
+            "component": "C4",
+            "type": "rectangular_pattern"
+          },
+          {
+            "id": "F27",
+            "component": "C4",
+            "type": "sketch"
+          },
+          {
+            "id": "F28",
+            "component": "C4",
+            "type": "extrude"
+          },
+          {
+            "id": "F29",
+            "component": "C4",
+            "type": "combine"
+          },
+          {
+            "id": "F30",
+            "component": "C5",
+            "type": "box"
+          },
+          {
+            "id": "F31",
+            "component": "C6",
+            "type": "sketch"
+          },
+          {
+            "id": "F32",
+            "component": "C6",
+            "type": "extrude"
+          }
+        ]
+      }
+    },
+    {
+      "state": "edited-reopened",
+      "file": "edited-reopened.mitcad",
+      "bytes": 142370,
+      "measured": {
+        "solids": 5,
+        "parts": [
+          {
+            "volume": 6377.086420703055,
+            "bounds": [
+              [
+                -33.200000100000004,
+                -28.0,
+                -3.2
+              ],
+              [
+                33.200000100000004,
+                28.0,
+                13.0000001
+              ]
+            ]
+          },
+          {
+            "volume": 1451.6636664178943,
+            "bounds": [
+              [
+                23.9999999,
+                -27.0,
+                10.1999999
+              ],
+              [
+                33.200000100000004,
+                27.0,
+                18.2
+              ]
+            ]
+          },
+          {
+            "volume": 1451.6636664178943,
+            "bounds": [
+              [
+                -33.200000100000004,
+                -27.0,
+                10.1999999
+              ],
+              [
+                -23.9999999,
+                27.0,
+                18.2
+              ]
+            ]
+          },
+          {
+            "volume": 60000.0,
+            "bounds": [
+              [
+                -30.0,
+                -50.0,
+                0.0
+              ],
+              [
+                30.0,
+                50.0,
+                10.0
+              ]
+            ]
+          },
+          {
+            "volume": 6370.832763209784,
+            "bounds": [
+              [
+                -30.0,
+                -26.885465505693237,
+                13.0
+              ],
+              [
+                30.0,
+                26.885465505693244,
+                16.0
+              ]
+            ]
+          }
+        ],
+        "volume": 75651.24651674862,
+        "bounds": [
+          [
+            -33.200000100000004,
+            -50.0,
+            -3.2
+          ],
+          [
+            33.200000100000004,
+            50.0,
+            18.2
+          ]
+        ]
+      },
+      "step_volume": 75651.24651674944,
+      "step_fixed_volume": 75651.24651679421,
+      "step_integration_error": 4.1465576714811167e-16,
+      "step_solids": 5,
+      "points": [
+        {
+          "point": [
+            0,
+            0,
+            5
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            14.5
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            29,
+            0,
+            17
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -29,
+            0,
+            17
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            17
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            0,
+            51,
+            5
+          ],
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "step_parts": [
+        {
+          "volume": 6377.086420703718,
+          "bounds": [
+            [
+              -33.200000100000544,
+              -28.0000001,
+              -3.2
+            ],
+            [
+              33.200000100000516,
+              28.0000001,
+              13.0000001
+            ]
+          ]
+        },
+        {
+          "volume": 1451.6636664179143,
+          "bounds": [
+            [
+              23.9999999,
+              -27.0,
+              10.1999999
+            ],
+            [
+              33.200000100000004,
+              27.0,
+              18.2
+            ]
+          ]
+        },
+        {
+          "volume": 1451.6636664179143,
+          "bounds": [
+            [
+              -33.200000100000004,
+              -27.0,
+              10.1999999
+            ],
+            [
+              -23.9999999,
+              27.0,
+              18.2
+            ]
+          ]
+        },
+        {
+          "volume": 60000.0,
+          "bounds": [
+            [
+              -30.0,
+              -50.0,
+              0.0
+            ],
+            [
+              30.0,
+              50.0,
+              10.0
+            ]
+          ]
+        },
+        {
+          "volume": 6370.832763209896,
+          "bounds": [
+            [
+              -30.0,
+              -26.88546550569,
+              13.0
+            ],
+            [
+              30.0,
+              26.885465505693,
+              16.0
+            ]
+          ]
+        }
+      ],
+      "overlaps": [
+        {
+          "first": 1,
+          "second": 2,
+          "volume": 0.0
+        },
+        {
+          "first": 1,
+          "second": 3,
+          "volume": 0.0
+        },
+        {
+          "first": 1,
+          "second": 4,
+          "volume": 0.0
+        },
+        {
+          "first": 1,
+          "second": 5,
+          "volume": 0.0
+        },
+        {
+          "first": 2,
+          "second": 3,
+          "volume": 0.0
+        },
+        {
+          "first": 2,
+          "second": 4,
+          "volume": 0.0
+        },
+        {
+          "first": 2,
+          "second": 5,
+          "volume": 0.0
+        },
+        {
+          "first": 3,
+          "second": 4,
+          "volume": 0.0
+        },
+        {
+          "first": 3,
+          "second": 5,
+          "volume": 0.0
+        },
+        {
+          "first": 4,
+          "second": 5,
+          "volume": 0.0
+        }
+      ],
+      "errors": [],
+      "native_structure": {
+        "format": "mitcad",
+        "root_id": "C0",
+        "components": [
+          {
+            "id": "C2",
+            "name": "Top Dovetail Clamp"
+          },
+          {
+            "id": "C3",
+            "name": "Base Frame"
+          },
+          {
+            "id": "C4",
+            "name": "Jaw"
+          },
+          {
+            "id": "C5",
+            "name": "Wooden Slat"
+          },
+          {
+            "id": "C6",
+            "name": "Acrylic Character"
+          }
+        ],
+        "occurrences": [
+          {
+            "id": "O2",
+            "component": "C2",
+            "parent": "C0",
+            "transform": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "O3",
+            "component": "C3",
+            "parent": "C2",
+            "transform": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "O4",
+            "component": "C4",
+            "parent": "C2",
+            "transform": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "O5",
+            "component": "C4",
+            "parent": "C2",
+            "transform": [
+              [
+                -1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "id": "O6",
+            "component": "C5",
+            "parent": "C2",
+            "transform": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "O7",
+            "component": "C6",
+            "parent": "C2",
+            "transform": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "dovetail_count",
+            "expression": "2",
+            "unit": ""
+          },
+          {
+            "name": "dovetail_draft_ratio",
+            "expression": "0.1",
+            "unit": ""
+          },
+          {
+            "name": "dovetail_edge_land_mm",
+            "expression": "0.5 mm",
+            "unit": "mm"
+          }
+        ],
+        "features": [
+          {
+            "id": "F1",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F2",
+            "component": "C3",
+            "type": "extrude"
+          },
+          {
+            "id": "F3",
+            "component": "C3",
+            "type": "fillet"
+          },
+          {
+            "id": "F4",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F5",
+            "component": "C3",
+            "type": "extrude"
+          },
+          {
+            "id": "F6",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F7",
+            "component": "C3",
+            "type": "extrude"
+          },
+          {
+            "id": "F8",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F9",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F10",
+            "component": "C3",
+            "type": "loft"
+          },
+          {
+            "id": "F11",
+            "component": "C3",
+            "type": "rectangular_pattern"
+          },
+          {
+            "id": "F12",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F13",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F14",
+            "component": "C3",
+            "type": "loft"
+          },
+          {
+            "id": "F15",
+            "component": "C3",
+            "type": "rectangular_pattern"
+          },
+          {
+            "id": "F16",
+            "component": "C3",
+            "type": "construction_plane"
+          },
+          {
+            "id": "F17",
+            "component": "C3",
+            "type": "sketch"
+          },
+          {
+            "id": "F18",
+            "component": "C3",
+            "type": "extrude"
+          },
+          {
+            "id": "F19",
+            "component": "C3",
+            "type": "rectangular_pattern"
+          },
+          {
+            "id": "F20",
+            "component": "C4",
+            "type": "sketch"
+          },
+          {
+            "id": "F21",
+            "component": "C4",
+            "type": "extrude"
+          },
+          {
+            "id": "F22",
+            "component": "C4",
+            "type": "fillet"
+          },
+          {
+            "id": "F23",
+            "component": "C4",
+            "type": "sketch"
+          },
+          {
+            "id": "F24",
+            "component": "C4",
+            "type": "sketch"
+          },
+          {
+            "id": "F25",
+            "component": "C4",
+            "type": "loft"
+          },
+          {
+            "id": "F26",
+            "component": "C4",
+            "type": "rectangular_pattern"
+          },
+          {
+            "id": "F27",
+            "component": "C4",
+            "type": "sketch"
+          },
+          {
+            "id": "F28",
+            "component": "C4",
+            "type": "extrude"
+          },
+          {
+            "id": "F29",
+            "component": "C4",
+            "type": "combine"
+          },
+          {
+            "id": "F30",
+            "component": "C5",
+            "type": "box"
+          },
+          {
+            "id": "F31",
+            "component": "C6",
+            "type": "sketch"
+          },
+          {
+            "id": "F32",
+            "component": "C6",
+            "type": "extrude"
+          }
+        ]
+      }
+    }
+  ],
+  "edits": [
+    {
+      "expected": {
+        "name": "dovetail_count",
+        "value": "2",
+        "volume": 75651.24651676782,
+        "bounds": [
+          [
+            -33.2,
+            -50,
+            -3.2
+          ],
+          [
+            33.2,
+            50,
+            18.2
+          ]
+        ],
+        "probes": [
+          [
+            [
+              0,
+              0,
+              5
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              0,
+              14.5
+            ],
+            true
+          ],
+          [
+            [
+              29,
+              0,
+              17
+            ],
+            true
+          ],
+          [
+            [
+              -29,
+              0,
+              17
+            ],
+            true
+          ],
+          [
+            [
+              0,
+              0,
+              17
+            ],
+            false
+          ],
+          [
+            [
+              0,
+              51,
+              5
+            ],
+            false
+          ]
+        ],
+        "solids": 5,
+        "tolerance": 0.05,
+        "operation": "parameter",
+        "parts": [
+          {
+            "name": "Base Frame",
+            "volume": 6377.086420708442,
+            "bounds": [
+              [
+                -33.2,
+                -28,
+                -3.2
+              ],
+              [
+                33.2,
+                28,
+                13
+              ]
+            ]
+          },
+          {
+            "name": "Right Jaw",
+            "volume": 1451.6636664247958,
+            "bounds": [
+              [
+                24,
+                -27,
+                10.2
+              ],
+              [
+                33.2,
+                27,
+                18.2
+              ]
+            ]
+          },
+          {
+            "name": "Left Jaw",
+            "volume": 1451.6636664247958,
+            "bounds": [
+              [
+                -33.2,
+                -27,
+                10.2
+              ],
+              [
+                -24,
+                27,
+                18.2
+              ]
+            ]
+          },
+          {
+            "name": "Wooden Slat",
+            "volume": 60000,
+            "bounds": [
+              [
+                -30,
+                -50,
+                0
+              ],
+              [
+                30,
+                50,
+                10
+              ]
+            ]
+          },
+          {
+            "name": "Acrylic Character",
+            "volume": 6370.832763209781,
+            "bounds": [
+              [
+                -30,
+                -26.885465505693237,
+                13
+              ],
+              [
+                30,
+                26.885465505693237,
+                16
+              ]
+            ]
+          }
+        ]
+      },
+      "measured": {
+        "solids": 5,
+        "parts": [
+          {
+            "volume": 6377.086420703055,
+            "bounds": [
+              [
+                -33.200000100000004,
+                -28.0,
+                -3.2
+              ],
+              [
+                33.200000100000004,
+                28.0,
+                13.0000001
+              ]
+            ]
+          },
+          {
+            "volume": 1451.6636664178943,
+            "bounds": [
+              [
+                23.9999999,
+                -27.0,
+                10.1999999
+              ],
+              [
+                33.200000100000004,
+                27.0,
+                18.2
+              ]
+            ]
+          },
+          {
+            "volume": 1451.6636664178943,
+            "bounds": [
+              [
+                -33.200000100000004,
+                -27.0,
+                10.1999999
+              ],
+              [
+                -23.9999999,
+                27.0,
+                18.2
+              ]
+            ]
+          },
+          {
+            "volume": 60000.0,
+            "bounds": [
+              [
+                -30.0,
+                -50.0,
+                0.0
+              ],
+              [
+                30.0,
+                50.0,
+                10.0
+              ]
+            ]
+          },
+          {
+            "volume": 6370.832763209784,
+            "bounds": [
+              [
+                -30.0,
+                -26.885465505693237,
+                13.0
+              ],
+              [
+                30.0,
+                26.885465505693244,
+                16.0
+              ]
+            ]
+          }
+        ],
+        "volume": 75651.24651674862,
+        "bounds": [
+          [
+            -33.200000100000004,
+            -50.0,
+            -3.2
+          ],
+          [
+            33.200000100000004,
+            50.0,
+            18.2
+          ]
+        ]
+      },
+      "step_volume": 75651.24651674944,
+      "step_fixed_volume": 75651.24651679421,
+      "step_integration_error": 4.1465576714811167e-16,
+      "step_solids": 5,
+      "points": [
+        {
+          "point": [
+            0,
+            0,
+            5
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            14.5
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            29,
+            0,
+            17
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            -29,
+            0,
+            17
+          ],
+          "expected": true,
+          "actual": true
+        },
+        {
+          "point": [
+            0,
+            0,
+            17
+          ],
+          "expected": false,
+          "actual": false
+        },
+        {
+          "point": [
+            0,
+            51,
+            5
+          ],
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "step_parts": [
+        {
+          "volume": 6377.086420703718,
+          "bounds": [
+            [
+              -33.200000100000544,
+              -28.0000001,
+              -3.2
+            ],
+            [
+              33.200000100000516,
+              28.0000001,
+              13.0000001
+            ]
+          ]
+        },
+        {
+          "volume": 1451.6636664179143,
+          "bounds": [
+            [
+              23.9999999,
+              -27.0,
+              10.1999999
+            ],
+            [
+              33.200000100000004,
+              27.0,
+              18.2
+            ]
+          ]
+        },
+        {
+          "volume": 1451.6636664179143,
+          "bounds": [
+            [
+              -33.200000100000004,
+              -27.0,
+              10.1999999
+            ],
+            [
+              -23.9999999,
+              27.0,
+              18.2
+            ]
+          ]
+        },
+        {
+          "volume": 60000.0,
+          "bounds": [
+            [
+              -30.0,
+              -50.0,
+              0.0
+            ],
+            [
+              30.0,
+              50.0,
+              10.0
+            ]
+          ]
+        },
+        {
+          "volume": 6370.832763209896,
+          "bounds": [
+            [
+              -30.0,
+              -26.88546550569,
+              13.0
+            ],
+            [
+              30.0,
+              26.885465505693,
+              16.0
+            ]
+          ]
+        }
+      ],
+      "overlaps": [
+        {
+          "first": 1,
+          "second": 2,
+          "volume": 0.0
+        },
+        {
+          "first": 1,
+          "second": 3,
+          "volume": 0.0
+        },
+        {
+          "first": 1,
+          "second": 4,
+          "volume": 0.0
+        },
+        {
+          "first": 1,
+          "second": 5,
+          "volume": 0.0
+        },
+        {
+          "first": 2,
+          "second": 3,
+          "volume": 0.0
+        },
+        {
+          "first": 2,
+          "second": 4,
+          "volume": 0.0
+        },
+        {
+          "first": 2,
+          "second": 5,
+          "volume": 0.0
+        },
+        {
+          "first": 3,
+          "second": 4,
+          "volume": 0.0
+        },
+        {
+          "first": 3,
+          "second": 5,
+          "volume": 0.0
+        },
+        {
+          "first": 4,
+          "second": 5,
+          "volume": 0.0
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "initial_errors": [],
+  "status": "passed",
+  "case": "acrylic_letter/top-assembly-loft-pattern-reopen",
+  "description": "Save and reopen the complete assembly, edit one original parameter in the reopened document, then save and reopen the changed assembly.",
+  "origin": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp",
+  "expected": {
+    "volume": 75578.52183477054,
+    "bounds": [
+      [
+        -33.2,
+        -50,
+        -3.2
+      ],
+      [
+        33.2,
+        50,
+        18.2
+      ]
+    ],
+    "solids": 5,
+    "error": null,
+    "parts": [
+      {
+        "name": "Base Frame",
+        "volume": 5930.500476294751,
+        "bounds": [
+          [
+            -33.2,
+            -28,
+            -3.2
+          ],
+          [
+            33.2,
+            28,
+            13
+          ]
+        ]
+      },
+      {
+        "name": "Right Jaw",
+        "volume": 1638.5942976330045,
+        "bounds": [
+          [
+            24,
+            -27,
+            10.2
+          ],
+          [
+            33.2,
+            27,
+            18.2
+          ]
+        ]
+      },
+      {
+        "name": "Left Jaw",
+        "volume": 1638.5942976330045,
+        "bounds": [
+          [
+            -33.2,
+            -27,
+            10.2
+          ],
+          [
+            -24,
+            27,
+            18.2
+          ]
+        ]
+      },
+      {
+        "name": "Wooden Slat",
+        "volume": 60000,
+        "bounds": [
+          [
+            -30,
+            -50,
+            0
+          ],
+          [
+            30,
+            50,
+            10
+          ]
+        ]
+      },
+      {
+        "name": "Acrylic Character",
+        "volume": 6370.832763209781,
+        "bounds": [
+          [
+            -30,
+            -26.885465505693237,
+            13
+          ],
+          [
+            30,
+            26.885465505693237,
+            16
+          ]
+        ]
+      }
+    ]
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

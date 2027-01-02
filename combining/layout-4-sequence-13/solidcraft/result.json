@@ -1,0 +1,21 @@
+{
+  "problem": "Nothing is left of a solid that is used in another operation.",
+  "exception": "BackendError",
+  "stage": "build",
+  "cbf_error": true,
+  "traceback": null,
+  "seconds": 0.014,
+  "status": "passed",
+  "case": "combining/layout-4-sequence-13",
+  "description": "Refuse a subsequent operation with a completely removed operand.",
+  "origin": "New extended case",
+  "expected": {
+    "volume": null,
+    "bounds": null,
+    "solids": null,
+    "error": "Nothing is left",
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

@@ -1,0 +1,34 @@
+{
+  "problem": "/__w/test.cad.cbf/test.cad.cbf/cases/acrylic_letter/top-jaw/model.py:38: MitCAD cannot repeat the step of /__w/test.cad.cbf/test.cad.cbf/cases/acrylic_letter/top-jaw/model.py:38, because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps.",
+  "exception": "NotSupportedError",
+  "stage": "build",
+  "cbf_error": true,
+  "traceback": null,
+  "seconds": 0.014,
+  "status": "failed",
+  "case": "acrylic_letter/top-jaw",
+  "description": "Original top dovetail with native draft and count-dependent features.",
+  "origin": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/components/acrylic_letter_clamp",
+  "expected": {
+    "volume": 1638.5942976330045,
+    "bounds": [
+      [
+        24,
+        -27,
+        10.2
+      ],
+      [
+        33.2,
+        27,
+        18.2
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": [
+    "ASSERT FAILED: {'problem': '/__w/test.cad.cbf/test.cad.cbf/cases/acrylic_letter/top-jaw/model.py:38: MitCAD cannot repeat the step of /__w/test.cad.cbf/test.cad.cbf/cases/acrylic_letter/top-jaw/model.py:38, because it cannot cut or join that shape at once. Use a shape without a hole or a round edge of its own, and make those as steps.', 'exception': 'NotSupportedError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.014}"
+  ]
+}

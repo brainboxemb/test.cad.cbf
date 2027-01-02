@@ -1,0 +1,282 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 26452.210143226042,
+        "bounds": [
+          [
+            -30.0,
+            -30.000000000000004,
+            -5.000000000000043
+          ],
+          [
+            30.0,
+            30.0,
+            5.000000000000043
+          ]
+        ]
+      }
+    ],
+    "volume": 26452.210143226042,
+    "bounds": [
+      [
+        -30.0,
+        -30.000000000000004,
+        -5.000000000000043
+      ],
+      [
+        30.0,
+        30.0,
+        5.000000000000043
+      ]
+    ]
+  },
+  "step_volume": 26452.21014322605,
+  "step_fixed_volume": 26452.21014322605,
+  "step_integration_error": 5.140552647308394e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        23.2,
+        0.0,
+        -4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23.2,
+        0.0,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23.2,
+        0.0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20.0,
+        0.0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13.200000000000001,
+        17.32050807568877,
+        -4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13.200000000000001,
+        17.32050807568877,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13.200000000000001,
+        17.32050807568877,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.000000000000002,
+        17.32050807568877,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.799999999999996,
+        17.320508075688775,
+        -4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.799999999999996,
+        17.320508075688775,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.799999999999996,
+        17.320508075688775,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -9.999999999999996,
+        17.320508075688775,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -16.8,
+        2.4492935982947065e-15,
+        -4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -16.8,
+        2.4492935982947065e-15,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -16.8,
+        2.4492935982947065e-15,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20.0,
+        2.4492935982947065e-15,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.800000000000009,
+        -17.320508075688767,
+        -4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.800000000000009,
+        -17.320508075688767,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.800000000000009,
+        -17.320508075688767,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -10.000000000000009,
+        -17.320508075688767,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13.200000000000001,
+        -17.32050807568877,
+        -4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13.200000000000001,
+        -17.32050807568877,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13.200000000000001,
+        -17.32050807568877,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        10.000000000000002,
+        -17.32050807568877,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.421,
+  "status": "passed",
+  "case": "regression/circular-6-d6",
+  "description": "Both rims of every bore are chamfered.",
+  "origin": "CBPF tests/integration/forge/test_direct_hole_pattern_native.py",
+  "expected": {
+    "volume": 26452.210143226057,
+    "bounds": [
+      [
+        -30,
+        -30,
+        -5
+      ],
+      [
+        30,
+        30,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

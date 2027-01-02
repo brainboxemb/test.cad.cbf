@@ -1,0 +1,198 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 39434.513322353836,
+        "bounds": [
+          [
+            -50.0,
+            -20.0,
+            -5.0
+          ],
+          [
+            50.0,
+            20.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 39434.513322353836,
+    "bounds": [
+      [
+        -50.0,
+        -20.0,
+        -5.0
+      ],
+      [
+        50.0,
+        20.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 39434.513322353836,
+  "step_fixed_volume": 39434.513322353836,
+  "step_integration_error": 3.7695462891419444e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        20,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        23.2,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        23.2,
+        0,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -16.8,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -16.8,
+        0,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        10,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        10,
+        7
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.142,
+  "history": {
+    "target": "feature_mirror",
+    "status": "matches_proposal",
+    "expected_matches": 1,
+    "matches": [
+      "solid.mirror"
+    ],
+    "commands": [
+      {
+        "command": "solid.cylinder",
+        "type": "solid.cylinder",
+        "targets_features": false,
+        "params": {
+          "diameter": 6.0,
+          "height": 20.0,
+          "base": [
+            20.0,
+            0.0,
+            -10.0
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "operation": "cut",
+          "targets": [
+            "Body1"
+          ],
+          "name": "Cut 1"
+        }
+      },
+      {
+        "command": "solid.mirror",
+        "type": "solid.mirror",
+        "targets_features": true,
+        "params": {
+          "plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "features": [
+            "Cut 1"
+          ],
+          "participants": [
+            "Body1"
+          ],
+          "name": "Mirror 1"
+        }
+      }
+    ]
+  },
+  "status": "passed",
+  "case": "native_history/mirrored-cut",
+  "description": "Check material and inspect whether the translator repeats operations or bodies.",
+  "origin": "https://github.com/brainboxemb/lib.py.cad.cbf/issues/82",
+  "expected": {
+    "volume": 39434.513322353836,
+    "bounds": [
+      [
+        -50,
+        -20,
+        -5
+      ],
+      [
+        50,
+        20,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

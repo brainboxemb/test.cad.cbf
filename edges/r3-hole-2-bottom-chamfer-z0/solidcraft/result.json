@@ -1,0 +1,174 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 22858.554669195706,
+        "bounds": [
+          [
+            -30.0,
+            -20.0,
+            -5.000000000000028
+          ],
+          [
+            30.0,
+            20.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 22858.554669195706,
+    "bounds": [
+      [
+        -30.0,
+        -20.0,
+        -5.000000000000028
+      ],
+      [
+        30.0,
+        20.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 22858.55466919571,
+  "step_fixed_volume": 22858.55466919571,
+  "step_integration_error": 3.769546289141945e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -8.85,
+        -8,
+        -4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -8.85,
+        -8,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -12,
+        -8,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15.15,
+        -8,
+        -4.9
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15.15,
+        -8,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        -8,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -8.85,
+        8,
+        -4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -8.85,
+        8,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -12,
+        8,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        15.15,
+        8,
+        -4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        15.15,
+        8,
+        4.9
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        8,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.347,
+  "status": "passed",
+  "case": "edges/r3-hole-2-bottom-chamfer-z0",
+  "description": "Only the named rim may change; all other rims remain sharp.",
+  "origin": "CBF EDGE-04 extended with local material checks",
+  "expected": {
+    "volume": 22858.55466919571,
+    "bounds": [
+      [
+        -30,
+        -20,
+        -5
+      ],
+      [
+        30,
+        20,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

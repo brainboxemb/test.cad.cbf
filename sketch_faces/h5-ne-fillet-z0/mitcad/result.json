@@ -1,0 +1,147 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 3926.3362938564073,
+        "bounds": [
+          [
+            -20.0,
+            -10.0,
+            0.0
+          ],
+          [
+            20.0,
+            10.0,
+            7.0
+          ]
+        ]
+      }
+    ],
+    "volume": 3926.3362938564073,
+    "bounds": [
+      [
+        -20.0,
+        -10.0,
+        0.0
+      ],
+      [
+        20.0,
+        10.0,
+        7.0
+      ]
+    ]
+  },
+  "step_volume": 3926.3362938564114,
+  "step_fixed_volume": 3926.3362938564196,
+  "step_integration_error": 3.7695462891419415e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -19.85,
+        -9.85,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.85,
+        -9.85,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        19.85,
+        9.85,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -19.85,
+        9.85,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        18,
+        8,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        2.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        4,
+        0,
+        2.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        12,
+        0,
+        6
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        6
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.142,
+  "status": "passed",
+  "case": "sketch_faces/h5-ne-fillet-z0",
+  "description": "Preserve segment identity through booleans and rotation; modify only the chosen corner.",
+  "origin": "CBF FACE-01 extended with join/cut and local controls",
+  "expected": {
+    "volume": 3926.3362938564082,
+    "bounds": [
+      [
+        -20,
+        -10,
+        0
+      ],
+      [
+        20,
+        10,
+        7
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

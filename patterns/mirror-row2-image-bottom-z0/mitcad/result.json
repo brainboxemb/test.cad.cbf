@@ -1,0 +1,174 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 58848.08269368374,
+        "bounds": [
+          [
+            -50.0,
+            -30.0,
+            -5.0
+          ],
+          [
+            50.0,
+            30.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 58848.08269368374,
+    "bounds": [
+      [
+        -50.0,
+        -30.0,
+        -5.0
+      ],
+      [
+        50.0,
+        30.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 58848.082693683646,
+  "step_fixed_volume": 58848.08269368372,
+  "step_integration_error": 1.1994622843806698e-15,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -26.8,
+        12,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -26.8,
+        12,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -30,
+        12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -26.8,
+        -12,
+        -4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -26.8,
+        -12,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -30,
+        -12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.8,
+        12,
+        -4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -6.8,
+        12,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -10,
+        12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.8,
+        -12,
+        -4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -6.8,
+        -12,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -10,
+        -12,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.155,
+  "status": "passed",
+  "case": "patterns/mirror-row2-image-bottom-z0",
+  "description": "Select the complete named row, never the equal mirrored row.",
+  "origin": "CBF MIRROR-02 and PATTERN-03 extended",
+  "expected": {
+    "volume": 58848.08269368374,
+    "bounds": [
+      [
+        -50,
+        -30,
+        -5
+      ],
+      [
+        50,
+        30,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}

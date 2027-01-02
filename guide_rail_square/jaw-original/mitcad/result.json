@@ -1,0 +1,34 @@
+{
+  "problem": "model.py, line 49: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now.",
+  "exception": "InvalidModelError",
+  "stage": "build",
+  "cbf_error": true,
+  "traceback": null,
+  "seconds": 0.008,
+  "status": "failed",
+  "case": "guide_rail_square/jaw-original",
+  "description": "Full ribbed square part, angled original or API dovetail.",
+  "origin": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/f3c54336f149a1f97c2e1a61a2ea5b494e84ceb5/models/subassemblies/guide_rail_square/",
+  "expected": {
+    "volume": 88063.35294028967,
+    "bounds": [
+      [
+        -85.90700786872883,
+        -80,
+        -5
+      ],
+      [
+        0.09299213127116851,
+        0,
+        12.25
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": [
+    "ASSERT FAILED: {'problem': 'model.py, line 49: angle z cannot follow a parameter. Use cadmath.value(...) for the number that the parameter has now.', 'exception': 'InvalidModelError', 'stage': 'build', 'cbf_error': True, 'traceback': None, 'seconds': 0.008}"
+  ]
+}

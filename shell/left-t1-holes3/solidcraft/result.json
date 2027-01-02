@@ -1,0 +1,210 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 2566.300888156921,
+        "bounds": [
+          [
+            -30.0,
+            -10.0,
+            -5.0
+          ],
+          [
+            30.0,
+            10.0,
+            5.0
+          ]
+        ]
+      }
+    ],
+    "volume": 2566.300888156921,
+    "bounds": [
+      [
+        -30.0,
+        -10.0,
+        -5.0
+      ],
+      [
+        30.0,
+        10.0,
+        5.0
+      ]
+    ]
+  },
+  "step_volume": 2566.300888156924,
+  "step_fixed_volume": 2566.300888156924,
+  "step_integration_error": 1.3109492926979272e-15,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        -29.5,
+        0,
+        0
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -28.8,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        29.5,
+        0,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        9.5,
+        4.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        4.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -10,
+        0,
+        -4.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -10,
+        0,
+        -3.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        0,
+        -4.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -20,
+        2.4,
+        -4.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -20,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        0,
+        -4.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        0,
+        2.4,
+        -4.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        20,
+        0,
+        -4.5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        20,
+        2.4,
+        -4.5
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        20,
+        0,
+        0
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.22,
+  "status": "passed",
+  "case": "shell/left-t1-holes3",
+  "description": "Open all of the merged top and drill exactly the requested holes through the floor.",
+  "origin": "CBF SHELL-02 extended to three faces and subsequent pattern cut",
+  "expected": {
+    "volume": 2566.3008881569226,
+    "bounds": [
+      [
+        -30,
+        -10,
+        -5
+      ],
+      [
+        30,
+        10,
+        5
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "solidcraft",
+  "assertions": []
+}

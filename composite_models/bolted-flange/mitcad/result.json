@@ -1,0 +1,354 @@
+{
+  "measured": {
+    "solids": 1,
+    "parts": [
+      {
+        "volume": 87198.04569303826,
+        "bounds": [
+          [
+            -50.0,
+            -50.0,
+            0.0
+          ],
+          [
+            50.0,
+            50.0,
+            26.0
+          ]
+        ]
+      }
+    ],
+    "volume": 87198.04569303826,
+    "bounds": [
+      [
+        -50.0,
+        -50.0,
+        0.0
+      ],
+      [
+        50.0,
+        50.0,
+        26.0
+      ]
+    ]
+  },
+  "step_volume": 87198.04569303806,
+  "step_fixed_volume": 87198.0456930352,
+  "step_integration_error": 5.735359888489699e-16,
+  "step_solids": 1,
+  "points": [
+    {
+      "point": [
+        35.0,
+        0.0,
+        5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        40.0,
+        0.0,
+        9.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        40.0,
+        0.0,
+        0.2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        41.0,
+        0.0,
+        9.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        17.500000000000004,
+        30.31088913245535,
+        5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        22.500000000000004,
+        30.31088913245535,
+        9.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        22.500000000000004,
+        30.31088913245535,
+        0.2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        23.500000000000004,
+        30.31088913245535,
+        9.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -17.499999999999993,
+        30.310889132455355,
+        5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -12.499999999999993,
+        30.310889132455355,
+        9.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -12.499999999999993,
+        30.310889132455355,
+        0.2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -11.499999999999993,
+        30.310889132455355,
+        9.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -35.0,
+        4.2862637970157365e-15,
+        5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -30.0,
+        4.2862637970157365e-15,
+        9.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -30.0,
+        4.2862637970157365e-15,
+        0.2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -29.0,
+        4.2862637970157365e-15,
+        9.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -17.500000000000014,
+        -30.310889132455344,
+        5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -12.500000000000014,
+        -30.310889132455344,
+        9.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        -12.500000000000014,
+        -30.310889132455344,
+        0.2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        -11.500000000000014,
+        -30.310889132455344,
+        9.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        17.500000000000004,
+        -30.31088913245535,
+        5
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        22.500000000000004,
+        -30.31088913245535,
+        9.8
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        22.500000000000004,
+        -30.31088913245535,
+        0.2
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        23.500000000000004,
+        -30.31088913245535,
+        9.8
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        15
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        13,
+        0,
+        24
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        24,
+        0,
+        24
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        40,
+        0,
+        3
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        49,
+        0,
+        1
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        51,
+        0,
+        1
+      ],
+      "expected": false,
+      "actual": false
+    },
+    {
+      "point": [
+        16,
+        0,
+        11
+      ],
+      "expected": true,
+      "actual": true
+    },
+    {
+      "point": [
+        0,
+        0,
+        5
+      ],
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "seconds": 0.198,
+  "status": "passed",
+  "case": "composite_models/bolted-flange",
+  "description": "Revolved hub and bore with six chamfered bolt entrances.",
+  "origin": "https://github.com/brainboxemb/catalog.cad.cbpf/tree/main/models/basic/bolted_flange",
+  "expected": {
+    "volume": 87198.0456930383,
+    "bounds": [
+      [
+        -50,
+        -50,
+        0
+      ],
+      [
+        50,
+        50,
+        26
+      ]
+    ],
+    "solids": 1,
+    "error": null,
+    "parts": []
+  },
+  "backend": "mitcad",
+  "assertions": []
+}
