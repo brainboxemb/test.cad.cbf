@@ -1,7 +1,7 @@
-"""Independent catalog geometry for the two tutorial brackets.
+"""Independent catalog geometry for the tutorial parts.
 
 ---
-rules: [SKETCH-01, EXTRUDE-01, MIRROR-01, MIRROR-05, HOLE-01, PARAMETER-01]
+rules: [SKETCH-01, EXTRUDE-01, MIRROR-01, MIRROR-05, HOLE-01, PARAMETER-01, FILLET-01, SKETCH-05]
 """
 from math import pi
 
@@ -80,3 +80,94 @@ def cases():
         yield Case("tutorial_brackets/"+name+"-control",
                    "Equivalent geometry with a different construction: "+description,
                    *oracle(), origin=origin, solids=1, tolerance=0.01, edits=tuple(changes))
+
+
+    yield split_clamp_case()
+
+
+CLAMP = "https://github.com/brainboxemb/catalog.cad.cbpf/blob/43d3852c03816ca9e5d5a1cfe9202ad470f85de4/models/basic/split_clamp_block/verify/verification.md"
+CLAMP_VOLUME = 1251673.9786191923
+CLAMP_EDITS = (
+    ("pad_height_mm", 3, 2, 1252387.0405490699),
+    ("rib_diameter_mm", 6, 4, 1252600.4372193487),
+    ("split_width_mm", 10, 8, 1246693.3719407585),
+    ("front_hole_diameter_mm", 14, 12, 1250683.0146464189),
+    ("front_hole_depth_mm", 4, 3, 1250769.1999349585),
+    ("rib_pitch_mm", 12, 10, 1251673.9786194393),
+    ("front_hole_pitch_mm", 96, 100, CLAMP_VOLUME),
+    ("groove_span_mm", 60, 56, 1251660.261804499),
+    ("groove_depth_mm", 4, 3, 1250998.592960225),
+)
+
+
+def clamp_geometry(volume=CLAMP_VOLUME, **edits):
+    """Use catalog reference volumes and independent material locations."""
+    pad_height = edits.get("pad_height_mm", 2)
+    rib_radius = edits.get("rib_diameter_mm", 4) / 2
+    rib_pitch = edits.get("rib_pitch_mm", 10)
+    rib_count = edits.get("rib_count", 3)
+    split = edits.get("split_width_mm", 8)
+    hole_radius = edits.get("front_hole_diameter_mm", 12) / 2
+    hole_depth = edits.get("front_hole_depth_mm", 3)
+    hole_pitch = edits.get("front_hole_pitch_mm", 100)
+    groove_span = edits.get("groove_span_mm", 56)
+    groove_depth = edits.get("groove_depth_mm", 3)
+    points = [
+        ((0, 0, 70), False),
+        ((0, 0, 5), False),
+        ((split / 2 + 2, 0, 5), True),
+        ((0, 0, 117), True),
+        ((0, 0, 140 + pad_height / 2), True),
+        ((0, 9, 140 + pad_height / 2), False),
+        ((-69, 0, 70.5), False),
+        ((-70 + groove_depth + 1, 0, 70.5), True),
+        ((-69, 0, 67), True),
+    ]
+    for index in range(rib_count):
+        z = 78 + index * rib_pitch
+        points.extend([
+            ((-70-rib_radius/2, 0, z), True),
+            ((-70-rib_radius-0.25, 0, z), False),
+            ((-70-rib_radius/2, 21, z), False),
+        ])
+        for sign in (-1, 1):
+            # The outer edge at each rib end must actually be rounded.
+            points.append(((-70-rib_radius+0.1, sign*19.8, z), False))
+    for sign in (-1, 1):
+        for x in (-hole_pitch/2, hole_pitch/2):
+            for z in ((140-hole_pitch)/2, (140+hole_pitch)/2):
+                points.extend([
+                    ((x, sign*(50-hole_depth/2), z), False),
+                    ((x, sign*(50-hole_depth-0.5), z), True),
+                    ((x+hole_radius+2, sign*(50-hole_depth/2), z), True),
+                    ((x+hole_radius+0.2, sign*49.8, z), False),
+                ])
+        points.extend([
+            ((35, sign*(groove_span/2-0.5), 139), False),
+            ((35, sign*(groove_span/2-0.5), 140-groove_depth-1), True),
+            ((35, sign*(groove_span/2-3), 139), True),
+        ])
+    return volume, ((-70-rib_radius, -50, 0), (70, 50, 140+pad_height)), tuple(points)
+
+
+def split_clamp_case():
+    """Require the catalog finishing geometry and all saved edits, without waivers."""
+    edits = []
+    for parameter, changed, nominal, volume in CLAMP_EDITS:
+        edits.append(Edit(parameter, f"{changed} mm",
+                          *clamp_geometry(volume, **{parameter: changed}), tolerance=0.05))
+        edits.append(Edit(parameter, f"{nominal} mm", *clamp_geometry(), tolerance=0.05))
+    # Independent half-cylinder volume less the two rounded ends. A convex
+    # quarter-round removes area A and has radial first moment M.
+    a, r, length = 1.99, 2, 40
+    area = a*a*(1-pi/4)
+    moment = a**3*(5/6-pi/4)
+    rib_volume = pi*r*r*length/2 - 2*pi*(r*area-moment)
+    for count in (2, 4):
+        edits.append(Edit("rib_count", str(count),
+                          *clamp_geometry(CLAMP_VOLUME+(count-3)*rib_volume,
+                                          rib_count=count), tolerance=0.05))
+        edits.append(Edit("rib_count", "3", *clamp_geometry(), tolerance=0.05))
+    return Case("tutorial_brackets/split-clamp-block",
+                "Original split block, patterned ribs, mirrored blind cuts and seven fillet groups.",
+                *clamp_geometry(), origin=CLAMP, solids=1, tolerance=0.05, edits=tuple(edits))

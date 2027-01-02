@@ -1,4 +1,4 @@
-Feature: Actual CBPF tutorial brackets on CBF
+Feature: Actual CBPF tutorial parts on CBF
   Preserve original geometry and native parameter edits.
 
   @cad
@@ -7,7 +7,7 @@ Feature: Actual CBPF tutorial brackets on CBF
     # description: >-
     #   Build the original tutorial in both CAD programs, then apply each
     #   original parameter edit and restore nominal geometry in the native design.
-    # rules: [SKETCH-01, EXTRUDE-01, MIRROR-01, HOLE-01, PARAMETER-01]
+    # rules: [SKETCH-01, EXTRUDE-01, MIRROR-01, HOLE-01, PARAMETER-01, FILLET-01, SKETCH-05]
     # ---
     Given test case "<case>"
     When the model is built by the selected CAD backend
@@ -20,3 +20,4 @@ Feature: Actual CBPF tutorial brackets on CBF
       | tutorial_brackets/counterbored-c | slot, open section, mirrored corners and counterbore |
       | tutorial_brackets/inclined-clevis-control | mirror separate pin cut as well as ear and boss |
       | tutorial_brackets/counterbored-c-control | coaxial cutting sketches instead of named-face Hole |
+      | tutorial_brackets/split-clamp-block | split block with patterned ribs, mirrored cuts and seven fillet groups |

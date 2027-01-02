@@ -14,3 +14,9 @@ The original models retain the catalog geometry and five independent parameter e
 ## Separate controls
 
 The clevis control cuts the pin opening after joining the ear, then includes that cut in the mirror group. The C-bracket control replaces the native Hole only with two coaxial cutting sketches. Both use exactly the same geometry and edit expectations as their originals. These are comparison models, not replacements for the original tests. Both controls passed on both backends, including parameter edits, in [run 53269167386](https://github.com/brainboxemb/test.cad.cbf/actions/runs/53269167386).
+
+## Split Clamp Block
+
+The complete candidate follows catalog [PR #693](https://github.com/brainboxemb/catalog.cad.cbpf/pull/693) at source `43d3852c`. Named outlines replace the original rounded rectangle, circle and slit because CBF's face-pair selector refers to named outline segments rather than original sketch entities. The bore consists of two exact semicircles. All seven fillets retain their specified radii and order; no fixed edge points are used.
+
+The independent catalog volume, bounds, nine parameter edits and original 0.05 mm³ limit are retained. The verifier adds local material checks at the fillets, groove floor and blind holes, and an independent formula for adding or removing a finished rib. Width, height and depth edit reference volumes have not yet been ported. The catalog's [corner discrepancy #694](https://github.com/brainboxemb/catalog.cad.cbpf/issues/694) and its saved rib-count limitation remain unresolved; the candidate is not an accepted model. Both CBF backends must be tested. No refusal is expected or accepted in advance.
