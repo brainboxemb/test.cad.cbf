@@ -22,3 +22,14 @@ The complete candidate follows catalog [PR #693](https://github.com/brainboxemb/
 The independent catalog volume, bounds, nine parameter edits and original 0.05 mm³ limit are retained. The verifier adds local material checks at the fillets, groove floor and blind holes, and an independent formula for adding or removing a finished rib. Width, height and depth edit reference volumes have not yet been ported. The catalog's [corner discrepancy #694](https://github.com/brainboxemb/catalog.cad.cbpf/issues/694) and its saved rib-count limitation remain unresolved; the candidate is not an accepted model. Both CBF backends must be tested. No refusal is expected or accepted in advance.
 
 Focused run [53301762315](https://github.com/brainboxemb/test.cad.cbf/actions/runs/53301762315) on the pinned CBF commit `eb07861c` ran five cases per backend, one CAD session each. Both backends refused the original clamp. SolidCraft reached the rib-end fillet, then CBF refused the parameter-dependent number of selected edges. MitCAD's CBF translator refused a parameter-dependent count in an added sketch pattern earlier. Neither is an accepted limitation or a native CAD failure demonstrated by this test. Add a separate fixed-three-rib control to determine whether the remaining nominal finishing and original nine dimension edits work. Keep the original variable-count case and its count-edit requirements unchanged.
+
+### Focused results
+
+[Run 53302109381](https://github.com/brainboxemb/test.cad.cbf/actions/runs/53302109381), pinned CBF `eb07861c`, runtime images v0.3.20. Both CAD sessions completed with one start and no recovery.
+
+| Case | SolidCraft | MitCAD |
+| --- | --- | --- |
+| Original variable count | CBF refuses the rib-end fillet | CBF refuses the variable-count joined sketch pattern |
+| Fixed three-rib control | Complete model and all nine edits/restorations execute; independent volume fails | Complete model and all nine edits/restorations execute; independent volume fails |
+
+Both fixed-count models report 1251674.049998 mm³ nominal volume. The independent target is 1251673.978619 mm³, a difference of +0.071379 mm³. Every edited state remains outside the original 0.05 mm³ tolerance. No local material, bounds or edit-execution failure was reported for the control. The results are not a geometry pass; the [catalog geometry decision](https://github.com/brainboxemb/catalog.cad.cbpf/issues/694) remains open. [CBF #125](https://github.com/brainboxemb/lib.py.cad.cbf/issues/125) tracks the original variable-count behavior. The fixed-count control is not a replacement for the original.

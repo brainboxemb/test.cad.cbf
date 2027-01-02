@@ -348,3 +348,7 @@ pair and both fixed bases passed both engines.
 The corrected tangent-chain route in [run 52970087208](https://github.com/brainboxemb/test.cad.cbf/actions/runs/52970087208)
 passes all six fixed-dimension cases on both engines. The only six remaining
 guide-square failures per engine are linked rotation refusals under #77.
+
+## Split Clamp Block (CBF eb07861c)
+
+[Focused run 53302109381](https://github.com/brainboxemb/test.cad.cbf/actions/runs/53302109381) records two distinct findings. The original variable-count model is refused by CBF on both backends; [issue #125](https://github.com/brainboxemb/lib.py.cad.cbf/issues/125) tracks the desired behavior. The separate fixed-three-rib control builds and executes all nine dimension edits and restorations on both backends, but the independent volume checks fail by about 0.063–0.077 mm³. This is recorded without assigning an unproved CAD defect or accepting the discrepancy ([catalog #694](https://github.com/brainboxemb/catalog.cad.cbpf/issues/694)). Keep all raw failures visible.
