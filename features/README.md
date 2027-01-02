@@ -49,4 +49,7 @@ Each feature describes the behavior and lists concrete cases. Each case has a se
 
 | [Actual tutorial brackets](tutorial_brackets.feature) | 2 | Original clevis and C-bracket with native edits. |
 
-**Total: 507 scenarios per CAD backend.** A passing volume alone is not sufficient.
+| [Complete multi-region extrusion](multi_region_extrusion.feature) | 3 | Standalone multiple bodies, symmetric join and cut from one sketch. |
+| [Patterned sketch extrusion](patterned_sketch_extrusion.feature) | 2 | One linked circle pattern, symmetric join and cut, pitch and size edits. |
+
+**Total: 512 scenarios per CAD backend.** A passing volume alone is not sufficient.

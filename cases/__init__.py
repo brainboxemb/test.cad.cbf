@@ -45,9 +45,12 @@ from cases.api_geometry import verify as api_geometry
 
 from cases.tutorial_brackets import verify as tutorial_brackets
 
+from cases.multi_region_extrusion import verify as multi_region_extrusion
+from cases.patterned_sketch_extrusion import verify as patterned_sketch_extrusion
+
 FAMILIES = (
     combining, combining_3d, edges, topology, patterns, regression,
-    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket, acrylic_letter, flex_bench_dog, mft_rail, bathroom_shelf, hub75_panel, solidcraft_oracle, guide_rail_square, upstream_regressions, api_geometry, tutorial_brackets,
+    split, sketch_faces, shell, worktop, clipped_faces, parameter_edits, native_history, parameter_primitives, through_patterns, composite_models, feature_chains, corner_bracket, acrylic_letter, flex_bench_dog, mft_rail, bathroom_shelf, hub75_panel, solidcraft_oracle, guide_rail_square, upstream_regressions, api_geometry, tutorial_brackets, multi_region_extrusion, patterned_sketch_extrusion,
 )
 
 

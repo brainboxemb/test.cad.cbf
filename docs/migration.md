@@ -39,3 +39,22 @@ ported; the new tests do not claim those behaviors are verified.
 ## Inclined Clevis Bracket and Counterbored C-Bracket
 
 Ported the two original catalog tutorials at the immutable sources linked in the family verifier. The CBF 0.4.0 grouped mirror is used for the clevis ear, boss and bore. CBF has no asymmetric chamfer in the public API at this revision; the C-bracket uses an equivalent triangular cut. The outer rectangle is written as a named outline for the upper-face native hole. The original size, volume, orientation and five parameter edits per model remain independent test targets; the local material probes add checks for both ears, both jaws and the two coaxial bore intervals. Native feature-history equivalence, saved reopen and exact STEP comparison have not yet been ported. Test both backends before claiming support.
+
+## Complete sketch extrusions (2027-01-01)
+
+[CBPF #440 / S0194](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/440)
+and [#1203 / S0195](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/1203)
+are covered by two separate families. multi_region_extrusion draws three
+circles independently; patterned_sketch_extrusion uses one circle with
+CBF's centered Linear sketch pattern. Both apply the complete sketch once.
+The analytic checks measure volume, bounds, local material, and parameter
+edits. The patterned cases also change and restore pitch. Native command
+and per-face assertions from CBPF are not ported.
+
+Focused [run 53183207326](https://github.com/brainboxemb/test.cad.cbf/actions/runs/53183207326)
+on CBF commit 9d4be4a14e9d6f5f99833fddf36f72affd044254 passed both applied
+join/cut families in both CAD programs. The standalone model exports three
+STEP solids with correct geometry, but Forge.measure() returns one entry;
+[CBF #121](https://github.com/brainboxemb/lib.py.cad.cbf/issues/121) asks
+whether the API measures bodies or individual solids. No expectation was
+relaxed. Rechecking on v0.4.0 is still open.
